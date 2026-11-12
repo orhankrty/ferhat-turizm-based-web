@@ -64,7 +64,7 @@ img { display: block; max-width: 100%; }
 .navigasyon-linkler a { color: var(--white); font-weight: 600; }
 
 .navigasyon-buton,
-.finder-submit .btn {
+.arama-gonder .btn {
     color: var(--white);
     background: var(--ember);
     border-color: var(--ember);
@@ -132,8 +132,8 @@ img { display: block; max-width: 100%; }
 .arama-alani + .arama-alani { border-left: 1px solid var(--line); }
 .arama-alani label { margin-bottom: 6px; color: var(--stone); font-size: 13px; font-weight: 700; }
 .arama-alani select { width: 100%; padding: 5px 0; color: var(--ink); background: transparent; border: 0; font-size: 16px; }
-.finder-submit { display: flex; }
-.finder-submit .btn { display: flex; align-items: center; justify-content: center; padding: 12px 22px; }
+.arama-gonder { display: flex; }
+.arama-gonder .btn { display: flex; align-items: center; justify-content: center; padding: 12px 22px; }
 
 /* Destinasyonlar */
 .destinations { color: var(--white); background: var(--pine); }
@@ -254,7 +254,7 @@ img { display: block; max-width: 100%; }
     .navigasyon-linkler { flex-wrap: wrap; gap: 15px; }
     .arama-kutusu { grid-template-columns: 1fr; }
     .arama-alani + .arama-alani { border-top: 1px solid var(--line); border-left: 0; }
-    .finder-submit .btn { width: 100%; }
+    .arama-gonder .btn { width: 100%; }
     .bento { grid-template-columns: 1fr; }
     .vitrin-icerik { padding-top: 200px; }
 }
