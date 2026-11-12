@@ -89,7 +89,7 @@ img { display: block; max-width: 100%; }
 }
 
 .vitrin .kapsayici { position: relative; z-index: 2; }
-.hero-inner { padding: 170px 0 60px; }
+.vitrin-icerik { padding: 170px 0 60px; }
 
 .hero-tag {
     display: inline-block;
@@ -256,7 +256,7 @@ img { display: block; max-width: 100%; }
     .finder-field + .finder-field { border-top: 1px solid var(--line); border-left: 0; }
     .finder-submit .btn { width: 100%; }
     .bento { grid-template-columns: 1fr; }
-    .hero-inner { padding-top: 200px; }
+    .vitrin-icerik { padding-top: 200px; }
 }
 
 @media (min-width: 992px) {
