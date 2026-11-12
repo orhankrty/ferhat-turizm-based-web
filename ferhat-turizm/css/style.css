@@ -38,14 +38,14 @@ img { display: block; max-width: 100%; }
     padding: 20px 0;
 }
 
-.nav,
+.navigasyon,
 .nav-menu,
 .nav-links {
     display: flex;
     align-items: center;
 }
 
-.nav { justify-content: space-between; gap: 20px; }
+.navigasyon { justify-content: space-between; gap: 20px; }
 .nav-menu { gap: 30px; }
 
 .nav-links {
@@ -249,7 +249,7 @@ img { display: block; max-width: 100%; }
 }
 
 @media (max-width: 600px) {
-    .nav { align-items: flex-start; flex-direction: column; }
+    .navigasyon { align-items: flex-start; flex-direction: column; }
     .nav-menu { width: 100%; align-items: flex-start; flex-direction: column; gap: 15px; }
     .nav-links { flex-wrap: wrap; gap: 15px; }
     .finder { grid-template-columns: 1fr; }
