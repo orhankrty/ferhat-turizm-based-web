@@ -118,7 +118,7 @@ img { display: block; max-width: 100%; }
     font-size: 18px;
 }
 
-.finder {
+.arama-kutusu {
     display: grid;
     grid-template-columns: 1fr 1fr auto;
     gap: 10px;
@@ -252,7 +252,7 @@ img { display: block; max-width: 100%; }
     .navigasyon { align-items: flex-start; flex-direction: column; }
     .navigasyon-menu { width: 100%; align-items: flex-start; flex-direction: column; gap: 15px; }
     .navigasyon-linkler { flex-wrap: wrap; gap: 15px; }
-    .finder { grid-template-columns: 1fr; }
+    .arama-kutusu { grid-template-columns: 1fr; }
     .finder-field + .finder-field { border-top: 1px solid var(--line); border-left: 0; }
     .finder-submit .btn { width: 100%; }
     .bento { grid-template-columns: 1fr; }
