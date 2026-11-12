@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Compass — home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle class="ring" cx="16" cy="16" r="12.6" stroke-width="1.6"/>
+          <path class="ew" d="M4 16 L16 14.8 L28 16 L16 17.2 Z" stroke-width="1"/>
+          <path class="nn" d="M16 4.6 L13.4 16 L18.6 16 Z"/>
+          <path class="ss" d="M16 27.4 L13.4 16 L18.6 16 Z"/>
+          <circle class="dot" cx="16" cy="16" r="1.6"/>
+        </svg>
+        Compass
+      </a>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="#tours">Trips</a></li>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#why">Why us</a></li>
+          <li><a href="#guides">Guides</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+        <a href="#enquire" class="btn nav-cta btn-arrow">
+          Enquire
+          <span class="btn-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="navMenu" aria-expanded="false">
+        <span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="img/hero.jpg" width="1600" height="1000" alt="" fetchpriority="high">
+    </div>
+    <div class="hero-contour" aria-hidden="true">
+      <svg viewBox="0 0 700 600" preserveAspectRatio="xMidYMid slice">
+        <path d="M40 560 C180 500 300 540 400 470 C520 388 600 430 700 360"/>
+        <path d="M60 500 C200 448 300 480 410 415 C530 345 620 380 700 300"/>
+        <path d="M90 442 C220 396 320 420 420 360 C540 292 640 322 700 246"/>
+        <path d="M140 388 C250 348 350 366 440 312 C560 248 660 272 700 202"/>
+        <path d="M200 336 C300 302 380 314 460 268 C570 208 680 226 700 160"/>
+        <path d="M270 290 C350 262 420 268 490 228 C580 176 680 186 700 128"/>
+      </svg>
+    </div>
+    <div class="wrap">
+      <div class="hero-inner">
+        <span class="hero-tag reveal">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.7 7-11a7 7 0 10-14 0c0 5.3 7 11 7 11z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg>
+          Small-group adventures · 31 countries
+        </span>
+        <h1 id="hero-title" class="reveal d1">Go further than the <em>map</em> ends.</h1>
+        <p class="hero-sub reveal d1">Compass runs guided treks, kayak journeys and safaris for people who'd rather earn the view. Real routes, expert local guides, and groups small enough to feel the quiet.</p>
+        <div class="hero-trust reveal d2">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <span><b>4.9/5</b> from 2,100+ travellers</span>
+          <span class="divider" aria-hidden="true"></span>
+          <span><b>18 years</b> guiding wild places</span>
+        </div>
+
+        <!-- Find a Trip -->
+        <form class="finder reveal d2" id="finder" aria-label="Find a trip">
+          <div class="finder-field">
+            <label for="f-dest"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.7 7-11a7 7 0 10-14 0c0 5.3 7 11 7 11z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg> Destination</label>
+            <select id="f-dest" name="destination">
+              <option value="">Anywhere</option>
+              <option>Patagonia</option>
+              <option>Nepal Himalaya</option>
+              <option>Norway</option>
+              <option>Tanzania</option>
+              <option>Iceland</option>
+              <option>Jordan</option>
+              <option>Costa Rica</option>
+            </select>
+          </div>
+          <div class="finder-field">
+            <label for="f-act"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20l6-14 5 8 3-5 4 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Activity</label>
+            <select id="f-act" name="activity">
+              <option value="">Any activity</option>
+              <option>Hiking &amp; trekking</option>
+              <option>Sea kayaking</option>
+              <option>Walking safari</option>
+              <option>Glacier &amp; ice</option>
+              <option>Desert crossing</option>
+            </select>
+          </div>
+          <div class="finder-field">
+            <label for="f-diff"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V8m0 0l5-4 6 4 5-2v10l-5 2-6-4-5 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Difficulty</label>
+            <select id="f-diff" name="difficulty">
+              <option value="">Any level</option>
+              <option>Easy</option>
+              <option>Moderate</option>
+              <option>Challenging</option>
+            </select>
+          </div>
+          <div class="finder-submit">
+            <button type="submit" class="btn btn-arrow">Find a trip <span class="btn-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+    <section class="section destinations" id="destinations" aria-labelledby="dest-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow on-dark">Where we go</span>
+          <h2 class="h-sec" id="dest-title">Nine regions we know foot by foot.</h2>
+        </div>
+        <p class="lead">We don't sell the whole world — only the corners where our guides live, so you get local knowledge, not a printed itinerary.</p>
+      </div>
+
+      <div class="bento">
+        <a class="dest tall reveal" href="#tours" aria-label="Explore Patagonia trips">
+          <img src="img/dest-patagonia.jpg" width="800" height="900" alt="Jagged snow-dusted peaks of the Patagonian Andes at dawn" loading="lazy">
+          <div class="dest-body">
+            <span class="dest-region">South America</span>
+            <h3>Patagonia</h3>
+            <span class="count"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20l6-14 5 8 3-5 4 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>9 expeditions</span>
+          </div>
+        </a>
+        <a class="dest wide reveal d1" href="#tours" aria-label="Explore Nepal Himalaya trips">
+          <img src="img/dest-himalaya.jpg" width="800" height="600" alt="Prayer flags and Himalayan summits above a high mountain pass in Nepal" loading="lazy">
+          <div class="dest-body">
+            <span class="dest-region">High Asia</span>
+            <h3>Nepal Himalaya</h3>
+            <span class="count"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20l6-14 5 8 3-5 4 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>12 expeditions</span>
+          </div>
+        </a>
+        <a class="dest tall reveal d2" href="#tours" aria-label="Explore Iceland trips">
+          <img src="img/dest-iceland.jpg" width="800" height="900" alt="Powerful waterfall pouring over black volcanic rock in Iceland" loading="lazy">
+          <div class="dest-body">
+            <span class="dest-region">North Atlantic</span>
+            <h3>Iceland</h3>
+            <span class="count"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20l6-14 5 8 3-5 4 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>8 expeditions</span>
+          </div>
+        </a>
+        <a class="dest reveal d1" href="#tours" aria-label="Explore Norwegian Fjords trips">
+          <img src="img/dest-fjord.jpg" width="800" height="600" alt="Steep green cliffs dropping into a deep blue Norwegian fjord" loading="lazy">
+          <div class="dest-body">
+            <span class="dest-region">Scandinavia</span>
+            <h3>Norwegian Fjords</h3>
+            <span class="count"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20l6-14 5 8 3-5 4 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>7 expeditions</span>
+          </div>
+        </a>
+        <a class="dest reveal d2" href="#tours" aria-label="Explore Serengeti trips">
+          <img src="img/dest-serengeti.jpg" width="800" height="600" alt="Elephants crossing open savanna in the Serengeti at golden hour" loading="lazy">
+          <div class="dest-body">
+            <span class="dest-region">East Africa</span>
+            <h3>Serengeti</h3>
+            <span class="count"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20l6-14 5 8 3-5 4 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>6 expeditions</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+  
+</body>
+</html>
