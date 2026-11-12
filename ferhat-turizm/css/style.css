@@ -29,7 +29,7 @@ img { display: block; max-width: 100%; }
 .bolum { padding: 70px 0; }
 
 /* Ortak menü */
-.site-header {
+.site-ustbilgi {
     position: absolute;
     top: 0;
     left: 0;
@@ -191,7 +191,7 @@ img { display: block; max-width: 100%; }
     background: var(--fh-chalk);
 }
 
-.about-page .site-header {
+.about-page .site-ustbilgi {
     position: sticky;
     top: 0;
     background: rgba(243, 239, 230, .92);
