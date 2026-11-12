@@ -39,14 +39,14 @@ img { display: block; max-width: 100%; }
 }
 
 .navigasyon,
-.nav-menu,
+.navigasyon-menu,
 .nav-links {
     display: flex;
     align-items: center;
 }
 
 .navigasyon { justify-content: space-between; gap: 20px; }
-.nav-menu { gap: 30px; }
+.navigasyon-menu { gap: 30px; }
 
 .nav-links {
     gap: 25px;
@@ -250,7 +250,7 @@ img { display: block; max-width: 100%; }
 
 @media (max-width: 600px) {
     .navigasyon { align-items: flex-start; flex-direction: column; }
-    .nav-menu { width: 100%; align-items: flex-start; flex-direction: column; gap: 15px; }
+    .navigasyon-menu { width: 100%; align-items: flex-start; flex-direction: column; gap: 15px; }
     .nav-links { flex-wrap: wrap; gap: 15px; }
     .finder { grid-template-columns: 1fr; }
     .finder-field + .finder-field { border-top: 1px solid var(--line); border-left: 0; }
