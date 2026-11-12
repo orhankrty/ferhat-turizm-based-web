@@ -19,7 +19,7 @@ body {
 a { text-decoration: none; }
 img { display: block; max-width: 100%; }
 
-.wrap {
+.kapsayici {
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
@@ -88,7 +88,7 @@ img { display: block; max-width: 100%; }
     background: linear-gradient(180deg, rgba(18, 37, 29, .65), rgba(18, 37, 29, .8));
 }
 
-.hero .wrap { position: relative; z-index: 2; }
+.hero .kapsayici { position: relative; z-index: 2; }
 .hero-inner { padding: 170px 0 60px; }
 
 .hero-tag {
