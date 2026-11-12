@@ -128,10 +128,10 @@ img { display: block; max-width: 100%; }
     border-radius: 12px;
 }
 
-.finder-field { display: flex; flex-direction: column; padding: 10px 15px; }
-.finder-field + .finder-field { border-left: 1px solid var(--line); }
-.finder-field label { margin-bottom: 6px; color: var(--stone); font-size: 13px; font-weight: 700; }
-.finder-field select { width: 100%; padding: 5px 0; color: var(--ink); background: transparent; border: 0; font-size: 16px; }
+.arama-alani { display: flex; flex-direction: column; padding: 10px 15px; }
+.arama-alani + .arama-alani { border-left: 1px solid var(--line); }
+.arama-alani label { margin-bottom: 6px; color: var(--stone); font-size: 13px; font-weight: 700; }
+.arama-alani select { width: 100%; padding: 5px 0; color: var(--ink); background: transparent; border: 0; font-size: 16px; }
 .finder-submit { display: flex; }
 .finder-submit .btn { display: flex; align-items: center; justify-content: center; padding: 12px 22px; }
 
@@ -253,7 +253,7 @@ img { display: block; max-width: 100%; }
     .navigasyon-menu { width: 100%; align-items: flex-start; flex-direction: column; gap: 15px; }
     .navigasyon-linkler { flex-wrap: wrap; gap: 15px; }
     .arama-kutusu { grid-template-columns: 1fr; }
-    .finder-field + .finder-field { border-top: 1px solid var(--line); border-left: 0; }
+    .arama-alani + .arama-alani { border-top: 1px solid var(--line); border-left: 0; }
     .finder-submit .btn { width: 100%; }
     .bento { grid-template-columns: 1fr; }
     .vitrin-icerik { padding-top: 200px; }
