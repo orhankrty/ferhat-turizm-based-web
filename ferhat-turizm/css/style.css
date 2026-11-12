@@ -63,7 +63,7 @@ img { display: block; max-width: 100%; }
 
 .navigasyon-linkler a { color: var(--white); font-weight: 600; }
 
-.nav-cta,
+.navigasyon-buton,
 .finder-submit .btn {
     color: var(--white);
     background: var(--ember);
