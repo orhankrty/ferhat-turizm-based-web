@@ -40,7 +40,7 @@ img { display: block; max-width: 100%; }
 
 .navigasyon,
 .navigasyon-menu,
-.nav-links {
+.navigasyon-linkler {
     display: flex;
     align-items: center;
 }
@@ -48,7 +48,7 @@ img { display: block; max-width: 100%; }
 .navigasyon { justify-content: space-between; gap: 20px; }
 .navigasyon-menu { gap: 30px; }
 
-.nav-links {
+.navigasyon-linkler {
     gap: 25px;
     margin: 0;
     padding: 0;
@@ -61,7 +61,7 @@ img { display: block; max-width: 100%; }
     font-weight: 700;
 }
 
-.nav-links a { color: var(--white); font-weight: 600; }
+.navigasyon-linkler a { color: var(--white); font-weight: 600; }
 
 .nav-cta,
 .finder-submit .btn {
@@ -199,9 +199,9 @@ img { display: block; max-width: 100%; }
 }
 
 .about-page .brand,
-.about-page .nav-links a { color: var(--fh-ink); }
+.about-page .navigasyon-linkler a { color: var(--fh-ink); }
 .about-page .brand:hover,
-.about-page .nav-links a:hover { color: var(--fh-fern); }
+.about-page .navigasyon-linkler a:hover { color: var(--fh-fern); }
 
 .about-page .page-hero {
     padding: 64px 0 72px;
@@ -251,7 +251,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 600px) {
     .navigasyon { align-items: flex-start; flex-direction: column; }
     .navigasyon-menu { width: 100%; align-items: flex-start; flex-direction: column; gap: 15px; }
-    .nav-links { flex-wrap: wrap; gap: 15px; }
+    .navigasyon-linkler { flex-wrap: wrap; gap: 15px; }
     .finder { grid-template-columns: 1fr; }
     .finder-field + .finder-field { border-top: 1px solid var(--line); border-left: 0; }
     .finder-submit .btn { width: 100%; }
