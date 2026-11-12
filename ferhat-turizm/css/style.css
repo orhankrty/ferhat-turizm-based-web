@@ -55,7 +55,7 @@ img { display: block; max-width: 100%; }
     list-style: none;
 }
 
-.brand {
+.marka {
     color: var(--white);
     font-size: 24px;
     font-weight: 700;
@@ -198,9 +198,9 @@ img { display: block; max-width: 100%; }
     border-bottom: 1px solid var(--fh-line);
 }
 
-.about-page .brand,
+.about-page .marka,
 .about-page .navigasyon-linkler a { color: var(--fh-ink); }
-.about-page .brand:hover,
+.about-page .marka:hover,
 .about-page .navigasyon-linkler a:hover { color: var(--fh-fern); }
 
 .about-page .page-hero {
