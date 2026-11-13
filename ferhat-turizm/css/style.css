@@ -208,7 +208,7 @@ img { display: block; max-width: 100%; }
     border-bottom: 1px solid var(--fh-line);
 }
 
-.hakkimizda-sayfasi .page-hero-grid {
+.hakkimizda-sayfasi .sayfa-vitrin-izgara {
     display: grid;
     gap: 2.4rem;
     align-items: center;
@@ -260,5 +260,5 @@ img { display: block; max-width: 100%; }
 }
 
 @media (min-width: 992px) {
-    .hakkimizda-sayfasi .page-hero-grid { grid-template-columns: 1.2fr .8fr; gap: 4rem; }
+    .hakkimizda-sayfasi .sayfa-vitrin-izgara { grid-template-columns: 1.2fr .8fr; gap: 4rem; }
 }
