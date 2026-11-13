@@ -180,7 +180,7 @@ img { display: block; max-width: 100%; }
 .destinasyon-karti h3 { margin-top: 5px; font-size: 24px; }
 
 /* Hakkımızda - Fernhill */
-.about-page {
+.hakkimizda-sayfasi {
     --fh-fern: #3d5a3b;
     --fh-chalk: #fbf9f4;
     --fh-ink: #21251e;
@@ -191,44 +191,44 @@ img { display: block; max-width: 100%; }
     background: var(--fh-chalk);
 }
 
-.about-page .site-ustbilgi {
+.hakkimizda-sayfasi .site-ustbilgi {
     position: sticky;
     top: 0;
     background: rgba(243, 239, 230, .92);
     border-bottom: 1px solid var(--fh-line);
 }
 
-.about-page .marka,
-.about-page .navigasyon-linkler a { color: var(--fh-ink); }
-.about-page .marka:hover,
-.about-page .navigasyon-linkler a:hover { color: var(--fh-fern); }
+.hakkimizda-sayfasi .marka,
+.hakkimizda-sayfasi .navigasyon-linkler a { color: var(--fh-ink); }
+.hakkimizda-sayfasi .marka:hover,
+.hakkimizda-sayfasi .navigasyon-linkler a:hover { color: var(--fh-fern); }
 
-.about-page .page-hero {
+.hakkimizda-sayfasi .page-hero {
     padding: 64px 0 72px;
     border-bottom: 1px solid var(--fh-line);
 }
 
-.about-page .page-hero-grid {
+.hakkimizda-sayfasi .page-hero-grid {
     display: grid;
     gap: 2.4rem;
     align-items: center;
 }
 
-.about-page .page-hero h1 {
+.hakkimizda-sayfasi .page-hero h1 {
     max-width: 860px;
     color: var(--fh-ink);
     font-size: clamp(2.6rem, 5.6vw, 4.4rem);
 }
 
-.about-page .ust-baslik { color: var(--fh-fern); }
+.hakkimizda-sayfasi .ust-baslik { color: var(--fh-fern); }
 
-.about-page .lead-text {
+.hakkimizda-sayfasi .lead-text {
     max-width: 640px;
     color: var(--fh-text);
     font-size: 1.14rem;
 }
 
-.about-page .hero-facts {
+.hakkimizda-sayfasi .hero-facts {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1px;
@@ -238,9 +238,9 @@ img { display: block; max-width: 100%; }
     border-radius: 18px;
 }
 
-.about-page .hero-facts div { padding: 1.2rem 1.3rem; background: var(--fh-chalk); }
-.about-page .hero-facts strong { display: block; color: var(--fh-ink); font-size: 2.2rem; line-height: 1; }
-.about-page .hero-facts span { color: var(--fh-muted); font-size: .85rem; }
+.hakkimizda-sayfasi .hero-facts div { padding: 1.2rem 1.3rem; background: var(--fh-chalk); }
+.hakkimizda-sayfasi .hero-facts strong { display: block; color: var(--fh-ink); font-size: 2.2rem; line-height: 1; }
+.hakkimizda-sayfasi .hero-facts span { color: var(--fh-muted); font-size: .85rem; }
 
 /* Responsive düzen */
 @media (max-width: 900px) {
@@ -260,5 +260,5 @@ img { display: block; max-width: 100%; }
 }
 
 @media (min-width: 992px) {
-    .about-page .page-hero-grid { grid-template-columns: 1.2fr .8fr; gap: 4rem; }
+    .hakkimizda-sayfasi .page-hero-grid { grid-template-columns: 1.2fr .8fr; gap: 4rem; }
 }
