@@ -222,7 +222,7 @@ img { display: block; max-width: 100%; }
 
 .hakkimizda-sayfasi .ust-baslik { color: var(--fh-fern); }
 
-.hakkimizda-sayfasi .lead-text {
+.hakkimizda-sayfasi .aciklama-metni {
     max-width: 640px;
     color: var(--fh-text);
     font-size: 1.14rem;
