@@ -176,7 +176,7 @@ img { display: block; max-width: 100%; }
 }
 
 .destinasyon-icerik { position: absolute; right: 20px; bottom: 20px; left: 20px; }
-.dest-region { color: var(--amber); font-size: 13px; font-weight: 700; }
+.destinasyon-bolge { color: var(--amber); font-size: 13px; font-weight: 700; }
 .destinasyon-karti h3 { margin-top: 5px; font-size: 24px; }
 
 /* Hakkımızda - Fernhill */
