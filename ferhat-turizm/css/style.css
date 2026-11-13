@@ -203,7 +203,7 @@ img { display: block; max-width: 100%; }
 .hakkimizda-sayfasi .marka:hover,
 .hakkimizda-sayfasi .navigasyon-linkler a:hover { color: var(--fh-fern); }
 
-.hakkimizda-sayfasi .page-hero {
+.hakkimizda-sayfasi .sayfa-vitrini {
     padding: 64px 0 72px;
     border-bottom: 1px solid var(--fh-line);
 }
@@ -214,7 +214,7 @@ img { display: block; max-width: 100%; }
     align-items: center;
 }
 
-.hakkimizda-sayfasi .page-hero h1 {
+.hakkimizda-sayfasi .sayfa-vitrini h1 {
     max-width: 860px;
     color: var(--fh-ink);
     font-size: clamp(2.6rem, 5.6vw, 4.4rem);
