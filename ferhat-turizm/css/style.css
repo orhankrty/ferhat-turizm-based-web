@@ -160,7 +160,7 @@ img { display: block; max-width: 100%; }
 .bolum-ana-baslik { max-width: 600px; font-size: clamp(30px, 4vw, 46px); line-height: 1.15; }
 .giris-metni { max-width: 500px; color: var(--stone); font-size: 16px; }
 
-.bento {
+.kutu-izgara {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
@@ -244,7 +244,7 @@ img { display: block; max-width: 100%; }
 
 /* Responsive düzen */
 @media (max-width: 900px) {
-    .bento { grid-template-columns: repeat(2, 1fr); }
+    .kutu-izgara { grid-template-columns: repeat(2, 1fr); }
     .bolum-baslik { grid-template-columns: 1fr; }
 }
 
@@ -255,7 +255,7 @@ img { display: block; max-width: 100%; }
     .arama-kutusu { grid-template-columns: 1fr; }
     .arama-alani + .arama-alani { border-top: 1px solid var(--line); border-left: 0; }
     .arama-gonder .btn { width: 100%; }
-    .bento { grid-template-columns: 1fr; }
+    .kutu-izgara { grid-template-columns: 1fr; }
     .vitrin-icerik { padding-top: 200px; }
 }
 
