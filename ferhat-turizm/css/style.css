@@ -149,7 +149,7 @@ img { display: block; max-width: 100%; }
     margin-bottom: 40px;
 }
 
-.eyebrow {
+.ust-baslik {
     display: inline-block;
     margin-bottom: 15px;
     color: var(--amber);
@@ -220,7 +220,7 @@ img { display: block; max-width: 100%; }
     font-size: clamp(2.6rem, 5.6vw, 4.4rem);
 }
 
-.about-page .eyebrow { color: var(--fh-fern); }
+.about-page .ust-baslik { color: var(--fh-fern); }
 
 .about-page .lead-text {
     max-width: 640px;
