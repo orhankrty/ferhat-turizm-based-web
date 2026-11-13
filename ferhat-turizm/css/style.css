@@ -167,7 +167,7 @@ img { display: block; max-width: 100%; }
     margin-top: 45px;
 }
 
-.dest {
+.destinasyon-karti {
     position: relative;
     min-height: 168px;
     overflow: hidden;
@@ -177,7 +177,7 @@ img { display: block; max-width: 100%; }
 
 .dest-body { position: absolute; right: 20px; bottom: 20px; left: 20px; }
 .dest-region { color: var(--amber); font-size: 13px; font-weight: 700; }
-.dest h3 { margin-top: 5px; font-size: 24px; }
+.destinasyon-karti h3 { margin-top: 5px; font-size: 24px; }
 
 /* Hakkımızda - Fernhill */
 .about-page {
