@@ -136,10 +136,10 @@ img { display: block; max-width: 100%; }
 .arama-gonder .btn { display: flex; align-items: center; justify-content: center; padding: 12px 22px; }
 
 /* Destinasyonlar */
-.destinations { color: var(--white); background: var(--pine); }
-.destinations .h-sec,
-.destinations h3 { color: var(--white); }
-.destinations .lead { color: rgba(255, 255, 255, .75); }
+.destinasyonlar { color: var(--white); background: var(--pine); }
+.destinasyonlar .h-sec,
+.destinasyonlar h3 { color: var(--white); }
+.destinasyonlar .lead { color: rgba(255, 255, 255, .75); }
 
 .sec-head {
     display: grid;
