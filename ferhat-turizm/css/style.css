@@ -228,7 +228,7 @@ img { display: block; max-width: 100%; }
     font-size: 1.14rem;
 }
 
-.hakkimizda-sayfasi .hero-facts {
+.hakkimizda-sayfasi .vitrin-bilgiler {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1px;
@@ -238,9 +238,9 @@ img { display: block; max-width: 100%; }
     border-radius: 18px;
 }
 
-.hakkimizda-sayfasi .hero-facts div { padding: 1.2rem 1.3rem; background: var(--fh-chalk); }
-.hakkimizda-sayfasi .hero-facts strong { display: block; color: var(--fh-ink); font-size: 2.2rem; line-height: 1; }
-.hakkimizda-sayfasi .hero-facts span { color: var(--fh-muted); font-size: .85rem; }
+.hakkimizda-sayfasi .vitrin-bilgiler div { padding: 1.2rem 1.3rem; background: var(--fh-chalk); }
+.hakkimizda-sayfasi .vitrin-bilgiler strong { display: block; color: var(--fh-ink); font-size: 2.2rem; line-height: 1; }
+.hakkimizda-sayfasi .vitrin-bilgiler span { color: var(--fh-muted); font-size: .85rem; }
 
 /* Responsive düzen */
 @media (max-width: 900px) {
