@@ -137,7 +137,7 @@ img { display: block; max-width: 100%; }
 
 /* Destinasyonlar */
 .destinasyonlar { color: var(--white); background: var(--pine); }
-.destinasyonlar .h-sec,
+.destinasyonlar .bolum-ana-baslik,
 .destinasyonlar h3 { color: var(--white); }
 .destinasyonlar .lead { color: rgba(255, 255, 255, .75); }
 
@@ -157,7 +157,7 @@ img { display: block; max-width: 100%; }
     font-weight: 700;
 }
 
-.h-sec { max-width: 600px; font-size: clamp(30px, 4vw, 46px); line-height: 1.15; }
+.bolum-ana-baslik { max-width: 600px; font-size: clamp(30px, 4vw, 46px); line-height: 1.15; }
 .lead { max-width: 500px; color: var(--stone); font-size: 16px; }
 
 .bento {
