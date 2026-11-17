@@ -14,8 +14,7 @@
   <header class="site-ustbilgi">
     <nav class="navbar navbar-expand-lg navbar-dark navigasyon-kapsayici container">
       <a class="marka" href="index.html">
-        <span class="marka-logo">FT</span>
-        <span>Ferhat Turizm</span>
+        <img src="assets/img/logo-ft.svg" alt="Ferhat Turizm Logo" class="marka-vektor-logo">
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü Aç">
         <span class="navbar-toggler-icon"></span>
@@ -61,12 +60,15 @@
   <!-- SAYFA VİTRİNİ -->
   <section class="sayfa-vitrini">
     <div class="container">
-      <h1 class="sayfa-vitrin-baslik">Hava & Kara Filomuz</h1>
-      <p class="sayfa-vitrin-aciklama">Ortadoğu Gökyüzünde 3 Uçağımız, Karayolunda 80 Araçlık Gücümüzle Hizmetinizdeyiz</p>
-      <div class="sayfa-ekmek-kirintisi">
-        <a href="index.html">Anasayfa</a>
-        <span>/</span>
-        <span>Filomuz</span>
+      <div class="d-flex flex-column align-items-center">
+        <img src="assets/img/filo-muhur.svg" alt="Filo Kalite Mührü" class="mb-3" style="width: 100px; height: 100px;">
+        <h1 class="sayfa-vitrin-baslik">Hava & Kara Filomuz</h1>
+        <p class="sayfa-vitrin-aciklama">Ortadoğu Gökyüzünde 3 Uçağımız, Karayolunda 80 Araçlık Gücümüzle Hizmetinizdeyiz</p>
+        <div class="sayfa-ekmek-kirintisi">
+          <a href="index.html">Anasayfa</a>
+          <span>/</span>
+          <span>Filomuz</span>
+        </div>
       </div>
     </div>
   </section>
@@ -85,7 +87,9 @@
       <div class="filo-izgara">
         <!-- Uçak 1 -->
         <article class="filo-karti">
-          <img src="assets/img/ucak-filo.jpg" alt="FT-Airbus A320neo" class="filo-gorsel">
+          <div class="filo-gorsel-alani">
+            <img src="assets/img/ucak-filo.jpg" alt="FT-Airbus A320neo" class="filo-gorsel">
+          </div>
           <div class="filo-icerik">
             <span class="filo-tur-etiket">Hava Filosu &middot; Uçak 1</span>
             <h3 class="filo-baslik">FT-Airbus A320neo (Gökbörü)</h3>
@@ -104,7 +108,9 @@
 
         <!-- Uçak 2 -->
         <article class="filo-karti">
-          <img src="assets/img/rota-bg.jpg" alt="FT-Boeing 737-800" class="filo-gorsel">
+          <div class="filo-gorsel-alani">
+            <img src="assets/img/rota-bg.jpg" alt="FT-Boeing 737-800" class="filo-gorsel">
+          </div>
           <div class="filo-icerik">
             <span class="filo-tur-etiket">Hava Filosu &middot; Uçak 2</span>
             <h3 class="filo-baslik">FT-Boeing 737-800 (Nil Şahini)</h3>
@@ -123,7 +129,9 @@
 
         <!-- Uçak 3 -->
         <article class="filo-karti">
-          <img src="assets/img/hero-ana.jpg" alt="FT-Embraer E195-E2" class="filo-gorsel">
+          <div class="filo-gorsel-alani">
+            <img src="assets/img/hero-ana.jpg" alt="FT-Embraer E195-E2" class="filo-gorsel">
+          </div>
           <div class="filo-icerik">
             <span class="filo-tur-etiket">Hava Filosu &middot; Uçak 3</span>
             <h3 class="filo-baslik">FT-Embraer E195-E2 (Körfez Yıldızı)</h3>
@@ -156,7 +164,7 @@
 
       <div class="row g-4 align-items-center mb-5">
         <div class="col-lg-6">
-          <img src="assets/img/kara-filo.jpg" alt="80 Araçlık Karayolu Filosu" class="rounded shadow-lg w-100">
+          <img src="assets/img/kara-filo.jpg" alt="80 Araçlık Karayolu Filosu" class="rounded shadow-lg w-100" style="aspect-ratio: 16/10; object-fit: cover;">
         </div>
         <div class="col-lg-6">
           <h3 class="fw-bold text-primary mb-3">Filomuzun Araç Dağılımı ve Standartları</h3>
@@ -196,9 +204,8 @@
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-4 col-md-6">
-          <div class="d-flex align-items-center gap-2 mb-3">
-            <span class="marka-logo">FT</span>
-            <span class="h4 text-white m-0 fw-bold">Ferhat Turizm</span>
+          <div class="mb-3">
+            <img src="assets/img/logo-ft.svg" alt="Ferhat Turizm" class="marka-vektor-logo mb-2">
           </div>
           <p class="text-white-50 small mb-3">
             Ortadoğu'nun seçkin turizm kuruluşu. 3 uçak ve 80 araçlık kara filosuyla Bakü, Dubai, Riyad ve Kahire arasında kesintisiz, güvenli karşılıklı seyahat hizmeti.
@@ -226,28 +233,40 @@
           <div class="row g-2">
             <div class="col-sm-6">
               <div class="altbilgi-sube-kart">
-                <div class="altbilgi-sube-adi">🇦🇿 Bakü Şubesi</div>
-                <div class="small text-white-50">Nizami Küçesi No: 44, Haydar Aliyev Havalimanı İrtibat Ofisi</div>
+                <div class="altbilgi-sube-adi">
+                  <img src="assets/img/bayrak-azerbaycan.svg" alt="Bakü" class="bayrak-simge">
+                  <span>Bakü Şubesi</span>
+                </div>
+                <div class="small text-white-50">Nizami Küçesi No: 44, Haydar Aliyev Havalimanı Masası</div>
                 <div class="small text-warning mt-1">Tel: +994 12 490 8820</div>
               </div>
             </div>
             <div class="col-sm-6">
               <div class="altbilgi-sube-kart">
-                <div class="altbilgi-sube-adi">🇦🇪 Dubai Şubesi</div>
+                <div class="altbilgi-sube-adi">
+                  <img src="assets/img/bayrak-bae.svg" alt="Dubai" class="bayrak-simge">
+                  <span>Dubai Şubesi</span>
+                </div>
                 <div class="small text-white-50">Sheikh Zayed Rd. Tower 3, Kat 12, Dubai</div>
                 <div class="small text-warning mt-1">Tel: +971 4 330 9940</div>
               </div>
             </div>
             <div class="col-sm-6">
               <div class="altbilgi-sube-kart">
-                <div class="altbilgi-sube-adi">🇸🇦 Riyad Şubesi</div>
+                <div class="altbilgi-sube-adi">
+                  <img src="assets/img/bayrak-suudi.svg" alt="Riyad" class="bayrak-simge">
+                  <span>Riyad Şubesi</span>
+                </div>
                 <div class="small text-white-50">King Fahd Rd., Al Olaya İş Merkezi, Riyad</div>
                 <div class="small text-warning mt-1">Tel: +966 11 280 5510</div>
               </div>
             </div>
             <div class="col-sm-6">
               <div class="altbilgi-sube-kart">
-                <div class="altbilgi-sube-adi">🇪🇬 Kahire Şubesi</div>
+                <div class="altbilgi-sube-adi">
+                  <img src="assets/img/bayrak-misir.svg" alt="Kahire" class="bayrak-simge">
+                  <span>Kahire Şubesi</span>
+                </div>
                 <div class="small text-white-50">Tahrir Meydanı, Nil İş Kulesi No: 8, Kahire</div>
                 <div class="small text-warning mt-1">Tel: +20 2 2578 4400</div>
               </div>
