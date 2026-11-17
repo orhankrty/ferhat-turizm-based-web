@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferhat Turizm — Ortadoğu Seçkin Seyahat ve Karşılıklı Tur Ağı</title>
+  <meta name="description" content="Ferhat Turizm; Bakü, Dubai, Riyad ve Kahire şubeleriyle 3 uçaklık hava filosu ve 80 araçlık lüks kara filosu ile seçkin karşılıklı tur ve seyahat hizmeti sunar.">
+  <link rel="stylesheet" href="css/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ÜST GEZİNME ÇUBUĞU (NAVBAR) -->
+  <header class="site-ustbilgi">
+    <nav class="navbar navbar-expand-lg navbar-dark navigasyon-kapsayici container">
+      <a class="marka" href="index.html">
+        <span class="marka-logo">FT</span>
+        <span>Ferhat Turizm</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü Aç">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="anaMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link aktif" href="index.html">Anasayfa</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="turlar.html">Turlar & Kategoriler</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="bilet-detay.html">Bilet Al</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="subeler-rotalar.html">Şubeler & Rotalar</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="filomuz.html">Filomuz</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="hakkimizda.html">Hakkımızda</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="sss.html">SSS</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="iletisim.html">İletişim</a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a class="nav-link navigasyon-link" href="sepet.html">🛒 Sepet <span class="badge bg-warning text-dark">1</span></a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a class="nav-link navigasyon-buton" href="giris.html">Giriş Yap</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- VİTRİN ALANI (HERO) -->
+  <section class="vitrin">
+    <div class="container">
+      <div class="vitrin-icerik">
+        <span class="vitrin-etiket">Ortadoğu'nun En Prestijli Seyahat Markası</span>
+        <h1 class="vitrin-baslik">Bakü, Dubai, Riyad ve Kahire Arasında Seçkin Seyahat</h1>
+        <p class="vitrin-altmetin">
+          3 modern yolcu uçağımız ve 80 araçlık lüks karayolu filomuz ile Ortadoğu metropolleri arasında kesintisiz, konforlu ve karşılıklı tur deneyimi sizi bekliyor.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="#aramaBolumu" class="ozel-buton ozel-buton-altin">Hemen Sefer & Bilet Ara</a>
+          <a href="turlar.html" class="ozel-buton ozel-buton-anahat text-white border-white">Popüler Turları Keşfet</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DİNAMİK ARAMA VE FİLTRELEME BÖLÜMÜ -->
+  <div class="container arama-kutusu-kapsayici" id="aramaBolumu">
+    <div class="arama-kutusu">
+      <div class="arama-sekmeleri">
+        <button class="arama-sekme-buton aktif" type="button" data-hedef="hepsi">✈️ & 🚌 Tüm Seferler</button>
+        <button class="arama-sekme-buton" type="button" data-hedef="ucus">✈️ Hava Yolu (3 Uçak)</button>
+        <button class="arama-sekme-buton" type="button" data-hedef="karayolu">🚌 Kara Filosu (80 Araç)</button>
+        <button class="arama-sekme-buton" type="button" data-hedef="paket">🌴 Karşılıklı Tur Paketi</button>
+      </div>
+
+      <form action="turlar.html" method="get">
+        <div class="arama-izgara">
+          <div class="arama-alani">
+            <label class="arama-etiket">Kalkış Şubesi</label>
+            <select class="arama-secim" name="kalkis" required>
+              <option value="baku">Bakü (GYD) - Haydar Aliyev</option>
+              <option value="dubai">Dubai (DXB) - Sheikh Zayed</option>
+              <option value="riyad">Riyad (RUH) - Kral Halid</option>
+              <option value="kahire">Kahire (CAI) - Tahrir Merkez</option>
+            </select>
+          </div>
+
+          <div class="arama-alani">
+            <label class="arama-etiket">Varış Şubesi</label>
+            <select class="arama-secim" name="varis" required>
+              <option value="dubai" selected>Dubai (DXB) - Sheikh Zayed</option>
+              <option value="baku">Bakü (GYD) - Haydar Aliyev</option>
+              <option value="riyad">Riyad (RUH) - Kral Halid</option>
+              <option value="kahire">Kahire (CAI) - Tahrir Merkez</option>
+            </select>
+          </div>
+
+          <div class="arama-alani">
+            <label class="arama-etiket">Gidiş Tarihi</label>
+            <input type="date" class="arama-girdi" name="tarih" value="2026-11-25" required>
+          </div>
+
+          <div class="arama-alani">
+            <label class="arama-etiket">Ulaşım Türü</label>
+            <select class="arama-secim" name="ulasim">
+              <option value="tumu">Tümü (Uçak & Otobüs)</option>
+              <option value="ucak">Özel Uçak Seferi (3 Uçak)</option>
+              <option value="otobus">Lüks Otobüs Seferi (80 Araç)</option>
+              <option value="vip">VIP Transfer + Tur</option>
+            </select>
+          </div>
+
+          <div class="arama-alani">
+            <label class="arama-etiket">Yolcu Sayısı</label>
+            <select class="arama-secim" name="yolcu">
+              <option value="1">1 Yolcu (Yetişkin)</option>
+              <option value="2">2 Yolcu (Yetişkin)</option>
+              <option value="3">3 Yolcu</option>
+              <option value="4+">4+ Aile / Grup</option>
+            </select>
+          </div>
+
+          <div class="arama-alani">
+            <button type="submit" class="arama-gonder-buton">
+              <span>Sefer Ara</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- POPÜLER SEFERLER VE TURLAR -->
+  <section class="bolum bolum-acik">
+    <div class="container">
+      <div class="bolum-baslik">
+        <span class="ust-baslik">Karşılıklı Sefer Ağımız</span>
+        <h2 class="bolum-ana-baslik">Öne Çıkan Ortadoğu Turlarımız</h2>
+        <p class="giris-metni">
+          Bakü, Dubai, Riyad ve Kahire merkezlerimizde ikamet eden misafirlerimiz için hazırlanan, gidiş-dönüş garantili ve konaklamalı seçkin seyahat rotaları.
+        </p>
+      </div>
+
+      <div class="tur-izgara">
+        <!-- Tur Kartı 1: Bakü -->
+        <article class="tur-karti">
+          <div class="tur-gorsel-kapsayici">
+            <img src="assets/img/baku.jpg" alt="Bakü Hazar Turu" class="tur-gorsel">
+            <span class="tur-rozet">Uçak + VIP Tur</span>
+          </div>
+          <div class="tur-govde">
+            <span class="tur-bolge">Azerbaycan &middot; Bakü</span>
+            <h3 class="tur-baslik">Bakü Ateşgah & Hazar Rüyası</h3>
+            <p class="tur-aciklama">İçerişehir, Haydar Aliyev Merkezi ve Hazar kıyısında seçkin rehberlik ve 5 yıldızlı konaklama imkanı.</p>
+            <div class="tur-ozellikler">
+              <div class="tur-ozellik-oge">⏱️ 4 Gün / 3 Gece</div>
+              <div class="tur-ozellik-oge">✈️ Uçak Seferi</div>
+              <div class="tur-ozellik-oge">⭐ 4.9 Puan</div>
+            </div>
+            <div class="tur-alt-satir">
+              <div class="tur-fiyat-kutusu">
+                <span class="tur-fiyat-etiket">Kişi Başı</span>
+                <span class="tur-fiyat-deger">$380</span>
+              </div>
+              <a href="bilet-detay.html?tur=baku" class="ozel-buton ozel-buton-lacivert">İncele & Bilet Al</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tur Kartı 2: Dubai -->
+        <article class="tur-karti">
+          <div class="tur-gorsel-kapsayici">
+            <img src="assets/img/dubai.jpg" alt="Dubai Lüks Çöl Turu" class="tur-gorsel">
+            <span class="tur-rozet">Çok Satan</span>
+          </div>
+          <div class="tur-govde">
+            <span class="tur-bolge">BAE &middot; Dubai</span>
+            <h3 class="tur-baslik">Dubai Lüks Safarisi & Metropol Turu</h3>
+            <p class="tur-aciklama">Burj Khalifa manzaralı akşam yemeği, çöl safarisi ve Sheikh Zayed yolu boyunca VIP transfer hizmeti.</p>
+            <div class="tur-ozellikler">
+              <div class="tur-ozellik-oge">⏱️ 5 Gün / 4 Gece</div>
+              <div class="tur-ozellik-oge">✈️ Uçak + VIP Otobüs</div>
+              <div class="tur-ozellik-oge">⭐ 5.0 Puan</div>
+            </div>
+            <div class="tur-alt-satir">
+              <div class="tur-fiyat-kutusu">
+                <span class="tur-fiyat-etiket">Kişi Başı</span>
+                <span class="tur-fiyat-deger">$520</span>
+              </div>
+              <a href="bilet-detay.html?tur=dubai" class="ozel-buton ozel-buton-lacivert">İncele & Bilet Al</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tur Kartı 3: Riyad -->
+        <article class="tur-karti">
+          <div class="tur-gorsel-kapsayici">
+            <img src="assets/img/riyad.jpg" alt="Riyad Krallık Turu" class="tur-gorsel">
+            <span class="tur-rozet">Kara Filosu</span>
+          </div>
+          <div class="tur-govde">
+            <span class="tur-bolge">Suudi Arabistan &middot; Riyad</span>
+            <h3 class="tur-baslik">Riyad Diriyah & Krallık Kültür Turu</h3>
+            <p class="tur-aciklama">Tarihi Diriyah bölgesi, Masmak kalesi ve modern Riyad kulelerine 80 araçlık kara filomuzla lüks yolculuk.</p>
+            <div class="tur-ozellikler">
+              <div class="tur-ozellik-oge">⏱️ 3 Gün / 2 Gece</div>
+              <div class="tur-ozellik-oge">🚌 2+1 Lüks Otobüs</div>
+              <div class="tur-ozellik-oge">⭐ 4.8 Puan</div>
+            </div>
+            <div class="tur-alt-satir">
+              <div class="tur-fiyat-kutusu">
+                <span class="tur-fiyat-etiket">Kişi Başı</span>
+                <span class="tur-fiyat-deger">$310</span>
+              </div>
+              <a href="bilet-detay.html?tur=riyad" class="ozel-buton ozel-buton-lacivert">İncele & Bilet Al</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tur Kartı 4: Kahire -->
+        <article class="tur-karti">
+          <div class="tur-gorsel-kapsayici">
+            <img src="assets/img/kahire.jpg" alt="Kahire Piramitler Turu" class="tur-gorsel">
+            <span class="tur-rozet">Tarih & Nil</span>
+          </div>
+          <div class="tur-govde">
+            <span class="tur-bolge">Mısır &middot; Kahire</span>
+            <h3 class="tur-baslik">Kahire Piramitler & Nil Seyahati</h3>
+            <p class="tur-aciklama">Gize Piramitleri, Sfenks, Mısır Müzesi ve Nil nehrinde tekne gezisi ile unutulmaz bir medeniyet keşfi.</p>
+            <div class="tur-ozellikler">
+              <div class="tur-ozellik-oge">⏱️ 4 Gün / 3 Gece</div>
+              <div class="tur-ozellik-oge">✈️ Uçak Seferi</div>
+              <div class="tur-ozellik-oge">⭐ 4.9 Puan</div>
+            </div>
+            <div class="tur-alt-satir">
+              <div class="tur-fiyat-kutusu">
+                <span class="tur-fiyat-etiket">Kişi Başı</span>
+                <span class="tur-fiyat-deger">$440</span>
+              </div>
+              <a href="bilet-detay.html?tur=kahire" class="ozel-buton ozel-buton-lacivert">İncele & Bilet Al</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="text-center mt-5">
+        <a href="turlar.html" class="ozel-buton ozel-buton-anahat">Tüm Turları ve Seferleri Görüntüle (&plusmn;16 Sefer) &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FİLO GÜCÜ VE İSTATİSTİKLER -->
+  <section class="bolum bolum-koyu">
+    <div class="container">
+      <div class="bolum-baslik">
+        <span class="ust-baslik">Büyük Taşıma Kapasitemiz</span>
+        <h2 class="bolum-ana-baslik">Rakamlarla Ferhat Turizm Gücü</h2>
+        <p class="giris-metni">
+          Kendi öz mal varlığımız olan filomuzla hem gökyüzünde hem karayolunda en yüksek güvenlik standartlarını sunuyoruz.
+        </p>
+      </div>
+
+      <div class="sayac-izgara">
+        <div class="sayac-karti">
+          <div class="sayac-sayi">3</div>
+          <h4 class="sayac-baslik">Yolcu Uçağı</h4>
+          <p class="sayac-aciklama">Bölge metropolleri arası özel karşılıklı uçuş filomuz</p>
+        </div>
+
+        <div class="sayac-karti">
+          <div class="sayac-sayi">80</div>
+          <h4 class="sayac-baslik">Lüks Kara Aracı</h4>
+          <p class="sayac-aciklama">2+1 ergonomik otobüsler ve VIP konvoy transfer filosu</p>
+        </div>
+
+        <div class="sayac-karti">
+          <div class="sayac-sayi">4</div>
+          <h4 class="sayac-baslik">Başkent Şubesi</h4>
+          <p class="sayac-aciklama">Bakü, Dubai, Riyad ve Kahire merkez ofislerimiz</p>
+        </div>
+
+        <div class="sayac-karti">
+          <div class="sayac-sayi">120K+</div>
+          <h4 class="sayac-baslik">Mutlu Gezgin</h4>
+          <p class="sayac-aciklama">Ortadoğu turlarında bizi tercih eden memnun yolcu</p>
+        </div>
+      </div>
+
+      <div class="text-center mt-5">
+        <a href="filomuz.html" class="ozel-buton ozel-buton-altin">Filomuzun Detaylarını İnceleyin &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEDEN FERHAT TURİZM? / AYRICALIKLAR -->
+  <section class="bolum bolum-beyaz">
+    <div class="container">
+      <div class="bolum-baslik">
+        <span class="ust-baslik">Neden Bizi Seçmelisiniz?</span>
+        <h2 class="bolum-ana-baslik">Ortadoğu'da Ferhat Turizm Ayrıcalığı</h2>
+        <p class="giris-metni">
+          Bölge coğrafyasını ve kültürünü yakından tanıyan uzman kadromuz ile seyahatinizi kusursuz planlıyoruz.
+        </p>
+      </div>
+
+      <div class="ayricalik-izgara">
+        <div class="ayricalik-karti">
+          <div class="ayricalik-simge">🔄</div>
+          <h3 class="ayricalik-baslik">Karşılıklı Sefer Ağı</h3>
+          <p class="ayricalik-metin">
+            Bakü, Dubai, Riyad ve Kahire arasında sürekli çift yönlü seferler düzenliyoruz. Şehir sakinlerine kendi memleketleri ve komşu ülkeler arası kolay rota imkanı tanıyoruz.
+          </p>
+        </div>
+
+        <div class="ayricalik-karti">
+          <div class="ayricalik-simge">🛡️</div>
+          <h3 class="ayricalik-baslik">En Yüksek Güvenlik & Konfor</h3>
+          <p class="ayricalik-metin">
+            Uçaklarımız uluslararası havacılık standartlarında denetlenir; 80 araçlık kara filomuz tecrübeli kaptanlar ve lüks iç donanımla hizmet verir.
+          </p>
+        </div>
+
+        <div class="ayricalik-karti">
+          <div class="ayricalik-simge">🤝</div>
+          <h3 class="ayricalik-baslik">VIP Karşılama & Rehberlik</h3>
+          <p class="ayricalik-metin">
+            Havalimanı inişinde ve otobüs terminallerinde özel karşılama ekiplerimiz, çok dilli profesyonel rehberlerimiz hazır bulunur.
+          </p>
+        </div>
+
+        <div class="ayricalik-karti">
+          <div class="ayricalik-simge">🎟️</div>
+          <h3 class="ayricalik-baslik">Hızlı Bilet & Esnek Değişim</h3>
+          <p class="ayricalik-metin">
+            Web sitemiz üzerinden anında koltuk seçimi yapabilir, rezervasyonunuzu yönetebilir ve seyahatinize güvenle adım atabilirsiniz.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YOLCU DEĞERLENDİRMELERİ -->
+  <section class="bolum bolum-acik">
+    <div class="container">
+      <div class="bolum-baslik">
+        <span class="ust-baslik">Misafir Yorumları</span>
+        <h2 class="bolum-ana-baslik">Yolcularımız Bizim İçin Ne Diyor?</h2>
+        <p class="giris-metni">
+          Ortadoğu'nun dört büyük merkezinde bizi tercih eden yolcularımızın gerçek seyahat deneyimleri.
+        </p>
+      </div>
+
+      <div class="yorum-izgara">
+        <div class="yorum-karti">
+          <div class="yorum-yildizlar">★★★★★</div>
+          <p class="yorum-metin">
+            "Bakü'den Dubai'ye Ferhat Turizm'in özel uçağıyla uçtuk. Hem kabin içi ikramlar hem de Dubai şubesindeki karşılamaları tam anlamıyla VIP seviyesindeydi."
+          </p>
+          <div class="yorum-kisi">
+            <img src="assets/img/musteri-1.jpg" alt="Alihan Resulzade" class="yorum-foto">
+            <div class="yorum-kisi-bilgi">
+              <h5>Alihan Resulzade</h5>
+              <span>Bakü Şubesi Yolcusu</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="yorum-karti">
+          <div class="yorum-yildizlar">★★★★★</div>
+          <p class="yorum-metin">
+            "Riyad ve Dubai arasında düzenlenen karayolu seferlerini 80 araçlık konvoyla deneyimledik. Araçlar son derece geniş ve konforlu, kaptanlar çok deneyimliydi."
+          </p>
+          <div class="yorum-kisi">
+            <img src="assets/img/musteri-2.jpg" alt="Mansour Al-Harbi" class="yorum-foto">
+            <div class="yorum-kisi-bilgi">
+              <h5>Mansour Al-Harbi</h5>
+              <span>Riyad Şubesi Yolcusu</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="yorum-karti">
+          <div class="yorum-yildizlar">★★★★★</div>
+          <p class="yorum-metin">
+            "Kahire Nil turu paketini ailemle aldık. Piramitler turundan otel transferimize kadar her detay dakikası dakikasına organize edilmişti. Teşekkürler Ferhat Turizm!"
+          </p>
+          <div class="yorum-kisi">
+            <img src="assets/img/musteri-3.jpg" alt="Yasmin Mansour" class="yorum-foto">
+            <div class="yorum-kisi-bilgi">
+              <h5>Yasmin Mansour</h5>
+              <span>Kahire Şubesi Yolcusu</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALT BİLGİ (FOOTER) -->
+  <footer class="site-altbilgi">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Kurumsal Tanıtım -->
+        <div class="col-lg-4 col-md-6">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="marka-logo">FT</span>
+            <span class="h4 text-white m-0 fw-bold">Ferhat Turizm</span>
+          </div>
+          <p class="text-white-50 small mb-3">
+            Ortadoğu'nun seçkin turizm kuruluşu. 3 uçak ve 80 araçlık kara filosuyla Bakü, Dubai, Riyad ve Kahire arasında kesintisiz, güvenli karşılıklı seyahat hizmeti.
+          </p>
+          <p class="text-white small mb-1"><strong>Müşteri Hizmetleri:</strong> +971 4 800 3374</p>
+          <p class="text-white small"><strong>E-Posta:</strong> info@ferhatturizm.com</p>
+        </div>
+
+        <!-- Hızlı Bağlantılar -->
+        <div class="col-lg-2 col-md-6">
+          <h4 class="altbilgi-baslik">Hızlı Menü</h4>
+          <ul class="altbilgi-linkler">
+            <li><a href="index.html">Anasayfa</a></li>
+            <li><a href="turlar.html">Tüm Turlar</a></li>
+            <li><a href="bilet-detay.html">Bilet Satın Al</a></li>
+            <li><a href="filomuz.html">Hava & Kara Filomuz</a></li>
+            <li><a href="subeler-rotalar.html">Şube & Rotalar</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="sss.html">Sıkça Sorulanlar</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+
+        <!-- Başkent Şubelerimiz -->
+        <div class="col-lg-6 col-md-12">
+          <h4 class="altbilgi-baslik">Ortadoğu Temsilciliklerimiz & Şubeler</h4>
+          <div class="row g-2">
+            <div class="col-sm-6">
+              <div class="altbilgi-sube-kart">
+                <div class="altbilgi-sube-adi">🇦🇿 Bakü Şubesi</div>
+                <div class="small text-white-50">Nizami Küçesi No: 44, Haydar Aliyev Havalimanı İrtibat Ofisi</div>
+                <div class="small text-warning mt-1">Tel: +994 12 490 8820</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="altbilgi-sube-kart">
+                <div class="altbilgi-sube-adi">🇦🇪 Dubai Şubesi</div>
+                <div class="small text-white-50">Sheikh Zayed Rd. Tower 3, Kat 12, Dubai</div>
+                <div class="small text-warning mt-1">Tel: +971 4 330 9940</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="altbilgi-sube-kart">
+                <div class="altbilgi-sube-adi">🇸🇦 Riyad Şubesi</div>
+                <div class="small text-white-50">King Fahd Rd., Al Olaya İş Merkezi, Riyad</div>
+                <div class="small text-warning mt-1">Tel: +966 11 280 5510</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="altbilgi-sube-kart">
+                <div class="altbilgi-sube-adi">🇪🇬 Kahire Şubesi</div>
+                <div class="small text-white-50">Tahrir Meydanı, Nil İş Kulesi No: 8, Kahire</div>
+                <div class="small text-warning mt-1">Tel: +20 2 2578 4400</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="altbilgi-alt-cizgi d-flex flex-wrap justify-content-between align-items-center">
+        <p class="m-0 text-white-50">
+          &copy; 2026 Ferhat Turizm A.Ş. — Samsun Üniversitesi İleri CSS Dersi Web Projesi.
+        </p>
+        <div class="d-flex gap-3 text-white-50 small">
+          <a href="sss.html" class="text-white-50">Gizlilik Politikası</a>
+          <a href="sss.html" class="text-white-50">Kullanım Şartları</a>
+          <a href="subeler-rotalar.html" class="text-white-50">Uçuş & Sefer Güzergahları</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="css/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

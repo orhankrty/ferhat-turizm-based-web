@@ -298,3 +298,447 @@ img {
   padding-top: 1.5rem;
   font-size: 0.9rem;
 }
+
+/* ==========================================================================
+   VİTRİN ALANI (HERO SECTION)
+   ========================================================================== */
+.vitrin {
+  position: relative;
+  background-color: var(--ana-renk-koyu);
+  background-image: linear-gradient(rgba(7, 25, 42, 0.78), rgba(14, 41, 66, 0.88)), url('../assets/img/hero-ana.jpg');
+  background-size: cover;
+  background-position: center;
+  color: var(--yazi-acik);
+  padding: 6.5rem 0 5rem 0;
+  overflow: hidden;
+}
+
+.vitrin-icerik {
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.vitrin-etiket {
+  display: inline-block;
+  background-color: rgba(197, 155, 39, 0.2);
+  border: 1px solid var(--vurgu-renk);
+  color: var(--vurgu-renk);
+  padding: 0.4rem 1.1rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.vitrin-baslik {
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.5px;
+}
+
+.vitrin-altmetin {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 2.5rem;
+}
+
+/* ==========================================================================
+   ARAMA VE FİLTRELEME KUTUSU (SEARCH & FILTER BOX)
+   ========================================================================== */
+.arama-kutusu-kapsayici {
+  position: relative;
+  margin-top: -3.5rem;
+  z-index: 10;
+  margin-bottom: 3.5rem;
+}
+
+.arama-kutusu {
+  background-color: var(--kart-arkaplan);
+  border-radius: var(--kavis-orta);
+  box-shadow: var(--golge-derin);
+  border: 1px solid var(--kenarlik-renk);
+  padding: 1.8rem;
+}
+
+.arama-sekmeleri {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--kenarlik-renk);
+  padding-bottom: 0.75rem;
+  overflow-x: auto;
+}
+
+.arama-sekme-buton {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--yazi-soluk);
+  cursor: pointer;
+  border-radius: var(--kavis-kucuk);
+  transition: all var(--gecis-hizi);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arama-sekme-buton:hover,
+.arama-sekme-buton.aktif {
+  color: var(--ana-renk);
+  background-color: rgba(14, 41, 66, 0.08);
+}
+
+.arama-sekme-buton.aktif {
+  border-bottom: 3px solid var(--vurgu-renk);
+}
+
+.arama-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  align-items: flex-end;
+}
+
+.arama-alani {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.arama-etiket {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--yazi-ana);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.arama-girdi,
+.arama-secim {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--kenarlik-renk);
+  border-radius: var(--kavis-kucuk);
+  font-size: 0.95rem;
+  color: var(--yazi-ana);
+  background-color: #ffffff;
+  transition: border-color var(--gecis-hizi);
+}
+
+.arama-girdi:focus,
+.arama-secim:focus {
+  outline: none;
+  border-color: var(--ana-renk);
+  box-shadow: 0 0 0 3px rgba(14, 41, 66, 0.12);
+}
+
+.arama-gonder-buton {
+  width: 100%;
+  padding: 0.82rem 1.2rem;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: var(--kavis-kucuk);
+  background: linear-gradient(135deg, var(--vurgu-renk), #dfb236);
+  color: var(--ana-renk);
+  border: none;
+  cursor: pointer;
+  transition: all var(--gecis-hizi);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.arama-gonder-buton:hover {
+  background: linear-gradient(135deg, var(--vurgu-renk-hover), #c99320);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   TUR VE DESTİNASYON KARTLARI
+   ========================================================================== */
+.tur-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.tur-karti {
+  background-color: var(--kart-arkaplan);
+  border-radius: var(--kavis-orta);
+  border: 1px solid var(--kenarlik-renk);
+  overflow: hidden;
+  box-shadow: var(--golge-hafif);
+  transition: transform var(--gecis-hizi), box-shadow var(--gecis-hizi);
+  display: flex;
+  flex-direction: column;
+}
+
+.tur-karti:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--golge-orta);
+}
+
+.tur-gorsel-kapsayici {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+}
+
+.tur-gorsel {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.tur-karti:hover .tur-gorsel {
+  transform: scale(1.06);
+}
+
+.tur-rozet {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background-color: var(--ana-renk);
+  color: var(--vurgu-renk);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--kavis-kucuk);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tur-govde {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.tur-bolge {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--vurgu-renk);
+  margin-bottom: 0.4rem;
+}
+
+.tur-baslik {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ana-renk);
+  margin-bottom: 0.75rem;
+}
+
+.tur-aciklama {
+  font-size: 0.92rem;
+  color: var(--yazi-soluk);
+  margin-bottom: 1.2rem;
+  flex-grow: 1;
+}
+
+.tur-ozellikler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--kenarlik-renk);
+  border-bottom: 1px solid var(--kenarlik-renk);
+  margin-bottom: 1.2rem;
+  font-size: 0.85rem;
+  color: var(--yazi-ana);
+}
+
+.tur-ozellik-oge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tur-alt-satir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tur-fiyat-kutusu {
+  display: flex;
+  flex-direction: column;
+}
+
+.tur-fiyat-etiket {
+  font-size: 0.75rem;
+  color: var(--yazi-soluk);
+}
+
+.tur-fiyat-deger {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--ana-renk);
+}
+
+/* ==========================================================================
+   FİLO VE İSTATİSTİK SAYAÇLARI
+   ========================================================================== */
+.sayac-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.sayac-karti {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--kavis-orta);
+  padding: 2.2rem 1.5rem;
+  text-align: center;
+  transition: transform var(--gecis-hizi);
+}
+
+.sayac-karti:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.sayac-sayi {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--vurgu-renk);
+  line-height: 1;
+  margin-bottom: 0.6rem;
+}
+
+.sayac-baslik {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.4rem;
+}
+
+.sayac-aciklama {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+/* ==========================================================================
+   AYRICALIKLAR & AVANTAJ KARTLARI
+   ========================================================================== */
+.ayricalik-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.ayricalik-karti {
+  background-color: var(--kart-arkaplan);
+  border-radius: var(--kavis-orta);
+  padding: 2.2rem 1.8rem;
+  border: 1px solid var(--kenarlik-renk);
+  box-shadow: var(--golge-hafif);
+  transition: all var(--gecis-hizi);
+}
+
+.ayricalik-karti:hover {
+  transform: translateY(-5px);
+  border-color: var(--vurgu-renk);
+  box-shadow: var(--golge-orta);
+}
+
+.ayricalik-simge {
+  width: 54px;
+  height: 54px;
+  background-color: rgba(14, 41, 66, 0.07);
+  border-radius: var(--kavis-orta);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--ana-renk);
+  margin-bottom: 1.25rem;
+}
+
+.ayricalik-baslik {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ana-renk);
+  margin-bottom: 0.75rem;
+}
+
+.ayricalik-metin {
+  font-size: 0.95rem;
+  color: var(--yazi-soluk);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   YOLCU YORUMLARI (TESTIMONIALS)
+   ========================================================================== */
+.yorum-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.yorum-karti {
+  background-color: var(--kart-arkaplan);
+  border-radius: var(--kavis-orta);
+  border: 1px solid var(--kenarlik-renk);
+  padding: 2rem;
+  box-shadow: var(--golge-hafif);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.yorum-yildizlar {
+  color: var(--vurgu-renk);
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.yorum-metin {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--yazi-ana);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.yorum-kisi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.yorum-foto {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--vurgu-renk);
+}
+
+.yorum-kisi-bilgi h5 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--ana-renk);
+}
+
+.yorum-kisi-bilgi span {
+  font-size: 0.82rem;
+  color: var(--yazi-soluk);
+}
