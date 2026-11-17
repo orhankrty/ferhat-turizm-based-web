@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" width="60" height="40">
+  <clipPath id="kavisBae"><rect width="60" height="40" rx="4" /></clipPath>
+  <g clip-path="url(#kavisBae)">
+    <!-- Yatay 3 Şerit -->
+    <rect x="15" y="0" width="45" height="13.33" fill="#00732f" />
+    <rect x="15" y="13.33" width="45" height="13.34" fill="#ffffff" />
+    <rect x="15" y="26.67" width="45" height="13.33" fill="#000000" />
+    <!-- Dikey Kırmızı Şerit -->
+    <rect x="0" y="0" width="15" height="40" fill="#ff0000" />
+  </g>
+</svg>

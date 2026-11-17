@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" width="60" height="40">
+  <clipPath id="kavisMisir"><rect width="60" height="40" rx="4" /></clipPath>
+  <g clip-path="url(#kavisMisir)">
+    <!-- Yatay 3 Şerit -->
+    <rect width="60" height="13.33" fill="#ce1126" />
+    <rect y="13.33" width="60" height="13.34" fill="#ffffff" />
+    <rect y="26.67" width="60" height="13.33" fill="#000000" />
+    <!-- Selahaddin Kartalı Temsili (Altın Sarısı) -->
+    <circle cx="30" cy="20" r="4.5" fill="#c09a35" />
+    <path d="M28 17 L30 15 L32 17 L31 23 L29 23 Z" fill="#9e7b20" />
+    <rect x="28" y="23" width="4" height="1.5" fill="#c09a35" />
+  </g>
+</svg>

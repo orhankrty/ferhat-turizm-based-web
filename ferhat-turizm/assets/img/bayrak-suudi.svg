@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" width="60" height="40">
+  <clipPath id="kavisKsa"><rect width="60" height="40" rx="4" /></clipPath>
+  <g clip-path="url(#kavisKsa)">
+    <rect width="60" height="40" fill="#006c35" />
+    <!-- Stilize Kılıç ve Hat Motif -->
+    <path d="M14 26 L46 26 M14 24.5 L14 27.5 M46 26 L42 24.5 M42 27.5 L46 26" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+    <!-- Hat Kaligrafi Temsili -->
+    <path d="M16 16 Q20 12 24 16 T32 16 T40 14 T44 18" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+    <circle cx="28" cy="13" r="1.2" fill="#ffffff" />
+    <circle cx="34" cy="12" r="1.2" fill="#ffffff" />
+  </g>
+</svg>

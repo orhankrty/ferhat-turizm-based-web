@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" width="60" height="40">
+  <clipPath id="kavis"><rect width="60" height="40" rx="4" /></clipPath>
+  <g clip-path="url(#kavis)">
+    <!-- 3 Yatay Şerit -->
+    <rect width="60" height="13.33" fill="#0092bc" />
+    <rect y="13.33" width="60" height="13.34" fill="#e4002b" />
+    <rect y="26.67" width="60" height="13.33" fill="#00b140" />
+
+    <!-- Hilal ve 8 Köşeli Yıldız -->
+    <circle cx="28" cy="20" r="5.5" fill="#ffffff" />
+    <circle cx="29.2" cy="20" r="4.6" fill="#e4002b" />
+
+    <!-- 8 Köşeli Yıldız -->
+    <path d="M33.5 20 L35 18.5 L36.5 20 L35 21.5 Z M35 17.5 L35 22.5 M32.5 20 L37.5 20" stroke="#ffffff" stroke-width="1.2" fill="#ffffff" />
+  </g>
+</svg>
