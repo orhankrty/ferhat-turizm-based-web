@@ -240,7 +240,7 @@ img {
 .vitrin {
   position: relative;
   background-color: var(--ana-renk-koyu);
-  background-image: linear-gradient(rgba(6, 21, 36, 0.82), rgba(11, 34, 56, 0.9)), url('../assets/img/hero-ana.jpg');
+  background-image: linear-gradient(rgba(6, 21, 36, 0.78), rgba(11, 34, 56, 0.88)), url('../assets/img/vitrin-anasayfa.jpg');
   background-size: cover;
   background-position: center;
   color: var(--yazi-acik);
@@ -727,6 +727,43 @@ img {
   color: var(--yazi-acik);
   padding: 4.5rem 0 4rem 0;
   text-align: center;
+}
+
+/* Tematik Sayfa Vitrinleri (Her Sayfa İçin Özel Arka Planlar) */
+.sayfa-vitrini.vitrin-turlar {
+  background-image: linear-gradient(rgba(6, 21, 36, 0.82), rgba(11, 34, 56, 0.88)), url('../assets/img/vitrin-turlar.jpg');
+}
+
+.sayfa-vitrini.vitrin-filo {
+  background-image: linear-gradient(rgba(6, 21, 36, 0.82), rgba(11, 34, 56, 0.88)), url('../assets/img/vitrin-filo.jpg');
+}
+
+.sayfa-vitrini.vitrin-bilet {
+  background-image: linear-gradient(rgba(6, 21, 36, 0.82), rgba(11, 34, 56, 0.88)), url('../assets/img/vitrin-bilet.jpg');
+}
+
+.sayfa-vitrini.vitrin-hakkimizda {
+  background-image: linear-gradient(rgba(6, 21, 36, 0.82), rgba(11, 34, 56, 0.88)), url('../assets/img/vitrin-hakkimizda.jpg');
+}
+
+.sayfa-vitrini.vitrin-iletisim {
+  background-image: linear-gradient(rgba(6, 21, 36, 0.82), rgba(11, 34, 56, 0.88)), url('../assets/img/vitrin-iletisim.jpg');
+}
+
+.sayfa-vitrini.vitrin-rotalar {
+  background-image: linear-gradient(rgba(6, 21, 36, 0.82), rgba(11, 34, 56, 0.88)), url('../assets/img/vitrin-rotalar.jpg');
+}
+
+.sayfa-vitrini.vitrin-sss {
+  background-image: linear-gradient(rgba(6, 21, 36, 0.82), rgba(11, 34, 56, 0.88)), url('../assets/img/vitrin-sss.jpg');
+}
+
+.sayfa-vitrini.vitrin-sepet {
+  background-image: linear-gradient(rgba(6, 21, 36, 0.82), rgba(11, 34, 56, 0.88)), url('../assets/img/vitrin-bilet.jpg');
+}
+
+.sayfa-vitrini.vitrin-profil {
+  background-image: linear-gradient(rgba(6, 21, 36, 0.82), rgba(11, 34, 56, 0.88)), url('../assets/img/vitrin-hakkimizda.jpg');
 }
 
 .sayfa-vitrin-baslik {
@@ -1596,4 +1633,134 @@ img {
   flex-direction: column;
   flex-grow: 1;
   justify-content: space-between;
+}
+
+/* ==========================================================================
+   ŞUBELER HARİTA BİLEŞENİ (İLETİŞİM & LOKASYONLAR)
+   ========================================================================== */
+.sube-harita-kapsayici {
+  background: linear-gradient(145deg, #071727, #0e2944);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: var(--kavis-orta);
+  padding: 2.2rem;
+  color: #ffffff;
+  box-shadow: var(--golge-derin);
+  margin-top: 2.5rem;
+}
+
+.sube-harita-gorsel-kutusu {
+  border-radius: var(--kavis-orta);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #051525;
+  margin-bottom: 2rem;
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.5);
+}
+
+.sube-harita-gorsel {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sube-harita-kart-izgara {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 992px) {
+  .sube-harita-kart-izgara {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .sube-harita-kart-izgara {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sube-harita-karti {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--kavis-orta);
+  padding: 1.25rem;
+  transition: all var(--gecis-hizi);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.sube-harita-karti:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--vurgu-renk);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.2);
+}
+
+.sube-harita-karti.aktif {
+  border-color: var(--vurgu-renk);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+/* ==========================================================================
+   UÇAK KONUM VE RADAR HARİTA BİLEŞENİ (FİLOMUZ)
+   ========================================================================== */
+.ucak-radar-kapsayici {
+  background: linear-gradient(145deg, #051424, #0b2239);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: var(--kavis-orta);
+  padding: 2.2rem;
+  color: #ffffff;
+  box-shadow: var(--golge-derin);
+  margin-top: 2.5rem;
+  position: relative;
+}
+
+.ucak-radar-gorsel-kutusu {
+  border-radius: var(--kavis-orta);
+  overflow: hidden;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  background-color: #04101d;
+  margin-bottom: 2rem;
+  position: relative;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
+}
+
+.ucak-radar-gorsel {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ucak-secici-buton-grubu {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.ucak-secici-buton {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--kavis-kucuk);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all var(--gecis-hizi);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ucak-secici-buton:hover,
+.ucak-secici-buton.aktif {
+  background: var(--vurgu-renk);
+  color: var(--ana-renk-koyu);
+  border-color: var(--vurgu-renk);
+  font-weight: 800;
 }
