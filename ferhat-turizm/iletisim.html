@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İletişim & Şube Masaları — Ferhat Turizm</title>
+  <meta name="description" content="Ferhat Turizm ile iletişime geçin. Bakü, Dubai, Riyad ve Kahire şube iletişim bilgileri, çağrı merkezi ve 7/24 müşteri destek hattı.">
+  <link rel="stylesheet" href="css/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ÜST GEZİNME ÇUBUĞU (NAVBAR) -->
+  <header class="site-ustbilgi">
+    <nav class="navbar navbar-expand-lg navbar-dark navigasyon-kapsayici container">
+      <a class="marka" href="index.html">
+        <span class="marka-logo">FT</span>
+        <span>Ferhat Turizm</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü Aç">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="anaMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="index.html">Anasayfa</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="turlar.html">Turlar & Kategoriler</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="bilet-detay.html">Bilet Al</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="subeler-rotalar.html">Şubeler & Rotalar</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="filomuz.html">Filomuz</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="hakkimizda.html">Hakkımızda</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="sss.html">SSS</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link aktif" href="iletisim.html">İletişim</a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a class="nav-link navigasyon-link" href="sepet.html">🛒 Sepet <span class="badge bg-warning text-dark">1</span></a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a class="nav-link navigasyon-buton" href="giris.html">Giriş Yap</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- SAYFA VİTRİNİ -->
+  <section class="sayfa-vitrini">
+    <div class="container">
+      <h1 class="sayfa-vitrin-baslik">İletişim & Şube Destek Masaları</h1>
+      <p class="sayfa-vitrin-aciklama">Bize 4 Başkentteki Şubelerimizden veya 7/24 Kesintisiz Çağrı Merkezimizden Ulaşabilirsiniz</p>
+      <div class="sayfa-ekmek-kirintisi">
+        <a href="index.html">Anasayfa</a>
+        <span>/</span>
+        <span>İletişim</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- İLETİŞİM VE ŞUBE FORMU BÖLÜMÜ -->
+  <section class="bolum bolum-acik">
+    <div class="container">
+      <div class="row g-4">
+        <!-- SOL PANEL: İLETİŞİM FORMU -->
+        <div class="col-lg-7">
+          <div class="iletisim-form-karti">
+            <h3 class="h5 fw-bold text-primary mb-2">Bize Mesaj Gönderin</h3>
+            <p class="small text-muted mb-4">Sorularınız, kurumsal tur teklifleri veya rezervasyon talepleriniz için aşağıdaki formu doldurabilirsiniz.</p>
+
+            <form action="#" method="post" onsubmit="event.preventDefault(); alert('Mesajınız başarıyla Ferhat Turizm merkez masasına iletildi. En kısa sürede dönüş yapılacaktır.');">
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label class="form-label small fw-bold">Adınız ve Soyadınız</label>
+                  <input type="text" class="form-control" placeholder="Örn: Hüseyin Orhan Kırtay" required>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label small fw-bold">E-Posta Adresiniz</label>
+                  <input type="email" class="form-control" placeholder="ornek@mail.com" required>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label class="form-label small fw-bold">Telefon Numaranız</label>
+                  <input type="tel" class="form-control" placeholder="+90 555 123 4567" required>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label small fw-bold">İlgili Şube Seçimi</label>
+                  <select class="form-select">
+                    <option value="genel">Genel Merkez (Tümü)</option>
+                    <option value="baku">Bakü Şubesi (Azerbaycan)</option>
+                    <option value="dubai">Dubai Şubesi (BAE)</option>
+                    <option value="riyad">Riyad Şubesi (Suudi Arabistan)</option>
+                    <option value="kahire">Kahire Şubesi (Mısır)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label small fw-bold">Konu Başlığı</label>
+                <select class="form-select">
+                  <option>Karşılıklı Sefer ve Bilet Rezervasyonu</option>
+                  <option>80 Araçlık Kara Filosu Özel Kiralama</option>
+                  <option>3 Uçaklık Hava Filosu Charter Uçuş Talebi</option>
+                  <option>Vize Danışmanlığı ve Otel Transferi</option>
+                  <option>Diğer İstek & Öneri</option>
+                </select>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label small fw-bold">Mesajınız</label>
+                <textarea class="form-control" rows="5" placeholder="Seyahat planınız, tarih aralığınız veya sormak istediğiniz detayları buraya yazabilirsiniz..." required></textarea>
+              </div>
+
+              <button type="submit" class="ozel-buton ozel-buton-altin w-100 py-3 fw-bold">
+                <span>Mesajı Gönder</span>
+                <span>&rarr;</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- SAĞ PANEL: HIZLI ŞUBE İRTİBATLARI -->
+        <div class="col-lg-5">
+          <div class="p-4 bg-primary text-white rounded-3 shadow-sm mb-4">
+            <h4 class="h5 fw-bold text-warning mb-2">7/24 Kesintisiz Çağrı Merkezi</h4>
+            <p class="small text-white-50 mb-3">Sefer öncesi ve sonrasında tüm sorularınız için uzman ekibimiz hatta.</p>
+            <div class="d-flex align-items-center gap-3">
+              <span class="display-6">📞</span>
+              <div>
+                <div class="h4 text-white m-0 fw-bold">+971 4 800 3374</div>
+                <span class="small text-white-50">Çok Dilli Yolcu Destek Masası</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-3 border shadow-sm">
+            <h4 class="h6 fw-bold text-primary mb-3">Doğrudan Şube Telefonları</h4>
+            <ul class="list-group list-group-flush small">
+              <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                <div>
+                  <strong>🇦🇿 Bakü Şubesi:</strong>
+                  <div class="text-muted">Nizami Küçesi No: 44</div>
+                </div>
+                <a href="tel:+994124908820" class="btn btn-sm btn-outline-primary">+994 12 490 8820</a>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                <div>
+                  <strong>🇦🇪 Dubai Şubesi:</strong>
+                  <div class="text-muted">Sheikh Zayed Rd. Tower 3</div>
+                </div>
+                <a href="tel:+97143309940" class="btn btn-sm btn-outline-primary">+971 4 330 9940</a>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                <div>
+                  <strong>🇸🇦 Riyad Şubesi:</strong>
+                  <div class="text-muted">King Fahd Rd., Al Olaya</div>
+                </div>
+                <a href="tel:+966112805510" class="btn btn-sm btn-outline-primary">+966 11 280 5510</a>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                <div>
+                  <strong>🇪🇬 Kahire Şubesi:</strong>
+                  <div class="text-muted">Tahrir Meydanı, Nil Kulesi</div>
+                </div>
+                <a href="tel:+20225784400" class="btn btn-sm btn-outline-primary">+20 2 2578 4400</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALT BİLGİ (FOOTER) -->
+  <footer class="site-altbilgi">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="marka-logo">FT</span>
+            <span class="h4 text-white m-0 fw-bold">Ferhat Turizm</span>
+          </div>
+          <p class="text-white-50 small mb-3">
+            Ortadoğu'nun seçkin turizm kuruluşu. 3 uçak ve 80 araçlık kara filosuyla Bakü, Dubai, Riyad ve Kahire arasında kesintisiz, güvenli karşılıklı seyahat hizmeti.
+          </p>
+          <p class="text-white small mb-1"><strong>Müşteri Hizmetleri:</strong> +971 4 800 3374</p>
+          <p class="text-white small"><strong>E-Posta:</strong> info@ferhatturizm.com</p>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h4 class="altbilgi-baslik">Hızlı Menü</h4>
+          <ul class="altbilgi-linkler">
+            <li><a href="index.html">Anasayfa</a></li>
+            <li><a href="turlar.html">Tüm Turlar</a></li>
+            <li><a href="bilet-detay.html">Bilet Satın Al</a></li>
+            <li><a href="filomuz.html">Hava & Kara Filomuz</a></li>
+            <li><a href="subeler-rotalar.html">Şube & Rotalar</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="sss.html">Sıkça Sorulanlar</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-6 col-md-12">
+          <h4 class="altbilgi-baslik">Ortadoğu Temsilciliklerimiz & Şubeler</h4>
+          <div class="row g-2">
+            <div class="col-sm-6">
+              <div class="altbilgi-sube-kart">
+                <div class="altbilgi-sube-adi">🇦🇿 Bakü Şubesi</div>
+                <div class="small text-white-50">Nizami Küçesi No: 44, Haydar Aliyev Havalimanı İrtibat Ofisi</div>
+                <div class="small text-warning mt-1">Tel: +994 12 490 8820</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="altbilgi-sube-kart">
+                <div class="altbilgi-sube-adi">🇦🇪 Dubai Şubesi</div>
+                <div class="small text-white-50">Sheikh Zayed Rd. Tower 3, Kat 12, Dubai</div>
+                <div class="small text-warning mt-1">Tel: +971 4 330 9940</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="altbilgi-sube-kart">
+                <div class="altbilgi-sube-adi">🇸🇦 Riyad Şubesi</div>
+                <div class="small text-white-50">King Fahd Rd., Al Olaya İş Merkezi, Riyad</div>
+                <div class="small text-warning mt-1">Tel: +966 11 280 5510</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="altbilgi-sube-kart">
+                <div class="altbilgi-sube-adi">🇪🇬 Kahire Şubesi</div>
+                <div class="small text-white-50">Tahrir Meydanı, Nil İş Kulesi No: 8, Kahire</div>
+                <div class="small text-warning mt-1">Tel: +20 2 2578 4400</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="altbilgi-alt-cizgi d-flex flex-wrap justify-content-between align-items-center">
+        <p class="m-0 text-white-50">
+          &copy; 2026 Ferhat Turizm A.Ş. — Samsun Üniversitesi İleri CSS Dersi Web Projesi.
+        </p>
+        <div class="d-flex gap-3 text-white-50 small">
+          <a href="sss.html" class="text-white-50">Gizlilik Politikası</a>
+          <a href="sss.html" class="text-white-50">Kullanım Şartları</a>
+          <a href="subeler-rotalar.html" class="text-white-50">Uçuş & Sefer Güzergahları</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="css/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
