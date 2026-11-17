@@ -250,11 +250,11 @@ img {
 .vitrin {
   position: relative;
   background-color: var(--ana-renk-koyu);
-  background-image: linear-gradient(rgba(6, 21, 36, 0.78), rgba(11, 34, 56, 0.88)), url('../assets/img/vitrin-anasayfa.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.32) 0%, rgba(11, 34, 56, 0.52) 100%), url('../assets/img/vitrin-anasayfa.jpg');
   background-size: cover;
-  background-position: center;
+  background-position: center 30%;
   color: var(--yazi-acik);
-  padding: 6.5rem 0 5.5rem 0;
+  padding: 7.5rem 0 6.5rem 0;
   overflow: hidden;
 }
 
@@ -270,7 +270,8 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background-color: rgba(212, 175, 55, 0.15);
+  background-color: rgba(11, 34, 56, 0.7);
+  backdrop-filter: blur(6px);
   border: 1px solid var(--vurgu-renk);
   color: var(--vurgu-renk);
   padding: 0.45rem 1.25rem;
@@ -280,6 +281,7 @@ img {
   letter-spacing: 1.5px;
   text-transform: uppercase;
   margin-bottom: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
 }
 
 .vitrin-baslik {
@@ -288,16 +290,18 @@ img {
   line-height: 1.2;
   margin-bottom: 1.4rem;
   letter-spacing: -0.5px;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.85), 0 1px 3px rgba(0, 0, 0, 0.95);
 }
 
 .vitrin-altmetin {
   font-size: 1.2rem;
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.9);
+  color: #ffffff;
   margin-bottom: 2.5rem;
   max-width: 780px;
   margin-left: auto;
   margin-right: auto;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
 }
 
 /* ==========================================================================
@@ -731,70 +735,86 @@ img {
    ========================================================================== */
 .sayfa-vitrini {
   background-color: var(--ana-renk);
-  background-image: linear-gradient(rgba(6, 21, 36, 0.88), rgba(11, 34, 56, 0.92)), url('../assets/img/rota-bg.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/rota-bg.jpg');
   background-size: cover;
-  background-position: center;
+  background-position: center 35%;
   color: var(--yazi-acik);
-  padding: 4.5rem 0 4rem 0;
+  padding: 5.5rem 0 4.5rem 0;
   text-align: center;
 }
 
-/* Tematik Sayfa Vitrinleri (Her Sayfa İçin Özel Arka Planlar) */
+/* Tematik Sayfa Vitrinleri (Her Sayfa İçin Özel Arka Planlar - Net ve Belirgin) */
 .sayfa-vitrini.vitrin-turlar {
-  background-image: linear-gradient(rgba(6, 21, 36, 0.82), rgba(11, 34, 56, 0.88)), url('../assets/img/vitrin-turlar.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/vitrin-turlar.jpg');
+  background-position: center 35%;
 }
 
 .sayfa-vitrini.vitrin-filo {
-  background-image: linear-gradient(rgba(6, 21, 36, 0.82), rgba(11, 34, 56, 0.88)), url('../assets/img/vitrin-filo.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/vitrin-filo.jpg');
+  background-position: center 35%;
 }
 
 .sayfa-vitrini.vitrin-bilet {
-  background-image: linear-gradient(rgba(6, 21, 36, 0.82), rgba(11, 34, 56, 0.88)), url('../assets/img/vitrin-bilet.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/vitrin-bilet.jpg');
+  background-position: center 35%;
 }
 
 .sayfa-vitrini.vitrin-hakkimizda {
-  background-image: linear-gradient(rgba(6, 21, 36, 0.82), rgba(11, 34, 56, 0.88)), url('../assets/img/vitrin-hakkimizda.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/vitrin-hakkimizda.jpg');
+  background-position: center 35%;
 }
 
 .sayfa-vitrini.vitrin-iletisim {
-  background-image: linear-gradient(rgba(6, 21, 36, 0.82), rgba(11, 34, 56, 0.88)), url('../assets/img/vitrin-iletisim.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/vitrin-iletisim.jpg');
+  background-position: center 35%;
 }
 
 .sayfa-vitrini.vitrin-rotalar {
-  background-image: linear-gradient(rgba(6, 21, 36, 0.82), rgba(11, 34, 56, 0.88)), url('../assets/img/vitrin-rotalar.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/vitrin-rotalar.jpg');
+  background-position: center 35%;
 }
 
 .sayfa-vitrini.vitrin-sss {
-  background-image: linear-gradient(rgba(6, 21, 36, 0.82), rgba(11, 34, 56, 0.88)), url('../assets/img/vitrin-sss.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/vitrin-sss.jpg');
+  background-position: center 35%;
 }
 
 .sayfa-vitrini.vitrin-sepet {
-  background-image: linear-gradient(rgba(6, 21, 36, 0.82), rgba(11, 34, 56, 0.88)), url('../assets/img/vitrin-bilet.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/vitrin-bilet.jpg');
+  background-position: center 35%;
 }
 
 .sayfa-vitrini.vitrin-profil {
-  background-image: linear-gradient(rgba(6, 21, 36, 0.82), rgba(11, 34, 56, 0.88)), url('../assets/img/vitrin-hakkimizda.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/vitrin-hakkimizda.jpg');
+  background-position: center 35%;
 }
 
 .sayfa-vitrin-baslik {
-  font-size: 2.75rem;
+  font-size: 2.85rem;
   font-weight: 900;
   margin-bottom: 0.85rem;
   letter-spacing: -0.5px;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.85), 0 1px 3px rgba(0, 0, 0, 0.95);
 }
 
 .sayfa-vitrin-aciklama {
   font-size: 1.15rem;
-  color: rgba(255, 255, 255, 0.9);
-  max-width: 700px;
+  color: #ffffff;
+  max-width: 720px;
   margin: 0 auto 1.5rem auto;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
 }
 
 .sayfa-ekmek-kirintisi {
   display: inline-flex;
   gap: 8px;
   font-size: 0.92rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(11, 34, 56, 0.65);
+  backdrop-filter: blur(8px);
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .sayfa-ekmek-kirintisi a {
