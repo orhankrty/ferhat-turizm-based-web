@@ -1648,4 +1648,116 @@ img {
   justify-content: space-between;
 }
 
+/* ==========================================================================
+   BİLET DETAY & REZERVASYON GELİŞMİŞ BİLEŞENLERİ
+   ========================================================================== */
+.bilet-arama-kutusu {
+  background: var(--kart-arkaplan);
+  border: 1px solid var(--kenarlik-renk);
+  border-radius: var(--kavis-orta);
+  padding: 1.5rem 1.8rem;
+  box-shadow: var(--golge-orta);
+  margin-bottom: 2rem;
+}
+
+.sefer-tip-sekmeleri {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--kenarlik-renk);
+}
+
+.sefer-tip-sekme {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: var(--ana-renk);
+  padding: 0.55rem 1.2rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all var(--gecis-hizi);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sefer-tip-sekme:hover {
+  background: #e2e8f0;
+  transform: translateY(-2px);
+}
+
+.sefer-tip-sekme.aktif {
+  background: var(--ana-renk);
+  color: #ffffff;
+  border-color: var(--ana-renk);
+  box-shadow: 0 4px 12px rgba(11, 34, 56, 0.22);
+}
+
+.sefer-secenek-izgara {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 992px) {
+  .sefer-secenek-izgara {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sefer-secenek-karti {
+  background: var(--kart-arkaplan);
+  border: 2px solid var(--kenarlik-renk);
+  border-radius: var(--kavis-orta);
+  padding: 1.2rem 1.3rem;
+  cursor: pointer;
+  transition: all var(--gecis-hizi);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sefer-secenek-karti:hover {
+  border-color: var(--vurgu-renk);
+  transform: translateY(-3px);
+  box-shadow: var(--golge-orta);
+}
+
+.sefer-secenek-karti.aktif {
+  border-color: var(--vurgu-renk);
+  background-color: rgba(212, 175, 55, 0.06);
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.25);
+}
+
+.sefer-secenek-rozet {
+  position: absolute;
+  top: -10px;
+  right: 12px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.kupon-kapsayici {
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: var(--kavis-orta);
+  padding: 1.1rem;
+  margin-bottom: 1.25rem;
+}
+
+.bilet-kural-kutusu .accordion-button:not(.collapsed) {
+  background-color: rgba(11, 34, 56, 0.05);
+  color: var(--ana-renk);
+  font-weight: 700;
+}
+
 

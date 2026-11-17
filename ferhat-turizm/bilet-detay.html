@@ -60,14 +60,14 @@
   <!-- SAYFA VİTRİNİ -->
   <section class="sayfa-vitrini vitrin-bilet">
     <div class="container">
-      <h1 class="sayfa-vitrin-baslik">Bilet İnceleme & Koltuk Seçimi</h1>
-      <p class="sayfa-vitrin-aciklama">Ortadoğu Karşılıklı Seferiniz İçin Koltuğunuzu Seçin ve Rezervasyonunuzu Tamamlayın</p>
+      <h1 class="sayfa-vitrin-baslik">Bilet İnceleme & Rezervasyon Motoru</h1>
+      <p class="sayfa-vitrin-aciklama">Ortadoğu'nun Dört Stratejik Başkenti Arasında Kesintisiz ve Prestijli Karşılıklı Seferler</p>
       <div class="sayfa-ekmek-kirintisi">
         <a href="index.html">Anasayfa</a>
         <span>/</span>
         <a href="turlar.html">Seferler</a>
         <span>/</span>
-        <span>Bilet Seçimi</span>
+        <span>Bilet & Koltuk Seçimi</span>
       </div>
     </div>
   </section>
@@ -75,12 +75,154 @@
   <!-- SEFER DETAY VE KOLTUK SEÇİM BÖLÜMÜ -->
   <section class="bolum bolum-acik">
     <div class="container">
-      <!-- Sefer Bilgi Başlığı -->
-      <div class="bilet-sefer-karti">
+
+      <!-- HIZLI SEFER ARAMA & YÖN SEÇİM BARI -->
+      <div class="bilet-arama-kutusu">
+        <div class="sefer-tip-sekmeleri">
+          <button type="button" class="sefer-tip-sekme aktif" data-tip="ucak">✈️ Tarifeli Uçuş (Özel Filo)</button>
+          <button type="button" class="sefer-tip-sekme" data-tip="otobus">🚌 Karayolu VIP (2+1 Travego)</button>
+          <button type="button" class="sefer-tip-sekme" data-tip="kombine">🌟 Kombine VIP Tur Paketi</button>
+        </div>
+
+        <form class="row g-3 align-items-end">
+          <div class="col-lg-2 col-md-6">
+            <label class="form-label small fw-bold text-muted">Seyahat Yönü</label>
+            <select class="form-select" id="aramaYon">
+              <option value="tek-yon" selected>Tek Yön</option>
+              <option value="gidis-donus">Gidiş - Dönüş</option>
+            </select>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <label class="form-label small fw-bold text-muted">Kalkış Şehri</label>
+            <select class="form-select" id="aramaKalkis">
+              <option value="baku" selected>🇦🇿 Bakü (GYD) - Haydar Aliyev</option>
+              <option value="dubai">🇦🇪 Dubai (DXB) - Havalimanı T3</option>
+              <option value="riyad">🇸🇦 Riyad (RUH) - Kral Halid T2</option>
+              <option value="kahire">🇪🇬 Kahire (CAI) - Uluslararası</option>
+            </select>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <label class="form-label small fw-bold text-muted">Varış Şehri</label>
+            <select class="form-select" id="aramaVaris">
+              <option value="dubai" selected>🇦🇪 Dubai (DXB) - Terminal 3 VIP</option>
+              <option value="baku">🇦🇿 Bakü (GYD) - Haydar Aliyev</option>
+              <option value="riyad">🇸🇦 Riyad (RUH) - Kral Halid T2</option>
+              <option value="kahire">🇪🇬 Kahire (CAI) - Uluslararası</option>
+            </select>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <label class="form-label small fw-bold text-muted">Gidiş Tarihi</label>
+            <input type="date" class="form-control" value="2026-11-25">
+          </div>
+          <div class="col-lg-2 col-md-12">
+            <button type="button" class="btn btn-warning w-100 fw-bold text-dark py-2" id="seferGuncelleButon">
+              🔍 Seferleri Yenile
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- GÜN İÇİ ALTERNATİF SEFER SEÇENEKLERİ -->
+      <div class="mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5 fw-bold text-dark m-0">25 Kasım 2026 Günlük Tarifeli Sefer Saatleri</h2>
+          <span class="small text-muted">Lütfen tercih ettiğiniz uçuş / kalkış saatini seçiniz</span>
+        </div>
+
+        <div class="sefer-secenek-izgara">
+          <!-- 1. Sabah Seferi -->
+          <div class="sefer-secenek-karti" data-sefer-kod="FT-101" data-fiyat="110" data-kalkis="07:45" data-varis="11:00">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-secondary text-white">Sabah Seferi</span>
+                <span class="fw-bold text-primary">FT-101</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="h5 fw-bold text-dark m-0">07:45</div>
+                  <div class="small text-muted">Bakü (GYD)</div>
+                </div>
+                <div class="text-center px-2">
+                  <div class="small text-muted">3s 15dk</div>
+                  <div class="text-warning small">&rarr; Direkt &rarr;</div>
+                </div>
+                <div class="text-end">
+                  <div class="h5 fw-bold text-dark m-0">11:00</div>
+                  <div class="small text-muted">Dubai (DXB)</div>
+                </div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+              <span class="small text-success fw-bold">✓ 11 Koltuk Boş</span>
+              <span class="h6 fw-bold text-dark m-0">$110</span>
+            </div>
+          </div>
+
+          <!-- 2. Öğle Seferi (SEÇİLİ) -->
+          <div class="sefer-secenek-karti aktif" data-sefer-kod="FT-302" data-fiyat="120" data-kalkis="10:30" data-varis="13:45">
+            <span class="badge bg-warning text-dark sefer-secenek-rozet">EN ÇOK TERCİH EDİLEN</span>
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-primary text-white">Öğle Seferi</span>
+                <span class="fw-bold text-primary">FT-302</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="h5 fw-bold text-dark m-0">10:30</div>
+                  <div class="small text-muted">Bakü (GYD)</div>
+                </div>
+                <div class="text-center px-2">
+                  <div class="small text-muted">3s 15dk</div>
+                  <div class="text-warning small">&rarr; Direkt &rarr;</div>
+                </div>
+                <div class="text-end">
+                  <div class="h5 fw-bold text-dark m-0">13:45</div>
+                  <div class="small text-muted">Dubai (DXB)</div>
+                </div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+              <span class="small text-danger fw-bold">🔥 Son 4 Koltuk</span>
+              <span class="h6 fw-bold text-primary m-0">$120</span>
+            </div>
+          </div>
+
+          <!-- 3. Akşam Seferi -->
+          <div class="sefer-secenek-karti" data-sefer-kod="FT-504" data-fiyat="135" data-kalkis="18:15" data-varis="21:30">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-dark text-white">Akşam Seferi</span>
+                <span class="fw-bold text-primary">FT-504</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="h5 fw-bold text-dark m-0">18:15</div>
+                  <div class="small text-muted">Bakü (GYD)</div>
+                </div>
+                <div class="text-center px-2">
+                  <div class="small text-muted">3s 15dk</div>
+                  <div class="text-warning small">&rarr; Direkt &rarr;</div>
+                </div>
+                <div class="text-end">
+                  <div class="h5 fw-bold text-dark m-0">21:30</div>
+                  <div class="small text-muted">Dubai (DXB)</div>
+                </div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+              <span class="small text-success fw-bold">✓ 8 Koltuk Boş</span>
+              <span class="h6 fw-bold text-dark m-0">$135</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEÇİLİ SEFER ÖZET BAŞLIĞI -->
+      <div class="bilet-sefer-karti mb-4">
         <div class="d-flex flex-wrap justify-content-between align-items-center">
           <div>
-            <span class="badge bg-warning text-dark px-3 py-2 fw-bold text-uppercase">Tarifeli Karşılıklı Sefer</span>
-            <span class="ms-2 small text-white-50">Sefer Kodu: <strong>FT-302</strong></span>
+            <span class="badge bg-warning text-dark px-3 py-2 fw-bold text-uppercase">Seçilen Karşılıklı Sefer</span>
+            <span class="ms-2 small text-white-50">Sefer Kodu: <strong id="aktifSeferKoduGosterge" class="text-warning">FT-302</strong></span>
           </div>
           <div class="text-end">
             <span class="small text-white-50 d-block">Tarih: <strong>25 Kasım 2026</strong></span>
@@ -95,20 +237,20 @@
               <h4>Bakü (GYD)</h4>
             </div>
             <span class="text-white-50 small">Haydar Aliyev Havalimanı</span>
-            <div class="h5 text-white mt-1 fw-bold">10:30</div>
+            <div class="h5 text-white mt-1 fw-bold" id="aktifKalkisSaatiGosterge">10:30</div>
           </div>
           <div class="sefer-orta-bilgi">
             <span class="small text-warning fw-bold">3 Saat 15 Dakika (Direkt)</span>
             <div class="sefer-cizgi"></div>
-            <span class="small text-white-50">30 kg Bagaj + Sıcak İkram Dahil</span>
+            <span class="small text-white-50">30 kg Bagaj + Sıcak Gurme İkram Dahil</span>
           </div>
           <div class="sefer-noktasi text-end">
             <div class="d-flex align-items-center justify-content-end gap-2">
               <h4>Dubai (DXB)</h4>
               <img src="assets/img/bayrak-bae.svg" alt="BAE" class="bayrak-simge">
             </div>
-            <span class="text-white-50 small">Dubai Uluslararası Terminal 3</span>
-            <div class="h5 text-white mt-1 fw-bold">13:45</div>
+            <span class="text-white-50 small">Dubai Uluslararası Terminal 3 VIP</span>
+            <div class="h5 text-white mt-1 fw-bold" id="aktifVarisSaatiGosterge">13:45</div>
           </div>
         </div>
       </div>
@@ -125,7 +267,7 @@
 
             <div class="tarife-izgara">
               <!-- Eco -->
-              <div class="tarife-karti" onclick="document.querySelectorAll('.tarife-karti').forEach(c=>c.classList.remove('aktif')); this.classList.add('aktif');">
+              <div class="tarife-karti" data-tarife-fark="0">
                 <div>
                   <div class="tarife-baslik">Eco Standart</div>
                   <div class="tarife-fiyat">$100</div>
@@ -133,13 +275,13 @@
                     <li>✓ 20 kg Bagaj Hakkı</li>
                     <li>✓ İçecek & Sandviç</li>
                     <li>✕ Değişiklik Kesintili</li>
-                    <li>✕ Havalimanı Lounge Dahil Değil</li>
+                    <li>✕ CIP Lounge Dahil Değil</li>
                   </ul>
                 </div>
               </div>
 
               <!-- Avantaj (Aktif) -->
-              <div class="tarife-karti aktif" onclick="document.querySelectorAll('.tarife-karti').forEach(c=>c.classList.remove('aktif')); this.classList.add('aktif');">
+              <div class="tarife-karti aktif" data-tarife-fark="20">
                 <span class="tarife-rozet-etiket">EN ÇOK TERCİH EDİLEN</span>
                 <div>
                   <div class="tarife-baslik">Avantaj Plus</div>
@@ -154,7 +296,7 @@
               </div>
 
               <!-- Business VIP -->
-              <div class="tarife-karti" onclick="document.querySelectorAll('.tarife-karti').forEach(c=>c.classList.remove('aktif')); this.classList.add('aktif');">
+              <div class="tarife-karti" data-tarife-fark="120">
                 <span class="tarife-rozet-etiket bg-dark text-warning">VIP PRESTİJ</span>
                 <div>
                   <div class="tarife-baslik">Business VIP</div>
@@ -163,7 +305,7 @@
                     <li>✓ 45 kg (2 Parça) Bagaj</li>
                     <li>✓ Şef İmzalı Sıcak Gurme Menü</li>
                     <li>✓ VIP CIP Lounge Erişimi</li>
-                    <li>✓ Öncelikli Check-in & Bagaj</li>
+                    <li>✓ Fast Track Öncelikli Geçiş</li>
                   </ul>
                 </div>
               </div>
@@ -182,7 +324,7 @@
               <span class="koltuk-kokpit-burnu">✈️ Kokpit / Ön Taraf</span>
 
               <!-- Business / VIP Sıralar -->
-              <div class="text-center small text-muted mb-2 fw-bold">VIP & Business Bölümü</div>
+              <div class="text-center small text-muted mb-2 fw-bold">VIP & Business Bölümü (+$25)</div>
               <div class="koltuk-sirasi">
                 <button type="button" class="koltuk-ogesi dolu" data-koltuk-no="1A">1A</button>
                 <button type="button" class="koltuk-ogesi" data-koltuk-no="1B">1B</button>
@@ -200,7 +342,7 @@
               </div>
 
               <!-- Ekonomi Bölümü -->
-              <div class="text-center small text-muted my-3 fw-bold border-top pt-2">Ekonomi Kabini</div>
+              <div class="text-center small text-muted my-3 fw-bold border-top pt-2">Ekonomi Kabini (Standart)</div>
 
               <div class="koltuk-sirasi">
                 <button type="button" class="koltuk-ogesi" data-koltuk-no="3A">3A</button>
@@ -238,7 +380,7 @@
               <div class="koltuk-lejant">
                 <div class="koltuk-lejant-oge">
                   <span class="lejant-ornek lejant-bos"></span>
-                  <span>Boş Koltuk</span>
+                  <span>Boş</span>
                 </div>
                 <div class="koltuk-lejant-oge">
                   <span class="lejant-ornek lejant-secili"></span>
@@ -257,16 +399,16 @@
             <h3 class="h6 fw-bold text-primary mb-3">3. Seyahatinize Ekstra Hizmet Ekleyin</h3>
             <div class="ekstra-izgara">
               <label class="ekstra-karti">
-                <input type="checkbox" name="ekstra_transfer" checked>
+                <input type="checkbox" name="ekstra_transfer" id="ekstraTransfer" data-ucret="35" checked>
                 <div>
                   <div class="ekstra-baslik">VIP Havalimanı Transferi</div>
-                  <div class="small text-muted mb-1">Şube VIP aracıyla otel veya adresinizden doğrudan terminale ulaşım.</div>
+                  <div class="small text-muted mb-1">Şube VIP aracıyla otel veya adresinizden terminale özel ulaşım.</div>
                   <div class="ekstra-ucret">+ $35 / Yolcu</div>
                 </div>
               </label>
 
               <label class="ekstra-karti">
-                <input type="checkbox" name="ekstra_bagaj">
+                <input type="checkbox" name="ekstra_bagaj" id="ekstraBagaj" data-ucret="20">
                 <div>
                   <div class="ekstra-baslik">Ekstra +15 kg Bagaj</div>
                   <div class="small text-muted mb-1">Bölgesel alışverişleriniz için avantajlı ek yük hakkı.</div>
@@ -275,7 +417,7 @@
               </label>
 
               <label class="ekstra-karti">
-                <input type="checkbox" name="ekstra_sigorta" checked>
+                <input type="checkbox" name="ekstra_sigorta" id="ekstraSigorta" data-ucret="15" checked>
                 <div>
                   <div class="ekstra-baslik">Kapsamlı Seyahat Sigortası</div>
                   <div class="small text-muted mb-1">Ortadoğu ülkelerinde geçerli sağlık ve bagaj kayıp teminatı.</div>
@@ -284,11 +426,20 @@
               </label>
 
               <label class="ekstra-karti">
-                <input type="checkbox" name="ekstra_yemek">
+                <input type="checkbox" name="ekstra_yemek" id="ekstraYemek" data-ucret="10">
                 <div>
                   <div class="ekstra-baslik">Özel Şef Menüsü & İçecek</div>
                   <div class="small text-muted mb-1">Uçuş sırasında geleneksel Ortadoğu mezeleri ve sıcak ana yemek.</div>
                   <div class="ekstra-ucret">+ $10</div>
+                </div>
+              </label>
+
+              <label class="ekstra-karti">
+                <input type="checkbox" name="ekstra_lounge" id="ekstraLounge" data-ucret="25">
+                <div>
+                  <div class="ekstra-baslik">CIP Lounge & Fast Track</div>
+                  <div class="small text-muted mb-1">Havalimanında sıra beklemeden VIP salonda dinlenme ve hızlı geçiş.</div>
+                  <div class="ekstra-ucret">+ $25</div>
                 </div>
               </label>
             </div>
@@ -300,7 +451,7 @@
           <form action="sepet.html" method="get">
             <!-- Yolcu Bilgileri Kartı -->
             <div class="yolcu-form-karti">
-              <h3 class="h6 fw-bold text-primary mb-3">1. Yolcu Bilgileri</h3>
+              <h3 class="h6 fw-bold text-primary mb-3">1. Yolcu Bilgileri & Tercihler</h3>
 
               <div class="mb-3">
                 <label class="form-label small fw-bold">Ad Soyad (Pasaporttaki Gibi)</label>
@@ -327,62 +478,175 @@
                   <input type="date" class="form-control" name="dogum_tarihi" value="2002-05-15">
                 </div>
                 <div class="col-sm-6">
+                  <label class="form-label small fw-bold">Uyruk</label>
+                  <select class="form-select" name="uyruk">
+                    <option value="tr" selected>Türkiye (TR)</option>
+                    <option value="az">Azerbaycan (AZ)</option>
+                    <option value="ae">BAE (AE)</option>
+                    <option value="sa">Suudi Arabistan (SA)</option>
+                    <option value="eg">Mısır (EG)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="row g-2 mb-3">
+                <div class="col-sm-6">
                   <label class="form-label small fw-bold">İletişim Telefonu</label>
                   <input type="tel" class="form-control" name="telefon" value="+90 555 123 4567" required>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label small fw-bold">E-Posta (E-Bilet)</label>
+                  <input type="email" class="form-control" name="eposta" value="huseyin@orhan.com" required>
                 </div>
               </div>
 
               <div class="mb-3">
-                <label class="form-label small fw-bold">E-Posta Adresi (Bilet Gönderimi)</label>
-                <input type="email" class="form-control" name="eposta" value="huseyin@orhan.com" required>
+                <label class="form-label small fw-bold">Özel Talep & İhtiyaç</label>
+                <select class="form-select" name="ozel_istek">
+                  <option value="yok" selected>Özel Talep Yok (Standart)</option>
+                  <option value="vejetaryen">Özel Vejetaryen Gurme Menü</option>
+                  <option value="diyabetik">Diyabetik / Sağlık Menüsü</option>
+                  <option value="tekerlekli">Tekerlekli Sandalye & Refakatçi</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label small fw-bold">Ferhat Miles Sadakat No (Opsiyonel)</label>
+                <input type="text" class="form-control" placeholder="FM-8820491" name="sadakat_no">
               </div>
 
               <div class="form-check small">
                 <input class="form-check-input" type="checkbox" id="smsBilgi" checked>
                 <label class="form-check-label text-muted" for="smsBilgi">
-                  Sefer saat güncellemeleri ve kapı numarası SMS ile bildirilsin.
+                  Sefer saat güncellemeleri ve kapı numarası SMS & WhatsApp ile bildirilsin.
                 </label>
               </div>
             </div>
 
-            <!-- Fiyat Özeti Kartı -->
+            <!-- Fiyat Özeti & Kupon Kartı -->
             <div class="bilet-ozet-karti">
-              <h3 class="h6 fw-bold text-primary mb-3">Fiyat ve Seçim Özeti</h3>
+              <h3 class="h6 fw-bold text-primary mb-3">Fiyat ve Rezervasyon Özeti</h3>
 
               <ul class="list-group list-group-flush mb-3">
                 <li class="list-group-item d-flex justify-content-between px-0 bg-transparent">
+                  <span class="text-muted">Seçilen Sefer:</span>
+                  <strong class="text-primary" id="ozetSeferKodGosterge">FT-302 (10:30)</strong>
+                </li>
+                <li class="list-group-item d-flex justify-content-between px-0 bg-transparent">
                   <span class="text-muted">Seçilen Koltuk No:</span>
-                  <strong class="text-primary" id="secilenKoltukNumarasi">4A</strong>
+                  <strong class="text-dark" id="secilenKoltukNumarasi">4A</strong>
                 </li>
                 <li class="list-group-item d-flex justify-content-between px-0 bg-transparent">
                   <span class="text-muted">Koltuk Adedi:</span>
                   <span class="fw-bold" id="seciliKoltukSayisi">1</span>
                 </li>
                 <li class="list-group-item d-flex justify-content-between px-0 bg-transparent">
-                  <span class="text-muted">Birim Bilet Ücreti:</span>
-                  <span>$120</span>
+                  <span class="text-muted">Birim Sefer Ücreti:</span>
+                  <span id="ozetBazFiyat">$120</span>
                 </li>
                 <li class="list-group-item d-flex justify-content-between px-0 bg-transparent">
-                  <span class="text-muted">Havalimanı & Hizmet Harcı:</span>
+                  <span class="text-muted">Ekstra Hizmetler:</span>
+                  <span id="ozetEkstraFiyat">$50</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between px-0 bg-transparent">
+                  <span class="text-muted">Havalimanı & Güvenlik Vergisi:</span>
                   <span>$25</span>
                 </li>
+                <li class="list-group-item d-flex justify-content-between px-0 bg-transparent text-success d-none" id="kuponSatiri">
+                  <span class="fw-bold">Promosyon İndirimi:</span>
+                  <span class="fw-bold" id="kuponIndirimTutari">-$20</span>
+                </li>
                 <li class="list-group-item d-flex justify-content-between px-0 bg-transparent fs-5 border-top border-2">
-                  <span class="fw-bold text-dark">Ödenecek Tutar:</span>
-                  <strong class="text-danger" id="toplamTutarGostergesi">$145</strong>
+                  <span class="fw-bold text-dark">Ödenecek Toplam:</span>
+                  <strong class="text-danger" id="toplamTutarGostergesi">$195</strong>
                 </li>
               </ul>
+
+              <!-- Promosyon Kuponu Kutusu -->
+              <div class="kupon-kapsayici">
+                <label class="form-label small fw-bold text-muted mb-1">Promosyon / İndirim Kodu</label>
+                <div class="input-group input-group-sm">
+                  <input type="text" class="form-control" id="kuponInput" placeholder="Kupon Kodu (Örn: FERHAT2026)">
+                  <button class="btn btn-primary fw-bold" type="button" id="kuponUygulaButon">Uygula</button>
+                </div>
+                <div class="small mt-1 text-muted" id="kuponMesaj">İpucu: Öğrenci indirimi için <strong>FERHAT2026</strong> kodunu deneyebilirsiniz.</div>
+              </div>
 
               <button type="submit" class="ozel-buton ozel-buton-altin w-100 py-3 fw-bold">
                 <span>🛒 Sepete Ekle & Ödemeye Geç</span>
                 <span>&rarr;</span>
               </button>
-              <div class="small text-muted text-center mt-2">
-                🔒 256-Bit SSL ile Güvenli Rezervasyon
+              <div class="d-flex justify-content-center gap-3 small text-muted text-center mt-3">
+                <span>🔒 256-Bit SSL</span>
+                <span>•</span>
+                <span>🛡️ 24 Saat İptal Garantisi</span>
+                <span>•</span>
+                <span>📱 Anında SMS E-Bilet</span>
               </div>
             </div>
           </form>
         </div>
       </div>
+
+      <!-- SEYAHAT, BİLETLEME VE BAGAJ KURALLARI AKORDİYONU -->
+      <div class="card p-4 border rounded-3 bg-white shadow-sm mt-5 bilet-kural-kutusu">
+        <h3 class="h5 fw-bold text-primary mb-3">Uçuş Kuralları, Bagaj ve Biletleme Bilgilendirmesi</h3>
+        <div class="accordion" id="biletKurallariAkordiyon">
+          <!-- Kural 1 -->
+          <div class="accordion-item">
+            <h4 class="accordion-header" id="baslikKural1">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#kural1" aria-expanded="true" aria-controls="kural1">
+                🧳 Serbest Bagaj Hakları ve Kabin Kuralları
+              </button>
+            </h4>
+            <div id="kural1" class="accordion-collapse collapse show" aria-labelledby="baslikKural1" data-bs-parent="#biletKurallariAkordiyon">
+              <div class="accordion-body small text-muted">
+                Her tarifeli uçuşumuzda Avantaj Plus yolcularımız için 30 kg kayıtlı bagaj ve 8 kg kabin el bagajı dahildir. 100 ml üzeri sıvılar kabin bagajında taşınamaz. Ekstra yük ihtiyacınız için biletleme aşamasında avantajlı +15 kg ek bagaj hakkı satın alabilirsiniz.
+              </div>
+            </div>
+          </div>
+          <!-- Kural 2 -->
+          <div class="accordion-item">
+            <h4 class="accordion-header" id="baslikKural2">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#kural2" aria-expanded="false" aria-controls="kural2">
+                ⏱️ Havalimanı Check-in ve Kapı Kapanış Süreleri
+              </button>
+            </h4>
+            <div id="kural2" class="accordion-collapse collapse" aria-labelledby="baslikKural2" data-bs-parent="#biletKurallariAkordiyon">
+              <div class="accordion-body small text-muted">
+                Bakü, Dubai, Riyad ve Kahire başkent havalimanlarındaki Ferhat Turizm check-in masaları uçuştan 3 saat önce açılır ve tarifeli kalkışa 60 dakika kala kapanır. VIP CIP Lounge misafirlerimiz özel hızlı pasaport ve öncelikli güvenlik hattından (Fast Track) yararlanabilirler.
+              </div>
+            </div>
+          </div>
+          <!-- Kural 3 -->
+          <div class="accordion-item">
+            <h4 class="accordion-header" id="baslikKural3">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#kural3" aria-expanded="false" aria-controls="kural3">
+                🔄 İptal, Tarih Değişikliği ve Açığa Alma Şartları
+              </button>
+            </h4>
+            <div id="kural3" class="accordion-collapse collapse" aria-labelledby="baslikKural3" data-bs-parent="#biletKurallariAkordiyon">
+              <div class="accordion-body small text-muted">
+                Avantaj Plus ve Business VIP bilet sahipleri sefer saatine 24 saat kalana kadar cezasız tarih değişikliği hakkına sahiptir. Biletinizi dilediğiniz zaman 1 yıl geçerli açık bilete çevirebilir veya çağrı merkezimizden (+971 4 800 3374) doğrudan destek alabilirsiniz.
+              </div>
+            </div>
+          </div>
+          <!-- Kural 4 -->
+          <div class="accordion-item">
+            <h4 class="accordion-header" id="baslikKural4">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#kural4" aria-expanded="false" aria-controls="kural4">
+                🚗 80 Araçlık Kara Filomuz ile VIP Havalimanı Karşılama
+              </button>
+            </h4>
+            <div id="kural4" class="accordion-collapse collapse" aria-labelledby="baslikKural4" data-bs-parent="#biletKurallariAkordiyon">
+              <div class="accordion-body small text-muted">
+                VIP Transfer hizmeti seçen yolcularımız iniş terminalinde Ferhat Turizm personeli tarafından isim tabelasıyla karşılanır ve lüks araçlarımızla otellerine veya doğrudan temsilcilik şubelerimize ulaştırılır.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
