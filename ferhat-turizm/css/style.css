@@ -1282,18 +1282,35 @@ img {
   padding-left: 6px;
 }
 
+.altbilgi-sube-izgara {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 576px) {
+  .altbilgi-sube-izgara {
+    grid-template-columns: 1fr;
+  }
+}
+
 .altbilgi-sube-kart {
   background-color: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 0.85rem 1.1rem;
+  padding: 0.95rem 1.15rem;
   border-radius: var(--kavis-orta);
-  margin-bottom: 0.75rem;
-  transition: background-color var(--gecis-hizi);
+  margin-bottom: 0;
+  transition: all var(--gecis-hizi);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .altbilgi-sube-kart:hover {
   background-color: rgba(255, 255, 255, 0.09);
-  border-color: rgba(212, 175, 55, 0.4);
+  border-color: rgba(212, 175, 55, 0.5);
+  transform: translateY(-2px);
 }
 
 .altbilgi-sube-adi {
@@ -1303,6 +1320,7 @@ img {
   display: flex;
   align-items: center;
   gap: 8px;
+  margin-bottom: 4px;
 }
 
 .altbilgi-alt-cizgi {
@@ -1310,4 +1328,272 @@ img {
   margin-top: 3.5rem;
   padding-top: 1.5rem;
   font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   BİLET DETAY: TARİFE AİLELERİ & EKSTRA HİZMETLER
+   ========================================================================== */
+.tarife-izgara {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .tarife-izgara {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tarife-karti {
+  background: var(--kart-arkaplan);
+  border: 2px solid var(--kenarlik-renk);
+  border-radius: var(--kavis-orta);
+  padding: 1.35rem;
+  cursor: pointer;
+  transition: all var(--gecis-hizi);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.tarife-karti:hover {
+  border-color: var(--vurgu-renk);
+  transform: translateY(-3px);
+  box-shadow: var(--golge-orta);
+}
+
+.tarife-karti.aktif {
+  border-color: var(--vurgu-renk);
+  background-color: rgba(212, 175, 55, 0.05);
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.22);
+}
+
+.tarife-rozet-etiket {
+  position: absolute;
+  top: -11px;
+  right: 14px;
+  background: var(--vurgu-renk);
+  color: var(--ana-renk-koyu);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 12px;
+  letter-spacing: 0.5px;
+}
+
+.tarife-baslik {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ana-renk);
+  margin-bottom: 0.25rem;
+}
+
+.tarife-fiyat {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--vurgu-renk-hover);
+  margin-bottom: 0.75rem;
+}
+
+.tarife-liste {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--yazi-soluk);
+}
+
+.tarife-liste li {
+  padding: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ekstra-izgara {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 576px) {
+  .ekstra-izgara {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ekstra-karti {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 1rem 1.15rem;
+  border-radius: var(--kavis-orta);
+  border: 1px solid var(--kenarlik-renk);
+  background: #f8fafc;
+  cursor: pointer;
+  transition: all var(--gecis-hizi);
+}
+
+.ekstra-karti:hover {
+  background: #ffffff;
+  border-color: var(--vurgu-renk);
+  box-shadow: var(--golge-hafif);
+}
+
+.ekstra-karti input[type="checkbox"] {
+  margin-top: 4px;
+  accent-color: var(--vurgu-renk);
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.ekstra-baslik {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--ana-renk);
+  margin: 0 0 2px 0;
+}
+
+.ekstra-ucret {
+  color: var(--vurgu-renk-hover);
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   ŞUBELER & CANLI UÇUŞ SEFER RADARI
+   ========================================================================== */
+.radar-panel {
+  background: linear-gradient(145deg, #071727, #0e2944);
+  border-radius: var(--kavis-orta);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  padding: 2.2rem;
+  color: #ffffff;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--golge-derin);
+}
+
+.radar-baslik-alani {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.radar-canli-isik {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.radar-nokta-yanip-sonen {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: yanip-son 1.5s infinite;
+}
+
+@keyframes yanip-son {
+  0% { opacity: 0.3; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0.3; transform: scale(0.85); }
+}
+
+.radar-ucak-izgara {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 992px) {
+  .radar-ucak-izgara {
+    grid-template-columns: 1fr;
+  }
+}
+
+.radar-ucak-karti {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--kavis-orta);
+  padding: 1.3rem;
+  transition: all var(--gecis-hizi);
+}
+
+.radar-ucak-karti:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--vurgu-renk);
+}
+
+.radar-ucak-kodu {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--vurgu-renk);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.radar-telemetri-satir {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-size: 0.86rem;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.09);
+}
+
+.radar-telemetri-satir:last-child {
+  border-bottom: none;
+}
+
+.sube-vitrin-karti {
+  background: var(--kart-arkaplan);
+  border-radius: var(--kavis-orta);
+  border: 1px solid var(--kenarlik-renk);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: all var(--gecis-hizi);
+  box-shadow: var(--golge-hafif);
+}
+
+.sube-vitrin-karti:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--golge-derin);
+  border-color: rgba(212, 175, 55, 0.5);
+}
+
+.sube-vitrin-gorsel {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.sube-vitrin-govde {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
 }
