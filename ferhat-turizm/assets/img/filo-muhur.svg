@@ -20,7 +20,7 @@
   <!-- Dairesel Yazı -->
   <text font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="800" fill="url(#muhurAltin)" letter-spacing="2.5">
     <textPath href="#metinYolu" startOffset="0%">
-      FERHAT TURİZM &bull; RESMİ FİLO KALİTE GÜVENCESİ &bull;
+      FERHAT TURİZM &#8226; RESMİ FİLO KALİTE GÜVENCESİ &#8226;
     </textPath>
   </text>
 
