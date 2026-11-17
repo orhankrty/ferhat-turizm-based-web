@@ -1,0 +1,116 @@
+Placeholder photography
+=======================
+
+Every photograph here is CC0 / Public Domain Mark, sourced via the
+Openverse API — no attribution required, commercial use fine. Where no
+public-domain photograph matched a slot, the file is a generated gradient
+instead; those are marked below and carry no rights at all.
+
+Either way these are placeholders: replace them with your own photography
+before launch. Provenance for each file follows.
+
+hero-garden.jpg
+  The Secret Garden
+  CC0 1.0
+  https://www.rawpixel.com/image/5975616/the-secret-garden
+
+hero-detail.jpg
+  Moody Fern
+  CC0 1.0
+  https://stocksnap.io/photo/moody-fern-Y0LJISUUSR
+
+svc-design.jpg
+  Part formal gardens Château de
+  CC0 1.0
+  https://www.rawpixel.com/image/3339326/free-photo-image-cc0-chateau-hautefort-creative-commons
+
+svc-patio.jpg
+  Patio Furniture
+  CC0 1.0
+  https://stocksnap.io/photo/patio-furniture-ZIU3AC46X4
+
+svc-planting.jpg
+  Untitled
+  CC0 1.0
+  https://www.rawpixel.com/image/6060909/free-public-domain-cc0-photo
+
+svc-lawn.jpg
+  Lawn mower
+  CC0 1.0
+  https://www.rawpixel.com/image/6035725/lawn-mower-free-public-domain-cc0-image
+
+svc-maintenance.jpg
+  Untitled
+  CC0 1.0
+  https://www.rawpixel.com/image/6060468/free-public-domain-cc0-photo
+
+proj-courtyard.jpg
+  Oriental themed garden - courtyard
+  CC0 1.0
+  https://www.rawpixel.com/image/6076530/oriental-themed-garden-courtyard
+
+proj-terrace.jpg
+  Two white lawn chairs stone
+  CC0 1.0
+  https://www.rawpixel.com/image/3289052/free-photo-image-back-yard-adirondacks-chair-picnic
+
+proj-cottage.jpg
+  Untitled
+  CC0 1.0
+  https://www.rawpixel.com/image/5936294/free-public-domain-cc0-photo
+
+proj-meadow.jpg
+  Lavender Field
+  CC0 1.0
+  https://stocksnap.io/photo/lavender-field-R642Q1P0QG
+
+proj-pond.jpg
+  Lan Su Chinese Garden -
+  CC0 1.0
+  https://www.rawpixel.com/image/8718303/lan-chinese-garden-portland-oregon-usa
+
+proj-gravel.jpg
+  Untitled
+  CC0 1.0
+  https://www.rawpixel.com/image/6070794/free-public-domain-cc0-photo
+
+proj-kitchen.jpg
+  McLain Garden
+  CC0 1.0
+  https://www.rawpixel.com/image/6074579/mclain-garden
+
+proj-lawn.jpg
+  Park Nature
+  CC0 1.0
+  https://stocksnap.io/photo/park-nature-MTSVUXKTHB
+
+proj-japanese.jpg
+  Japanese garden - stone lantern
+  CC0 1.0
+  https://www.rawpixel.com/image/6079096/japanese-garden-stone-lantern
+
+before-yard.jpg
+  GARDEN ROLLER
+  CC0 1.0
+  https://www.rawpixel.com/image/6081684/garden-roller
+
+after-yard.jpg
+  Park Nature
+  CC0 1.0
+  https://stocksnap.io/photo/park-nature-RRZEII5UHL
+
+lawn-hero.jpg
+  Free closeup green lawn image
+  CC0 1.0
+  https://www.rawpixel.com/image/5922900/photo-image-public-domain-plant-green
+
+quote-garden.jpg
+  Architecture Walkway
+  CC0 1.0
+  https://stocksnap.io/photo/architecture-walkway-ADXNRVTWGQ
+
+contact-gate.jpg
+  Untitled
+  CC0 1.0
+  https://www.rawpixel.com/image/6046352/free-public-domain-cc0-photo
+
