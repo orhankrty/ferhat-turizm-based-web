@@ -917,3 +917,250 @@ img {
   align-items: center;
   gap: 8px;
 }
+
+/* ==========================================================================
+   TURLAR & KATEGORİLER FİLTRELEME PANELİ
+   ========================================================================== */
+.filtre-paneli {
+  background-color: var(--kart-arkaplan);
+  border-radius: var(--kavis-orta);
+  border: 1px solid var(--kenarlik-renk);
+  padding: 1.5rem;
+  box-shadow: var(--golge-hafif);
+  margin-bottom: 2rem;
+}
+
+.filtre-kategori-baslik {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ana-renk);
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--kenarlik-renk);
+}
+
+.filtre-secenek-liste {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem 0;
+}
+
+.filtre-secenek {
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.92rem;
+  color: var(--yazi-ana);
+  cursor: pointer;
+}
+
+.filtre-secenek input[type="checkbox"],
+.filtre-secenek input[type="radio"] {
+  accent-color: var(--ana-renk);
+  margin-right: 8px;
+}
+
+.filtre-sayac-rozet {
+  font-size: 0.75rem;
+  background-color: var(--acik-arkaplan);
+  padding: 0.15rem 0.5rem;
+  border-radius: 12px;
+  color: var(--yazi-soluk);
+}
+
+/* ==========================================================================
+   KOLTUK SEÇİM HARİTASI & BİLET İNCELEME
+   ========================================================================== */
+.koltuk-haritasi-kapsayici {
+  background-color: var(--kart-arkaplan);
+  border-radius: var(--kavis-orta);
+  border: 1px solid var(--kenarlik-renk);
+  padding: 2rem;
+  box-shadow: var(--golge-hafif);
+}
+
+.koltuk-kabin {
+  max-width: 480px;
+  margin: 0 auto;
+  background-color: #f1f5f9;
+  border: 2px dashed #cbd5e1;
+  border-radius: 40px 40px 15px 15px;
+  padding: 2.5rem 1.5rem 1.5rem 1.5rem;
+  position: relative;
+}
+
+.koltuk-kokpit-burnu {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--ana-renk);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 1rem;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.koltuk-sirasi {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.koltuk-koridor {
+  width: 28px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--yazi-soluk);
+}
+
+.koltuk-ogesi {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  border: 2px solid #94a3b8;
+  background-color: #ffffff;
+  color: var(--ana-renk);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--gecis-hizi);
+  user-select: none;
+}
+
+.koltuk-ogesi:hover:not(.dolu) {
+  border-color: var(--ana-renk);
+  background-color: rgba(14, 41, 66, 0.08);
+  transform: scale(1.08);
+}
+
+.koltuk-ogesi.dolu {
+  background-color: #cbd5e1;
+  border-color: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.koltuk-ogesi.secili {
+  background-color: var(--vurgu-renk) !important;
+  border-color: var(--vurgu-renk) !important;
+  color: var(--ana-renk) !important;
+  font-weight: 800;
+  box-shadow: 0 0 10px rgba(197, 155, 39, 0.6);
+  transform: scale(1.08);
+}
+
+.koltuk-lejant {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--kenarlik-renk);
+}
+
+.koltuk-lejant-oge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.lejant-ornek {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.lejant-bos {
+  background-color: #ffffff;
+  border: 2px solid #94a3b8;
+}
+
+.lejant-secili {
+  background-color: var(--vurgu-renk);
+}
+
+.lejant-dolu {
+  background-color: #cbd5e1;
+}
+
+/* ==========================================================================
+   BİLET ÖZETİ VE YOLCU FORMU KARTLARI
+   ========================================================================== */
+.bilet-ozet-karti {
+  background-color: var(--kart-arkaplan);
+  border-radius: var(--kavis-orta);
+  border: 1px solid var(--kenarlik-renk);
+  padding: 1.8rem;
+  box-shadow: var(--golge-hafif);
+  position: sticky;
+  top: 90px;
+}
+
+.bilet-sefer-karti {
+  background: linear-gradient(135deg, var(--ana-renk), #13395c);
+  color: #ffffff;
+  border-radius: var(--kavis-orta);
+  padding: 1.8rem;
+  margin-bottom: 2rem;
+}
+
+.sefer-rota-cizgisi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1.5rem 0;
+  position: relative;
+}
+
+.sefer-noktasi h4 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin: 0;
+  color: var(--vurgu-renk);
+}
+
+.sefer-orta-bilgi {
+  text-align: center;
+  position: relative;
+  flex-grow: 1;
+  padding: 0 1.5rem;
+}
+
+.sefer-cizgi {
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.3);
+  position: relative;
+  margin: 8px 0;
+}
+
+.sefer-cizgi::after {
+  content: "✈";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--vurgu-renk);
+}
+
+.yolcu-form-karti {
+  background-color: var(--kart-arkaplan);
+  border-radius: var(--kavis-orta);
+  border: 1px solid var(--kenarlik-renk);
+  padding: 1.8rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--golge-hafif);
+}
