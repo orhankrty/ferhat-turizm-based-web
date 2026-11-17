@@ -114,11 +114,66 @@
       </div>
 
       <div class="row g-4">
-        <!-- SOL KOLON: İNTERAKTİF KOLTUK HARİTASI -->
+        <!-- SOL KOLON: TARİFELER, KOLTUK HARİTASI VE EK HİZMETLER -->
         <div class="col-lg-7">
-          <div class="koltuk-haritasi-kapsayici">
+          <!-- 1. Tarife Sınıfı Seçimi -->
+          <div class="card p-4 border rounded-3 mb-4 bg-white shadow-sm">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h3 class="h6 fw-bold text-primary m-0">1. Uçuş Tarife Ailesini Seçin</h3>
+              <span class="small text-muted">Esneklik ve bagaj paketi</span>
+            </div>
+
+            <div class="tarife-izgara">
+              <!-- Eco -->
+              <div class="tarife-karti" onclick="document.querySelectorAll('.tarife-karti').forEach(c=>c.classList.remove('aktif')); this.classList.add('aktif');">
+                <div>
+                  <div class="tarife-baslik">Eco Standart</div>
+                  <div class="tarife-fiyat">$100</div>
+                  <ul class="tarife-liste">
+                    <li>✓ 20 kg Bagaj Hakkı</li>
+                    <li>✓ İçecek & Sandviç</li>
+                    <li>✕ Değişiklik Kesintili</li>
+                    <li>✕ Havalimanı Lounge Dahil Değil</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Avantaj (Aktif) -->
+              <div class="tarife-karti aktif" onclick="document.querySelectorAll('.tarife-karti').forEach(c=>c.classList.remove('aktif')); this.classList.add('aktif');">
+                <span class="tarife-rozet-etiket">EN ÇOK TERCİH EDİLEN</span>
+                <div>
+                  <div class="tarife-baslik">Avantaj Plus</div>
+                  <div class="tarife-fiyat">$120</div>
+                  <ul class="tarife-liste">
+                    <li>✓ 30 kg + 8 kg Kabin Bagajı</li>
+                    <li>✓ Sıcak Gurme Yemek</li>
+                    <li>✓ Ücretsiz Tarih Değişimi</li>
+                    <li>✓ Önceden Koltuk Seçimi</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Business VIP -->
+              <div class="tarife-karti" onclick="document.querySelectorAll('.tarife-karti').forEach(c=>c.classList.remove('aktif')); this.classList.add('aktif');">
+                <span class="tarife-rozet-etiket bg-dark text-warning">VIP PRESTİJ</span>
+                <div>
+                  <div class="tarife-baslik">Business VIP</div>
+                  <div class="tarife-fiyat">$220</div>
+                  <ul class="tarife-liste">
+                    <li>✓ 45 kg (2 Parça) Bagaj</li>
+                    <li>✓ Şef İmzalı Sıcak Gurme Menü</li>
+                    <li>✓ VIP CIP Lounge Erişimi</li>
+                    <li>✓ Öncelikli Check-in & Bagaj</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Koltuk Haritası -->
+          <div class="koltuk-haritasi-kapsayici mb-4">
             <div class="text-center mb-4">
-              <h3 class="h5 fw-bold text-primary mb-1">Kabin Koltuk Planı</h3>
+              <h3 class="h5 fw-bold text-primary mb-1">2. Kabin Koltuk Seçimi</h3>
               <p class="small text-muted">Lütfen seyahat etmek istediğiniz boş koltuk(lar) üzerine tıklayın.</p>
             </div>
 
@@ -194,6 +249,48 @@
                   <span>Dolu</span>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <!-- 3. Ekstra Hizmetler ve Özel Konfor Paketleri -->
+          <div class="card p-4 border rounded-3 bg-white shadow-sm">
+            <h3 class="h6 fw-bold text-primary mb-3">3. Seyahatinize Ekstra Hizmet Ekleyin</h3>
+            <div class="ekstra-izgara">
+              <label class="ekstra-karti">
+                <input type="checkbox" name="ekstra_transfer" checked>
+                <div>
+                  <div class="ekstra-baslik">VIP Havalimanı Transferi</div>
+                  <div class="small text-muted mb-1">Şube VIP aracıyla otel veya adresinizden doğrudan terminale ulaşım.</div>
+                  <div class="ekstra-ucret">+ $35 / Yolcu</div>
+                </div>
+              </label>
+
+              <label class="ekstra-karti">
+                <input type="checkbox" name="ekstra_bagaj">
+                <div>
+                  <div class="ekstra-baslik">Ekstra +15 kg Bagaj</div>
+                  <div class="small text-muted mb-1">Bölgesel alışverişleriniz için avantajlı ek yük hakkı.</div>
+                  <div class="ekstra-ucret">+ $20</div>
+                </div>
+              </label>
+
+              <label class="ekstra-karti">
+                <input type="checkbox" name="ekstra_sigorta" checked>
+                <div>
+                  <div class="ekstra-baslik">Kapsamlı Seyahat Sigortası</div>
+                  <div class="small text-muted mb-1">Ortadoğu ülkelerinde geçerli sağlık ve bagaj kayıp teminatı.</div>
+                  <div class="ekstra-ucret">+ $15</div>
+                </div>
+              </label>
+
+              <label class="ekstra-karti">
+                <input type="checkbox" name="ekstra_yemek">
+                <div>
+                  <div class="ekstra-baslik">Özel Şef Menüsü & İçecek</div>
+                  <div class="small text-muted mb-1">Uçuş sırasında geleneksel Ortadoğu mezeleri ve sıcak ana yemek.</div>
+                  <div class="ekstra-ucret">+ $10</div>
+                </div>
+              </label>
             </div>
           </div>
         </div>
@@ -323,46 +420,38 @@
         <!-- Başkent Şubelerimiz -->
         <div class="col-lg-6 col-md-12">
           <h4 class="altbilgi-baslik">Ortadoğu Temsilciliklerimiz & Şubeler</h4>
-          <div class="row g-2">
-            <div class="col-sm-6">
-              <div class="altbilgi-sube-kart">
-                <div class="altbilgi-sube-adi">
-                  <img src="assets/img/bayrak-azerbaycan.svg" alt="Bakü" class="bayrak-simge">
-                  <span>Bakü Şubesi</span>
-                </div>
-                <div class="small text-white-50">Nizami Küçesi No: 44, Haydar Aliyev Havalimanı Masası</div>
-                <div class="small text-warning mt-1">Tel: +994 12 490 8820</div>
+          <div class="altbilgi-sube-izgara">
+            <div class="altbilgi-sube-kart">
+              <div class="altbilgi-sube-adi">
+                <img src="assets/img/bayrak-azerbaycan.svg" alt="Bakü" class="bayrak-simge">
+                <span>Bakü Şubesi</span>
               </div>
+              <div class="small text-white-50">Nizami Küçesi No: 44, Haydar Aliyev Havalimanı Masası</div>
+              <div class="small text-warning mt-1">Tel: +994 12 490 8820</div>
             </div>
-            <div class="col-sm-6">
-              <div class="altbilgi-sube-kart">
-                <div class="altbilgi-sube-adi">
-                  <img src="assets/img/bayrak-bae.svg" alt="Dubai" class="bayrak-simge">
-                  <span>Dubai Şubesi</span>
-                </div>
-                <div class="small text-white-50">Sheikh Zayed Rd. Tower 3, Kat 12, Dubai</div>
-                <div class="small text-warning mt-1">Tel: +971 4 330 9940</div>
+            <div class="altbilgi-sube-kart">
+              <div class="altbilgi-sube-adi">
+                <img src="assets/img/bayrak-bae.svg" alt="Dubai" class="bayrak-simge">
+                <span>Dubai Şubesi</span>
               </div>
+              <div class="small text-white-50">Sheikh Zayed Rd. Tower 3, Kat 12, Dubai</div>
+              <div class="small text-warning mt-1">Tel: +971 4 330 9940</div>
             </div>
-            <div class="col-sm-6">
-              <div class="altbilgi-sube-kart">
-                <div class="altbilgi-sube-adi">
-                  <img src="assets/img/bayrak-suudi.svg" alt="Riyad" class="bayrak-simge">
-                  <span>Riyad Şubesi</span>
-                </div>
-                <div class="small text-white-50">King Fahd Rd., Al Olaya İş Merkezi, Riyad</div>
-                <div class="small text-warning mt-1">Tel: +966 11 280 5510</div>
+            <div class="altbilgi-sube-kart">
+              <div class="altbilgi-sube-adi">
+                <img src="assets/img/bayrak-suudi.svg" alt="Riyad" class="bayrak-simge">
+                <span>Riyad Şubesi</span>
               </div>
+              <div class="small text-white-50">King Fahd Rd., Al Olaya İş Merkezi, Riyad</div>
+              <div class="small text-warning mt-1">Tel: +966 11 280 5510</div>
             </div>
-            <div class="col-sm-6">
-              <div class="altbilgi-sube-kart">
-                <div class="altbilgi-sube-adi">
-                  <img src="assets/img/bayrak-misir.svg" alt="Kahire" class="bayrak-simge">
-                  <span>Kahire Şubesi</span>
-                </div>
-                <div class="small text-white-50">Tahrir Meydanı, Nil İş Kulesi No: 8, Kahire</div>
-                <div class="small text-warning mt-1">Tel: +20 2 2578 4400</div>
+            <div class="altbilgi-sube-kart">
+              <div class="altbilgi-sube-adi">
+                <img src="assets/img/bayrak-misir.svg" alt="Kahire" class="bayrak-simge">
+                <span>Kahire Şubesi</span>
               </div>
+              <div class="small text-white-50">Tahrir Meydanı, Nil İş Kulesi No: 8, Kahire</div>
+              <div class="small text-warning mt-1">Tel: +20 2 2578 4400</div>
             </div>
           </div>
         </div>
