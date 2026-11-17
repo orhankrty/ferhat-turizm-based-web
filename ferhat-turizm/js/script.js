@@ -77,4 +77,35 @@ document.addEventListener("DOMContentLoaded", function () {
       tutarGuncelle();
     });
   });
+
+  // 3. Uçak Radar Seçici Etkileşimi (Filomuz Sayfası)
+  const ucakSeciciler = document.querySelectorAll(".ucak-secici-buton");
+  const radarUcakKartlari = document.querySelectorAll(".radar-ucak-karti");
+
+  ucakSeciciler.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      ucakSeciciler.forEach(function (b) { b.classList.remove("aktif"); });
+      this.classList.add("aktif");
+
+      const ucakKodu = this.getAttribute("data-ucak");
+      radarUcakKartlari.forEach(function (kart) {
+        if (kart.textContent.includes(ucakKodu)) {
+          kart.style.borderColor = "var(--vurgu-renk)";
+          kart.style.backgroundColor = "rgba(212, 175, 55, 0.14)";
+        } else {
+          kart.style.borderColor = "rgba(255, 255, 255, 0.12)";
+          kart.style.backgroundColor = "rgba(255, 255, 255, 0.05)";
+        }
+      });
+    });
+  });
+
+  // 4. Şube Harita Kartı Etkileşimi (İletişim Sayfası)
+  const subeHaritaKartlari = document.querySelectorAll(".sube-harita-karti");
+  subeHaritaKartlari.forEach(function (kart) {
+    kart.addEventListener("click", function () {
+      subeHaritaKartlari.forEach(function (k) { k.classList.remove("aktif"); });
+      this.classList.add("aktif");
+    });
+  });
 });
