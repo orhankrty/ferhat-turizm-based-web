@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giriş Yap — Ferhat Turizm</title>
+  <meta name="description" content="Ferhat Turizm üye girişi yaparak biletlerinizi yönetin, millerinizin durumunu takip edin ve hızlı rezervasyon yapın.">
+  <link rel="stylesheet" href="css/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bolum-acik">
+
+  <!-- GİRİŞ KAPSAYICI -->
+  <div class="giris-kapsayici">
+    <div class="giris-karti">
+      <div class="giris-logo-alani">
+        <a href="index.html" class="d-inline-flex align-items-center gap-2 text-decoration-none">
+          <span class="marka-logo">FT</span>
+          <span class="h4 text-primary m-0 fw-bold">Ferhat Turizm</span>
+        </a>
+        <h2>Üye Giriş Portalı</h2>
+        <p class="small text-muted">Biletlerinizi görüntülemek ve ayrıcalıklardan yararlanmak için giriş yapın.</p>
+      </div>
+
+      <form action="profil.html" method="get">
+        <div class="mb-3">
+          <label class="form-label small fw-bold">E-Posta Adresi veya Telefon</label>
+          <input type="text" class="form-control" name="kullanici" placeholder="ornek@ferhatturizm.com" value="huseyin@orhan.com" required>
+        </div>
+
+        <div class="mb-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <label class="form-label small fw-bold mb-0">Şifre</label>
+            <a href="sss.html" class="small text-decoration-none text-warning">Şifremi Unuttum</a>
+          </div>
+          <input type="password" class="form-control mt-1" name="sifre" placeholder="••••••••" value="123456" required>
+        </div>
+
+        <div class="form-check small mb-4">
+          <input class="form-check-input" type="checkbox" id="beniHatirla" checked>
+          <label class="form-check-label text-muted" for="beniHatirla">
+            Bu cihazda oturumumu açık tut
+          </label>
+        </div>
+
+        <button type="submit" class="ozel-buton ozel-buton-altin w-100 py-2 fw-bold mb-3">
+          Giriş Yap &rarr;
+        </button>
+
+        <div class="text-center small text-muted">
+          Henüz Ferhat Turizm üyesi değil misiniz?
+          <a href="kayit.html" class="text-primary fw-bold text-decoration-none">Hemen Kayıt Olun</a>
+        </div>
+
+        <div class="text-center mt-4 pt-3 border-top">
+          <a href="index.html" class="small text-muted text-decoration-none">&larr; Anasayfaya Geri Dön</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="css/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1164,3 +1164,124 @@ img {
   margin-bottom: 2rem;
   box-shadow: var(--golge-hafif);
 }
+
+/* ==========================================================================
+   SEPET SAYFASI (CART & CHECKOUT)
+   ========================================================================== */
+.sepet-tablosu-karti {
+  background-color: var(--kart-arkaplan);
+  border-radius: var(--kavis-orta);
+  border: 1px solid var(--kenarlik-renk);
+  padding: 1.8rem;
+  box-shadow: var(--golge-hafif);
+  margin-bottom: 2rem;
+}
+
+.sepet-urun-ogesi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--kenarlik-renk);
+}
+
+.sepet-urun-ogesi:last-child {
+  border-bottom: none;
+}
+
+.sepet-urun-bilgi h5 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ana-renk);
+  margin-bottom: 0.25rem;
+}
+
+.sepet-urun-bilgi span {
+  font-size: 0.88rem;
+  color: var(--yazi-soluk);
+}
+
+.sepet-fiyat {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--ana-renk);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   GİRİŞ VE KAYIT KARTLARI (AUTH PAGES)
+   ========================================================================== */
+.giris-kapsayici {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+}
+
+.giris-karti {
+  background-color: var(--kart-arkaplan);
+  border-radius: var(--kavis-orta);
+  border: 1px solid var(--kenarlik-renk);
+  box-shadow: var(--golge-derin);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 480px;
+}
+
+.giris-logo-alani {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.giris-logo-alani h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--ana-renk);
+  margin-top: 0.75rem;
+}
+
+/* ==========================================================================
+   KULLANICI PROFİLİ VE BİLETLERİM (PROFILE DASHBOARD)
+   ========================================================================== */
+.profil-baslik-karti {
+  background: linear-gradient(135deg, var(--ana-renk), #13385a);
+  color: #ffffff;
+  border-radius: var(--kavis-orta);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--golge-orta);
+}
+
+.profil-avatar-alani {
+  width: 72px;
+  height: 72px;
+  background-color: var(--vurgu-renk);
+  color: var(--ana-renk);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.profil-mil-rozet {
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--vurgu-renk);
+  color: var(--vurgu-renk);
+  padding: 0.35rem 0.9rem;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.profil-icerik-karti {
+  background-color: var(--kart-arkaplan);
+  border-radius: var(--kavis-orta);
+  border: 1px solid var(--kenarlik-renk);
+  padding: 2rem;
+  box-shadow: var(--golge-hafif);
+  margin-bottom: 2rem;
+}

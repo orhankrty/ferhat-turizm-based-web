@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rezervasyon Sepeti — Ferhat Turizm</title>
+  <meta name="description" content="Ferhat Turizm seyahat ve bilet sepetiniz. Seçtiğiniz seferleri inceleyin, indirim kuponunuzu uygulayın ve güvenli ödeme ile tamamlayın.">
+  <link rel="stylesheet" href="css/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ÜST GEZİNME ÇUBUĞU (NAVBAR) -->
+  <header class="site-ustbilgi">
+    <nav class="navbar navbar-expand-lg navbar-dark navigasyon-kapsayici container">
+      <a class="marka" href="index.html">
+        <span class="marka-logo">FT</span>
+        <span>Ferhat Turizm</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü Aç">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="anaMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="index.html">Anasayfa</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="turlar.html">Turlar & Kategoriler</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="bilet-detay.html">Bilet Al</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="subeler-rotalar.html">Şubeler & Rotalar</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="filomuz.html">Filomuz</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="hakkimizda.html">Hakkımızda</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="sss.html">SSS</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="iletisim.html">İletişim</a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a class="nav-link navigasyon-link aktif" href="sepet.html">🛒 Sepet <span class="badge bg-warning text-dark">1</span></a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a class="nav-link navigasyon-buton" href="giris.html">Giriş Yap</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- SAYFA VİTRİNİ -->
+  <section class="sayfa-vitrini">
+    <div class="container">
+      <h1 class="sayfa-vitrin-baslik">Rezervasyon Sepeti</h1>
+      <p class="sayfa-vitrin-aciklama">Seçtiğiniz Seferleri İnceleyin ve Güvenli Ödemeyle Seyahatinizi Kesinleştirin</p>
+      <div class="sayfa-ekmek-kirintisi">
+        <a href="index.html">Anasayfa</a>
+        <span>/</span>
+        <a href="turlar.html">Turlar</a>
+        <span>/</span>
+        <span>Sepet</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEPET VE ÖDEME ALANI -->
+  <section class="bolum bolum-acik">
+    <div class="container">
+      <div class="row g-4">
+        <!-- SOL PANEL: SEPET ÜRÜNLERİ VE ÖDEME FORMU -->
+        <div class="col-lg-8">
+          <!-- Bilet Kalemleri Kartı -->
+          <div class="sepet-tablosu-karti">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+              <h3 class="h5 fw-bold text-primary m-0">Sepetteki Seferler (1 Bilet)</h3>
+              <a href="turlar.html" class="small text-decoration-none text-warning fw-bold">+ Yeni Sefer Ekle</a>
+            </div>
+
+            <!-- Bilet 1 -->
+            <div class="sepet-urun-ogesi">
+              <div class="sepet-urun-bilgi">
+                <h5>✈️ Bakü (GYD) &rarr; Dubai (DXB) Uçak Seferi</h5>
+                <span>Tarih: <strong>25 Kasım 2026, 10:30</strong> &middot; Sefer No: <strong>FT-302</strong></span>
+                <div class="small text-muted mt-1">
+                  Koltuk: <strong class="text-primary">4A</strong> &middot; Yolcu: <strong>Hüseyin Orhan Kırtay</strong> (Pasaport: U12345678)
+                </div>
+                <div class="small text-success mt-1">✓ 30 kg Bagaj + Sıcak Yemek İkramı Dahil</div>
+              </div>
+              <div class="text-end">
+                <div class="sepet-fiyat">$145</div>
+                <button type="button" class="btn btn-sm btn-outline-danger mt-2" onclick="alert('Bilet sepetten kaldırıldı.');">Kaldır</button>
+              </div>
+            </div>
+
+            <!-- Kupon Kodu Alanı -->
+            <div class="mt-4 pt-3 border-top">
+              <label class="form-label small fw-bold text-muted">İndirim & Promosyon Kodu</label>
+              <div class="input-group" style="max-width: 360px;">
+                <input type="text" class="form-control" placeholder="Örn: ORTADOGU15" value="ORTADOGU15">
+                <button class="btn btn-primary" type="button" onclick="alert('İndirim kuponu başarıyla uygulandı! (-$15)');">Uygula</button>
+              </div>
+              <span class="small text-success d-block mt-1">✓ $15 İndirim kuponu uygulandı!</span>
+            </div>
+          </div>
+
+          <!-- Kredi Kartı Ödeme Simülasyonu -->
+          <div class="sepet-tablosu-karti">
+            <h3 class="h5 fw-bold text-primary mb-3">Güvenli Kart İle Ödeme</h3>
+            <form action="profil.html" method="get">
+              <div class="mb-3">
+                <label class="form-label small fw-bold">Kart Sahibinin Adı Soyadı</label>
+                <input type="text" class="form-control" value="Hüseyin Orhan Kırtay" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label small fw-bold">Kredi / Banka Kart Numarası</label>
+                <input type="text" class="form-control" placeholder="**** **** **** ****" value="5412 7523 9814 4455" required>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label class="form-label small fw-bold">Son Kullanma Tarihi (AA/YY)</label>
+                  <input type="text" class="form-control" placeholder="12/28" value="12/28" required>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label small fw-bold">Güvenlik Kodu (CVV)</label>
+                  <input type="password" class="form-control" maxlength="4" placeholder="***" value="789" required>
+                </div>
+              </div>
+
+              <div class="form-check small mb-3">
+                <input class="form-check-input" type="checkbox" id="sozlesmeOnay" checked required>
+                <label class="form-check-label text-muted" for="sozlesmeOnay">
+                  <a href="sss.html" target="_blank">Taşıma Sözleşmesi</a> ve İptal/İade Kurallarını okudum, kabul ediyorum.
+                </label>
+              </div>
+
+              <button type="submit" class="ozel-buton ozel-buton-altin w-100 py-3 fw-bold">
+                <span>🔒 $130 Ödemeyi Tamamla & Bileti Onayla</span>
+                <span>&rarr;</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- SAĞ PANEL: SİPARİŞ ÖZETİ -->
+        <div class="col-lg-4">
+          <div class="bilet-ozet-karti">
+            <h3 class="h6 fw-bold text-primary mb-3">Sipariş Özeti</h3>
+
+            <ul class="list-group list-group-flush mb-3">
+              <li class="list-group-item d-flex justify-content-between px-0 bg-transparent">
+                <span class="text-muted">Bilet Tutar:</span>
+                <span>$120</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between px-0 bg-transparent">
+                <span class="text-muted">Havalimanı & Güvenlik Vergisi:</span>
+                <span>$25</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between px-0 bg-transparent text-success">
+                <span>Promosyon İndirimi:</span>
+                <strong>-$15</strong>
+              </li>
+              <li class="list-group-item d-flex justify-content-between px-0 bg-transparent">
+                <span class="text-muted">KDV (%0 Uluslararası):</span>
+                <span>$0</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between px-0 bg-transparent fs-5 border-top border-2">
+                <span class="fw-bold text-dark">Toplam Tutar:</span>
+                <strong class="text-danger">$130</strong>
+              </li>
+            </ul>
+
+            <div class="p-3 bg-light rounded border mb-3">
+              <div class="d-flex align-items-center gap-2 small text-primary fw-bold mb-1">
+                <span>🛡️ %100 Güvenli Altyapı</span>
+              </div>
+              <div class="small text-muted">
+                Ödemeniz 3D Secure ve 256-Bit SSL şifreleme ile korunmaktadır. Biletiniz anında SMS ve E-posta ile iletilir.
+              </div>
+            </div>
+
+            <div class="text-center">
+              <a href="turlar.html" class="small text-muted">&larr; Alışverişe / Turlara Devam Et</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALT BİLGİ (FOOTER) -->
+  <footer class="site-altbilgi">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="marka-logo">FT</span>
+            <span class="h4 text-white m-0 fw-bold">Ferhat Turizm</span>
+          </div>
+          <p class="text-white-50 small mb-3">
+            Ortadoğu'nun seçkin turizm kuruluşu. 3 uçak ve 80 araçlık kara filosuyla Bakü, Dubai, Riyad ve Kahire arasında kesintisiz, güvenli karşılıklı seyahat hizmeti.
+          </p>
+          <p class="text-white small mb-1"><strong>Müşteri Hizmetleri:</strong> +971 4 800 3374</p>
+          <p class="text-white small"><strong>E-Posta:</strong> info@ferhatturizm.com</p>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h4 class="altbilgi-baslik">Hızlı Menü</h4>
+          <ul class="altbilgi-linkler">
+            <li><a href="index.html">Anasayfa</a></li>
+            <li><a href="turlar.html">Tüm Turlar</a></li>
+            <li><a href="bilet-detay.html">Bilet Satın Al</a></li>
+            <li><a href="filomuz.html">Hava & Kara Filomuz</a></li>
+            <li><a href="subeler-rotalar.html">Şube & Rotalar</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="sss.html">Sıkça Sorulanlar</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-6 col-md-12">
+          <h4 class="altbilgi-baslik">Ortadoğu Temsilciliklerimiz & Şubeler</h4>
+          <div class="row g-2">
+            <div class="col-sm-6">
+              <div class="altbilgi-sube-kart">
+                <div class="altbilgi-sube-adi">🇦🇿 Bakü Şubesi</div>
+                <div class="small text-white-50">Nizami Küçesi No: 44, Haydar Aliyev Havalimanı İrtibat Ofisi</div>
+                <div class="small text-warning mt-1">Tel: +994 12 490 8820</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="altbilgi-sube-kart">
+                <div class="altbilgi-sube-adi">🇦🇪 Dubai Şubesi</div>
+                <div class="small text-white-50">Sheikh Zayed Rd. Tower 3, Kat 12, Dubai</div>
+                <div class="small text-warning mt-1">Tel: +971 4 330 9940</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="altbilgi-sube-kart">
+                <div class="altbilgi-sube-adi">🇸🇦 Riyad Şubesi</div>
+                <div class="small text-white-50">King Fahd Rd., Al Olaya İş Merkezi, Riyad</div>
+                <div class="small text-warning mt-1">Tel: +966 11 280 5510</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="altbilgi-sube-kart">
+                <div class="altbilgi-sube-adi">🇪🇬 Kahire Şubesi</div>
+                <div class="small text-white-50">Tahrir Meydanı, Nil İş Kulesi No: 8, Kahire</div>
+                <div class="small text-warning mt-1">Tel: +20 2 2578 4400</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="altbilgi-alt-cizgi d-flex flex-wrap justify-content-between align-items-center">
+        <p class="m-0 text-white-50">
+          &copy; 2026 Ferhat Turizm A.Ş. — Samsun Üniversitesi İleri CSS Dersi Web Projesi.
+        </p>
+        <div class="d-flex gap-3 text-white-50 small">
+          <a href="sss.html" class="text-white-50">Gizlilik Politikası</a>
+          <a href="sss.html" class="text-white-50">Kullanım Şartları</a>
+          <a href="subeler-rotalar.html" class="text-white-50">Uçuş & Sefer Güzergahları</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="css/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

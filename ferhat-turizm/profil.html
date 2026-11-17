@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kullanıcı Paneli & Biletlerim — Ferhat Turizm</title>
+  <meta name="description" content="Ferhat Turizm kullanıcı profili. Aktif biletlerinizi, PNR kodlarınızı, geçmiş seyahatlerinizi ve mil puanlarınızı yönetin.">
+  <link rel="stylesheet" href="css/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ÜST GEZİNME ÇUBUĞU (NAVBAR) -->
+  <header class="site-ustbilgi">
+    <nav class="navbar navbar-expand-lg navbar-dark navigasyon-kapsayici container">
+      <a class="marka" href="index.html">
+        <span class="marka-logo">FT</span>
+        <span>Ferhat Turizm</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü Aç">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="anaMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="index.html">Anasayfa</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="turlar.html">Turlar & Kategoriler</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="bilet-detay.html">Bilet Al</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="subeler-rotalar.html">Şubeler & Rotalar</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="filomuz.html">Filomuz</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="hakkimizda.html">Hakkımızda</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="sss.html">SSS</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="iletisim.html">İletişim</a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a class="nav-link navigasyon-link" href="sepet.html">🛒 Sepet <span class="badge bg-warning text-dark">1</span></a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a class="nav-link navigasyon-buton aktif" href="profil.html">Profilim</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- SAYFA VİTRİNİ -->
+  <section class="sayfa-vitrini">
+    <div class="container">
+      <h1 class="sayfa-vitrin-baslik">Kullanıcı Paneli & Biletlerim</h1>
+      <p class="sayfa-vitrin-aciklama">Aktif Rezervasyonlarınız, Geçmiş Seferleriniz ve Ortadoğu Mil Puanlarınız</p>
+      <div class="sayfa-ekmek-kirintisi">
+        <a href="index.html">Anasayfa</a>
+        <span>/</span>
+        <span>Profil</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFİL İÇERİĞİ -->
+  <section class="bolum bolum-acik">
+    <div class="container">
+      <!-- Kullanıcı Başlık Kartı -->
+      <div class="profil-baslik-karti">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <div class="profil-avatar-alani">HÖ</div>
+            <div>
+              <h2 class="h4 text-white m-0 fw-bold">Hüseyin Orhan Kırtay</h2>
+              <div class="text-white-50 small">huseyin@orhan.com &middot; +90 555 123 4567</div>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <div class="profil-mil-rozet">
+              ⭐ Gold Gezgin &middot; 4.850 Mil Puanı
+            </div>
+            <a href="giris.html" class="btn btn-sm btn-outline-light">Çıkış Yap</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- SOL PANEL: AKTİF BİLET VE PNR BİLGİSİ -->
+        <div class="col-lg-8">
+          <div class="profil-icerik-karti">
+            <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+              <h3 class="h5 fw-bold text-primary m-0">✈️ Yaklaşan Aktif Seyahatiniz</h3>
+              <span class="badge bg-success px-3 py-2">Onaylandı</span>
+            </div>
+
+            <div class="p-3 bg-light rounded border mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="text-muted small">PNR Kodu: <strong class="text-dark fs-6">FT-89421B</strong></span>
+                <span class="badge bg-warning text-dark">Airbus A320neo &middot; Uçak 1</span>
+              </div>
+              <div class="row g-3 align-items-center my-2">
+                <div class="col-sm-5">
+                  <div class="fw-bold fs-5 text-primary">Bakü (GYD)</div>
+                  <div class="small text-muted">25 Kasım 2026, 10:30</div>
+                  <div class="small text-muted">Haydar Aliyev Havalimanı</div>
+                </div>
+                <div class="col-sm-2 text-center">
+                  <span class="text-warning fs-4">&rarr;</span>
+                  <div class="small text-muted">Direkt</div>
+                </div>
+                <div class="col-sm-5 text-sm-end">
+                  <div class="fw-bold fs-5 text-primary">Dubai (DXB)</div>
+                  <div class="small text-muted">25 Kasım 2026, 13:45</div>
+                  <div class="small text-muted">Dubai Uluslararası Terminal 3</div>
+                </div>
+              </div>
+              <div class="border-top pt-2 mt-2 d-flex flex-wrap justify-content-between small text-muted">
+                <span>Koltuk: <strong class="text-primary">4A (Pencere)</strong></span>
+                <span>Yolcu: <strong>Hüseyin Orhan Kırtay</strong></span>
+                <span>Bagaj: <strong>30 kg + 8 kg Kabin</strong></span>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-outline-primary btn-sm" onclick="alert('E-Bilet PDF belgeniz indiriliyor...');">📄 E-Bileti İndir (PDF)</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm" onclick="alert('SMS ile biniş kartı gönderildi.');">📲 SMS Biniş Kartı Al</button>
+              <a href="bilet-detay.html" class="btn btn-outline-warning btn-sm text-dark">💺 Koltuğu Güncelle</a>
+            </div>
+          </div>
+
+          <!-- Geçmiş Seyahatlerim Tablosu -->
+          <div class="profil-icerik-karti">
+            <h3 class="h5 fw-bold text-primary mb-3">Geçmiş Seyahatleriniz</h3>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light small">
+                  <tr>
+                    <th>PNR</th>
+                    <th>Rota</th>
+                    <th>Tarih</th>
+                    <th>Ulaşım</th>
+                    <th>Tutar</th>
+                    <th>Durum</th>
+                  </tr>
+                </thead>
+                <tbody class="small">
+                  <tr>
+                    <td><strong>FT-77102C</strong></td>
+                    <td>Riyad &rarr; Dubai</td>
+                    <td>14 Ekim 2026</td>
+                    <td>🚌 2+1 Lüks Otobüs</td>
+                    <td>$140</td>
+                    <td><span class="badge bg-secondary">Tamamlandı</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>FT-65490A</strong></td>
+                    <td>Kahire Nil Turu</td>
+                    <td>02 Eylül 2026</td>
+                    <td>✈️ Özel Uçak Seferi</td>
+                    <td>$440</td>
+                    <td><span class="badge bg-secondary">Tamamlandı</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SAĞ PANEL: HESAP BİLGİLERİ & MİL PUANLARI -->
+        <div class="col-lg-4">
+          <div class="profil-icerik-karti mb-4">
+            <h4 class="h6 fw-bold text-primary mb-3">Ortadoğu Mil Programı</h4>
+            <div class="text-center p-3 bg-light rounded mb-3">
+              <div class="display-6 fw-bold text-warning">4.850</div>
+              <div class="small text-muted">Kullanılabilir Gezgin Mili</div>
+            </div>
+            <p class="small text-muted">
+              Bakü, Dubai, Riyad ve Kahire uçuş ve kara turlarınızda mil kazanın; bir sonraki biletinizde %50'ye varan indirim yakalayın.
+            </p>
+            <a href="turlar.html" class="ozel-buton ozel-buton-anahat w-100 py-2 small">Milleri Kullan & Sefer Seç</a>
+          </div>
+
+          <div class="profil-icerik-karti">
+            <h4 class="h6 fw-bold text-primary mb-3">Kayıtlı Yolcu Bilgisi</h4>
+            <ul class="list-unstyled small mb-3">
+              <li class="mb-2"><strong>Ad Soyad:</strong> Hüseyin Orhan Kırtay</li>
+              <li class="mb-2"><strong>Pasaport No:</strong> U12345678</li>
+              <li class="mb-2"><strong>Uyruk:</strong> Türkiye Cumhuriyeti</li>
+              <li class="mb-2"><strong>Doğum Tarihi:</strong> 15.05.2002</li>
+            </ul>
+            <button type="button" class="btn btn-sm btn-outline-primary w-100" onclick="alert('Bilgi güncelleme penceresi açıldı.');">Bilgileri Güncelle</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALT BİLGİ (FOOTER) -->
+  <footer class="site-altbilgi">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="marka-logo">FT</span>
+            <span class="h4 text-white m-0 fw-bold">Ferhat Turizm</span>
+          </div>
+          <p class="text-white-50 small mb-3">
+            Ortadoğu'nun seçkin turizm kuruluşu. 3 uçak ve 80 araçlık kara filosuyla Bakü, Dubai, Riyad ve Kahire arasında kesintisiz, güvenli karşılıklı seyahat hizmeti.
+          </p>
+          <p class="text-white small mb-1"><strong>Müşteri Hizmetleri:</strong> +971 4 800 3374</p>
+          <p class="text-white small"><strong>E-Posta:</strong> info@ferhatturizm.com</p>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h4 class="altbilgi-baslik">Hızlı Menü</h4>
+          <ul class="altbilgi-linkler">
+            <li><a href="index.html">Anasayfa</a></li>
+            <li><a href="turlar.html">Tüm Turlar</a></li>
+            <li><a href="bilet-detay.html">Bilet Satın Al</a></li>
+            <li><a href="filomuz.html">Hava & Kara Filomuz</a></li>
+            <li><a href="subeler-rotalar.html">Şube & Rotalar</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="sss.html">Sıkça Sorulanlar</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-6 col-md-12">
+          <h4 class="altbilgi-baslik">Ortadoğu Temsilciliklerimiz & Şubeler</h4>
+          <div class="row g-2">
+            <div class="col-sm-6">
+              <div class="altbilgi-sube-kart">
+                <div class="altbilgi-sube-adi">🇦🇿 Bakü Şubesi</div>
+                <div class="small text-white-50">Nizami Küçesi No: 44, Haydar Aliyev Havalimanı İrtibat Ofisi</div>
+                <div class="small text-warning mt-1">Tel: +994 12 490 8820</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="altbilgi-sube-kart">
+                <div class="altbilgi-sube-adi">🇦🇪 Dubai Şubesi</div>
+                <div class="small text-white-50">Sheikh Zayed Rd. Tower 3, Kat 12, Dubai</div>
+                <div class="small text-warning mt-1">Tel: +971 4 330 9940</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="altbilgi-sube-kart">
+                <div class="altbilgi-sube-adi">🇸🇦 Riyad Şubesi</div>
+                <div class="small text-white-50">King Fahd Rd., Al Olaya İş Merkezi, Riyad</div>
+                <div class="small text-warning mt-1">Tel: +966 11 280 5510</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="altbilgi-sube-kart">
+                <div class="altbilgi-sube-adi">🇪🇬 Kahire Şubesi</div>
+                <div class="small text-white-50">Tahrir Meydanı, Nil İş Kulesi No: 8, Kahire</div>
+                <div class="small text-warning mt-1">Tel: +20 2 2578 4400</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="altbilgi-alt-cizgi d-flex flex-wrap justify-content-between align-items-center">
+        <p class="m-0 text-white-50">
+          &copy; 2026 Ferhat Turizm A.Ş. — Samsun Üniversitesi İleri CSS Dersi Web Projesi.
+        </p>
+        <div class="d-flex gap-3 text-white-50 small">
+          <a href="sss.html" class="text-white-50">Gizlilik Politikası</a>
+          <a href="sss.html" class="text-white-50">Kullanım Şartları</a>
+          <a href="subeler-rotalar.html" class="text-white-50">Uçuş & Sefer Güzergahları</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="css/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
