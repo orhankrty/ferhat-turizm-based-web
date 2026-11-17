@@ -51,6 +51,14 @@ h1, h2, h3, h4, h5, h6,
   line-height: 1.25;
 }
 
+/* Koyu Zeminler ve Vitrin Alanlarında Başlıkların Saf Beyaz Kalması */
+.vitrin h1, .vitrin h2, .vitrin h3,
+.sayfa-vitrini h1, .sayfa-vitrini h2, .sayfa-vitrini h3,
+.vitrin-baslik, .sayfa-vitrin-baslik,
+.sayac-karti h3, .sayac-baslik, .altbilgi-baslik {
+  color: #ffffff !important;
+}
+
 h1, .h1 {
   letter-spacing: -0.5px;
 }
@@ -307,7 +315,7 @@ img {
 .vitrin {
   position: relative;
   background-color: var(--ana-renk-koyu);
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.32) 0%, rgba(11, 34, 56, 0.52) 100%), url('../assets/img/vitrin-anasayfa.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.12) 0%, rgba(11, 34, 56, 0.32) 100%), url('../assets/img/vitrin-anasayfa.jpg');
   background-size: cover;
   background-position: center 30%;
   color: var(--yazi-acik);
@@ -342,23 +350,24 @@ img {
 }
 
 .vitrin-baslik {
+  color: #ffffff !important;
   font-size: 3.2rem;
   font-weight: 900;
   line-height: 1.2;
   margin-bottom: 1.4rem;
   letter-spacing: -0.5px;
-  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.85), 0 1px 3px rgba(0, 0, 0, 0.95);
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.95);
 }
 
 .vitrin-altmetin {
   font-size: 1.2rem;
   line-height: 1.7;
-  color: #ffffff;
+  color: #ffffff !important;
   margin-bottom: 2.5rem;
   max-width: 780px;
   margin-left: auto;
   margin-right: auto;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
 }
 
 /* ==========================================================================
@@ -792,7 +801,7 @@ img {
    ========================================================================== */
 .sayfa-vitrini {
   background-color: var(--ana-renk);
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/rota-bg.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.34) 100%), url('../assets/img/rota-bg.jpg');
   background-size: cover;
   background-position: center 35%;
   color: var(--yazi-acik);
@@ -800,66 +809,67 @@ img {
   text-align: center;
 }
 
-/* Tematik Sayfa Vitrinleri (Her Sayfa İçin Özel Arka Planlar - Net ve Belirgin) */
+/* Tematik Sayfa Vitrinleri (Her Sayfa İçin Özel Arka Planlar - Net, Ferah ve Belirgin) */
 .sayfa-vitrini.vitrin-turlar {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/vitrin-turlar.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.34) 100%), url('../assets/img/vitrin-turlar.jpg');
   background-position: center 35%;
 }
 
 .sayfa-vitrini.vitrin-filo {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/vitrin-filo.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.34) 100%), url('../assets/img/vitrin-filo.jpg');
   background-position: center 35%;
 }
 
 .sayfa-vitrini.vitrin-bilet {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/vitrin-bilet.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.34) 100%), url('../assets/img/vitrin-bilet.jpg');
   background-position: center 35%;
 }
 
 .sayfa-vitrini.vitrin-hakkimizda {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/vitrin-hakkimizda.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.34) 100%), url('../assets/img/vitrin-hakkimizda.jpg');
   background-position: center 35%;
 }
 
 .sayfa-vitrini.vitrin-iletisim {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/vitrin-iletisim.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.34) 100%), url('../assets/img/vitrin-iletisim.jpg');
   background-position: center 35%;
 }
 
 .sayfa-vitrini.vitrin-rotalar {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/vitrin-rotalar.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.34) 100%), url('../assets/img/vitrin-rotalar.jpg');
   background-position: center 35%;
 }
 
 .sayfa-vitrini.vitrin-sss {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/vitrin-sss.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.34) 100%), url('../assets/img/vitrin-sss.jpg');
   background-position: center 35%;
 }
 
 .sayfa-vitrini.vitrin-sepet {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/vitrin-bilet.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.34) 100%), url('../assets/img/vitrin-bilet.jpg');
   background-position: center 35%;
 }
 
 .sayfa-vitrini.vitrin-profil {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/vitrin-hakkimizda.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.34) 100%), url('../assets/img/vitrin-hakkimizda.jpg');
   background-position: center 35%;
 }
 
 .sayfa-vitrin-baslik {
+  color: #ffffff !important;
   font-size: 2.85rem;
   font-weight: 900;
   margin-bottom: 0.85rem;
   letter-spacing: -0.5px;
-  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.85), 0 1px 3px rgba(0, 0, 0, 0.95);
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.95);
 }
 
 .sayfa-vitrin-aciklama {
   font-size: 1.15rem;
-  color: #ffffff;
+  color: #ffffff !important;
   max-width: 720px;
   margin: 0 auto 1.5rem auto;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
 }
 
 .sayfa-ekmek-kirintisi {
