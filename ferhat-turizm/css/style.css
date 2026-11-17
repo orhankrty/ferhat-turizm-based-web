@@ -742,3 +742,178 @@ img {
   font-size: 0.82rem;
   color: var(--yazi-soluk);
 }
+
+/* ==========================================================================
+   İÇ SAYFALAR İÇİN VİTRİN ALANI (PAGE HERO BANNER)
+   ========================================================================== */
+.sayfa-vitrini {
+  background-color: var(--ana-renk);
+  background-image: linear-gradient(rgba(7, 25, 42, 0.85), rgba(14, 41, 66, 0.9)), url('../assets/img/rota-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  color: var(--yazi-acik);
+  padding: 4rem 0 3.5rem 0;
+  text-align: center;
+}
+
+.sayfa-vitrin-baslik {
+  font-size: 2.6rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.sayfa-vitrin-aciklama {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 650px;
+  margin: 0 auto 1.25rem auto;
+}
+
+.sayfa-ekmek-kirintisi {
+  display: inline-flex;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.sayfa-ekmek-kirintisi a {
+  color: var(--vurgu-renk);
+}
+
+/* ==========================================================================
+   EKİP VE YÖNETİM KARTLARI (ABOUT PAGE TEAM)
+   ========================================================================== */
+.ekip-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.ekip-karti {
+  background-color: var(--kart-arkaplan);
+  border-radius: var(--kavis-orta);
+  border: 1px solid var(--kenarlik-renk);
+  overflow: hidden;
+  box-shadow: var(--golge-hafif);
+  transition: transform var(--gecis-hizi), box-shadow var(--gecis-hizi);
+  text-align: center;
+}
+
+.ekip-karti:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--golge-orta);
+}
+
+.ekip-gorsel-alani {
+  height: 250px;
+  overflow: hidden;
+}
+
+.ekip-gorsel {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.ekip-karti:hover .ekip-gorsel {
+  transform: scale(1.05);
+}
+
+.ekip-icerik {
+  padding: 1.5rem;
+}
+
+.ekip-isim {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ana-renk);
+  margin-bottom: 0.35rem;
+}
+
+.ekip-unvan {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--vurgu-renk);
+  margin-bottom: 0.75rem;
+}
+
+.ekip-aciklama {
+  font-size: 0.88rem;
+  color: var(--yazi-soluk);
+  margin: 0;
+}
+
+/* ==========================================================================
+   FİLO DETAY KARTLARI (FLEET PAGE CARDS)
+   ========================================================================== */
+.filo-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.filo-karti {
+  background-color: var(--kart-arkaplan);
+  border-radius: var(--kavis-orta);
+  border: 1px solid var(--kenarlik-renk);
+  overflow: hidden;
+  box-shadow: var(--golge-hafif);
+  display: flex;
+  flex-direction: column;
+}
+
+.filo-gorsel {
+  height: 220px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.filo-icerik {
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.filo-tur-etiket {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--vurgu-renk);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.filo-baslik {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ana-renk);
+  margin-bottom: 0.75rem;
+}
+
+.filo-aciklama {
+  font-size: 0.92rem;
+  color: var(--yazi-soluk);
+  margin-bottom: 1.25rem;
+  line-height: 1.6;
+}
+
+.filo-ozellik-liste {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--kenarlik-renk);
+  padding-top: 1rem;
+}
+
+.filo-ozellik-liste li {
+  font-size: 0.88rem;
+  color: var(--yazi-ana);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
