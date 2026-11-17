@@ -1636,120 +1636,44 @@ img {
 }
 
 /* ==========================================================================
-   ŞUBELER HARİTA BİLEŞENİ (İLETİŞİM & LOKASYONLAR)
+   GOOGLE HARİTALAR SOFT & PROFESYONEL BİLEŞENİ (ŞUBE LOKASYONLARI)
    ========================================================================== */
-.sube-harita-kapsayici {
-  background: linear-gradient(145deg, #071727, #0e2944);
-  border: 1px solid rgba(212, 175, 55, 0.35);
+.google-harita-kapsayici {
+  background: var(--kart-arkaplan);
+  border: 1px solid var(--kenarlik-renk);
   border-radius: var(--kavis-orta);
-  padding: 2.2rem;
-  color: #ffffff;
-  box-shadow: var(--golge-derin);
-  margin-top: 2.5rem;
-}
-
-.sube-harita-gorsel-kutusu {
-  border-radius: var(--kavis-orta);
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background-color: #051525;
-  margin-bottom: 2rem;
-  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.5);
-}
-
-.sube-harita-gorsel {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.sube-harita-kart-izgara {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-}
-
-@media (max-width: 992px) {
-  .sube-harita-kart-izgara {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 576px) {
-  .sube-harita-kart-izgara {
-    grid-template-columns: 1fr;
-  }
-}
-
-.sube-harita-karti {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--kavis-orta);
-  padding: 1.25rem;
+  padding: 1.8rem;
+  box-shadow: var(--golge-orta);
+  margin-top: 2rem;
   transition: all var(--gecis-hizi);
+}
+
+.google-harita-baslik-alani {
   display: flex;
-  flex-direction: column;
   justify-content: space-between;
-  height: 100%;
-}
-
-.sube-harita-karti:hover {
-  background: rgba(255, 255, 255, 0.09);
-  border-color: var(--vurgu-renk);
-  transform: translateY(-3px);
-  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.2);
-}
-
-.sube-harita-karti.aktif {
-  border-color: var(--vurgu-renk);
-  background: rgba(212, 175, 55, 0.08);
-}
-
-/* ==========================================================================
-   UÇAK KONUM VE RADAR HARİTA BİLEŞENİ (FİLOMUZ)
-   ========================================================================== */
-.ucak-radar-kapsayici {
-  background: linear-gradient(145deg, #051424, #0b2239);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  border-radius: var(--kavis-orta);
-  padding: 2.2rem;
-  color: #ffffff;
-  box-shadow: var(--golge-derin);
-  margin-top: 2.5rem;
-  position: relative;
-}
-
-.ucak-radar-gorsel-kutusu {
-  border-radius: var(--kavis-orta);
-  overflow: hidden;
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  background-color: #04101d;
-  margin-bottom: 2rem;
-  position: relative;
-  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
-}
-
-.ucak-radar-gorsel {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.ucak-secici-buton-grubu {
-  display: flex;
-  gap: 12px;
+  align-items: center;
   flex-wrap: wrap;
+  gap: 15px;
   margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--kenarlik-renk);
 }
 
-.ucak-secici-buton {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #ffffff;
-  padding: 0.65rem 1.25rem;
+.google-harita-sekme-grubu {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.google-harita-sekme {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: var(--ana-renk);
+  padding: 0.65rem 1.2rem;
   border-radius: var(--kavis-kucuk);
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   cursor: pointer;
   transition: all var(--gecis-hizi);
   display: inline-flex;
@@ -1757,10 +1681,51 @@ img {
   gap: 8px;
 }
 
-.ucak-secici-buton:hover,
-.ucak-secici-buton.aktif {
-  background: var(--vurgu-renk);
+.google-harita-sekme:hover {
+  background: #e2e8f0;
   color: var(--ana-renk-koyu);
-  border-color: var(--vurgu-renk);
-  font-weight: 800;
+  transform: translateY(-2px);
+}
+
+.google-harita-sekme.aktif {
+  background: var(--ana-renk);
+  color: #ffffff;
+  border-color: var(--ana-renk);
+  box-shadow: 0 4px 12px rgba(11, 34, 56, 0.22);
+}
+
+.google-harita-sekme.aktif .badge {
+  background-color: var(--vurgu-renk) !important;
+  color: var(--ana-renk-koyu) !important;
+}
+
+.google-harita-cerceve-kutusu {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  border-radius: var(--kavis-orta);
+  overflow: hidden;
+  border: 1px solid var(--kenarlik-renk);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  background-color: #f8fafc;
+}
+
+.google-harita-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.google-harita-bilgi-paneli {
+  margin-top: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background: #f8fafc;
+  border-radius: var(--kavis-orta);
+  border: 1px solid var(--kenarlik-renk);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
 }
