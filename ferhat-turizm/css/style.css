@@ -4443,8 +4443,9 @@ div[id] {
     justify-content: center !important;
     gap: 18px;
   }
-  /* Hover Köprüsü: Mega-menüye inerken kapanmayı engeller */
-  .navigasyon-merkez-grup .nav-acilir-oge::after {
+  /* Hover Köprüsü: Mega-menü ve Dil menüsüne inerken kapanmayı engeller */
+  .navigasyon-merkez-grup .nav-acilir-oge::after,
+  .nav-dil-oge-kapsayici::after {
     content: "";
     position: absolute;
     left: 0;
@@ -4453,11 +4454,27 @@ div[id] {
     height: 16px;
   }
   .navigasyon-merkez-grup .nav-acilir-menu.nav-mega-menu {
+    inset: calc(100% + 10px) auto auto 50% !important;
     top: calc(100% + 10px) !important;
     left: 50% !important;
     right: auto !important;
+    bottom: auto !important;
     margin-left: -270px !important;
     margin-top: 0 !important;
+    transform: none !important;
+  }
+  /* Diller Açılır Menüsü: Hem Hover hem Tıklamada Butonun Tam 10px Altından Açılır */
+  .nav-dil-oge-kapsayici .nav-dil-menu {
+    inset: calc(100% + 10px) 0 auto auto !important;
+    top: calc(100% + 10px) !important;
+    right: 0 !important;
+    left: auto !important;
+    bottom: auto !important;
+    margin-top: 0 !important;
+    transform: none !important;
+  }
+  .nav-arama-sonuc-paneli {
+    top: calc(100% + 10px) !important;
   }
 }
 
@@ -4982,6 +4999,449 @@ textarea.form-control {
   .kabin-metrik-serit {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   2026 AMİRAL GEMİSİ KAMPANYA MODALI & SİTE GENELİ NİHAİ UYUM CİLASI
+   ========================================================================== */
+
+/* 1. Açılır Menü Animasyonunu Popper Transform Çakışmasından Arındır */
+@keyframes acilirAnimasyon {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 2. Modern Lüks Kampanya Modalı (#kampanyaModali) */
+.kampanya-modal-kapsayici {
+  border: 1.5px solid rgba(212, 175, 55, 0.65) !important;
+  border-radius: 22px !important;
+  overflow: hidden;
+  box-shadow: 0 30px 75px rgba(4, 15, 28, 0.6) !important;
+  background: #ffffff;
+}
+
+.kampanya-modal-hero {
+  position: relative;
+  min-height: 235px;
+  padding: 1.5rem 2rem 1.75rem;
+  background:
+    linear-gradient(180deg, rgba(6, 20, 36, 0.42) 0%, rgba(6, 20, 36, 0.78) 58%, rgba(7, 23, 42, 0.96) 100%),
+    url('../assets/img/ft-kampanya-2026.jpg') center 52% / cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.55);
+}
+
+.kampanya-kapat-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(6, 20, 36, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 1.25rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.kampanya-kapat-btn:hover {
+  background: var(--vurgu-renk);
+  color: var(--ana-renk-koyu);
+  border-color: var(--vurgu-renk);
+  transform: rotate(90deg);
+}
+
+.kampanya-ust-rozet {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(212, 175, 55, 0.18);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(245, 208, 96, 0.65);
+  color: #fde68a;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+}
+
+.kampanya-hero-alt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 1.25rem;
+}
+
+.kampanya-sayac-grubu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kampanya-sayac-kutu {
+  min-width: 54px;
+  padding: 0.45rem 0.5rem;
+  border-radius: 12px;
+  background: rgba(6, 20, 36, 0.76);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+.kampanya-sayac-kutu strong {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #fde68a;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.kampanya-sayac-kutu span {
+  display: block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 2px;
+}
+
+.kampanya-modal-govde {
+  padding: 1.75rem 2rem;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+
+.kampanya-avantaj-izgara {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 1.5rem;
+}
+
+.kampanya-avantaj-kart {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  border-radius: 16px;
+  padding: 1.15rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 16px rgba(11, 34, 56, 0.05);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kampanya-avantaj-kart:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 175, 55, 0.7);
+  box-shadow: 0 14px 28px rgba(11, 34, 56, 0.11);
+}
+
+.kampanya-avantaj-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.7rem;
+}
+
+.kampanya-avantaj-ikon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(11, 34, 56, 0.08), rgba(212, 175, 55, 0.16));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.kampanya-indirim-hap {
+  background: linear-gradient(135deg, #d4af37, #f59e0b);
+  color: #061524;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+}
+
+/* Altın Biniş Kartı Tarzı İnteraktif Kupon Şeridi */
+.kampanya-bilet-kupon {
+  position: relative;
+  background: linear-gradient(135deg, #07192c 0%, #102d4e 60%, #163a63 100%);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 18px;
+  padding: 1.2rem 1.6rem;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(7, 23, 40, 0.22);
+}
+
+.kampanya-bilet-kupon > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.kampanya-bilet-kupon::before,
+.kampanya-bilet-kupon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  transform: translateY(-50%);
+}
+
+.kampanya-bilet-kupon::before { left: -9px; }
+.kampanya-bilet-kupon::after { right: -9px; }
+
+.kampanya-kod-kutu {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px dashed rgba(245, 208, 96, 0.75);
+  border-radius: 12px;
+  padding: 0.45rem 0.55rem 0.45rem 1.05rem;
+}
+
+.kampanya-kod-metin {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.28rem;
+  font-weight: 900;
+  letter-spacing: 2.2px;
+  color: #fde68a;
+}
+
+.kampanya-kopyala-btn {
+  height: 36px;
+  padding: 0 0.95rem;
+  border-radius: 9px;
+  border: none;
+  background: linear-gradient(135deg, #ebd073, #d4af37);
+  color: #061524;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.22s ease;
+  white-space: nowrap;
+}
+
+.kampanya-kopyala-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.45);
+}
+
+.kampanya-kopyala-btn.kopyalandi {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.kampanya-modal-alt {
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  padding: 1rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (max-width: 767.98px) {
+  .kampanya-modal-hero { padding: 1.25rem; min-height: 210px; }
+  .kampanya-modal-govde { padding: 1.25rem; }
+  .kampanya-avantaj-izgara { grid-template-columns: 1fr; }
+  .kampanya-bilet-kupon { flex-wrap: wrap; padding: 1.1rem 1.25rem; }
+  .kampanya-bilet-kupon::before,
+  .kampanya-bilet-kupon::after { display: none; }
+  .kampanya-modal-alt { padding: 1rem 1.25rem; }
+}
+
+/* 3. Site İçi Genel Düzenleme & Nihai 2026 Uyum Sistemi (21 Sayfa Geneli) */
+::selection {
+  background: rgba(212, 175, 55, 0.32);
+  color: var(--ana-renk-koyu);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b1e33;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d4af37, #9a6e14);
+  border-radius: 999px;
+  border: 2px solid #0b1e33;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #fde68a, #d4af37);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--vurgu-renk);
+  outline-offset: 2px;
+}
+
+/* Bölüm Üst Başlık Rozeti & Altın Vurgu Çizgisi */
+.ust-baslik {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(212, 175, 55, 0.13);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: #9a6e14;
+  padding: 0.32rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  margin-bottom: 0.85rem;
+}
+
+.bolum-koyu .ust-baslik {
+  background: rgba(212, 175, 55, 0.16);
+  border-color: rgba(245, 208, 96, 0.48);
+  color: #fde68a;
+}
+
+.bolum-baslik .bolum-ana-baslik::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--vurgu-renk), #f59e0b);
+  margin: 0.85rem auto 0;
+}
+
+.bolum-ana-baslik.text-start::after {
+  margin-left: 0;
+}
+
+/* Anasayfa Arama Kutusu & Pill Sekmeleri (Navbar Kapsülüyle Birebir Uyum) */
+.arama-kutusu {
+  border-radius: 20px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-top: 3px solid var(--vurgu-renk);
+  box-shadow: 0 22px 54px rgba(7, 21, 36, 0.14);
+}
+
+.arama-sekmeleri {
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 1rem;
+  gap: 8px;
+}
+
+.arama-sekme-buton {
+  border-radius: 999px;
+  padding: 0.52rem 1.15rem;
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+}
+
+.arama-sekme-buton:hover {
+  background: rgba(11, 34, 56, 0.06);
+  border-color: rgba(11, 34, 56, 0.12);
+}
+
+.arama-sekme-buton.aktif {
+  background: linear-gradient(135deg, var(--ana-renk), #15385c);
+  color: #fde68a;
+  border-color: rgba(212, 175, 55, 0.55);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.55);
+  box-shadow: 0 6px 16px rgba(11, 34, 56, 0.22);
+}
+
+/* Global Modal, Akordeon, Tablo ve Footer Simetrik Işık Uyumu */
+.modal-backdrop.show {
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  border-radius: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  box-shadow: 0 26px 68px rgba(4, 15, 28, 0.45);
+}
+
+.accordion .accordion-item {
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  border-radius: 14px !important;
+  overflow: hidden;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 12px rgba(11, 34, 56, 0.04);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.accordion .accordion-item:has(.accordion-button:not(.collapsed)) {
+  border-color: rgba(212, 175, 55, 0.65);
+  box-shadow: 0 10px 26px rgba(11, 34, 56, 0.08);
+}
+
+.accordion .accordion-button:not(.collapsed) {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.12), rgba(11, 34, 56, 0.03));
+  color: var(--ana-renk);
+  box-shadow: none;
+}
+
+.table thead th {
+  font-weight: 800;
+  color: var(--ana-renk);
+  letter-spacing: 0.2px;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+}
+
+.site-altbilgi {
+  position: relative;
+  border-top: 1px solid rgba(212, 175, 55, 0.32);
+}
+
+.site-altbilgi::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(820px, 78%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(245, 208, 96, 0.85), transparent);
+  pointer-events: none;
+}
+
+.altbilgi-linkler a:hover {
+  color: #fde68a !important;
+  padding-left: 4px;
 }
 
 

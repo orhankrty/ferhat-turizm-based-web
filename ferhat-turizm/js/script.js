@@ -1503,4 +1503,69 @@ document.addEventListener("DOMContentLoaded", function () {
       this.reset();
     });
   }
+
+  // =========================================================================
+  // 28. KAMPANYA MODALI CANLI GERİ SAYIM, KUPON KOPYALA & OTOMATİK SEPET KUPONU
+  // =========================================================================
+  const ksGun = document.getElementById("ksGun");
+  const ksSaat = document.getElementById("ksSaat");
+  const ksDakika = document.getElementById("ksDakika");
+  const ksSaniye = document.getElementById("ksSaniye");
+  if (ksGun && ksSaat && ksDakika && ksSaniye) {
+    const hedefZaman = Date.now() + ((14 * 86400) + (8 * 3600) + (42 * 60) + 19) * 1000;
+    function kampanyaSayacGuncelle() {
+      const kalan = Math.max(0, Math.floor((hedefZaman - Date.now()) / 1000));
+      const g = Math.floor(kalan / 86400);
+      const s = Math.floor((kalan % 86400) / 3600);
+      const d = Math.floor((kalan % 3600) / 60);
+      const sn = kalan % 60;
+      ksGun.textContent = String(g).padStart(2, "0");
+      ksSaat.textContent = String(s).padStart(2, "0");
+      ksDakika.textContent = String(d).padStart(2, "0");
+      ksSaniye.textContent = String(sn).padStart(2, "0");
+    }
+    kampanyaSayacGuncelle();
+    setInterval(kampanyaSayacGuncelle, 1000);
+  }
+
+  const kampanyaKopyalaBtn = document.getElementById("kampanyaKuponKopyala");
+  if (kampanyaKopyalaBtn) {
+    kampanyaKopyalaBtn.addEventListener("click", function () {
+      const kod = "FERHAT2026";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(kod).catch(function () {});
+      }
+      this.classList.add("kopyalandi");
+      this.innerHTML = "<span>✓</span><span>Kopyalandı!</span>";
+      let t = document.getElementById("navDilBildirim");
+      if (!t) {
+        t = document.createElement("div");
+        t.id = "navDilBildirim";
+        t.className = "nav-dil-bildirim";
+        document.body.appendChild(t);
+      }
+      t.innerHTML = "🎉 <strong>FERHAT2026</strong> kodu kopyalandı! Sepette %15 ek indirim kazanabilirsiniz.";
+      t.classList.add("gorunur");
+      clearTimeout(window.__dilBildirimZamanlayici);
+      window.__dilBildirimZamanlayici = setTimeout(function () { t.classList.remove("gorunur"); }, 3000);
+      const btnRef = this;
+      setTimeout(function () {
+        btnRef.classList.remove("kopyalandi");
+        btnRef.innerHTML = "<span>📋</span><span>Kopyala</span>";
+      }, 2400);
+    });
+  }
+
+  // Sepet sayfasına ?kupon=FERHAT2026 parametresiyle gelinirse kuponu otomatik uygula
+  const urlKuponGirdi = document.getElementById("sepetKuponGirdi");
+  const urlKuponBtn = document.getElementById("sepetKuponUygula");
+  if (urlKuponGirdi && urlKuponBtn) {
+    try {
+      const kp = new URLSearchParams(window.location.search).get("kupon");
+      if (kp && kp.trim()) {
+        urlKuponGirdi.value = kp.trim().toUpperCase();
+        urlKuponBtn.click();
+      }
+    } catch (e) {}
+  }
 });

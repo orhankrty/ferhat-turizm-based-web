@@ -721,51 +721,104 @@
     </div>
   </footer>
 
-  <!-- ÖZEL KAMPANYA & PROMOSYON MODALI -->
+  <!-- ÖZEL KAMPANYA & PROMOSYON MODALI (2026 AMİRAL GEMİSİ TASARIM) -->
   <div class="modal fade" id="kampanyaModali" tabindex="-1" aria-labelledby="kampanyaModaliBaslik" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content modal-kampanya-icerik">
-        <div class="modal-kampanya-baslik d-flex justify-content-between align-items-center">
-          <div class="d-flex align-items-center gap-3">
-            <span class="fs-2">✨</span>
+      <div class="modal-content kampanya-modal-kapsayici">
+
+        <!-- PANORAMİK AFİŞ ÜSTLÜĞÜ & CANLI GERİ SAYIM -->
+        <div class="kampanya-modal-hero">
+          <div class="d-flex justify-content-between align-items-center gap-2">
+            <span class="kampanya-ust-rozet">✨ 2026 Prestij Sezonu &middot; Sınırlı Kontenjan</span>
+            <button type="button" class="kampanya-kapat-btn" data-bs-dismiss="modal" aria-label="Kapat">&times;</button>
+          </div>
+
+          <div class="kampanya-hero-alt">
             <div>
-              <h5 class="modal-title fw-bold m-0 text-white" id="kampanyaModaliBaslik">2026 Erken Rezervasyon & Prestij Sezonu</h5>
-              <small class="text-warning">Ortadoğu'nun 4 Büyük Başkentinde Ayrıcalıklı Seyahat Fırsatları</small>
+              <h5 class="h3 fw-bold text-white mb-1" id="kampanyaModaliBaslik" style="text-shadow: 0 3px 12px rgba(0,0,0,0.65);">
+                4 Başkentte %25'e Varan Erken Rezervasyon
+              </h5>
+              <p class="small text-white-50 m-0">
+                Bakü, Dubai, Riyad ve Kahire uçuş &amp; 2+1 VIP seferlerinde ayrıcalıklı sezon fırsatları
+              </p>
+            </div>
+
+            <!-- Canlı Geri Sayım Sayacı -->
+            <div class="kampanya-sayac-grubu" aria-label="Kampanya Kalan Süre">
+              <div class="kampanya-sayac-kutu"><strong id="ksGun">14</strong><span>Gün</span></div>
+              <div class="kampanya-sayac-kutu"><strong id="ksSaat">08</strong><span>Saat</span></div>
+              <div class="kampanya-sayac-kutu"><strong id="ksDakika">42</strong><span>Dk</span></div>
+              <div class="kampanya-sayac-kutu"><strong id="ksSaniye">19</strong><span>Sn</span></div>
             </div>
           </div>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Kapat"></button>
         </div>
-        <div class="modal-body p-4 bg-light">
-          <div class="row g-4 align-items-center">
-            <div class="col-md-6">
-              <div class="position-relative rounded-3 overflow-hidden shadow-sm">
-                <img src="assets/img/ft-kampanya-2026.jpg" alt="2026 Prestij Sezonu 4 Başkent Erken Rezervasyon Kampanyası" class="img-fluid w-100" style="height: 245px; object-fit: cover;">
-                <span class="position-absolute top-0 end-0 bg-danger text-white px-3 py-1 fw-bold small m-2 rounded-pill shadow-sm">%25'e Varan İndirim</span>
+
+        <!-- MODERN 3'LÜ AVANTAJ KARTLARI & ALTIN KUPON BİLETİ -->
+        <div class="kampanya-modal-govde">
+          <div class="kampanya-avantaj-izgara">
+            <div class="kampanya-avantaj-kart">
+              <div>
+                <div class="kampanya-avantaj-ust">
+                  <span class="kampanya-avantaj-ikon">✈️</span>
+                  <span class="kampanya-indirim-hap">-%25 Avantaj</span>
+                </div>
+                <h6 class="fw-bold text-primary mb-1">Bakü &harr; Dubai Hava Hattı</h6>
+                <p class="small text-muted mb-0">30 kg ücretsiz bagaj, DXB &amp; GYD VIP CIP Lounge girişi ve sıcak gurme kabin ikramı dahil.</p>
               </div>
             </div>
-            <div class="col-md-6">
-              <h6 class="fw-bold text-primary mb-2">🎁 Seçkin Kampanya Ayrıcalıkları:</h6>
-              <ul class="list-unstyled small mb-3 d-flex flex-column gap-2">
-                <li class="d-flex align-items-center gap-2">✅ <strong>Bakü & Dubai</strong> uçuşlarında ücretsiz 30 kg bagaj + Lounge girişi</li>
-                <li class="d-flex align-items-center gap-2">✅ <strong>Riyad & Dubai</strong> lüks Travego kara filomuzda 2+1 koltuk seçimi hediye</li>
-                <li class="d-flex align-items-center gap-2">✅ <strong>Kahire</strong> Nil & Piramitler turunda 5 yıldızlı otel konaklamasında %20 avantaj</li>
-              </ul>
-              
-              <div class="modal-kampanya-kupon">
-                <span class="small text-muted d-block fw-bold">ONLINE REZERVASYON PROMOSYON KODU</span>
-                <span class="kupon-kodu">FERHAT2026</span>
-                <p class="small text-muted m-0">Ödeme adımında kupon kodunu girerek anında <strong>%15 ek indirim</strong> kazanın.</p>
+
+            <div class="kampanya-avantaj-kart">
+              <div>
+                <div class="kampanya-avantaj-ust">
+                  <span class="kampanya-avantaj-ikon">🚌</span>
+                  <span class="kampanya-indirim-hap">VIP Hediye</span>
+                </div>
+                <h6 class="fw-bold text-primary mb-1">Riyad &harr; Dubai 2+1 Filosu</h6>
+                <p class="small text-muted mb-0">80 araçlık Mercedes Travego konvoyunda tekli VIP deri koltuk seçimi ve 4.5G uydu Wi-Fi hediye.</p>
+              </div>
+            </div>
+
+            <div class="kampanya-avantaj-kart">
+              <div>
+                <div class="kampanya-avantaj-ust">
+                  <span class="kampanya-avantaj-ikon">🏛️</span>
+                  <span class="kampanya-indirim-hap">-%20 Otel</span>
+                </div>
+                <h6 class="fw-bold text-primary mb-1">Kahire Nil &amp; Piramitler</h6>
+                <p class="small text-muted mb-0">5 yıldızlı Nil manzaralı otel konaklaması, arkeolog rehber ve gün batımı tekne gezisinde özel tarife.</p>
               </div>
             </div>
           </div>
-        </div>
-        <div class="modal-footer bg-white border-top p-3 d-flex justify-content-between">
-          <span class="small text-muted">Son Gün: 31 Aralık 2026 &middot; Kontenjanlarla sınırlıdır.</span>
-          <div class="d-flex gap-2">
-            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Kapat</button>
-            <a href="turlar.html" class="ozel-buton ozel-buton-altin btn-sm">Kampanyalı Turları İncele</a>
+
+          <!-- BİNİŞ KARTI TARZI ETKİLEŞİMLİ ALTIN KUPON ŞERİDİ -->
+          <div class="kampanya-bilet-kupon">
+            <div>
+              <span class="badge bg-warning text-dark mb-1">🎁 ANINDA %15 EK ONLINE İNDİRİM</span>
+              <h6 class="text-white fw-bold m-0">Ödeme Adımında Kullanılabilir Özel Promosyon Kodu</h6>
+              <small class="text-white-50">Tüm uçuş, karayolu ve karşılıklı tur paketlerinde geçerlidir.</small>
+            </div>
+            <div class="kampanya-kod-kutu">
+              <span class="kampanya-kod-metin" id="kampanyaKuponMetin">FERHAT2026</span>
+              <button type="button" class="kampanya-kopyala-btn" id="kampanyaKuponKopyala">
+                <span>📋</span>
+                <span>Kopyala</span>
+              </button>
+            </div>
           </div>
         </div>
+
+        <!-- ALT AKSİYON ÇUBUĞU -->
+        <div class="kampanya-modal-alt">
+          <div class="small text-muted d-flex align-items-center gap-2">
+            <span>🛡️</span>
+            <span><strong>Son Gün:</strong> 31 Aralık 2026 &middot; Ücretsiz İptal</span>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="sepet.html?kupon=FERHAT2026" class="ozel-buton ozel-buton-altin btn-sm">🛒 Sepette %15 Uygula &rarr;</a>
+            <a href="turlar.html" class="ozel-buton ozel-buton-lacivert btn-sm">Kampanyalı Turlar</a>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
