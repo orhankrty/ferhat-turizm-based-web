@@ -4478,100 +4478,150 @@ div[id] {
   }
 }
 
-/* Orta Masaüstü / Standart Laptop (1200px – 1399px) Dengeli Sıkılaştırma */
-@media (min-width: 1200px) and (max-width: 1399.98px) {
+/* Standart Dizüstü (1300px – 1439px) Ferah Dengeli Sıkılaştırma */
+@media (min-width: 1300px) and (max-width: 1439.98px) {
   .navigasyon-kapsayici,
   .navigasyon-kapsayici .navbar-collapse {
-    gap: 12px;
+    gap: 13px;
   }
   .site-ustbilgi .marka-vektor-logo {
     height: 44px;
   }
   .navigasyon-merkez-grup .navigasyon-link {
-    padding: 0 0.92rem !important;
-    font-size: 0.89rem;
+    padding: 0 0.96rem !important;
+    font-size: 0.9rem;
   }
   .navigasyon-sag-grup {
-    gap: 7px !important;
+    gap: 8px !important;
   }
   .navigasyon-sag-grup .nav-arama-girdi,
   .navigasyon-sag-grup .nav-arama-kutusu:focus-within .nav-arama-girdi,
   .navigasyon-sag-grup .nav-arama-kutusu.dolu .nav-arama-girdi {
-    width: 108px !important;
-  }
-  .navigasyon-sag-grup .nav-dil-tetikleyici {
-    padding: 0 0.78rem !important;
-  }
-  .navigasyon-sepet-link {
-    padding: 0 0.82rem !important;
-    font-size: 0.86rem !important;
-  }
-  .navigasyon-sag-grup .navigasyon-link-kayit {
-    padding: 0 0.95rem !important;
-    font-size: 0.86rem !important;
-  }
-  .navigasyon-sag-grup .navigasyon-buton {
-    padding: 0 1.12rem !important;
-    font-size: 0.87rem !important;
+    width: 112px !important;
   }
 }
 
-/* Küçük Masaüstü / Yatay Tablet (992px – 1199px) Kompakt Merkezli Düzen */
-@media (min-width: 992px) and (max-width: 1199.98px) {
+/* Orta Masaüstü / Kompakt Laptop (1140px – 1299px · 1200px & 1280px 0px Taşma!) */
+@media (min-width: 1140px) and (max-width: 1299.98px) {
   .site-ustbilgi {
-    min-height: 78px;
+    min-height: 82px;
   }
   .navigasyon-kapsayici,
   .navigasyon-kapsayici .navbar-collapse {
-    gap: 8px;
+    gap: 9px;
   }
   .nav-ayirici {
-    display: none !important;
+    height: 22px;
+    margin: 0 -2px;
   }
   .site-ustbilgi .marka-vektor-logo {
-    height: 38px;
+    height: 40px;
   }
   .navigasyon-merkez-grup {
-    height: 40px;
+    height: 42px;
     padding: 2px 4px;
-    gap: 2px !important;
+    gap: 3px !important;
   }
   .navigasyon-merkez-grup .navigasyon-link {
-    height: 34px;
-    font-size: 0.82rem;
-    padding: 0 0.68rem !important;
+    height: 36px;
+    padding: 0 0.78rem !important;
+    font-size: 0.85rem;
   }
   .navigasyon-sag-grup {
-    gap: 5px !important;
+    gap: 6px !important;
   }
   .navigasyon-sag-grup .nav-arama-kutusu,
   .navigasyon-sag-grup .nav-dil-tetikleyici,
   .navigasyon-sepet-link,
   .navigasyon-sag-grup .navigasyon-link-kayit,
   .navigasyon-sag-grup .navigasyon-buton {
-    height: 40px !important;
-  }
-  .navigasyon-sag-grup .nav-arama-kutusu {
-    padding: 0 10px !important;
+    height: 42px !important;
   }
   .navigasyon-sag-grup .nav-arama-girdi,
   .navigasyon-sag-grup .nav-arama-kutusu:focus-within .nav-arama-girdi,
   .navigasyon-sag-grup .nav-arama-kutusu.dolu .nav-arama-girdi {
-    width: 76px !important;
-    font-size: 0.79rem;
+    width: 88px !important;
+    font-size: 0.82rem;
   }
   .navigasyon-sag-grup .nav-dil-tetikleyici {
-    padding: 0 0.6rem !important;
-    font-size: 0.8rem !important;
+    padding: 0 0.68rem !important;
+    font-size: 0.82rem !important;
   }
   .navigasyon-sepet-link {
-    padding: 0 0.65rem !important;
-    font-size: 0.8rem !important;
+    padding: 0 0.72rem !important;
+    font-size: 0.82rem !important;
   }
+  .navigasyon-sag-grup .navigasyon-link-kayit {
+    padding: 0 0.84rem !important;
+    font-size: 0.82rem !important;
+  }
+  .navigasyon-sag-grup .navigasyon-buton {
+    padding: 0 0.96rem !important;
+    font-size: 0.83rem !important;
+  }
+}
+
+/* Küçük Masaüstü / Yatay Tablet (992px – 1139px · 992px & 1024px 0px Taşma!) */
+@media (min-width: 992px) and (max-width: 1139.98px) {
+  .site-ustbilgi {
+    min-height: 76px;
+  }
+  .navigasyon-kapsayici,
+  .navigasyon-kapsayici .navbar-collapse {
+    gap: 6px;
+  }
+  .nav-ayirici {
+    display: none !important;
+  }
+  .site-ustbilgi .marka-vektor-logo {
+    height: 33px;
+  }
+  .navigasyon-merkez-grup {
+    height: 38px;
+    padding: 2px 3px;
+    gap: 2px !important;
+  }
+  .navigasyon-merkez-grup .navigasyon-link {
+    height: 32px;
+    font-size: 0.78rem;
+    padding: 0 0.56rem !important;
+  }
+  .navigasyon-sag-grup {
+    gap: 4px !important;
+  }
+  .navigasyon-sag-grup .nav-arama-kutusu,
+  .navigasyon-sag-grup .nav-dil-tetikleyici,
+  .navigasyon-sepet-link,
   .navigasyon-sag-grup .navigasyon-link-kayit,
   .navigasyon-sag-grup .navigasyon-buton {
-    font-size: 0.8rem !important;
-    padding: 0 0.8rem !important;
+    height: 38px !important;
+  }
+  .navigasyon-sag-grup .nav-arama-kutusu {
+    padding: 0 8px !important;
+  }
+  .navigasyon-sag-grup .nav-arama-girdi,
+  .navigasyon-sag-grup .nav-arama-kutusu:focus-within .nav-arama-girdi,
+  .navigasyon-sag-grup .nav-arama-kutusu.dolu .nav-arama-girdi {
+    width: 60px !important;
+    font-size: 0.76rem;
+  }
+  .navigasyon-sag-grup .nav-dil-tetikleyici {
+    padding: 0 0.5rem !important;
+    font-size: 0.76rem !important;
+    gap: 4px !important;
+  }
+  .navigasyon-sepet-link {
+    padding: 0 0.54rem !important;
+    font-size: 0.76rem !important;
+    gap: 4px !important;
+  }
+  .navigasyon-sag-grup .navigasyon-link-kayit {
+    font-size: 0.76rem !important;
+    padding: 0 0.64rem !important;
+  }
+  .navigasyon-sag-grup .navigasyon-buton {
+    font-size: 0.77rem !important;
+    padding: 0 0.74rem !important;
   }
 }
 
@@ -6065,6 +6115,430 @@ body.sinema-acik .canli-destek-durum-nokta {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   21 SAYFA NİHAİ RESPONSIVE UYUM & AKIŞKAN TASARIM SİSTEMİ (320px – 4K)
+   ========================================================================== */
+
+/* Sticky Uyumlu Yatay Taşma Kalkanı (overflow-x: hidden yerine clip -> sticky korunur!) */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Akışkan Tipografi (clamp) — Tüm Telefon, Tablet ve Geniş Ekranlarda Kusursuz Oran */
+.vitrin-baslik {
+  font-size: clamp(1.88rem, 4.9vw, 3.5rem) !important;
+  line-height: 1.15 !important;
+}
+
+.vitrin-altmetin {
+  font-size: clamp(0.95rem, 1.95vw, 1.15rem) !important;
+}
+
+.sayfa-vitrin-baslik {
+  font-size: clamp(1.65rem, 4.2vw, 3.05rem) !important;
+  line-height: 1.18 !important;
+}
+
+.sayfa-vitrin-aciklama {
+  font-size: clamp(0.92rem, 1.8vw, 1.12rem) !important;
+}
+
+.bolum-ana-baslik {
+  font-size: clamp(1.48rem, 3.1vw, 2.35rem);
+}
+
+/* Modern min(100%, Npx) Izgara Zırhı — 320px Telefonlarda Bile 0px Taşma Garantisi */
+.arama-izgara {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+
+.tur-izgara {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+
+.sayac-izgara {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+
+.ayricalik-izgara {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+}
+
+.yorum-izgara {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.filo-izgara {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+}
+
+.sube-izgara {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+/* Gerçek ISO Kredi Kartı Oranı (sepet.html 3D Kart — Her Ekranda Doğal Oran) */
+.kart-3d-sahne {
+  width: 100%;
+  max-width: 410px;
+  height: auto;
+  aspect-ratio: 1.586 / 1;
+}
+
+.kart-3d-numara {
+  font-size: clamp(1.02rem, 4.1vw, 1.38rem);
+  letter-spacing: clamp(1.2px, 0.5vw, 2.6px);
+}
+
+/* Tablet & Mobil (< 992px): Kaydırılabilir Navbar Çekmecesi & Yapışkan Yan Panel Koruması */
+.form-select.form-select-sm,
+.form-control.form-control-sm {
+  height: auto !important;
+  min-height: 38px !important;
+  padding-top: 0.38rem !important;
+  padding-bottom: 0.38rem !important;
+  line-height: 1.4 !important;
+}
+
+.filtre-panel-baslik {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 991.98px) {
+  .navigasyon-kapsayici .navbar-collapse.show,
+  .navigasyon-kapsayici .navbar-collapse.collapsing {
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 1rem;
+  }
+
+  .nav-arama-sonuc-paneli {
+    position: static !important;
+    width: 100% !important;
+    margin-top: 8px;
+    max-height: 260px;
+  }
+
+  .sehir-atlama-cubugu {
+    top: 72px;
+  }
+
+  /* Tablet/Mobilde Yapışkan Yan Paneller İçeriğin Üstüne Binmesin */
+  .filtre-paneli,
+  .turlar-filtre-kart,
+  .kvkk-icindekiler,
+  .sepet-ozet-karti,
+  .bilet-ozet-karti,
+  .sticky-top {
+    position: static !important;
+    top: auto !important;
+  }
+}
+
+/* Mobil & Dikey Telefon (< 768px): Ferah Hero, 2x2 Şubeler, Kompakt Yüzen Butonlar */
+@media (max-width: 767.98px) {
+  .bolum {
+    padding: 3rem 0;
+  }
+
+  .vitrin {
+    min-height: auto !important;
+    padding: 2.35rem 0 3.2rem !important;
+  }
+
+  .vitrin-etiket {
+    font-size: 0.72rem;
+    letter-spacing: 0.9px;
+    padding: 0.42rem 0.95rem;
+    margin-bottom: 1rem;
+    line-height: 1.35;
+  }
+
+  .vitrin-altmetin {
+    margin-bottom: 1.35rem;
+    line-height: 1.55;
+  }
+
+  /* Anasayfa 4 Şube Rozeti: Mobilde Düzgün 2x2 Simetrik Izgara */
+  .vitrin-sube-grubu {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px !important;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto 1.35rem !important;
+  }
+
+  .vitrin-sube-grubu .vitrin-sube-link {
+    width: 100%;
+    justify-content: center;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+
+  /* Anasayfa Hero CTA Butonları: Eşit ve Dengeli Mobil Dizilim */
+  .vitrin-aksiyon-grubu {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: 10px !important;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .vitrin-aksiyon-grubu .ozel-buton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Arama Kutusu & Sekmeler (index.html) */
+  .arama-kutusu-kapsayici {
+    margin-top: -1.75rem;
+  }
+
+  .arama-kutusu {
+    padding: 1.25rem;
+    border-radius: 16px;
+  }
+
+  .arama-sekmeleri {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 0.75rem;
+  }
+
+  .arama-sekmeleri::-webkit-scrollbar {
+    display: none;
+  }
+
+  .arama-sekme-buton {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 0.82rem;
+    padding: 0.45rem 0.9rem;
+  }
+
+  /* Sepet 3 Adımlı İlerleme Çubuğu (sepet.html) — Hizalı ve Çizgisiz */
+  .odeme-adim-cubugu {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 10px;
+    padding: 1rem 1.15rem;
+  }
+
+  .odeme-adim-cizgi {
+    display: none !important;
+  }
+
+  .odeme-adim {
+    width: 100%;
+    font-size: 0.86rem;
+  }
+
+  .sepet-urun-ogesi {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 14px;
+  }
+
+  .sepet-urun-ogesi > div:last-child {
+    width: 100%;
+    flex-direction: row !important;
+    justify-content: space-between;
+    align-items: center !important;
+    border-top: 1px dashed #e2e8f0;
+    padding-top: 10px;
+  }
+
+  /* Bilet Detay Sefer Sekmeleri & Koltuk Kabini (bilet-detay.html) */
+  .sefer-tip-sekmeler {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sefer-tip-sekme {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .koltuk-kabin {
+    padding: 2.2rem 0.75rem 1.1rem;
+    border-radius: 28px 28px 14px 14px;
+  }
+
+  .koltuk-sira {
+    gap: 6px;
+  }
+
+  .koltuk-ogesi {
+    min-width: 0;
+    padding: 0.45rem 0.2rem;
+    font-size: 0.78rem;
+  }
+
+  /* Şehir Atlama Çubuğu (sehirler.html): Yatay Swipe Şeridi */
+  .sehir-atlama-cubugu {
+    padding: 0.65rem 0;
+  }
+
+  .sehir-atlama-cubugu .d-flex {
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .sehir-atlama-cubugu .d-flex::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sehir-atlama-cubugu a {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Yüzen Canlı Destek & Başa Dön: Mobilde İçeriği Örtmeyen Kompakt Ölçek */
+  .canli-destek-kapsayici {
+    bottom: 16px;
+    right: 16px;
+  }
+
+  .canli-destek-fab {
+    width: 48px;
+    height: 48px;
+  }
+
+  .canli-destek-etiket {
+    display: none !important;
+  }
+
+  .canli-destek-pencere {
+    right: 12px;
+    bottom: 74px;
+    width: calc(100vw - 24px);
+    height: min(72vh, 480px);
+  }
+
+  .basa-don-butonu {
+    right: 16px;
+    bottom: 74px;
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Footer Mobil Denge */
+  .site-altbilgi {
+    padding-top: 3rem;
+  }
+
+  .altbilgi-alt-cizgi {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center !important;
+    gap: 10px !important;
+  }
+
+  .altbilgi-alt-cizgi > div {
+    justify-content: center;
+  }
+}
+
+/* Küçük Mobil Ekranlar (320px – 575px): Sıfır Buton Kesilmesi & 3D Kart Netliği */
+@media (max-width: 575.98px) {
+  .ozel-buton {
+    white-space: normal !important;
+    text-align: center;
+    height: auto !important;
+    min-height: 44px;
+    padding: 0.65rem 1.05rem !important;
+    line-height: 1.32;
+    font-size: 0.88rem;
+    max-width: 100%;
+  }
+
+  .ozel-buton.btn-sm {
+    min-height: 38px;
+    padding: 0.45rem 0.85rem !important;
+    font-size: 0.82rem;
+  }
+
+  .sayfa-ekmek-kirintisi {
+    font-size: 0.78rem;
+    padding: 0.35rem 0.85rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .kart-3d-on,
+  .kart-3d-arka {
+    padding: 1rem 1.15rem;
+  }
+
+  .kart-3d-alt-deger {
+    font-size: 0.78rem;
+  }
+
+  .kart-3d-etiket {
+    font-size: 0.58rem;
+  }
+
+  .kampanya-sayac-grubu {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .kampanya-sayac-kutu {
+    flex: 1;
+    min-width: 0;
+    padding: 0.45rem 0.3rem;
+  }
+
+  .kampanya-kod-kutu {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nps-olcek-izgara button {
+    min-height: 42px;
+    font-size: 0.84rem;
+  }
+
+  .giris-karti {
+    padding: 1.65rem 1.25rem;
+  }
+}
+
+/* Yatay Telefon (Landscape Mobile · max-height: 520px) Sinema Modalı Sığdırma */
+@media (max-height: 520px) and (orientation: landscape) {
+  .tanitim-sinema-katman {
+    padding: 8px;
+  }
+  .tanitim-sinema-pencere {
+    width: min(94vw, calc(92vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+  }
+  .sinema-ust-bar {
+    padding: 0.55rem 1rem 1rem;
+  }
+  .sinema-kontrol-panel {
+    padding: 1.1rem 1rem 0.65rem;
+  }
+  .sinema-bolum-serit,
+  .sinema-idrak-ipucu,
+  .sinema-aktif-bolum-pill {
+    display: none;
   }
 }
 
