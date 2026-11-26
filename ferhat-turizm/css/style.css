@@ -604,13 +604,25 @@ img {
    ========================================================================== */
 .vitrin {
   position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 700px;
   background-color: var(--ana-renk-koyu);
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.12) 0%, rgba(11, 34, 56, 0.32) 100%), url('../assets/img/vitrin-anasayfa.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.36) 100%), url('../assets/img/vitrin-anasayfa.jpg');
   background-size: cover;
-  background-position: center 30%;
+  background-position: center center;
+  background-repeat: no-repeat;
   color: var(--yazi-acik);
-  padding: 7.5rem 0 6.5rem 0;
+  padding: 6.5rem 0 6rem 0;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.35);
   overflow: hidden;
+}
+
+@media (max-width: 991.98px) {
+  .vitrin {
+    min-height: 580px;
+    padding: 4.5rem 0 4rem 0;
+  }
 }
 
 .vitrin-icerik {
@@ -1090,59 +1102,89 @@ img {
    İÇ SAYFALAR İÇİN VİTRİN VE DETAY KARTLARI
    ========================================================================== */
 .sayfa-vitrini {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 460px;
+  min-height: 460px;
   background-color: var(--ana-renk);
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.34) 100%), url('../assets/img/rota-bg.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.18) 0%, rgba(11, 34, 56, 0.44) 100%), url('../assets/img/rota-bg.jpg');
   background-size: cover;
-  background-position: center 35%;
+  background-position: center center;
+  background-repeat: no-repeat;
   color: var(--yazi-acik);
-  padding: 5.5rem 0 4.5rem 0;
+  padding: 2.5rem 0;
   text-align: center;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.35);
+  overflow: hidden;
 }
 
-/* Tematik Sayfa Vitrinleri (Her Sayfa İçin Özel Arka Planlar - Net, Ferah ve Belirgin) */
+.sayfa-vitrini > .container {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 991.98px) {
+  .sayfa-vitrini {
+    height: 390px;
+    min-height: 390px;
+    padding: 2rem 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .sayfa-vitrini {
+    height: auto;
+    min-height: 340px;
+    padding: 3.5rem 0;
+  }
+}
+
+/* Tematik Sayfa Vitrinleri (Her Sayfa İçin Özel Arka Planlar - Eşit 460px & Dengeli Odak) */
 .sayfa-vitrini.vitrin-turlar {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.34) 100%), url('../assets/img/vitrin-turlar.jpg');
-  background-position: center 35%;
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.18) 0%, rgba(11, 34, 56, 0.42) 100%), url('../assets/img/vitrin-turlar.jpg');
+  background-position: center center;
 }
 
 .sayfa-vitrini.vitrin-filo {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.34) 100%), url('../assets/img/vitrin-filo.jpg');
-  background-position: center 35%;
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.18) 0%, rgba(11, 34, 56, 0.42) 100%), url('../assets/img/vitrin-filo.jpg');
+  background-position: center center;
 }
 
 .sayfa-vitrini.vitrin-bilet {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.34) 100%), url('../assets/img/vitrin-bilet.jpg');
-  background-position: center 35%;
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.18) 0%, rgba(11, 34, 56, 0.42) 100%), url('../assets/img/vitrin-bilet.jpg');
+  background-position: center center;
 }
 
 .sayfa-vitrini.vitrin-hakkimizda {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.34) 100%), url('../assets/img/vitrin-hakkimizda.jpg');
-  background-position: center 35%;
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.18) 0%, rgba(11, 34, 56, 0.42) 100%), url('../assets/img/vitrin-hakkimizda.jpg');
+  background-position: center center;
 }
 
 .sayfa-vitrini.vitrin-iletisim {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.34) 100%), url('../assets/img/vitrin-iletisim.jpg');
-  background-position: center 35%;
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.18) 0%, rgba(11, 34, 56, 0.42) 100%), url('../assets/img/vitrin-iletisim.jpg');
+  background-position: center center;
 }
 
 .sayfa-vitrini.vitrin-rotalar {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.34) 100%), url('../assets/img/vitrin-rotalar.jpg');
-  background-position: center 35%;
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.18) 0%, rgba(11, 34, 56, 0.42) 100%), url('../assets/img/vitrin-rotalar.jpg');
+  background-position: center center;
 }
 
 .sayfa-vitrini.vitrin-sss {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.34) 100%), url('../assets/img/vitrin-sss.jpg');
-  background-position: center 35%;
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.18) 0%, rgba(11, 34, 56, 0.42) 100%), url('../assets/img/vitrin-sss.jpg');
+  background-position: center center;
 }
 
 .sayfa-vitrini.vitrin-sepet {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.34) 100%), url('../assets/img/vitrin-bilet.jpg');
-  background-position: center 35%;
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.18) 0%, rgba(11, 34, 56, 0.42) 100%), url('../assets/img/vitrin-bilet.jpg');
+  background-position: center center;
 }
 
 .sayfa-vitrini.vitrin-profil {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.14) 0%, rgba(11, 34, 56, 0.34) 100%), url('../assets/img/vitrin-hakkimizda.jpg');
-  background-position: center 35%;
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.18) 0%, rgba(11, 34, 56, 0.42) 100%), url('../assets/img/vitrin-hakkimizda.jpg');
+  background-position: center center;
 }
 
 .sayfa-vitrin-baslik {
@@ -2731,34 +2773,43 @@ img {
 }
 
 /* ==========================================================================
-   YENİ SAYFA VİTRİN ARKA PLANLARI (ÖZGÜN KURUMSAL FOTOĞRAFLARLA AYDINLIK STANDART)
+   YENİ SAYFA VİTRİN ARKA PLANLARI (ÖZGÜN KURUMSAL FOTOĞRAFLARLA EŞİT 460px & ODAKLI)
    ========================================================================== */
 .sayfa-vitrini.vitrin-blog {
   background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.22) 0%, rgba(11, 34, 56, 0.52) 100%), url('../assets/img/ft-kampanya-2026.jpg');
+  background-position: center 52%;
 }
 .sayfa-vitrini.vitrin-sehirler {
   background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.22) 0%, rgba(11, 34, 56, 0.52) 100%), url('../assets/img/ft-kampanya-2026.jpg');
+  background-position: center 52%;
 }
 .sayfa-vitrini.vitrin-sube-tanitim {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.24) 0%, rgba(11, 34, 56, 0.56) 100%), url('../assets/img/ft-sube-vip-lounge.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.24) 0%, rgba(11, 34, 56, 0.54) 100%), url('../assets/img/ft-sube-vip-lounge.jpg');
+  background-position: center 42%;
 }
 .sayfa-vitrini.vitrin-ekip {
   background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.22) 0%, rgba(11, 34, 56, 0.54) 100%), url('../assets/img/ft-ekip-kabin.jpg');
+  background-position: center 22%;
 }
 .sayfa-vitrini.vitrin-kariyer {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.24) 0%, rgba(11, 34, 56, 0.56) 100%), url('../assets/img/ft-embraer-korfez.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.24) 0%, rgba(11, 34, 56, 0.54) 100%), url('../assets/img/ft-embraer-korfez.jpg');
+  background-position: center 58%;
 }
 .sayfa-vitrini.vitrin-referanslar {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.26) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/ft-kurumsal-merkez.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.26) 0%, rgba(11, 34, 56, 0.56) 100%), url('../assets/img/ft-kurumsal-merkez.jpg');
+  background-position: center 45%;
 }
 .sayfa-vitrini.vitrin-anket {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.26) 0%, rgba(11, 34, 56, 0.56) 100%), url('../assets/img/ft-kabin-hava.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.26) 0%, rgba(11, 34, 56, 0.54) 100%), url('../assets/img/ft-kabin-hava.jpg');
+  background-position: center 54%;
 }
 .sayfa-vitrini.vitrin-sigorta {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.24) 0%, rgba(11, 34, 56, 0.56) 100%), url('../assets/img/ft-vip-sprinter.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.24) 0%, rgba(11, 34, 56, 0.54) 100%), url('../assets/img/ft-vip-sprinter.jpg');
+  background-position: center 48%;
 }
 .sayfa-vitrini.vitrin-kvkk {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.28) 0%, rgba(11, 34, 56, 0.62) 100%), url('../assets/img/ft-kurumsal-merkez.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.28) 0%, rgba(11, 34, 56, 0.60) 100%), url('../assets/img/ft-kurumsal-merkez.jpg');
+  background-position: center 45%;
 }
 
 /* ==========================================================================
