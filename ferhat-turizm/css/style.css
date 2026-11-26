@@ -1534,7 +1534,7 @@ img {
 
 .bilet-ozet-karti {
   position: sticky;
-  top: 90px;
+  top: 100px;
 }
 
 /* ==========================================================================
@@ -3639,7 +3639,7 @@ img {
 
 .bilet-ozet-karti.yapiskan-ozet {
   position: sticky;
-  top: 90px;
+  top: 100px;
 }
 
 /* ==========================================================================
@@ -3737,7 +3737,7 @@ img {
    ========================================================================== */
 .sehir-atlama-cubugu {
   position: sticky;
-  top: 66px;
+  top: 76px;
   z-index: 1020;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
@@ -4062,7 +4062,7 @@ img {
 /* KVKK İçindekiler & Çerez Yönetimi */
 .kvkk-icindekiler {
   position: sticky;
-  top: 90px;
+  top: 100px;
   background: #ffffff;
   border: 1px solid var(--kenarlik-renk);
   border-radius: var(--kavis-orta);
@@ -4126,101 +4126,441 @@ img {
   transition: width 0.08s linear;
 }
 
-/* 2. Kaydırmada Derinleşen Cam Efektli Navbar */
+/* 2. Büyütülmüş & Modern Cam Efektli Navbar (88px -> Kaydırmada 76px) */
+section[id],
+article[id],
+div[id] {
+  scroll-margin-top: 104px;
+}
+
+.filtre-paneli {
+  top: 100px;
+}
+
+.nav-dil-bildirim {
+  top: 98px;
+}
+
 .site-ustbilgi {
-  background: rgba(11, 34, 56, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition: background 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  min-height: 88px;
+  padding: 0.7rem 0;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(6, 20, 36, 0.96) 0%, rgba(11, 34, 56, 0.92) 100%);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.34);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+  transition: min-height 0.28s ease, padding 0.28s ease, background 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.site-ustbilgi::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  transform: translateX(-50%);
+  width: min(820px, 78%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(245, 208, 96, 0.85), transparent);
+  pointer-events: none;
 }
 
 .site-ustbilgi.kaydirildi {
-  background: rgba(6, 21, 36, 0.97);
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.36);
+  min-height: 76px;
+  padding: 0.45rem 0;
+  background: rgba(5, 17, 31, 0.97);
+  box-shadow: 0 12px 38px rgba(0, 0, 0, 0.44);
   border-bottom-color: rgba(212, 175, 55, 0.55);
-  padding: 0.52rem 0;
 }
 
-/* 3. 3 Bölgeli Tam Ortalanmış Navbar Mimarisi */
+.site-ustbilgi .marka {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.site-ustbilgi .marka-vektor-logo {
+  height: 48px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.42));
+  transition: height 0.25s ease, transform 0.25s ease;
+}
+
+.site-ustbilgi.kaydirildi .marka-vektor-logo {
+  height: 42px;
+}
+
+/* 3. TÜM Öğeleri Tam Ortalanmış & 44px Eşit Yükseklikli Modern Navbar Mimarisi */
+.nav-ayirici {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.48), transparent);
+  flex-shrink: 0;
+}
+
 .navigasyon-merkez-grup,
 .navigasyon-sag-grup {
   align-items: center;
+  justify-content: center;
 }
 
+.navigasyon-merkez-grup .nav-item,
+.navigasyon-sag-grup .nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Modern Cam Efektli Orta Menü Kapsülü (44px dış yükseklik = tüm butonlarla birebir eşit) */
+.navigasyon-merkez-grup {
+  display: inline-flex !important;
+  gap: 4px !important;
+  height: 44px;
+  padding: 3px 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 4px 16px rgba(0, 0, 0, 0.16);
+  flex-shrink: 0;
+}
+
+.navigasyon-merkez-grup .navigasyon-link {
+  height: 36px;
+  padding: 0 1.15rem !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.15px;
+  line-height: 1;
+  border-bottom: none !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  transition: all 0.22s ease;
+}
+
+.navigasyon-merkez-grup .navigasyon-link:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+.navigasyon-merkez-grup .navigasyon-link.aktif {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.3) 0%, rgba(245, 158, 11, 0.16) 100%) !important;
+  color: #fde68a !important;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.58), 0 2px 10px rgba(212, 175, 55, 0.2);
+}
+
+/* Sağ Araç Grubu: Her Bir Öğe Milimetrik 44px Eşit Yükseklik & Tam Dikey/Yatay Orta */
+.navigasyon-sag-grup {
+  display: inline-flex !important;
+  gap: 10px !important;
+  flex-shrink: 0;
+}
+
+.navigasyon-sag-grup .nav-arama-kutusu {
+  height: 44px !important;
+  border-radius: 999px !important;
+  padding: 0 14px !important;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: inline-flex;
+  align-items: center;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.navigasyon-sag-grup .nav-arama-kutusu:focus-within,
+.navigasyon-sag-grup .nav-arama-kutusu.aktif {
+  background: rgba(8, 26, 46, 0.96);
+  border-color: var(--vurgu-renk);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.24);
+}
+
+.navigasyon-sag-grup .nav-arama-girdi,
+.navigasyon-sag-grup .nav-arama-kutusu:focus-within .nav-arama-girdi,
+.navigasyon-sag-grup .nav-arama-kutusu.dolu .nav-arama-girdi {
+  width: 132px !important;
+  font-size: 0.87rem;
+}
+
+.navigasyon-sag-grup .nav-dil-tetikleyici {
+  height: 44px !important;
+  border-radius: 999px !important;
+  padding: 0 0.95rem !important;
+  font-size: 0.88rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 175, 55, 0.36) !important;
+  line-height: 1;
+}
+
+.navigasyon-sepet-link {
+  height: 44px !important;
+  border-radius: 999px !important;
+  padding: 0 1rem !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  transition: all 0.22s ease;
+}
+
+.navigasyon-sepet-link .badge {
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.28em 0.58em;
+  line-height: 1;
+}
+
+.navigasyon-sepet-link:hover,
+.navigasyon-sepet-link.aktif {
+  background: rgba(212, 175, 55, 0.2) !important;
+  border-color: var(--vurgu-renk) !important;
+  color: #fde68a !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.22);
+}
+
+.navigasyon-sag-grup .navigasyon-link-kayit {
+  height: 44px !important;
+  border-radius: 999px !important;
+  padding: 0 1.2rem !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  line-height: 1;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.78);
+  background: rgba(212, 175, 55, 0.07);
+}
+
+.navigasyon-sag-grup .navigasyon-buton {
+  height: 44px !important;
+  border-radius: 999px !important;
+  padding: 0 1.4rem !important;
+  font-size: 0.92rem !important;
+  font-weight: 800 !important;
+  line-height: 1;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: linear-gradient(135deg, #ebd073 0%, #d4af37 52%, #f59e0b 100%);
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.36);
+}
+
+.navigasyon-sag-grup .navigasyon-buton:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 22px rgba(212, 175, 55, 0.55);
+}
+
+/* Masaüstü Kesin Merkezleme (Tüm Öğeler Ekranın Tam Ortasında — 992px+) */
 @media (min-width: 992px) {
-  .navigasyon-merkez-grup {
-    margin-left: auto !important;
-    margin-right: auto !important;
+  .navigasyon-kapsayici {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    gap: 18px;
+    width: 100%;
   }
-  .navigasyon-sag-grup {
-    margin-left: 0 !important;
-    flex-shrink: 0;
+  .navigasyon-kapsayici .navbar-collapse {
+    flex-grow: 0 !important;
+    flex-basis: auto !important;
+    width: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 18px;
+  }
+  /* Hover Köprüsü: Mega-menüye inerken kapanmayı engeller */
+  .navigasyon-merkez-grup .nav-acilir-oge::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 16px;
   }
   .navigasyon-merkez-grup .nav-acilir-menu.nav-mega-menu {
+    top: calc(100% + 10px) !important;
     left: 50% !important;
     right: auto !important;
     margin-left: -270px !important;
+    margin-top: 0 !important;
   }
 }
 
-@media (min-width: 1500px) {
-  .navigasyon-kapsayici {
-    position: relative;
+/* Orta Masaüstü / Standart Laptop (1200px – 1399px) Dengeli Sıkılaştırma */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .navigasyon-kapsayici,
+  .navigasyon-kapsayici .navbar-collapse {
+    gap: 12px;
+  }
+  .site-ustbilgi .marka-vektor-logo {
+    height: 44px;
+  }
+  .navigasyon-merkez-grup .navigasyon-link {
+    padding: 0 0.92rem !important;
+    font-size: 0.89rem;
+  }
+  .navigasyon-sag-grup {
+    gap: 7px !important;
+  }
+  .navigasyon-sag-grup .nav-arama-girdi,
+  .navigasyon-sag-grup .nav-arama-kutusu:focus-within .nav-arama-girdi,
+  .navigasyon-sag-grup .nav-arama-kutusu.dolu .nav-arama-girdi {
+    width: 108px !important;
+  }
+  .navigasyon-sag-grup .nav-dil-tetikleyici {
+    padding: 0 0.78rem !important;
+  }
+  .navigasyon-sepet-link {
+    padding: 0 0.82rem !important;
+    font-size: 0.86rem !important;
+  }
+  .navigasyon-sag-grup .navigasyon-link-kayit {
+    padding: 0 0.95rem !important;
+    font-size: 0.86rem !important;
+  }
+  .navigasyon-sag-grup .navigasyon-buton {
+    padding: 0 1.12rem !important;
+    font-size: 0.87rem !important;
+  }
+}
+
+/* Küçük Masaüstü / Yatay Tablet (992px – 1199px) Kompakt Merkezli Düzen */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .site-ustbilgi {
+    min-height: 78px;
+  }
+  .navigasyon-kapsayici,
+  .navigasyon-kapsayici .navbar-collapse {
+    gap: 8px;
+  }
+  .nav-ayirici {
+    display: none !important;
+  }
+  .site-ustbilgi .marka-vektor-logo {
+    height: 38px;
   }
   .navigasyon-merkez-grup {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 5;
+    height: 40px;
+    padding: 2px 4px;
+    gap: 2px !important;
+  }
+  .navigasyon-merkez-grup .navigasyon-link {
+    height: 34px;
+    font-size: 0.82rem;
+    padding: 0 0.68rem !important;
   }
   .navigasyon-sag-grup {
-    margin-left: auto !important;
+    gap: 5px !important;
   }
-}
-
-@media (min-width: 992px) and (max-width: 1199.98px) {
-  .navigasyon-link {
-    font-size: 0.85rem;
-    padding: 0.45rem 0.62rem !important;
+  .navigasyon-sag-grup .nav-arama-kutusu,
+  .navigasyon-sag-grup .nav-dil-tetikleyici,
+  .navigasyon-sepet-link,
+  .navigasyon-sag-grup .navigasyon-link-kayit,
+  .navigasyon-sag-grup .navigasyon-buton {
+    height: 40px !important;
   }
-  .nav-arama-kutusu {
-    width: 96px;
+  .navigasyon-sag-grup .nav-arama-kutusu {
+    padding: 0 10px !important;
   }
-  .nav-arama-kutusu:focus-within {
-    width: 150px;
+  .navigasyon-sag-grup .nav-arama-girdi,
+  .navigasyon-sag-grup .nav-arama-kutusu:focus-within .nav-arama-girdi,
+  .navigasyon-sag-grup .nav-arama-kutusu.dolu .nav-arama-girdi {
+    width: 76px !important;
+    font-size: 0.79rem;
   }
-  .nav-dil-tetikleyici {
-    padding: 0.38rem 0.58rem !important;
+  .navigasyon-sag-grup .nav-dil-tetikleyici {
+    padding: 0 0.6rem !important;
     font-size: 0.8rem !important;
   }
-  .navigasyon-link-kayit,
-  .navigasyon-buton {
-    font-size: 0.82rem;
-    padding: 0.42rem 0.78rem !important;
+  .navigasyon-sepet-link {
+    padding: 0 0.65rem !important;
+    font-size: 0.8rem !important;
+  }
+  .navigasyon-sag-grup .navigasyon-link-kayit,
+  .navigasyon-sag-grup .navigasyon-buton {
+    font-size: 0.8rem !important;
+    padding: 0 0.8rem !important;
   }
 }
 
+/* Mobil & Dikey Tablet (< 992px) Tam Ortalı Dikey Düzen */
 @media (max-width: 991.98px) {
-  .navigasyon-merkez-grup,
-  .navigasyon-sag-grup {
+  .site-ustbilgi {
+    min-height: 74px;
+    padding: 0.55rem 0;
+  }
+  .site-ustbilgi .marka-vektor-logo {
+    height: 40px;
+  }
+  .navigasyon-kapsayici {
+    justify-content: space-between !important;
+  }
+  .navigasyon-merkez-grup {
+    display: flex !important;
+    flex-direction: column;
     width: 100%;
+    height: auto;
+    border-radius: 16px;
+    padding: 8px;
+    margin-top: 0.75rem;
+    gap: 6px !important;
+  }
+  .navigasyon-merkez-grup .nav-item,
+  .navigasyon-merkez-grup .navigasyon-link {
+    width: 100%;
+    justify-content: center;
     text-align: center;
-    padding-top: 0.5rem;
   }
   .navigasyon-merkez-grup .nav-acilir-menu.nav-mega-menu {
     left: 0 !important;
     margin-left: 0 !important;
-  }
-  .navigasyon-sag-grup {
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    margin-top: 0.5rem;
-    padding-top: 0.75rem;
-    gap: 8px;
-  }
-  .navigasyon-sag-grup .nav-item {
+    position: static !important;
     width: 100%;
   }
-  .navigasyon-sag-grup .nav-arama-kutusu {
+  .navigasyon-sag-grup {
+    display: flex !important;
+    flex-direction: column;
+    width: 100%;
+    border-top: 1px solid rgba(212, 175, 55, 0.22);
+    margin-top: 0.75rem;
+    padding-top: 0.85rem;
+    gap: 8px !important;
+  }
+  .navigasyon-sag-grup .nav-item,
+  .navigasyon-sag-grup .nav-arama-kutusu,
+  .navigasyon-sag-grup .nav-dil-tetikleyici,
+  .navigasyon-sepet-link,
+  .navigasyon-sag-grup .navigasyon-link-kayit,
+  .navigasyon-sag-grup .navigasyon-buton {
+    width: 100% !important;
+    justify-content: center;
+  }
+  .navigasyon-sag-grup .nav-arama-girdi,
+  .navigasyon-sag-grup .nav-arama-kutusu:focus-within .nav-arama-girdi {
     width: 100% !important;
   }
 }
