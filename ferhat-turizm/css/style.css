@@ -2731,34 +2731,34 @@ img {
 }
 
 /* ==========================================================================
-   YENİ SAYFA VİTRİN ARKA PLANLARI (AYDINLIK & OKUNAKLI STANDART)
+   YENİ SAYFA VİTRİN ARKA PLANLARI (ÖZGÜN KURUMSAL FOTOĞRAFLARLA AYDINLIK STANDART)
    ========================================================================== */
 .sayfa-vitrini.vitrin-blog {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.16) 0%, rgba(11, 34, 56, 0.42) 100%), url('../assets/img/vitrin-turlar.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.22) 0%, rgba(11, 34, 56, 0.52) 100%), url('../assets/img/ft-kampanya-2026.jpg');
 }
 .sayfa-vitrini.vitrin-sehirler {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.16) 0%, rgba(11, 34, 56, 0.42) 100%), url('../assets/img/vitrin-anasayfa.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.22) 0%, rgba(11, 34, 56, 0.52) 100%), url('../assets/img/ft-kampanya-2026.jpg');
 }
 .sayfa-vitrini.vitrin-sube-tanitim {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.16) 0%, rgba(11, 34, 56, 0.42) 100%), url('../assets/img/vitrin-rotalar.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.24) 0%, rgba(11, 34, 56, 0.56) 100%), url('../assets/img/ft-sube-vip-lounge.jpg');
 }
 .sayfa-vitrini.vitrin-ekip {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.16) 0%, rgba(11, 34, 56, 0.42) 100%), url('../assets/img/vitrin-filo.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.22) 0%, rgba(11, 34, 56, 0.54) 100%), url('../assets/img/ft-ekip-kabin.jpg');
 }
 .sayfa-vitrini.vitrin-kariyer {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.16) 0%, rgba(11, 34, 56, 0.42) 100%), url('../assets/img/vitrin-hakkimizda.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.24) 0%, rgba(11, 34, 56, 0.56) 100%), url('../assets/img/ft-embraer-korfez.jpg');
 }
 .sayfa-vitrini.vitrin-referanslar {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.16) 0%, rgba(11, 34, 56, 0.42) 100%), url('../assets/img/hero-ana.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.26) 0%, rgba(11, 34, 56, 0.58) 100%), url('../assets/img/ft-kurumsal-merkez.jpg');
 }
 .sayfa-vitrini.vitrin-anket {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.16) 0%, rgba(11, 34, 56, 0.42) 100%), url('../assets/img/vitrin-iletisim.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.26) 0%, rgba(11, 34, 56, 0.56) 100%), url('../assets/img/ft-kabin-hava.jpg');
 }
 .sayfa-vitrini.vitrin-sigorta {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.16) 0%, rgba(11, 34, 56, 0.42) 100%), url('../assets/img/vitrin-bilet.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.24) 0%, rgba(11, 34, 56, 0.56) 100%), url('../assets/img/ft-vip-sprinter.jpg');
 }
 .sayfa-vitrini.vitrin-kvkk {
-  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.18) 0%, rgba(11, 34, 56, 0.48) 100%), url('../assets/img/vitrin-sss.jpg');
+  background-image: linear-gradient(180deg, rgba(6, 21, 36, 0.28) 0%, rgba(11, 34, 56, 0.62) 100%), url('../assets/img/ft-kurumsal-merkez.jpg');
 }
 
 /* ==========================================================================
@@ -4746,6 +4746,191 @@ textarea.form-control {
   border-radius: 16px;
   padding: 1.5rem;
   border: 1px solid rgba(212, 175, 55, 0.55);
+}
+
+/* ==========================================================================
+   PROFESYONEL KURUMSAL GÖRSEL ALANLARI & VİTRİN BİLEŞEN SİSTEMİ
+   ========================================================================== */
+.kurumsal-vitrin-kart {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 6px 24px rgba(11, 34, 56, 0.07);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+}
+
+.kurumsal-vitrin-kart:hover {
+  transform: translateY(-5px);
+  border-color: rgba(212, 175, 55, 0.65);
+  box-shadow: 0 18px 38px rgba(11, 34, 56, 0.14);
+}
+
+.kurumsal-vitrin-medya {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #0b2238;
+}
+
+.kurumsal-vitrin-medya img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kurumsal-vitrin-kart:hover .kurumsal-vitrin-medya img,
+.kesif-vitrin-kart:hover .kesif-vitrin-medya img,
+.kabin-vitrin-bant:hover .kabin-vitrin-foto img {
+  transform: scale(1.045);
+}
+
+.kurumsal-vitrin-medya::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  background: linear-gradient(180deg, transparent 0%, rgba(6, 20, 36, 0.68) 100%);
+  pointer-events: none;
+}
+
+.gorsel-kose-rozet {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  background: rgba(7, 22, 39, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fde68a;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 999px;
+  padding: 0.32rem 0.78rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.gorsel-alt-etiket {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  z-index: 2;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+.kurumsal-vitrin-govde {
+  padding: 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+}
+
+/* Medyalı Keşif Ekosistemi Kartı (Anasayfa & Hakkımızda 4'lü Grid) */
+.kesif-vitrin-kart.medyali {
+  padding: 0;
+  overflow: hidden;
+}
+
+.kesif-vitrin-medya {
+  position: relative;
+  height: 175px;
+  overflow: hidden;
+  background: #0b2238;
+}
+
+.kesif-vitrin-medya img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kesif-vitrin-medya::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  background: linear-gradient(180deg, transparent, rgba(6, 20, 36, 0.45));
+  pointer-events: none;
+}
+
+.kesif-vitrin-kart.medyali .kesif-vitrin-icerik {
+  padding: 1.25rem 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+}
+
+/* Kabin & Kurumsal Panoramik Vitrin Bandı */
+.kabin-vitrin-bant {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  box-shadow: 0 10px 30px rgba(11, 34, 56, 0.08);
+  overflow: hidden;
+  margin-bottom: 1.75rem;
+}
+
+.kabin-vitrin-foto {
+  position: relative;
+  height: 100%;
+  min-height: 290px;
+  overflow: hidden;
+  background: #0b2238;
+}
+
+.kabin-vitrin-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kabin-metrik-serit {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.kabin-metrik-kutu {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.7rem 0.65rem;
+  text-align: center;
+}
+
+.kabin-metrik-kutu strong {
+  display: block;
+  color: var(--ana-renk);
+  font-size: 0.92rem;
+}
+
+.kabin-metrik-kutu small {
+  color: var(--yazi-soluk);
+  font-size: 0.72rem;
+}
+
+@media (max-width: 575.98px) {
+  .kabin-metrik-serit {
+    grid-template-columns: 1fr;
+  }
 }
 
 
