@@ -1,49 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 60" width="280" height="60" fill="none">
-  <!-- Ferhat Turizm Resmi Vektörel Logosu -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 44" width="210" height="44" fill="none">
+  <!-- Ferhat Turizm — Gerçekçi ve Sade Kurumsal Vektör Logosu -->
   <defs>
     <linearGradient id="altinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f6d365" />
+      <stop offset="0%" stop-color="#fce08b" />
       <stop offset="50%" stop-color="#d4af37" />
-      <stop offset="100%" stop-color="#aa771c" />
+      <stop offset="100%" stop-color="#9a6e14" />
     </linearGradient>
-    <linearGradient id="koyuMavi" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f2b48" />
-      <stop offset="100%" stop-color="#071829" />
+    <linearGradient id="kanatBeyaz" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#cbd5e1" />
     </linearGradient>
-    <filter id="parilti" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.3" />
+    <filter id="logoGolge" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000" flood-opacity="0.4" />
     </filter>
   </defs>
 
-  <!-- Amblem Rozeti -->
-  <g transform="translate(6, 6)" filter="url(#parilti)">
-    <!-- Dış Halka -->
-    <circle cx="24" cy="24" r="23" fill="url(#koyuMavi)" stroke="url(#altinGrad)" stroke-width="2" />
-    <!-- İç İnce Halka -->
-    <circle cx="24" cy="24" r="20" fill="none" stroke="url(#altinGrad)" stroke-width="0.75" stroke-dasharray="2 1.5" opacity="0.7" />
-
-    <!-- Stilize Uçak ve Şahin Kanatları -->
-    <path d="M24 7 L27 20 L38 23 L28 26 L29 35 L24 31 L19 35 L20 26 L10 23 L21 20 Z" fill="url(#altinGrad)" />
-    
-    <!-- Pusula Yıldızı Merkezi -->
-    <circle cx="24" cy="24" r="3.5" fill="#ffffff" />
-    <circle cx="24" cy="24" r="1.5" fill="#0f2b48" />
+  <!-- Aerodinamik Turizm & Havacılık Kanat Amblemi -->
+  <g transform="translate(3, 4)" filter="url(#logoGolge)">
+    <!-- Üst Dinamik Uçuş Kanadı (Aviation Sweep) -->
+    <path d="M4 27 C10 16 22 7 36 4.5 C27 10 23 17 21 25 C15 27 9 27.5 4 27 Z" fill="url(#altinGrad)" />
+    <!-- Orta Hız ve Konfor Yayı (Highway & Air Streamline) -->
+    <path d="M8 31 C15 23 23 18 33 16.5 C26 21 23 26 21 32 C16 33 12 33 8 31 Z" fill="url(#kanatBeyaz)" opacity="0.95" />
+    <!-- Alt Rota Entegrasyon Çizgisi (Regional Connection) -->
+    <path d="M14 35 C20 30 26 27 33 26 C28 29.5 26 33.5 25 37 C20 37 17 36 14 35 Z" fill="url(#altinGrad)" opacity="0.8" />
+    <!-- Zirve Pusula Yıldızı (Compass & Destination Star) -->
+    <path d="M36 4.5 L37.5 1 L39 4.5 L42.5 6 L39 7.5 L37.5 11 L36 7.5 L32.5 6 Z" fill="url(#altinGrad)" />
   </g>
 
-  <!-- Tipografi -->
-  <g transform="translate(64, 14)">
-    <!-- Ana Marka Başlığı -->
-    <text x="0" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="900" fill="#ffffff" letter-spacing="1">
-      FERHAT
-      <tspan fill="url(#altinGrad)"> TURİZM</tspan>
-    </text>
-    <!-- Alt Slogan / Kapsam -->
-    <text x="0" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="700" fill="#94a3b8" letter-spacing="2">
-      ORTADOĞU KARŞILIKLI SEFER AĞI
-    </text>
-    <!-- 4 Başkent Rozet İmzası -->
-    <text x="0" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="7.5" font-weight="600" fill="#d4af37" letter-spacing="1">
-      BAKÜ &#8226; DUBAİ &#8226; RİYAD &#8226; KAHİRE
-    </text>
+  <!-- Sade, Net ve Kurumsal Tipografi -->
+  <g transform="translate(50, 10)">
+    <text x="0" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="900" fill="#ffffff" letter-spacing="1.5">FERHAT</text>
+    <text x="1" y="27" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="700" fill="url(#altinGrad)" letter-spacing="4.5">TURİZM</text>
   </g>
 </svg>
