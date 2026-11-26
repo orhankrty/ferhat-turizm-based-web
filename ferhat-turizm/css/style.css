@@ -2615,5 +2615,121 @@ img {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
+/* ==========================================================================
+   NAVBAR DİL SEÇİCİ BİLEŞENİ (FRONTEND)
+   ========================================================================== */
+.nav-dil-tetikleyici {
+  border: 1px solid rgba(212, 175, 55, 0.45) !important;
+  border-radius: var(--kavis-orta) !important;
+  padding: 0.45rem 0.8rem !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 0.85rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  transition: all var(--gecis-hizi) !important;
+  background: rgba(255, 255, 255, 0.05);
+  white-space: nowrap;
+}
+
+.nav-dil-tetikleyici:hover,
+.nav-dil-oge-kapsayici.show .nav-dil-tetikleyici {
+  background: rgba(212, 175, 55, 0.18) !important;
+  border-color: var(--vurgu-renk) !important;
+  color: var(--vurgu-renk) !important;
+  transform: translateY(-1px);
+}
+
+.nav-dil-menu {
+  min-width: 175px !important;
+  padding: 0.4rem 0 !important;
+  right: 0 !important;
+  left: auto !important;
+}
+
+.nav-dil-secenek {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0.48rem 1rem !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  color: #cbd5e1 !important;
+  background: transparent !important;
+  border: none !important;
+  width: 100% !important;
+  cursor: pointer !important;
+  transition: all var(--gecis-hizi) !important;
+  text-align: left;
+}
+
+.nav-dil-secenek:hover {
+  background: rgba(212, 175, 55, 0.15) !important;
+  color: #ffffff !important;
+}
+
+.nav-dil-secenek.aktif {
+  color: var(--vurgu-renk) !important;
+  font-weight: 700 !important;
+  background: rgba(212, 175, 55, 0.1) !important;
+}
+
+.nav-dil-secenek .dil-tik {
+  opacity: 0;
+  color: var(--vurgu-renk);
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-left: 8px;
+}
+
+.nav-dil-secenek.aktif .dil-tik {
+  opacity: 1;
+}
+
+.nav-dil-bildirim {
+  position: fixed;
+  top: 80px;
+  right: 25px;
+  background: rgba(11, 34, 56, 0.95);
+  color: #ffffff;
+  border: 1px solid var(--vurgu-renk);
+  border-radius: var(--kavis-orta);
+  padding: 0.65rem 1.1rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+  z-index: 1090;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-dil-bildirim.gorunur {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@media (max-width: 991.98px) {
+  .nav-dil-tetikleyici {
+    width: 100%;
+    justify-content: center;
+    margin-top: 6px;
+  }
+  .nav-dil-menu {
+    position: static !important;
+    float: none !important;
+    width: 100% !important;
+    box-shadow: none !important;
+  }
+}
+
+
 
 

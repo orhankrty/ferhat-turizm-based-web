@@ -565,4 +565,72 @@ document.addEventListener("DOMContentLoaded", function () {
       turFiltreSifirla.addEventListener("click", filtreleriSifirla);
     }
   }
+
+  // 12. Frontend Dil Seçici Etkileşimi ve Hafıza (localStorage)
+  const dilSecenekleri = document.querySelectorAll(".nav-dil-secenek");
+  const dilAktifBayraklar = document.querySelectorAll(".nav-dil-aktif-bayrak");
+  const dilAktifKodlar = document.querySelectorAll(".nav-dil-aktif-kod");
+
+  function dilDegistir(dilKod, dilBayrak, dilAd, bildirimGoster) {
+    dilAktifBayraklar.forEach(function (el) { el.textContent = dilBayrak; });
+    dilAktifKodlar.forEach(function (el) { el.textContent = dilKod; });
+
+    dilSecenekleri.forEach(function (btn) {
+      if ((btn.getAttribute("data-kod") || "").toUpperCase() === dilKod.toUpperCase()) {
+        btn.classList.add("aktif");
+      } else {
+        btn.classList.remove("aktif");
+      }
+    });
+
+    try {
+      localStorage.setItem("ferhat_turizm_secili_dil", JSON.stringify({
+        kod: dilKod,
+        bayrak: dilBayrak,
+        ad: dilAd
+      }));
+    } catch (e) {}
+
+    if (bildirimGoster) {
+      dilBildirimiGoster(dilBayrak, dilAd);
+    }
+  }
+
+  function dilBildirimiGoster(bayrak, ad) {
+    let bildirim = document.getElementById("navDilBildirim");
+    if (!bildirim) {
+      bildirim = document.createElement("div");
+      bildirim.id = "navDilBildirim";
+      bildirim.className = "nav-dil-bildirim";
+      document.body.appendChild(bildirim);
+    }
+    bildirim.innerHTML = `<span>${bayrak}</span> Dil seçimi güncellendi: <strong>${ad}</strong> <small style="color:var(--vurgu-renk);">(Frontend)</small>`;
+    bildirim.classList.add("gorunur");
+
+    clearTimeout(window.__dilBildirimZamanlayici);
+    window.__dilBildirimZamanlayici = setTimeout(function () {
+      bildirim.classList.remove("gorunur");
+    }, 2400);
+  }
+
+  dilSecenekleri.forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      const kod = this.getAttribute("data-kod") || "TR";
+      const bayrak = this.getAttribute("data-bayrak") || "🇹🇷";
+      const ad = this.querySelector(".dil-ad") ? this.querySelector(".dil-ad").textContent : kod;
+      dilDegistir(kod, bayrak, ad, true);
+    });
+  });
+
+  // Sayfa yüklendiğinde kayıtlı dili uygula
+  try {
+    const kayitliDilStr = localStorage.getItem("ferhat_turizm_secili_dil");
+    if (kayitliDilStr) {
+      const kayitliDil = JSON.parse(kayitliDilStr);
+      if (kayitliDil && kayitliDil.kod && kayitliDil.bayrak) {
+        dilDegistir(kayitliDil.kod, kayitliDil.bayrak, kayitliDil.ad, false);
+      }
+    }
+  } catch (e) {}
 });
