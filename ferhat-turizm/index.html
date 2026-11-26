@@ -21,7 +21,8 @@
       </button>
 
       <div class="collapse navbar-collapse" id="anaMenu">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-1 gap-xl-2">
+        <!-- ORTA BÖLGE: ORTALANMIŞ ANA MENÜ ÖĞELERİ -->
+        <ul class="navbar-nav navigasyon-merkez-grup mx-lg-auto mb-2 mb-lg-0 gap-1 gap-xl-2">
           <li class="nav-item">
             <a class="nav-link navigasyon-link aktif" href="index.html">Anasayfa</a>
           </li>
@@ -79,7 +80,11 @@
               </div>
             </div>
           </li>
-          <li class="nav-item nav-arama-oge ms-lg-2 me-lg-1">
+        </ul>
+
+        <!-- SAĞ BÖLGE: ARAMA, DİL, SEPET & ÜYELİK -->
+        <ul class="navbar-nav navigasyon-sag-grup mb-2 mb-lg-0 gap-1 gap-xl-2">
+          <li class="nav-item nav-arama-oge">
             <div class="nav-arama-kutusu">
               <span class="nav-arama-simge" aria-hidden="true">🔍</span>
               <input type="text" class="nav-arama-girdi" placeholder="Hızlı ara..." aria-label="Site İçi Arama" autocomplete="off">
@@ -87,7 +92,7 @@
               <div class="nav-arama-sonuc-paneli"></div>
             </div>
           </li>
-          <li class="nav-item dropdown nav-acilir-oge nav-dil-oge-kapsayici ms-lg-2 me-lg-1">
+          <li class="nav-item dropdown nav-acilir-oge nav-dil-oge-kapsayici">
             <a class="nav-link dropdown-toggle nav-dil-tetikleyici" href="#" id="dilSeciciMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="Dil Seçimi">
               <span class="nav-dil-aktif-bayrak">🇹🇷</span>
               <span class="nav-dil-aktif-kod">TR</span>
@@ -99,13 +104,13 @@
               <li><button type="button" class="dropdown-item nav-dil-secenek" data-dil="ar" data-bayrak="🇸🇦" data-kod="AR"><span>🇸🇦 <span class="dil-ad">العربية</span></span><span class="dil-tik">✓</span></button></li>
             </ul>
           </li>
-          <li class="nav-item ms-lg-2">
+          <li class="nav-item">
             <a class="nav-link navigasyon-link" href="sepet.html">🛒 Sepet <span class="badge bg-warning text-dark">1</span></a>
           </li>
-          <li class="nav-item ms-lg-2">
+          <li class="nav-item">
             <a class="nav-link navigasyon-link-kayit" href="kayit.html">Kayıt Ol</a>
           </li>
-          <li class="nav-item ms-lg-1">
+          <li class="nav-item">
             <a class="nav-link navigasyon-buton" href="giris.html">Giriş Yap</a>
           </li>
         </ul>
@@ -355,7 +360,64 @@
       </div>
 
       <div class="text-center mt-5">
-        <a href="turlar.html" class="ozel-buton ozel-buton-anahat">Tüm Turları ve Seferleri Görüntüle (&plusmn;16 Sefer) &rarr;</a>
+        <a href="turlar.html" class="ozel-buton ozel-buton-anahat">Tüm Turları ve Karşılıklı Seferleri Keşfet &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEŞİF & KURUMSAL AYRICALIKLAR VİTRİNİ -->
+  <section class="bolum bolum-acik">
+    <div class="container">
+      <div class="bolum-baslik">
+        <span class="ust-baslik">Seyahatinizin Her Adımında Yanınızdayız</span>
+        <h2 class="bolum-ana-baslik">Ferhat Turizm Keşif &amp; Güvence Ekosistemi</h2>
+        <p class="giris-metni">Bilet ve tur rezervasyonunuzun ötesinde; şehir rehberleri, seyahat blogu, 50.000€ teminatlı sigorta ve VIP kabin ayrıcalıkları tek çatı altında.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+          <div class="kesif-vitrin-kart">
+            <div>
+              <span class="badge bg-primary-subtle text-primary mb-3">🏙️ Şehir Rehberi</span>
+              <h3 class="h5 fw-bold mb-2">4 Başkent Tanıtımı</h3>
+              <p class="small text-muted mb-3">Bakü, Dubai, Riyad ve Kahire'nin ikonik durakları, iklimi, vize kolaylıkları ve yöresel mutfağı.</p>
+            </div>
+            <a href="sehirler.html" class="btn btn-sm btn-outline-primary w-100 mt-auto">Şehirleri Keşfet &rarr;</a>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="kesif-vitrin-kart">
+            <div>
+              <span class="badge bg-warning-subtle text-dark mb-3">📰 Editör Günlükleri</span>
+              <h3 class="h5 fw-bold mb-2">Seyahat Blogu</h3>
+              <p class="small text-muted mb-3">48 saatlik şehir rotaları, A320neo gurme ikramları, 2+1 çöl konvoyu deneyimleri ve 2026 e-vize ipuçları.</p>
+            </div>
+            <a href="blog.html" class="btn btn-sm btn-outline-primary w-100 mt-auto">Makaleleri Oku &rarr;</a>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="kesif-vitrin-kart">
+            <div>
+              <span class="badge bg-success-subtle text-success mb-3">🛡️ Tam Güvence</span>
+              <h3 class="h5 fw-bold mb-2">Seyahat Sigortası</h3>
+              <p class="small text-muted mb-3">50.000€ sağlık teminatı, bagaj kayıp koruması, rötar tazminatı ve canlı prim hesaplayıcı.</p>
+            </div>
+            <a href="seyahat-sigortasi.html" class="btn btn-sm btn-outline-primary w-100 mt-auto">Prim Hesapla &rarr;</a>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="kesif-vitrin-kart">
+            <div>
+              <span class="badge bg-dark-subtle text-dark mb-3">👨‍✈️ VIP Hizmet</span>
+              <h3 class="h5 fw-bold mb-2">Ekibimiz &amp; Kabin</h3>
+              <p class="small text-muted mb-3">Sertifikalı kaptanlarımız, 4 dil bilen kabin ekibimiz ve uçak/otobüs ikram standartlarımız.</p>
+            </div>
+            <a href="ekibimiz-kabin.html" class="btn btn-sm btn-outline-primary w-100 mt-auto">Kabin Hizmetleri &rarr;</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -509,10 +571,21 @@
           </div>
         </div>
       </div>
+
+      <!-- MEMNUNİYET ANKETİ & REFERANS CTA BANDI -->
+      <div class="mt-5 p-4 bg-white rounded-4 border shadow-sm d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <span class="badge bg-warning text-dark mb-1">⭐ 4.9 / 5.0 Doğrulanmış Yolcu Puanı</span>
+          <h3 class="h5 fw-bold text-primary m-0">Seyahatinizi Değerlendirin, Sonraki Biletinizde %5 İndirim Kazanın</h3>
+          <small class="text-muted">12.480+ yolcu geri bildirimi ile Ortadoğu'nun en yüksek memnuniyet oranına sahibiz.</small>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="referanslar.html" class="btn btn-sm btn-outline-primary">Kurumsal Referanslar</a>
+          <a href="anket.html" class="ozel-buton ozel-buton-altin btn-sm">Memnuniyet Anketine Katıl &rarr;</a>
+        </div>
+      </div>
     </div>
   </section>
-
-  <!-- ALT BİLGİ (FOOTER) -->
   <footer class="site-altbilgi">
     <div class="container">
       <div class="row g-4">

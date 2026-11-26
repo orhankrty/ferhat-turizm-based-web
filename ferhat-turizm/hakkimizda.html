@@ -21,7 +21,8 @@
       </button>
 
       <div class="collapse navbar-collapse" id="anaMenu">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-1 gap-xl-2">
+        <!-- ORTA BÖLGE: ORTALANMIŞ ANA MENÜ ÖĞELERİ -->
+        <ul class="navbar-nav navigasyon-merkez-grup mx-lg-auto mb-2 mb-lg-0 gap-1 gap-xl-2">
           <li class="nav-item">
             <a class="nav-link navigasyon-link" href="index.html">Anasayfa</a>
           </li>
@@ -79,7 +80,11 @@
               </div>
             </div>
           </li>
-          <li class="nav-item nav-arama-oge ms-lg-2 me-lg-1">
+        </ul>
+
+        <!-- SAĞ BÖLGE: ARAMA, DİL, SEPET & ÜYELİK -->
+        <ul class="navbar-nav navigasyon-sag-grup mb-2 mb-lg-0 gap-1 gap-xl-2">
+          <li class="nav-item nav-arama-oge">
             <div class="nav-arama-kutusu">
               <span class="nav-arama-simge" aria-hidden="true">🔍</span>
               <input type="text" class="nav-arama-girdi" placeholder="Hızlı ara..." aria-label="Site İçi Arama" autocomplete="off">
@@ -87,7 +92,7 @@
               <div class="nav-arama-sonuc-paneli"></div>
             </div>
           </li>
-          <li class="nav-item dropdown nav-acilir-oge nav-dil-oge-kapsayici ms-lg-2 me-lg-1">
+          <li class="nav-item dropdown nav-acilir-oge nav-dil-oge-kapsayici">
             <a class="nav-link dropdown-toggle nav-dil-tetikleyici" href="#" id="dilSeciciMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="Dil Seçimi">
               <span class="nav-dil-aktif-bayrak">🇹🇷</span>
               <span class="nav-dil-aktif-kod">TR</span>
@@ -99,13 +104,13 @@
               <li><button type="button" class="dropdown-item nav-dil-secenek" data-dil="ar" data-bayrak="🇸🇦" data-kod="AR"><span>🇸🇦 <span class="dil-ad">العربية</span></span><span class="dil-tik">✓</span></button></li>
             </ul>
           </li>
-          <li class="nav-item ms-lg-2">
+          <li class="nav-item">
             <a class="nav-link navigasyon-link" href="sepet.html">🛒 Sepet <span class="badge bg-warning text-dark">1</span></a>
           </li>
-          <li class="nav-item ms-lg-2">
+          <li class="nav-item">
             <a class="nav-link navigasyon-link-kayit" href="kayit.html">Kayıt Ol</a>
           </li>
-          <li class="nav-item ms-lg-1">
+          <li class="nav-item">
             <a class="nav-link navigasyon-buton" href="giris.html">Giriş Yap</a>
           </li>
         </ul>
@@ -302,10 +307,41 @@
               <span><strong>Sıcak ve Soğuk Gurme İkram:</strong> Yol boyunca host/hostes eşliğinde taze içecekler ve atıştırmalıklar.</span>
             </li>
           </ul>
-          <a href="filomuz.html" class="dugme dugme-ana">Filomuzu Yakından İnceleyin &rarr;</a>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="filomuz.html" class="ozel-buton ozel-buton-altin">Filomuzu Yakından İnceleyin &rarr;</a>
+            <a href="ekibimiz-kabin.html" class="ozel-buton ozel-buton-lacivert">Personel &amp; Kabin Hizmetleri</a>
+          </div>
         </div>
         <div class="col-lg-6 order-lg-1">
-          <img src="assets/img/ft-otobus-ozel.jpg" alt="Ferhat Turizm Özel Karayolu Filosu" class="rounded shadow-lg w-100 object-fit-cover" style="height: 380px;">
+          <img src="assets/img/ft-otobus-ozel.jpg" alt="Ferhat Turizm Özel Karayolu Filosu" class="rounded-4 shadow-lg w-100 object-fit-cover" style="height: 380px;">
+        </div>
+      </div>
+
+      <!-- KURUMSAL EKOSİSTEM HIZLI ERİŞİM -->
+      <div class="row g-4 mt-5">
+        <div class="col-lg-3 col-md-6">
+          <div class="kesif-vitrin-kart">
+            <div><span class="badge bg-primary-subtle text-primary mb-2">👨‍✈️ Kadromuz</span><h4 class="h6 fw-bold">Personel &amp; Kabin</h4><p class="small text-muted mb-3">Pilotlarımız, 2+1 kaptanlarımız ve gurme ikram standartlarımız.</p></div>
+            <a href="ekibimiz-kabin.html" class="btn btn-sm btn-outline-primary w-100">İncele &rarr;</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="kesif-vitrin-kart">
+            <div><span class="badge bg-warning-subtle text-dark mb-2">🏆 Güven</span><h4 class="h6 fw-bold">Referanslarımız</h4><p class="small text-muted mb-3">Kurumsal ortaklarımız, vaka çalışmaları ve yetki belgeleri.</p></div>
+            <a href="referanslar.html" class="btn btn-sm btn-outline-primary w-100">İncele &rarr;</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="kesif-vitrin-kart">
+            <div><span class="badge bg-success-subtle text-success mb-2">💼 Kariyer</span><h4 class="h6 fw-bold">İş Başvurusu</h4><p class="small text-muted mb-3">4 ülkede havacılık, kara operasyon ve şube pozisyonları.</p></div>
+            <a href="kariyer.html" class="btn btn-sm btn-outline-primary w-100">Başvur &rarr;</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="kesif-vitrin-kart">
+            <div><span class="badge bg-dark-subtle text-dark mb-2">📜 Yasal</span><h4 class="h6 fw-bold">KVKK &amp; Gizlilik</h4><p class="small text-muted mb-3">6698 sayılı kanun süreçleri, çerezler ve başvuru formu.</p></div>
+            <a href="kvkk.html" class="btn btn-sm btn-outline-primary w-100">İncele &rarr;</a>
+          </div>
         </div>
       </div>
     </div>

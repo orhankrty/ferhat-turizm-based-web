@@ -21,7 +21,8 @@
       </button>
 
       <div class="collapse navbar-collapse" id="anaMenu">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-1 gap-xl-2">
+        <!-- ORTA BÖLGE: ORTALANMIŞ ANA MENÜ ÖĞELERİ -->
+        <ul class="navbar-nav navigasyon-merkez-grup mx-lg-auto mb-2 mb-lg-0 gap-1 gap-xl-2">
           <li class="nav-item">
             <a class="nav-link navigasyon-link" href="index.html">Anasayfa</a>
           </li>
@@ -79,7 +80,11 @@
               </div>
             </div>
           </li>
-          <li class="nav-item nav-arama-oge ms-lg-2 me-lg-1">
+        </ul>
+
+        <!-- SAĞ BÖLGE: ARAMA, DİL, SEPET & ÜYELİK -->
+        <ul class="navbar-nav navigasyon-sag-grup mb-2 mb-lg-0 gap-1 gap-xl-2">
+          <li class="nav-item nav-arama-oge">
             <div class="nav-arama-kutusu">
               <span class="nav-arama-simge" aria-hidden="true">🔍</span>
               <input type="text" class="nav-arama-girdi" placeholder="Hızlı ara..." aria-label="Site İçi Arama" autocomplete="off">
@@ -87,7 +92,7 @@
               <div class="nav-arama-sonuc-paneli"></div>
             </div>
           </li>
-          <li class="nav-item dropdown nav-acilir-oge nav-dil-oge-kapsayici ms-lg-2 me-lg-1">
+          <li class="nav-item dropdown nav-acilir-oge nav-dil-oge-kapsayici">
             <a class="nav-link dropdown-toggle nav-dil-tetikleyici" href="#" id="dilSeciciMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="Dil Seçimi">
               <span class="nav-dil-aktif-bayrak">🇹🇷</span>
               <span class="nav-dil-aktif-kod">TR</span>
@@ -99,13 +104,13 @@
               <li><button type="button" class="dropdown-item nav-dil-secenek" data-dil="ar" data-bayrak="🇸🇦" data-kod="AR"><span>🇸🇦 <span class="dil-ad">العربية</span></span><span class="dil-tik">✓</span></button></li>
             </ul>
           </li>
-          <li class="nav-item ms-lg-2">
+          <li class="nav-item">
             <a class="nav-link navigasyon-link" href="sepet.html">🛒 Sepet <span class="badge bg-warning text-dark">1</span></a>
           </li>
-          <li class="nav-item ms-lg-2">
+          <li class="nav-item">
             <a class="nav-link navigasyon-link-kayit" href="kayit.html">Kayıt Ol</a>
           </li>
-          <li class="nav-item ms-lg-1">
+          <li class="nav-item">
             <a class="nav-link navigasyon-buton" href="giris.html">Giriş Yap</a>
           </li>
         </ul>
@@ -131,15 +136,42 @@
     <div class="container sss-kapsayici">
       <div class="bolum-baslik">
         <span class="ust-baslik">Yolcu Rehberi</span>
-        <h2 class="bolum-ana-baslik">Merak Edilen Sorular & Cevaplar</h2>
+        <h2 class="bolum-ana-baslik">Merak Edilen Sorular &amp; Cevaplar</h2>
         <p class="giris-metni">
           Bakü, Dubai, Riyad ve Kahire turlarımız öncesinde ihtiyacınız olan tüm pratik bilgiler aşağıda derlenmiştir.
         </p>
       </div>
 
+      <!-- CANLI ARAMA & KATEGORİ FİLTRELEME ÇUBUĞU -->
+      <div class="p-4 bg-white rounded-4 border shadow-sm mb-4">
+        <div class="row g-3 align-items-center">
+          <div class="col-lg-5">
+            <div class="input-group">
+              <span class="input-group-text bg-light border-end-0">🔍</span>
+              <input type="text" id="sssAramaGirdi" class="form-control border-start-0" placeholder="Sorularda ara (vize, bagaj, 3D Secure, sigorta, KVKK...)" aria-label="Sıkça sorulan sorularda ara">
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+              <button type="button" class="blog-filtre-hap sss-kategori-hap aktif" data-kategori="hepsi">Tümü (10)</button>
+              <button type="button" class="blog-filtre-hap sss-kategori-hap" data-kategori="vize">🛂 Vize &amp; Yolcu</button>
+              <button type="button" class="blog-filtre-hap sss-kategori-hap" data-kategori="bagaj">🧳 Bagaj &amp; Sefer</button>
+              <button type="button" class="blog-filtre-hap sss-kategori-hap" data-kategori="odeme">💳 Ödeme &amp; İptal</button>
+              <button type="button" class="blog-filtre-hap sss-kategori-hap" data-kategori="filo">✈️ Filo &amp; Kabin</button>
+              <button type="button" class="blog-filtre-hap sss-kategori-hap" data-kategori="kvkk">🛡️ Sigorta &amp; KVKK</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="sssBosSonuc" class="alert alert-warning rounded-4 text-center py-4 mb-4" style="display: none;">
+        <strong>Aradığınız ifadeyle eşleşen bir soru bulunamadı.</strong><br>
+        <span class="small">Farklı anahtar kelimeler deneyebilir veya sağ alttaki 7/24 Canlı Destek penceresinden anında yanıt alabilirsiniz.</span>
+      </div>
+
       <div class="accordion" id="sssAkordeon">
         <!-- Soru 1 -->
-        <div class="accordion-item">
+        <div class="accordion-item" data-kategori="vize">
           <h2 class="accordion-header" id="baslikBir">
             <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#soruBir" aria-expanded="true" aria-controls="soruBir">
               1. Bakü, Dubai, Riyad ve Kahire turlarında vize işlemleri nasıl yürütülüyor?
@@ -159,7 +191,7 @@
         </div>
 
         <!-- Soru 2 -->
-        <div class="accordion-item">
+        <div class="accordion-item" data-kategori="bagaj">
           <h2 class="accordion-header" id="baslikIki">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#soruIki" aria-expanded="false" aria-controls="soruIki">
               2. Uçuş ve karayolu seferlerinizde bagaj hakları nelerdir?
@@ -173,7 +205,7 @@
         </div>
 
         <!-- Soru 3 -->
-        <div class="accordion-item">
+        <div class="accordion-item" data-kategori="bagaj">
           <h2 class="accordion-header" id="baslikUc">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#soruUc" aria-expanded="false" aria-controls="soruUc">
               3. 'Karşılıklı Sefer' ve tur modeli tam olarak nasıl çalışıyor?
@@ -187,7 +219,7 @@
         </div>
 
         <!-- Soru 4 -->
-        <div class="accordion-item">
+        <div class="accordion-item" data-kategori="odeme">
           <h2 class="accordion-header" id="baslikDort">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#soruDort" aria-expanded="false" aria-controls="soruDort">
               4. Bilet iptali, açığa alma veya tarih değişikliği yapabilir miyim?
@@ -195,13 +227,13 @@
           </h2>
           <div id="soruDort" class="accordion-collapse collapse" aria-labelledby="baslikDort" data-bs-parent="#sssAkordeon">
             <div class="accordion-body">
-              Sefer kalkış saatine <strong>24 saat kalana kadar</strong> yapılan iptallerde bilet ücreti %100 kesintisiz iade edilir veya 1 yıl geçerli açık bilete dönüştürülebilir. Tarih değişiklikleri web sitemizdeki Profil paneli üzerinden ek ücret ödemeksizin tek tıkla yapılabilmektedir.
+              Sefer kalkış saatine <strong>24 saat kalana kadar</strong> yapılan iptallerde bilet ücreti %100 kesintisiz iade edilir veya 1 yıl geçerli açık bilete dönüştürülebilir. Tarih değişiklikleri web sitemizdeki <a href="profil.html" class="fw-bold text-primary">Profil paneli</a> üzerinden ek ücret ödemeksizin tek tıkla yapılabilmektedir.
             </div>
           </div>
         </div>
 
         <!-- Soru 5 -->
-        <div class="accordion-item">
+        <div class="accordion-item" data-kategori="filo">
           <h2 class="accordion-header" id="baslikBes">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#soruBes" aria-expanded="false" aria-controls="soruBes">
               5. Filodaki 80 araçlık kara filosu hangi konfor özelliklerine sahiptir?
@@ -209,16 +241,89 @@
           </h2>
           <div id="soruBes" class="accordion-collapse collapse" aria-labelledby="baslikBes" data-bs-parent="#sssAkordeon">
             <div class="accordion-body">
-              Kara filomuzun tamamı 2+1 geniş ve yatabilen lüks koltuk düzenine sahiptir. Araçlarımızda kişiye özel 220V priz & USB-C şarj girişleri, sınırsız 4.5G uydu interneti, multimedya ekranları ve yolculuk süresince sıcak/soğuk ikram servisleri bulunmaktadır.
+              Kara filomuzun tamamı 2+1 geniş ve yatabilen lüks koltuk düzenine sahiptir. Araçlarımızda kişiye özel 220V priz &amp; USB-C şarj girişleri, sınırsız 4.5G uydu interneti, multimedya ekranları ve yolculuk süresince sıcak/soğuk ikram servisleri bulunmaktadır. Detaylar için <a href="filomuz.html" class="fw-bold text-primary">Filomuz</a> sayfasını inceleyebilirsiniz.
+            </div>
+          </div>
+        </div>
+
+        <!-- Soru 6 -->
+        <div class="accordion-item" data-kategori="odeme">
+          <h2 class="accordion-header" id="baslikAlti">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#soruAlti" aria-expanded="false" aria-controls="soruAlti">
+              6. Ödemelerim güvenli mi? Taksit ve indirim kuponu kullanabilir miyim?
+            </button>
+          </h2>
+          <div id="soruAlti" class="accordion-collapse collapse" aria-labelledby="baslikAlti" data-bs-parent="#sssAkordeon">
+            <div class="accordion-body">
+              Evet. Tüm online işlemler <strong>256-Bit SSL şifreleme</strong>, <strong>PCI-DSS Level 1</strong> altyapısı ve <strong>3D Secure 2.0</strong> doğrulaması ile korunur. Visa, Mastercard, Troy ve Amex kartlarına 3 taksit peşin fiyatına, 12 aya kadar vade seçenekleri sunulmaktadır. <a href="sepet.html" class="fw-bold text-primary">Sepet &amp; Ödeme</a> ekranında <code>FERHAT2026</code> (%15), <code>ORTADOGU15</code> ($15) veya <code>ANKET5</code> (%5) kupon kodlarını anında kullanabilirsiniz.
+            </div>
+          </div>
+        </div>
+
+        <!-- Soru 7 -->
+        <div class="accordion-item" data-kategori="kvkk">
+          <h2 class="accordion-header" id="baslikYedi">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#soruYedi" aria-expanded="false" aria-controls="soruYedi">
+              7. Seyahat sağlık ve bagaj sigortası bilet fiyatına dahil mi?
+            </button>
+          </h2>
+          <div id="soruYedi" class="accordion-collapse collapse" aria-labelledby="baslikYedi" data-bs-parent="#sssAkordeon">
+            <div class="accordion-body">
+              Tüm uçuş ve karayolu yolcularımız için temel koltuk sigortası ücretsizdir. Buna ek olarak <strong>50.000€'ya kadar acil tıbbi tedavi</strong>, rötar tazminatı, kayıp bagaj ve iptal güvencesi sunan Standart, Plus ve VIP paketlerimizi <a href="seyahat-sigortasi.html" class="fw-bold text-primary">Seyahat Sigortası</a> sayfamızdaki canlı prim hesaplayıcı ile saniyeler içinde ekleyebilirsiniz.
+            </div>
+          </div>
+        </div>
+
+        <!-- Soru 8 -->
+        <div class="accordion-item" data-kategori="filo">
+          <h2 class="accordion-header" id="baslikSekiz">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#soruSekiz" aria-expanded="false" aria-controls="soruSekiz">
+              8. Uçuşlarda yemek ikramı ve özel diyet (vegan, glutensiz, çocuk menüsü) seçeneği var mı?
+            </button>
+          </h2>
+          <div id="soruSekiz" class="accordion-collapse collapse" aria-labelledby="baslikSekiz" data-bs-parent="#sssAkordeon">
+            <div class="accordion-body">
+              3 uçağımızın tamamında <strong>%100 helal sertifikalı sıcak gurme yemek</strong>, taze mezeler ve Türk/Arap kahvesi ücretsizdir. Uçuştan en az 12 saat önce vegan, glutensiz, diyabetik veya çocuk eğlence menüsü talebinizi <a href="ekibimiz-kabin.html#kabinHizmetleri" class="fw-bold text-primary">Kabin Hizmetleri</a> ekibimize ücretsiz olarak iletebilirsiniz.
+            </div>
+          </div>
+        </div>
+
+        <!-- Soru 9 -->
+        <div class="accordion-item" data-kategori="vize">
+          <h2 class="accordion-header" id="baslikDokuz">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#soruDokuz" aria-expanded="false" aria-controls="soruDokuz">
+              9. Çocuklu aileler ve hareket kısıtlı misafirler için özel terminal desteği sağlanıyor mu?
+            </button>
+          </h2>
+          <div id="soruDokuz" class="accordion-collapse collapse" aria-labelledby="baslikDokuz" data-bs-parent="#sssAkordeon">
+            <div class="accordion-body">
+              Bakü (GYD), Dubai (DXB), Riyad (RUH) ve Kahire (CAI) havalimanlarındaki yerel <a href="sube-tanitim.html" class="fw-bold text-primary">VIP karşılama masalarımız</a>; bebek arabası kapı teslimi, öncelikli biniş, tekerlekli sandalye refakati ve engelli erişimine uygun 2+1 otobüs desteği için 7/24 ücretsiz hizmet verir.
+            </div>
+          </div>
+        </div>
+
+        <!-- Soru 10 -->
+        <div class="accordion-item" data-kategori="kvkk">
+          <h2 class="accordion-header" id="baslikOn">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#soruOn" aria-expanded="false" aria-controls="soruOn">
+              10. Kişisel verilerim ve pasaport bilgilerim KVKK kapsamında nasıl korunuyor?
+            </button>
+          </h2>
+          <div id="soruOn" class="accordion-collapse collapse" aria-labelledby="baslikOn" data-bs-parent="#sssAkordeon">
+            <div class="accordion-body">
+              Ferhat Turizm, 6698 sayılı KVKK ve uluslararası GDPR standartlarına tam uyumludur. Pasaport ve rezervasyon verileriniz yalnızca biletleme ve sınır geçiş süreçleri için şifrelenerek saklanır; çerez tercihlerinizi ve bilgi taleplerinizi <a href="kvkk.html" class="fw-bold text-primary">KVKK &amp; Gizlilik</a> sayfamızdan dilediğiniz zaman yönetebilirsiniz.
             </div>
           </div>
         </div>
       </div>
 
-      <div class="text-center mt-5 p-4 bg-white rounded border">
-        <h4 class="h6 fw-bold text-primary mb-2">Başka Bir Sorunuz mu Var?</h4>
-        <p class="small text-muted mb-3">7/24 hizmet veren müşteri destek masamız ve şube temsilcilerimiz size yardımcı olmaktan mutluluk duyar.</p>
-        <a href="iletisim.html" class="ozel-buton ozel-buton-altin">Bize Ulaşın &rarr;</a>
+      <div class="text-center mt-5 p-4 p-lg-5 bg-white rounded-4 border shadow-sm">
+        <h4 class="h5 fw-bold text-primary mb-2">Başka Bir Sorunuz mu Var?</h4>
+        <p class="small text-muted mb-4">7/24 hizmet veren müşteri destek masamız, şube temsilcilerimiz ve canlı destek ekibimiz size yardımcı olmaktan mutluluk duyar.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="iletisim.html" class="ozel-buton ozel-buton-altin">📞 Bize Ulaşın &rarr;</a>
+          <a href="anket.html" class="ozel-buton ozel-buton-anahat">⭐ Memnuniyet Anketi</a>
+        </div>
       </div>
     </div>
   </section>

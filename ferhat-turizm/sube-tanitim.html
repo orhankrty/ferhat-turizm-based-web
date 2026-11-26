@@ -13,13 +13,23 @@
   <!-- ÜST GEZİNME ÇUBUĞU (NAVBAR) -->
   <header class="site-ustbilgi">
     <nav class="navbar navbar-expand-lg navbar-dark navigasyon-kapsayici container-fluid px-xl-5 px-lg-4 px-3">
-      <a class="marka" href="index.html"><img src="assets/img/logo-ft.svg" alt="Ferhat Turizm Logo" class="marka-vektor-logo"></a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü Aç"><span class="navbar-toggler-icon"></span></button>
+      <a class="marka" href="index.html">
+        <img src="assets/img/logo-ft.svg" alt="Ferhat Turizm Logo" class="marka-vektor-logo">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü Aç">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
       <div class="collapse navbar-collapse" id="anaMenu">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-1 gap-xl-2">
-          <li class="nav-item"><a class="nav-link navigasyon-link" href="index.html">Anasayfa</a></li>
+        <!-- ORTA BÖLGE: ORTALANMIŞ ANA MENÜ ÖĞELERİ -->
+        <ul class="navbar-nav navigasyon-merkez-grup mx-lg-auto mb-2 mb-lg-0 gap-1 gap-xl-2">
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="index.html">Anasayfa</a>
+          </li>
           <li class="nav-item dropdown nav-acilir-oge">
-            <a class="nav-link navigasyon-link dropdown-toggle aktif" href="#" id="seferlerMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seferler &amp; Keşif</a>
+            <a class="nav-link navigasyon-link dropdown-toggle aktif" href="#" id="seferlerMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Seferler &amp; Keşif
+            </a>
             <div class="dropdown-menu nav-acilir-menu nav-mega-menu" aria-labelledby="seferlerMenu">
               <div class="nav-mega-izgara">
                 <div>
@@ -44,7 +54,9 @@
             </div>
           </li>
           <li class="nav-item dropdown nav-acilir-oge">
-            <a class="nav-link navigasyon-link dropdown-toggle" href="#" id="kurumsalMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">Kurumsal &amp; Destek</a>
+            <a class="nav-link navigasyon-link dropdown-toggle" href="#" id="kurumsalMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Kurumsal &amp; Destek
+            </a>
             <div class="dropdown-menu nav-acilir-menu nav-mega-menu" aria-labelledby="kurumsalMenu">
               <div class="nav-mega-izgara">
                 <div>
@@ -68,7 +80,11 @@
               </div>
             </div>
           </li>
-          <li class="nav-item nav-arama-oge ms-lg-2 me-lg-1">
+        </ul>
+
+        <!-- SAĞ BÖLGE: ARAMA, DİL, SEPET & ÜYELİK -->
+        <ul class="navbar-nav navigasyon-sag-grup mb-2 mb-lg-0 gap-1 gap-xl-2">
+          <li class="nav-item nav-arama-oge">
             <div class="nav-arama-kutusu">
               <span class="nav-arama-simge" aria-hidden="true">🔍</span>
               <input type="text" class="nav-arama-girdi" placeholder="Hızlı ara..." aria-label="Site İçi Arama" autocomplete="off">
@@ -76,9 +92,10 @@
               <div class="nav-arama-sonuc-paneli"></div>
             </div>
           </li>
-          <li class="nav-item dropdown nav-acilir-oge nav-dil-oge-kapsayici ms-lg-2 me-lg-1">
+          <li class="nav-item dropdown nav-acilir-oge nav-dil-oge-kapsayici">
             <a class="nav-link dropdown-toggle nav-dil-tetikleyici" href="#" id="dilSeciciMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="Dil Seçimi">
-              <span class="nav-dil-aktif-bayrak">🇹🇷</span><span class="nav-dil-aktif-kod">TR</span>
+              <span class="nav-dil-aktif-bayrak">🇹🇷</span>
+              <span class="nav-dil-aktif-kod">TR</span>
             </a>
             <ul class="dropdown-menu dropdown-menu-end nav-acilir-menu nav-dil-menu" aria-labelledby="dilSeciciMenu">
               <li><button type="button" class="dropdown-item nav-dil-secenek aktif" data-dil="tr" data-bayrak="🇹🇷" data-kod="TR"><span>🇹🇷 <span class="dil-ad">Türkçe</span></span><span class="dil-tik">✓</span></button></li>
@@ -87,9 +104,15 @@
               <li><button type="button" class="dropdown-item nav-dil-secenek" data-dil="ar" data-bayrak="🇸🇦" data-kod="AR"><span>🇸🇦 <span class="dil-ad">العربية</span></span><span class="dil-tik">✓</span></button></li>
             </ul>
           </li>
-          <li class="nav-item ms-lg-2"><a class="nav-link navigasyon-link" href="sepet.html">🛒 Sepet <span class="badge bg-warning text-dark">1</span></a></li>
-          <li class="nav-item ms-lg-2"><a class="nav-link navigasyon-link-kayit" href="kayit.html">Kayıt Ol</a></li>
-          <li class="nav-item ms-lg-1"><a class="nav-link navigasyon-buton" href="giris.html">Giriş Yap</a></li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link" href="sepet.html">🛒 Sepet <span class="badge bg-warning text-dark">1</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-link-kayit" href="kayit.html">Kayıt Ol</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link navigasyon-buton" href="giris.html">Giriş Yap</a>
+          </li>
         </ul>
       </div>
     </nav>
@@ -231,7 +254,7 @@
               </div>
 
               <div class="sube-mudur-kart mb-3">
-                <img src="assets/img/ekip-2.jpg" alt="Amina Al-Maktoum" class="sube-mudur-foto">
+                <img src="assets/img/ekip-2.jpg" alt="Amina Al-Rashid" class="sube-mudur-foto">
                 <div class="small">
                   <span class="badge bg-warning text-dark mb-1">Körfez Operasyon Direktörü</span>
                   <strong class="d-block text-dark">Amina Al-Rashid</strong>
@@ -299,7 +322,7 @@
               </div>
 
               <div class="sube-mudur-kart mb-3">
-                <img src="assets/img/musteri-2.jpg" alt="Mansour Al-Harbi" class="sube-mudur-foto">
+                <img src="assets/img/musteri-2.jpg" alt="Faisal Al-Qahtani" class="sube-mudur-foto">
                 <div class="small">
                   <span class="badge bg-warning text-dark mb-1">Riyad Şube &amp; Filo Müdürü</span>
                   <strong class="d-block text-dark">Faisal Al-Qahtani</strong>
@@ -402,9 +425,14 @@
   <footer class="site-altbilgi">
     <div class="container">
       <div class="row g-4">
+        <!-- Kurumsal Tanıtım & Sosyal Medya -->
         <div class="col-lg-3 col-md-6">
-          <div class="mb-3"><img src="assets/img/logo-ft.svg" alt="Ferhat Turizm" class="marka-vektor-logo mb-2"></div>
-          <p class="text-white-50 small mb-3">3 yolcu uçağımız ve 80 araçlık lüks kara filomuzla Bakü, Dubai, Riyad ve Kahire arasında kesintisiz karşılıklı seyahat hizmeti.</p>
+          <div class="mb-3">
+            <img src="assets/img/logo-ft.svg" alt="Ferhat Turizm" class="marka-vektor-logo mb-2">
+          </div>
+          <p class="text-white-50 small mb-3">
+            3 yolcu uçağımız ve 80 araçlık lüks kara filomuzla Bakü, Dubai, Riyad ve Kahire arasında kesintisiz karşılıklı seyahat hizmeti.
+          </p>
           <p class="text-white small mb-1"><strong>7/24 Çağrı:</strong> +971 4 800 3374</p>
           <p class="text-white small mb-2"><strong>E-Posta:</strong> info@ferhatturizm.com</p>
           <div class="sosyal-medya-bar" aria-label="Sosyal Medya Hesaplarımız">
@@ -416,6 +444,8 @@
             <a href="https://wa.me/97148003374" target="_blank" rel="noopener" class="sosyal-medya-btn sm-whatsapp" title="WhatsApp Destek" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.8 14.08c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.18-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg></a>
           </div>
         </div>
+
+        <!-- Keşfet & Seferler -->
         <div class="col-lg-2 col-md-6">
           <h4 class="altbilgi-baslik">Keşfet &amp; Seferler</h4>
           <ul class="altbilgi-linkler small">
@@ -429,6 +459,8 @@
             <li><a href="seyahat-sigortasi.html">Seyahat Sigortası</a></li>
           </ul>
         </div>
+
+        <!-- Kurumsal & Destek -->
         <div class="col-lg-2 col-md-6">
           <h4 class="altbilgi-baslik">Kurumsal &amp; Destek</h4>
           <ul class="altbilgi-linkler small">
@@ -442,14 +474,33 @@
             <li><a href="iletisim.html">İletişim</a></li>
           </ul>
         </div>
+
+        <!-- Başkent Şubelerimiz & Mini Harita -->
         <div class="col-lg-5 col-md-12">
           <h4 class="altbilgi-baslik">Ortadoğu Temsilciliklerimiz &amp; Şubeler</h4>
           <div class="altbilgi-sube-izgara">
-            <a href="sube-tanitim.html#baku" class="altbilgi-sube-kart text-decoration-none"><div class="altbilgi-sube-adi"><img src="assets/img/bayrak-azerbaycan.svg" alt="Bakü" class="bayrak-simge"><span>Bakü Şubesi</span></div><div class="small text-white-50">Nizami Küçesi No: 44, GYD Masası</div><div class="small text-warning mt-1">+994 12 490 8820</div></a>
-            <a href="sube-tanitim.html#dubai" class="altbilgi-sube-kart text-decoration-none"><div class="altbilgi-sube-adi"><img src="assets/img/bayrak-bae.svg" alt="Dubai" class="bayrak-simge"><span>Dubai Şubesi</span></div><div class="small text-white-50">Sheikh Zayed Rd. Tower 3, Kat 12</div><div class="small text-warning mt-1">+971 4 330 9940</div></a>
-            <a href="sube-tanitim.html#riyad" class="altbilgi-sube-kart text-decoration-none"><div class="altbilgi-sube-adi"><img src="assets/img/bayrak-suudi.svg" alt="Riyad" class="bayrak-simge"><span>Riyad Şubesi</span></div><div class="small text-white-50">King Fahd Rd., Al Olaya Merkezi</div><div class="small text-warning mt-1">+966 11 280 5510</div></a>
-            <a href="sube-tanitim.html#kahire" class="altbilgi-sube-kart text-decoration-none"><div class="altbilgi-sube-adi"><img src="assets/img/bayrak-misir.svg" alt="Kahire" class="bayrak-simge"><span>Kahire Şubesi</span></div><div class="small text-white-50">Tahrir Meydanı, Nil Kulesi No: 8</div><div class="small text-warning mt-1">+20 2 2578 4400</div></a>
+            <a href="sube-tanitim.html#baku" class="altbilgi-sube-kart text-decoration-none">
+              <div class="altbilgi-sube-adi"><img src="assets/img/bayrak-azerbaycan.svg" alt="Bakü" class="bayrak-simge"><span>Bakü Şubesi</span></div>
+              <div class="small text-white-50">Nizami Küçesi No: 44, GYD Masası</div>
+              <div class="small text-warning mt-1">+994 12 490 8820</div>
+            </a>
+            <a href="sube-tanitim.html#dubai" class="altbilgi-sube-kart text-decoration-none">
+              <div class="altbilgi-sube-adi"><img src="assets/img/bayrak-bae.svg" alt="Dubai" class="bayrak-simge"><span>Dubai Şubesi</span></div>
+              <div class="small text-white-50">Sheikh Zayed Rd. Tower 3, Kat 12</div>
+              <div class="small text-warning mt-1">+971 4 330 9940</div>
+            </a>
+            <a href="sube-tanitim.html#riyad" class="altbilgi-sube-kart text-decoration-none">
+              <div class="altbilgi-sube-adi"><img src="assets/img/bayrak-suudi.svg" alt="Riyad" class="bayrak-simge"><span>Riyad Şubesi</span></div>
+              <div class="small text-white-50">King Fahd Rd., Al Olaya Merkezi</div>
+              <div class="small text-warning mt-1">+966 11 280 5510</div>
+            </a>
+            <a href="sube-tanitim.html#kahire" class="altbilgi-sube-kart text-decoration-none">
+              <div class="altbilgi-sube-adi"><img src="assets/img/bayrak-misir.svg" alt="Kahire" class="bayrak-simge"><span>Kahire Şubesi</span></div>
+              <div class="small text-white-50">Tahrir Meydanı, Nil Kulesi No: 8</div>
+              <div class="small text-warning mt-1">+20 2 2578 4400</div>
+            </a>
           </div>
+
           <div class="altbilgi-mini-harita">
             <div class="altbilgi-harita-baslik-satiri">
               <span class="altbilgi-harita-etiket">📍 Şube Canlı Konumları</span>
@@ -466,8 +517,11 @@
           </div>
         </div>
       </div>
+
       <div class="altbilgi-alt-cizgi d-flex flex-wrap justify-content-between align-items-center gap-2">
-        <p class="m-0 text-white-50">&copy; 2026 Ferhat Turizm A.Ş. — Samsun Üniversitesi İleri CSS Dersi Web Projesi.</p>
+        <p class="m-0 text-white-50">
+          &copy; 2026 Ferhat Turizm A.Ş. — Samsun Üniversitesi İleri CSS Dersi Web Projesi.
+        </p>
         <div class="d-flex flex-wrap gap-3 text-white-50 small align-items-center">
           <a href="kvkk.html" class="text-white-50">KVKK &amp; Gizlilik</a>
           <a href="kvkk.html#cerezler" class="text-white-50">Çerez Politikası</a>

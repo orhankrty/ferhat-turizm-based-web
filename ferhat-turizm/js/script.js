@@ -1298,4 +1298,209 @@ document.addEventListener("DOMContentLoaded", function () {
       kvkkForm.reset();
     });
   }
+
+  // =========================================================================
+  // 22. ÜST ALTIN İLERLEME ÇUBUĞU, DİNAMİK NAVBAR & SCROLL-REVEAL
+  // =========================================================================
+  const ustBilgi = document.querySelector(".site-ustbilgi");
+  if (ustBilgi && !document.getElementById("sayfaIlerlemeCubugu")) {
+    const bar = document.createElement("div");
+    bar.id = "sayfaIlerlemeCubugu";
+    bar.className = "sayfa-ilerleme-cubugu";
+    document.body.prepend(bar);
+
+    window.addEventListener("scroll", function () {
+      const y = window.scrollY || document.documentElement.scrollTop;
+      ustBilgi.classList.toggle("kaydirildi", y > 24);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = maxScroll > 0 ? Math.min(100, (y / maxScroll) * 100) + "%" : "0%";
+    }, { passive: true });
+  }
+
+  if ("IntersectionObserver" in window) {
+    const animElemanlar = document.querySelectorAll(".tur-karti, .filo-karti, .ayricalik-karti, .yorum-karti, .blog-karti, .personel-karti, .kabin-hizmet-kart, .ilan-karti, .referans-logo-kart, .sigorta-paket-kart, .kesif-vitrin-kart, .sehir-yer-karti");
+    const gozlemci = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("animasyon-gorunur");
+          gozlemci.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+
+    animElemanlar.forEach(function (el) {
+      el.classList.add("animasyon-hazir");
+      gozlemci.observe(el);
+    });
+  }
+
+  // =========================================================================
+  // 23. TURLAR.HTML CANLI SIRALAMA & ANASAYFA URL PARAMETRE ÖN-FİLTRELEME
+  // =========================================================================
+  const turSiralamaSecim = document.getElementById("turSiralamaSecim");
+  if (turSiralamaSecim && turIzgara && turKartlari.length) {
+    turSiralamaSecim.addEventListener("change", function () {
+      const mod = this.value;
+      const dizi = Array.from(turIzgara.querySelectorAll(".tur-karti"));
+      dizi.sort(function (a, b) {
+        const fA = parseInt(a.getAttribute("data-fiyat") || "0", 10);
+        const fB = parseInt(b.getAttribute("data-fiyat") || "0", 10);
+        const pA = parseFloat(a.getAttribute("data-puan") || "4.8");
+        const pB = parseFloat(b.getAttribute("data-puan") || "4.8");
+        const sA = parseInt(a.getAttribute("data-sure") || "3", 10);
+        const sB = parseInt(b.getAttribute("data-sure") || "3", 10);
+        if (mod === "fiyat-artan") return fA - fB;
+        if (mod === "fiyat-azalan") return fB - fA;
+        if (mod === "puan") return pB - pA;
+        if (mod === "sure") return sA - sB;
+        return 0;
+      });
+      dizi.forEach(function (kart) { turIzgara.appendChild(kart); });
+    });
+
+    // Anasayfadan gelen URL sorgularını uygula (?kalkis=baku&varis=dubai&ulasim=ucak)
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const varis = (params.get("varis") || "").toLowerCase();
+      const ulasim = (params.get("ulasim") || "").toLowerCase();
+      if (varis && sehirKutulari.length) {
+        let eslesti = false;
+        sehirKutulari.forEach(function (chk) {
+          if (chk.value.toLowerCase() === varis) eslesti = true;
+        });
+        if (eslesti) {
+          sehirKutulari.forEach(function (chk) {
+            chk.checked = (chk.value.toLowerCase() === varis);
+            chk.dispatchEvent(new Event("change"));
+          });
+        }
+      }
+      if (ulasim && ulasim !== "tumu" && ulasimHaplari.length) {
+        const hedefMod = ulasim === "vip" ? "kombine" : ulasim;
+        ulasimHaplari.forEach(function (hap) {
+          if (hap.getAttribute("data-ulasim") === hedefMod) hap.click();
+        });
+      }
+    } catch (e) {}
+  }
+
+  // =========================================================================
+  // 24. BİLET-DETAY.HTML URL ROTA ÖN-SEÇİMİ (?tur= / ?hat=)
+  // =========================================================================
+  const aramaKalkisEl = document.getElementById("aramaKalkis");
+  const aramaVarisEl = document.getElementById("aramaVaris");
+  if (aramaKalkisEl && aramaVarisEl) {
+    try {
+      const p = new URLSearchParams(window.location.search);
+      const hat = (p.get("hat") || p.get("sefer") || "").toLowerCase();
+      const tur = (p.get("tur") || "").toLowerCase();
+      if (hat.includes("-")) {
+        const parcalar = hat.split("-");
+        if (parcalar[0]) aramaKalkisEl.value = parcalar[0];
+        if (parcalar[1]) aramaVarisEl.value = parcalar[1];
+      } else if (tur && ["baku", "dubai", "riyad", "kahire"].includes(tur)) {
+        aramaVarisEl.value = tur;
+        aramaKalkisEl.value = tur === "baku" ? "dubai" : "baku";
+      }
+    } catch (e) {}
+  }
+
+  // =========================================================================
+  // 25. SSS.HTML CANLI SORU ARAMA & KATEGORİ FİLTRELEME
+  // =========================================================================
+  const sssArama = document.getElementById("sssAramaGirdi");
+  const sssHaplari = document.querySelectorAll(".sss-kategori-hap");
+  const sssOgeleri = document.querySelectorAll("#sssAkordeon .accordion-item");
+  if (sssOgeleri.length && (sssArama || sssHaplari.length)) {
+    let aktifSssKat = "hepsi";
+    function sssFiltrele() {
+      const q = sssArama ? sssArama.value.trim().toLowerCase() : "";
+      let say = 0;
+      sssOgeleri.forEach(function (oge) {
+        const kat = (oge.getAttribute("data-kategori") || "").toLowerCase();
+        const metin = oge.textContent.toLowerCase();
+        const uygun = (aktifSssKat === "hepsi" || kat === aktifSssKat) && (!q || metin.includes(q));
+        oge.style.display = uygun ? "" : "none";
+        if (uygun) say++;
+      });
+      const bos = document.getElementById("sssBosSonuc");
+      if (bos) bos.style.display = say === 0 ? "block" : "none";
+    }
+    if (sssArama) sssArama.addEventListener("input", sssFiltrele);
+    sssHaplari.forEach(function (hap) {
+      hap.addEventListener("click", function () {
+        sssHaplari.forEach(function (h) { h.classList.remove("aktif"); });
+        this.classList.add("aktif");
+        aktifSssKat = this.getAttribute("data-kategori") || "hepsi";
+        sssFiltrele();
+      });
+    });
+  }
+
+  // =========================================================================
+  // 26. PROFİL.HTML CANLI DÜZENLEME & TOAST BİLDİRİMİ (ALERT YOK!)
+  // =========================================================================
+  const profilToastBtnler = document.querySelectorAll("[data-toast-mesaj]");
+  profilToastBtnler.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const msg = this.getAttribute("data-toast-mesaj");
+      let t = document.getElementById("navDilBildirim");
+      if (!t) {
+        t = document.createElement("div");
+        t.id = "navDilBildirim";
+        t.className = "nav-dil-bildirim";
+        document.body.appendChild(t);
+      }
+      t.innerHTML = "✅ " + msg;
+      t.classList.add("gorunur");
+      clearTimeout(window.__dilBildirimZamanlayici);
+      window.__dilBildirimZamanlayici = setTimeout(function () { t.classList.remove("gorunur"); }, 2800);
+    });
+  });
+
+  const profilDuzenleForm = document.getElementById("profilDuzenleForm");
+  if (profilDuzenleForm) {
+    profilDuzenleForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const yeniAd = document.getElementById("duzenleAd").value.trim();
+      const yeniPasaport = document.getElementById("duzenlePasaport").value.trim();
+      const yeniTel = document.getElementById("duzenleTel").value.trim();
+      const elAd = document.getElementById("profilAdGoster");
+      const elBaslikAd = document.getElementById("profilBaslikAd");
+      const elPasaport = document.getElementById("profilPasaportGoster");
+      const elTel = document.getElementById("profilTelGoster");
+      if (yeniAd && elAd) elAd.textContent = yeniAd;
+      if (yeniAd && elBaslikAd) elBaslikAd.textContent = yeniAd;
+      if (yeniPasaport && elPasaport) elPasaport.textContent = yeniPasaport;
+      if (yeniTel && elTel) elTel.textContent = yeniTel;
+      const modalEl = document.getElementById("profilDuzenleModal");
+      if (modalEl && window.bootstrap) {
+        const inst = window.bootstrap.Modal.getInstance(modalEl);
+        if (inst) inst.hide();
+      }
+    });
+  }
+
+  // =========================================================================
+  // 27. ŞİFRE GÖSTER / GİZLE & ŞİFRE SIFIRLAMA (GİRİŞ & KAYIT)
+  // =========================================================================
+  document.querySelectorAll(".sifre-goster-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const inp = this.parentElement.querySelector("input");
+      if (!inp) return;
+      const goster = inp.type === "password";
+      inp.type = goster ? "text" : "password";
+      this.textContent = goster ? "🙈" : "👁️";
+    });
+  });
+
+  const sifreSifirlaForm = document.getElementById("sifreSifirlaForm");
+  if (sifreSifirlaForm) {
+    sifreSifirlaForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const msg = document.getElementById("sifreSifirlaOnay");
+      if (msg) msg.style.display = "block";
+      this.reset();
+    });
+  }
 });

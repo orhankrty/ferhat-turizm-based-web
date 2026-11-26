@@ -21,7 +21,8 @@
       </button>
 
       <div class="collapse navbar-collapse" id="anaMenu">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-1 gap-xl-2">
+        <!-- ORTA BÖLGE: ORTALANMIŞ ANA MENÜ ÖĞELERİ -->
+        <ul class="navbar-nav navigasyon-merkez-grup mx-lg-auto mb-2 mb-lg-0 gap-1 gap-xl-2">
           <li class="nav-item">
             <a class="nav-link navigasyon-link" href="index.html">Anasayfa</a>
           </li>
@@ -79,7 +80,11 @@
               </div>
             </div>
           </li>
-          <li class="nav-item nav-arama-oge ms-lg-2 me-lg-1">
+        </ul>
+
+        <!-- SAĞ BÖLGE: ARAMA, DİL, SEPET & ÜYELİK -->
+        <ul class="navbar-nav navigasyon-sag-grup mb-2 mb-lg-0 gap-1 gap-xl-2">
+          <li class="nav-item nav-arama-oge">
             <div class="nav-arama-kutusu">
               <span class="nav-arama-simge" aria-hidden="true">🔍</span>
               <input type="text" class="nav-arama-girdi" placeholder="Hızlı ara..." aria-label="Site İçi Arama" autocomplete="off">
@@ -87,7 +92,7 @@
               <div class="nav-arama-sonuc-paneli"></div>
             </div>
           </li>
-          <li class="nav-item dropdown nav-acilir-oge nav-dil-oge-kapsayici ms-lg-2 me-lg-1">
+          <li class="nav-item dropdown nav-acilir-oge nav-dil-oge-kapsayici">
             <a class="nav-link dropdown-toggle nav-dil-tetikleyici" href="#" id="dilSeciciMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="Dil Seçimi">
               <span class="nav-dil-aktif-bayrak">🇹🇷</span>
               <span class="nav-dil-aktif-kod">TR</span>
@@ -99,13 +104,13 @@
               <li><button type="button" class="dropdown-item nav-dil-secenek" data-dil="ar" data-bayrak="🇸🇦" data-kod="AR"><span>🇸🇦 <span class="dil-ad">العربية</span></span><span class="dil-tik">✓</span></button></li>
             </ul>
           </li>
-          <li class="nav-item ms-lg-2">
+          <li class="nav-item">
             <a class="nav-link navigasyon-link" href="sepet.html">🛒 Sepet <span class="badge bg-warning text-dark">1</span></a>
           </li>
-          <li class="nav-item ms-lg-2">
+          <li class="nav-item">
             <a class="nav-link navigasyon-link-kayit" href="kayit.html">Kayıt Ol</a>
           </li>
-          <li class="nav-item ms-lg-1">
+          <li class="nav-item">
             <a class="nav-link navigasyon-buton" href="giris.html">Giriş Yap</a>
           </li>
         </ul>
@@ -201,12 +206,13 @@
               <span class="fw-bold text-primary" id="turSayacBilgi">Toplam 6 Seçkin Tur & Sefer</span> bulundu
             </div>
             <div class="d-flex align-items-center gap-2">
-              <label class="small text-muted text-nowrap">Sıralama:</label>
-              <select class="form-select form-select-sm" style="width: auto;">
-                <option>En Popüler Seferler</option>
-                <option>Fiyat (Düşükten Yükseğe)</option>
-                <option>Fiyat (Yüksekten Düşüğe)</option>
-                <option>Süreye Göre</option>
+              <label class="small text-muted text-nowrap" for="turSiralamaSecim">Sıralama:</label>
+              <select class="form-select form-select-sm" id="turSiralamaSecim" style="width: auto; height: 38px; min-height: 38px;">
+                <option value="populer">En Popüler Seferler</option>
+                <option value="fiyat-artan">Fiyat (Düşükten Yükseğe)</option>
+                <option value="fiyat-azalan">Fiyat (Yüksekten Düşüğe)</option>
+                <option value="puan">Misafir Puanına Göre</option>
+                <option value="sure">Süreye Göre (Kısadan Uzuna)</option>
               </select>
             </div>
           </div>
@@ -214,7 +220,7 @@
           <!-- Tur Kartları Izgarası -->
           <div class="tur-izgara">
             <!-- 1. Bakü -->
-            <article class="tur-karti" data-sehir="baku" data-ulasim="ucak kombine" data-fiyat="380">
+            <article class="tur-karti" data-sehir="baku" data-ulasim="ucak kombine" data-fiyat="380" data-puan="4.9" data-sure="4">
               <div class="tur-gorsel-kapsayici">
                 <img src="assets/img/ft-baku-ozel.jpg" alt="Bakü Hazar Turu" class="tur-gorsel">
                 <span class="tur-rozet">✈️ Uçak + VIP Tur</span>
@@ -242,7 +248,7 @@
             </article>
 
             <!-- 2. Dubai -->
-            <article class="tur-karti" data-sehir="dubai" data-ulasim="kombine ucak otobus" data-fiyat="520">
+            <article class="tur-karti" data-sehir="dubai" data-ulasim="kombine ucak otobus" data-fiyat="520" data-puan="5.0" data-sure="5">
               <div class="tur-gorsel-kapsayici">
                 <img src="assets/img/ft-dubai-ozel.jpg" alt="Dubai Lüks Çöl Turu" class="tur-gorsel">
                 <span class="tur-rozet">⭐ Çok Satan</span>
@@ -270,7 +276,7 @@
             </article>
 
             <!-- 3. Riyad -->
-            <article class="tur-karti" data-sehir="riyad" data-ulasim="otobus" data-fiyat="310">
+            <article class="tur-karti" data-sehir="riyad" data-ulasim="otobus" data-fiyat="310" data-puan="4.8" data-sure="3">
               <div class="tur-gorsel-kapsayici">
                 <img src="assets/img/ft-riyad-ozel.jpg" alt="Riyad Krallık Turu" class="tur-gorsel">
                 <span class="tur-rozet">🚌 Kara Filosu</span>
@@ -298,7 +304,7 @@
             </article>
 
             <!-- 4. Kahire -->
-            <article class="tur-karti" data-sehir="kahire" data-ulasim="ucak" data-fiyat="440">
+            <article class="tur-karti" data-sehir="kahire" data-ulasim="ucak" data-fiyat="440" data-puan="4.9" data-sure="4">
               <div class="tur-gorsel-kapsayici">
                 <img src="assets/img/ft-kahire-ozel.jpg" alt="Kahire Piramitler Turu" class="tur-gorsel">
                 <span class="tur-rozet">🏛️ Tarih & Nil</span>
@@ -326,7 +332,7 @@
             </article>
 
             <!-- 5. Bakü - Dubai Seferi -->
-            <article class="tur-karti" data-sehir="baku dubai" data-ulasim="ucak" data-fiyat="260">
+            <article class="tur-karti" data-sehir="baku dubai" data-ulasim="ucak" data-fiyat="260" data-puan="4.9" data-sure="1">
               <div class="tur-gorsel-kapsayici">
                 <img src="assets/img/ft-ucak-ozel.jpg" alt="Bakü Dubai Karşılıklı Seferi" class="tur-gorsel">
                 <span class="tur-rozet">✈️ Hızlı Uçuş</span>
@@ -354,7 +360,7 @@
             </article>
 
             <!-- 6. Riyad - Dubai Karayolu -->
-            <article class="tur-karti" data-sehir="riyad dubai" data-ulasim="otobus" data-fiyat="140">
+            <article class="tur-karti" data-sehir="riyad dubai" data-ulasim="otobus" data-fiyat="140" data-puan="4.7" data-sure="1">
               <div class="tur-gorsel-kapsayici">
                 <img src="assets/img/ft-otobus-ozel.jpg" alt="Riyad Dubai Karayolu Konvoyu" class="tur-gorsel">
                 <span class="tur-rozet">🚌 2+1 VIP Otobüs</span>
@@ -382,16 +388,18 @@
             </article>
           </div>
 
-          <!-- Sayfalama (Pagination) -->
-          <nav aria-label="Sayfa Geçişleri" class="mt-5">
-            <ul class="pagination justify-content-center">
-              <li class="page-item disabled"><a class="page-link" href="#">&laquo; Önceki</a></li>
-              <li class="page-item active"><a class="page-link" href="#">1</a></li>
-              <li class="page-item"><a class="page-link" href="#">2</a></li>
-              <li class="page-item"><a class="page-link" href="#">3</a></li>
-              <li class="page-item"><a class="page-link" href="#">Sonraki &raquo;</a></li>
-            </ul>
-          </nav>
+          <!-- Kurumsal Grup & Özel Charter CTA Kartı -->
+          <div class="mt-5 p-4 bg-white rounded-4 border shadow-sm d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+              <span class="badge bg-warning text-dark mb-1">✈️ Özel Grup &amp; Kurumsal Charter</span>
+              <h3 class="h5 fw-bold text-primary m-0">Aradığınız Tarih veya Özel Heyet Rotası Burada Yok mu?</h3>
+              <small class="text-muted">3 özel uçağımız ve 80 VIP aracımızla kurumunuza veya ailenize özel charter tur planlayalım.</small>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="sehirler.html" class="btn btn-sm btn-outline-primary">Şehir Rehberi</a>
+              <a href="iletisim.html" class="ozel-buton ozel-buton-altin btn-sm">Özel Teklif Al &rarr;</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>

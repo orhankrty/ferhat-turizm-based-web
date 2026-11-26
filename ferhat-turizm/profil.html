@@ -21,7 +21,8 @@
       </button>
 
       <div class="collapse navbar-collapse" id="anaMenu">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-1 gap-xl-2">
+        <!-- ORTA BÖLGE: ORTALANMIŞ ANA MENÜ ÖĞELERİ -->
+        <ul class="navbar-nav navigasyon-merkez-grup mx-lg-auto mb-2 mb-lg-0 gap-1 gap-xl-2">
           <li class="nav-item">
             <a class="nav-link navigasyon-link" href="index.html">Anasayfa</a>
           </li>
@@ -79,7 +80,11 @@
               </div>
             </div>
           </li>
-          <li class="nav-item nav-arama-oge ms-lg-2 me-lg-1">
+        </ul>
+
+        <!-- SAĞ BÖLGE: ARAMA, DİL, SEPET & ÜYELİK -->
+        <ul class="navbar-nav navigasyon-sag-grup mb-2 mb-lg-0 gap-1 gap-xl-2">
+          <li class="nav-item nav-arama-oge">
             <div class="nav-arama-kutusu">
               <span class="nav-arama-simge" aria-hidden="true">🔍</span>
               <input type="text" class="nav-arama-girdi" placeholder="Hızlı ara..." aria-label="Site İçi Arama" autocomplete="off">
@@ -87,7 +92,7 @@
               <div class="nav-arama-sonuc-paneli"></div>
             </div>
           </li>
-          <li class="nav-item dropdown nav-acilir-oge nav-dil-oge-kapsayici ms-lg-2 me-lg-1">
+          <li class="nav-item dropdown nav-acilir-oge nav-dil-oge-kapsayici">
             <a class="nav-link dropdown-toggle nav-dil-tetikleyici" href="#" id="dilSeciciMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="Dil Seçimi">
               <span class="nav-dil-aktif-bayrak">🇹🇷</span>
               <span class="nav-dil-aktif-kod">TR</span>
@@ -99,13 +104,13 @@
               <li><button type="button" class="dropdown-item nav-dil-secenek" data-dil="ar" data-bayrak="🇸🇦" data-kod="AR"><span>🇸🇦 <span class="dil-ad">العربية</span></span><span class="dil-tik">✓</span></button></li>
             </ul>
           </li>
-          <li class="nav-item ms-lg-2">
+          <li class="nav-item">
             <a class="nav-link navigasyon-link" href="sepet.html">🛒 Sepet <span class="badge bg-warning text-dark">1</span></a>
           </li>
-          <li class="nav-item ms-lg-2">
+          <li class="nav-item">
             <a class="nav-link navigasyon-link-kayit" href="kayit.html">Kayıt Ol</a>
           </li>
-          <li class="nav-item ms-lg-1">
+          <li class="nav-item">
             <a class="nav-link navigasyon-buton aktif" href="profil.html">Profilim</a>
           </li>
         </ul>
@@ -133,15 +138,15 @@
       <div class="profil-baslik-karti">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
           <div class="d-flex align-items-center gap-3">
-            <div class="profil-avatar-alani">HÖ</div>
+            <div class="profil-avatar-alani">HK</div>
             <div>
-              <h2 class="h4 text-white m-0 fw-bold">Hüseyin Orhan Kırtay</h2>
-              <div class="text-white-50 small">huseyin@orhan.com &middot; +90 555 123 4567</div>
+              <h2 class="h4 text-white m-0 fw-bold" id="profilBaslikAd">Hüseyin Orhan Kırtay</h2>
+              <div class="text-white-50 small">huseyin@orhan.com &middot; <span id="profilTelGoster">+90 555 123 4567</span></div>
             </div>
           </div>
-          <div class="d-flex align-items-center gap-2">
+          <div class="d-flex flex-wrap align-items-center gap-2">
             <div class="profil-mil-rozet">
-              ⭐ Gold Gezgin &middot; 4.850 Mil Puanı
+              ⭐ Gold Gezgin &middot; 14.500 Mil Puanı
             </div>
             <a href="giris.html" class="btn btn-sm btn-outline-light">Çıkış Yap</a>
           </div>
@@ -158,9 +163,9 @@
             </div>
 
             <div class="p-3 bg-light rounded border mb-4">
-              <div class="d-flex justify-content-between align-items-center mb-2">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                 <span class="text-muted small">PNR Kodu: <strong class="text-dark fs-6">FT-89421B</strong></span>
-                <span class="badge bg-warning text-dark">Airbus A320neo &middot; Uçak 1</span>
+                <span class="badge bg-warning text-dark">FT-Airbus A320neo &middot; "Gökbörü"</span>
               </div>
               <div class="row g-3 align-items-center my-2">
                 <div class="col-sm-5">
@@ -178,7 +183,7 @@
                   <div class="small text-muted">Dubai Uluslararası Terminal 3</div>
                 </div>
               </div>
-              <div class="border-top pt-2 mt-2 d-flex flex-wrap justify-content-between small text-muted">
+              <div class="border-top pt-2 mt-2 d-flex flex-wrap justify-content-between gap-2 small text-muted">
                 <span>Koltuk: <strong class="text-primary">4A (Pencere)</strong></span>
                 <span>Yolcu: <strong>Hüseyin Orhan Kırtay</strong></span>
                 <span>Bagaj: <strong>30 kg + 8 kg Kabin</strong></span>
@@ -186,9 +191,10 @@
             </div>
 
             <div class="d-flex flex-wrap gap-2">
-              <button type="button" class="btn btn-outline-primary btn-sm" onclick="alert('E-Bilet PDF belgeniz indiriliyor...');">📄 E-Bileti İndir (PDF)</button>
-              <button type="button" class="btn btn-outline-secondary btn-sm" onclick="alert('SMS ile biniş kartı gönderildi.');">📲 SMS Biniş Kartı Al</button>
-              <a href="bilet-detay.html" class="btn btn-outline-warning btn-sm text-dark">💺 Koltuğu Güncelle</a>
+              <button type="button" class="ozel-buton ozel-buton-lacivert btn-sm" data-bs-toggle="modal" data-bs-target="#qrBinisModal">📄 Dijital Biniş Kartı &amp; QR</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm" data-toast-mesaj="SMS biniş kartı +90 555 123 4567 numarasına iletildi!">📲 SMS Biniş Kartı Al</button>
+              <a href="bilet-detay.html?hat=baku-dubai" class="btn btn-outline-warning btn-sm text-dark">💺 Koltuğu Güncelle</a>
+              <a href="anket.html" class="btn btn-outline-success btn-sm">⭐ Seyahati Değerlendir</a>
             </div>
           </div>
 
@@ -235,29 +241,118 @@
           <div class="profil-icerik-karti mb-4">
             <h4 class="h6 fw-bold text-primary mb-3">Ortadoğu Mil Programı</h4>
             <div class="text-center p-3 bg-light rounded mb-3">
-              <div class="display-6 fw-bold text-warning">4.850</div>
+              <div class="display-6 fw-bold text-warning">14.500</div>
               <div class="small text-muted">Kullanılabilir Gezgin Mili</div>
             </div>
             <p class="small text-muted">
               Bakü, Dubai, Riyad ve Kahire uçuş ve kara turlarınızda mil kazanın; bir sonraki biletinizde %50'ye varan indirim yakalayın.
             </p>
-            <a href="turlar.html" class="ozel-buton ozel-buton-anahat w-100 py-2 small">Milleri Kullan & Sefer Seç</a>
+            <a href="turlar.html" class="ozel-buton ozel-buton-anahat btn-sm w-100">Milleri Kullan &amp; Sefer Seç</a>
           </div>
 
           <div class="profil-icerik-karti">
             <h4 class="h6 fw-bold text-primary mb-3">Kayıtlı Yolcu Bilgisi</h4>
             <ul class="list-unstyled small mb-3">
-              <li class="mb-2"><strong>Ad Soyad:</strong> Hüseyin Orhan Kırtay</li>
-              <li class="mb-2"><strong>Pasaport No:</strong> U12345678</li>
+              <li class="mb-2"><strong>Ad Soyad:</strong> <span id="profilAdGoster">Hüseyin Orhan Kırtay</span></li>
+              <li class="mb-2"><strong>Pasaport No:</strong> <span id="profilPasaportGoster">U12345678</span></li>
               <li class="mb-2"><strong>Uyruk:</strong> Türkiye Cumhuriyeti</li>
               <li class="mb-2"><strong>Doğum Tarihi:</strong> 15.05.2002</li>
             </ul>
-            <button type="button" class="btn btn-sm btn-outline-primary w-100" onclick="alert('Bilgi güncelleme penceresi açıldı.');">Bilgileri Güncelle</button>
+            <button type="button" class="ozel-buton ozel-buton-altin btn-sm w-100" data-bs-toggle="modal" data-bs-target="#profilDuzenleModal">✏️ Bilgileri Güncelle</button>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- MODAL 1: DİJİTAL BİNİŞ KARTI & QR -->
+  <div class="modal fade" id="qrBinisModal" tabindex="-1" aria-labelledby="qrBinisModalBaslik" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 bg-transparent">
+        <div class="qr-binis-karti">
+          <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary">
+            <div>
+              <span class="badge bg-warning text-dark">DİJİTAL BİNİŞ KARTI</span>
+              <h5 class="text-white fw-bold m-0 mt-1" id="qrBinisModalBaslik">PNR: FT-89421B</h5>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Kapat"></button>
+          </div>
+
+          <div class="row align-items-center g-3 my-2">
+            <div class="col-5">
+              <div class="fs-3 fw-bold text-warning">GYD</div>
+              <div class="small text-white-50">Bakü Haydar Aliyev</div>
+              <div class="small fw-bold text-white">10:30 · Kapı B04</div>
+            </div>
+            <div class="col-2 text-center fs-4 text-warning">✈️</div>
+            <div class="col-5 text-end">
+              <div class="fs-3 fw-bold text-warning">DXB</div>
+              <div class="small text-white-50">Dubai Terminal 3</div>
+              <div class="small fw-bold text-white">13:45 · Direkt</div>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center justify-content-between gap-3 bg-white text-dark rounded-3 p-3 my-3">
+            <div class="small">
+              <div class="mb-1"><strong>Yolcu:</strong> Hüseyin Orhan Kırtay</div>
+              <div class="mb-1"><strong>Uçak:</strong> FT-Airbus A320neo · "Gökbörü"</div>
+              <div class="mb-1"><strong>Koltuk / Kabin:</strong> 4A · Business Class</div>
+              <div><strong>Tarih:</strong> 25 Kasım 2026</div>
+            </div>
+            <svg width="86" height="86" viewBox="0 0 84 84" aria-label="Biniş Kartı QR Kodu" style="flex-shrink:0;">
+              <rect width="84" height="84" rx="6" fill="#ffffff"/>
+              <rect x="6" y="6" width="22" height="22" fill="#0b1e36"/><rect x="10" y="10" width="14" height="14" fill="#fff"/><rect x="13" y="13" width="8" height="8" fill="#0b1e36"/>
+              <rect x="56" y="6" width="22" height="22" fill="#0b1e36"/><rect x="60" y="10" width="14" height="14" fill="#fff"/><rect x="63" y="13" width="8" height="8" fill="#0b1e36"/>
+              <rect x="6" y="56" width="22" height="22" fill="#0b1e36"/><rect x="10" y="60" width="14" height="14" fill="#fff"/><rect x="13" y="63" width="8" height="8" fill="#0b1e36"/>
+              <rect x="34" y="8" width="6" height="6" fill="#0b1e36"/><rect x="44" y="8" width="6" height="6" fill="#0b1e36"/>
+              <rect x="34" y="20" width="10" height="6" fill="#0b1e36"/><rect x="34" y="34" width="16" height="16" fill="#c59d28"/>
+              <rect x="8" y="34" width="10" height="6" fill="#0b1e36"/><rect x="22" y="40" width="8" height="10" fill="#0b1e36"/>
+              <rect x="56" y="34" width="8" height="14" fill="#0b1e36"/><rect x="68" y="36" width="10" height="8" fill="#0b1e36"/>
+              <rect x="34" y="56" width="8" height="8" fill="#0b1e36"/><rect x="46" y="56" width="12" height="6" fill="#0b1e36"/>
+              <rect x="36" y="68" width="14" height="10" fill="#0b1e36"/><rect x="56" y="62" width="10" height="16" fill="#0b1e36"/><rect x="70" y="54" width="8" height="24" fill="#0b1e36"/>
+            </svg>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="button" class="ozel-buton ozel-buton-altin btn-sm flex-grow-1" data-bs-dismiss="modal" data-toast-mesaj="FT-89421B E-Bilet PDF belgeniz cihazınıza indirildi!">⬇️ PDF Olarak İndir</button>
+            <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Kapat</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: YOLCU BİLGİLERİNİ CANLI GÜNCELLEME -->
+  <div class="modal fade" id="profilDuzenleModal" tabindex="-1" aria-labelledby="profilDuzenleBaslik" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold text-primary" id="profilDuzenleBaslik">✏️ Kayıtlı Yolcu Bilgilerini Güncelle</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+        </div>
+        <form id="profilDuzenleForm">
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label for="duzenleAd" class="form-label small fw-bold">Ad Soyad</label>
+              <input type="text" class="form-control" id="duzenleAd" value="Hüseyin Orhan Kırtay" required>
+            </div>
+            <div class="mb-3">
+              <label for="duzenlePasaport" class="form-label small fw-bold">Pasaport / Kimlik No</label>
+              <input type="text" class="form-control" id="duzenlePasaport" value="U12345678" required>
+            </div>
+            <div class="mb-0">
+              <label for="duzenleTel" class="form-label small fw-bold">Cep Telefonu</label>
+              <input type="tel" class="form-control" id="duzenleTel" value="+90 555 123 4567" required>
+            </div>
+          </div>
+          <div class="modal-footer border-top">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Vazgeç</button>
+            <button type="submit" class="ozel-buton ozel-buton-altin btn-sm" data-toast-mesaj="Yolcu profil bilgileriniz başarıyla güncellendi!">Değişiklikleri Kaydet</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!-- ALT BİLGİ (FOOTER) -->
   <footer class="site-altbilgi">

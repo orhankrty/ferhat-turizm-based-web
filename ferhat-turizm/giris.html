@@ -30,9 +30,12 @@
         <div class="mb-3">
           <div class="d-flex justify-content-between align-items-center">
             <label class="form-label small fw-bold mb-0">Şifre</label>
-            <a href="sss.html" class="small text-decoration-none text-warning">Şifremi Unuttum</a>
+            <a href="#sifreSifirlaModal" data-bs-toggle="modal" class="small text-decoration-none text-warning fw-semibold">Şifremi Unuttum</a>
           </div>
-          <input type="password" class="form-control mt-1" name="sifre" placeholder="••••••••" value="123456" required>
+          <div class="sifre-alan-kapsayici mt-1">
+            <input type="password" class="form-control" name="sifre" placeholder="••••••••" value="123456" required>
+            <button type="button" class="sifre-goster-btn" aria-label="Şifreyi Göster/Gizle">👁️</button>
+          </div>
         </div>
 
         <div class="form-check small mb-4">
@@ -42,7 +45,7 @@
           </label>
         </div>
 
-        <button type="submit" class="ozel-buton ozel-buton-altin w-100 py-2 fw-bold mb-3">
+        <button type="submit" class="ozel-buton ozel-buton-altin w-100 fw-bold mb-3">
           Giriş Yap &rarr;
         </button>
 
@@ -58,6 +61,35 @@
     </div>
   </div>
 
+  <!-- ŞİFRE SIFIRLAMA MODALI -->
+  <div class="modal fade" id="sifreSifirlaModal" tabindex="-1" aria-labelledby="sifreSifirlaBaslik" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold text-primary" id="sifreSifirlaBaslik">🔑 Şifre Sıfırlama Bağlantısı</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+        </div>
+        <form id="sifreSifirlaForm">
+          <div class="modal-body p-4">
+            <p class="small text-muted mb-3">Hesabınıza kayıtlı e-posta adresinizi girin; güvenli şifre yenileme bağlantısını anında iletelim.</p>
+            <div class="mb-3">
+              <label for="sifirlaEposta" class="form-label small fw-bold">Kayıtlı E-Posta Adresi</label>
+              <input type="email" class="form-control" id="sifirlaEposta" placeholder="ornek@ferhatturizm.com" required>
+            </div>
+            <div id="sifreSifirlaOnay" class="alert alert-success small py-2 mb-0" style="display: none;">
+              ✅ Şifre sıfırlama bağlantısı e-posta adresinize başarıyla gönderildi!
+            </div>
+          </div>
+          <div class="modal-footer border-top">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Kapat</button>
+            <button type="submit" class="ozel-buton ozel-buton-altin btn-sm">Bağlantı Gönder</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <script src="css/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>

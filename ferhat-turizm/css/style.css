@@ -4108,6 +4108,307 @@ img {
   margin-bottom: 10px;
 }
 
+/* ==========================================================================
+   ÜST SEVİYE SİMETRİ, 3 BÖLGELİ ORTALANMIŞ NAVBAR & 2026 MODERN CİLA
+   ========================================================================== */
+
+/* 1. Sayfa Üstü Altın Okuma İlerleme Çubuğu */
+.sayfa-ilerleme-cubugu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--vurgu-renk), #fde68a, #f59e0b);
+  z-index: 1100;
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.75);
+  transition: width 0.08s linear;
+}
+
+/* 2. Kaydırmada Derinleşen Cam Efektli Navbar */
+.site-ustbilgi {
+  background: rgba(11, 34, 56, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease;
+}
+
+.site-ustbilgi.kaydirildi {
+  background: rgba(6, 21, 36, 0.97);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.36);
+  border-bottom-color: rgba(212, 175, 55, 0.55);
+  padding: 0.52rem 0;
+}
+
+/* 3. 3 Bölgeli Tam Ortalanmış Navbar Mimarisi */
+.navigasyon-merkez-grup,
+.navigasyon-sag-grup {
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .navigasyon-merkez-grup {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .navigasyon-sag-grup {
+    margin-left: 0 !important;
+    flex-shrink: 0;
+  }
+  .navigasyon-merkez-grup .nav-acilir-menu.nav-mega-menu {
+    left: 50% !important;
+    right: auto !important;
+    margin-left: -270px !important;
+  }
+}
+
+@media (min-width: 1500px) {
+  .navigasyon-kapsayici {
+    position: relative;
+  }
+  .navigasyon-merkez-grup {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+  }
+  .navigasyon-sag-grup {
+    margin-left: auto !important;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navigasyon-link {
+    font-size: 0.85rem;
+    padding: 0.45rem 0.62rem !important;
+  }
+  .nav-arama-kutusu {
+    width: 96px;
+  }
+  .nav-arama-kutusu:focus-within {
+    width: 150px;
+  }
+  .nav-dil-tetikleyici {
+    padding: 0.38rem 0.58rem !important;
+    font-size: 0.8rem !important;
+  }
+  .navigasyon-link-kayit,
+  .navigasyon-buton {
+    font-size: 0.82rem;
+    padding: 0.42rem 0.78rem !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .navigasyon-merkez-grup,
+  .navigasyon-sag-grup {
+    width: 100%;
+    text-align: center;
+    padding-top: 0.5rem;
+  }
+  .navigasyon-merkez-grup .nav-acilir-menu.nav-mega-menu {
+    left: 0 !important;
+    margin-left: 0 !important;
+  }
+  .navigasyon-sag-grup {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+    gap: 8px;
+  }
+  .navigasyon-sag-grup .nav-item {
+    width: 100%;
+  }
+  .navigasyon-sag-grup .nav-arama-kutusu {
+    width: 100% !important;
+  }
+}
+
+/* 4. Textarea, Input-Group ve Form Elemanı Kusursuz Yükseklik Düzeltmesi */
+textarea.form-control {
+  height: auto !important;
+  min-height: 124px;
+  padding: 0.75rem 1rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.input-group .form-control,
+.input-group .btn,
+.input-group .ozel-buton {
+  height: var(--standart-form-yukseklik);
+  min-height: var(--standart-form-yukseklik);
+}
+
+.input-group-sm .form-control,
+.input-group-sm .btn {
+  height: 38px !important;
+  min-height: 38px !important;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.85rem;
+}
+
+/* 5. Kesin 3 Seviyeli Buton Simetri Sistemi (38px / 46px / 52px) */
+.ozel-buton {
+  height: 46px;
+  min-height: 46px;
+  padding: 0 1.45rem;
+  font-size: 0.92rem;
+  border-radius: 10px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  line-height: 1.2;
+}
+
+.btn-sm,
+.ozel-buton.btn-sm {
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 1.05rem !important;
+  font-size: 0.84rem !important;
+  border-radius: 8px !important;
+  font-weight: 700 !important;
+}
+
+.ozel-buton.btn-lg,
+.ozel-buton.py-3 {
+  height: 52px !important;
+  min-height: 52px !important;
+  padding: 0 1.75rem !important;
+  font-size: 0.98rem !important;
+  border-radius: 12px !important;
+}
+
+/* 6. 2026 Premium Kart Sistemi & Kusursuz Simetri Cilası */
+.tur-karti,
+.filo-karti,
+.ayricalik-karti,
+.yorum-karti,
+.blog-karti,
+.personel-karti,
+.kabin-hizmet-kart,
+.ilan-karti,
+.referans-logo-kart,
+.sigorta-paket-kart,
+.sube-vitrin-karti,
+.sehir-yer-karti,
+.profil-icerik-karti,
+.kesif-vitrin-kart {
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 18px rgba(11, 34, 56, 0.05);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+}
+
+.tur-karti:hover,
+.filo-karti:hover,
+.ayricalik-karti:hover,
+.yorum-karti:hover,
+.blog-karti:hover,
+.personel-karti:hover,
+.kabin-hizmet-kart:hover,
+.ilan-karti:hover,
+.referans-logo-kart:hover,
+.sigorta-paket-kart:hover,
+.sube-vitrin-karti:hover,
+.sehir-yer-karti:hover,
+.kesif-vitrin-kart:hover {
+  transform: translateY(-5px);
+  border-color: rgba(212, 175, 55, 0.65);
+  box-shadow: 0 16px 36px rgba(11, 34, 56, 0.12);
+}
+
+.kesif-vitrin-kart {
+  background: #ffffff;
+  padding: 1.75rem 1.5rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.kesif-vitrin-kart::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ana-renk), var(--vurgu-renk));
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.kesif-vitrin-kart:hover::before {
+  opacity: 1;
+}
+
+/* 7. Scroll-Reveal Giriş Animasyonu (Kart Hover ile Sıfır Çakışma) */
+.animasyon-hazir:not(.animasyon-gorunur) {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.animasyon-hazir {
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animasyon-hazir:not(.animasyon-gorunur) {
+    opacity: 1;
+    transform: none;
+  }
+  .animasyon-hazir {
+    transition: none;
+  }
+}
+
+/* 8. Şifre Göster/Gizle & Dijital QR Biniş Kartı */
+.sifre-alan-kapsayici {
+  position: relative;
+}
+
+.sifre-alan-kapsayici .form-control {
+  padding-right: 2.75rem;
+}
+
+.sifre-goster-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  opacity: 0.65;
+  padding: 4px;
+  line-height: 1;
+}
+
+.sifre-goster-btn:hover {
+  opacity: 1;
+}
+
+.qr-binis-karti {
+  background: linear-gradient(135deg, var(--ana-renk) 0%, #15385c 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+}
+
+
 
 
 
