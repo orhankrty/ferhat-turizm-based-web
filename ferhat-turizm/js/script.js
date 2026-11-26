@@ -257,4 +257,120 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
   });
+
+  // 8. Minimal Navbar Site İçi Hızlı Arama Etkileşimi
+  const navAramaKutulari = document.querySelectorAll(".nav-arama-kutusu");
+
+  const siteAramaIndeksi = [
+    { baslik: "Bakü Seferleri & Başkent Şubesi", url: "subeler-rotalar.html", etiket: "Başkent", simge: "🇦🇿", anahtarlar: "baku azerbaycan nizami sehir rota ucus" },
+    { baslik: "Dubai VIP Seferleri & T3 Masası", url: "subeler-rotalar.html", etiket: "Başkent", simge: "🇦🇪", anahtarlar: "dubai bae körfez dxb kule sheikh zayed" },
+    { baslik: "Riyad Karayolu & Hava Üssü", url: "subeler-rotalar.html", etiket: "Başkent", simge: "🇸🇦", anahtarlar: "riyad riyadh suudi arabistan kral fahd" },
+    { baslik: "Kahire Seferleri & Nil Masası", url: "subeler-rotalar.html", etiket: "Başkent", simge: "🇪🇬", anahtarlar: "kahire cairo misir nil tahrir" },
+    { baslik: "Bilet Al & Rezervasyon Motoru", url: "bilet-detay.html", etiket: "Bilet", simge: "✈️", anahtarlar: "bilet al rezervasyon koltuk secimi tarife ucus sefer kupon promosyon" },
+    { baslik: "Turlar & Seyahat Kategorileri", url: "turlar.html", etiket: "Turlar", simge: "🌟", anahtarlar: "tur gezi kultur ekspres kombine paket rota kategori" },
+    { baslik: "Filomuz (3 Uçak & 80 VIP Araç)", url: "filomuz.html", etiket: "Filo", simge: "🚌", anahtarlar: "filo ucak travego otobus mercedes tourismo vip a320neo cabin" },
+    { baslik: "Bölgesel Şubelerimiz & Google Harita", url: "subeler-rotalar.html", etiket: "Şubeler", simge: "📍", anahtarlar: "sube subelerimiz harita adres telefon iletisim mudurluk" },
+    { baslik: "Hakkımızda & Kurumsal Vizyon", url: "hakkimizda.html", etiket: "Kurumsal", simge: "🏛️", anahtarlar: "hakkimizda tarihce vizyon misyon degerler kalite" },
+    { baslik: "Sıkça Sorulan Sorular & Bagaj", url: "sss.html", etiket: "Yardım", simge: "❓", anahtarlar: "sss soru cevap bagaj vize iptal kurallar yardim checkin" },
+    { baslik: "İletişim Masası & 7/24 Çağrı", url: "iletisim.html", etiket: "İletişim", simge: "📞", anahtarlar: "iletisim destek telefon form eposta cagri merkez ulasim" },
+    { baslik: "Rezervasyon Sepeti", url: "sepet.html", etiket: "Sepet", simge: "🛒", anahtarlar: "sepet odeme bilet siparis satin al" },
+    { baslik: "Kullanıcı Paneli & Miller", url: "profil.html", etiket: "Profil", simge: "👤", anahtarlar: "giris profil uyelik miller ferhat miles hesabim gecmis" }
+  ];
+
+  navAramaKutulari.forEach(function (kutu) {
+    const girdi = kutu.querySelector(".nav-arama-girdi");
+    const temizle = kutu.querySelector(".nav-arama-temizle");
+    const panel = kutu.querySelector(".nav-arama-sonuc-paneli");
+
+    if (!girdi || !panel) return;
+
+    function panelKapat() {
+      panel.style.display = "none";
+      panel.innerHTML = "";
+    }
+
+    function sonuclariGoster(sorgu) {
+      const q = sorgu.trim().toLowerCase();
+      if (!q) {
+        panelKapat();
+        kutu.classList.remove("dolu");
+        if (temizle) temizle.style.display = "none";
+        return;
+      }
+
+      kutu.classList.add("dolu");
+      if (temizle) temizle.style.display = "inline-flex";
+
+      const eslesenler = siteAramaIndeksi.filter(function (oge) {
+        return oge.baslik.toLowerCase().indexOf(q) !== -1 ||
+               oge.etiket.toLowerCase().indexOf(q) !== -1 ||
+               oge.anahtarlar.toLowerCase().indexOf(q) !== -1;
+      });
+
+      panel.innerHTML = "";
+
+      if (eslesenler.length === 0) {
+        const bosP = document.createElement("p");
+        bosP.className = "nav-arama-bos-mesaj";
+        bosP.textContent = "Eşleşen sonuç bulunamadı: \"" + sorgu + "\"";
+        panel.appendChild(bosP);
+      } else {
+        const baslikDiv = document.createElement("div");
+        baslikDiv.className = "nav-arama-sonuc-baslik";
+        baslikDiv.textContent = "Önerilen Sonuçlar (" + eslesenler.length + ")";
+        panel.appendChild(baslikDiv);
+
+        eslesenler.slice(0, 5).forEach(function (item) {
+          const a = document.createElement("a");
+          a.href = item.url;
+          a.className = "nav-arama-sonuc-oge";
+          a.innerHTML = "<span class=\"nav-arama-sonuc-sol\"><span>" + item.simge + "</span><span>" + item.baslik + "</span></span><span class=\"nav-arama-sonuc-etiket\">" + item.etiket + "</span>";
+          panel.appendChild(a);
+        });
+      }
+
+      panel.style.display = "block";
+    }
+
+    girdi.addEventListener("input", function () {
+      sonuclariGoster(this.value);
+    });
+
+    girdi.addEventListener("focus", function () {
+      if (this.value.trim().length > 0) {
+        sonuclariGoster(this.value);
+      }
+    });
+
+    girdi.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const ilkSonuc = panel.querySelector(".nav-arama-sonuc-oge");
+        if (ilkSonuc) {
+          window.location.href = ilkSonuc.href;
+        } else if (this.value.trim().length > 0) {
+          window.location.href = "turlar.html";
+        }
+      } else if (e.key === "Escape") {
+        panelKapat();
+        girdi.blur();
+      }
+    });
+
+    if (temizle) {
+      temizle.addEventListener("click", function () {
+        girdi.value = "";
+        panelKapat();
+        kutu.classList.remove("dolu");
+        temizle.style.display = "none";
+        girdi.focus();
+      });
+    }
+
+    document.addEventListener("click", function (e) {
+      if (!kutu.contains(e.target)) {
+        panelKapat();
+      }
+    });
+  });
 });
