@@ -114,6 +114,9 @@
             <a class="nav-link navigasyon-link aktif" href="sepet.html">🛒 Sepet <span class="badge bg-warning text-dark">1</span></a>
           </li>
           <li class="nav-item ms-lg-2">
+            <a class="nav-link navigasyon-link-kayit" href="kayit.html">Kayıt Ol</a>
+          </li>
+          <li class="nav-item ms-lg-1">
             <a class="nav-link navigasyon-buton" href="giris.html">Giriş Yap</a>
           </li>
         </ul>
@@ -330,6 +333,22 @@
               <div class="small text-warning mt-1">Tel: +20 2 2578 4400</div>
             </div>
           </div>
+
+          <!-- Minimalist Şube Haritası Önizleme Modülü -->
+          <div class="altbilgi-mini-harita">
+            <div class="altbilgi-harita-baslik-satiri">
+              <span class="altbilgi-harita-etiket">📍 Şube Canlı Konumları</span>
+              <div class="altbilgi-harita-sekmeler">
+                <button type="button" class="altbilgi-harita-sekme aktif" data-sehir="baku">Bakü</button>
+                <button type="button" class="altbilgi-harita-sekme" data-sehir="dubai">Dubai</button>
+                <button type="button" class="altbilgi-harita-sekme" data-sehir="riyad">Riyad</button>
+                <button type="button" class="altbilgi-harita-sekme" data-sehir="kahire">Kahire</button>
+              </div>
+            </div>
+            <div class="altbilgi-harita-cerceve">
+              <iframe class="altbilgi-harita-iframe" src="https://maps.google.com/maps?q=Nizami+Street+Baku+Azerbaijan&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" title="Ferhat Turizm Şube Haritası"></iframe>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -337,14 +356,20 @@
         <p class="m-0 text-white-50">
           &copy; 2026 Ferhat Turizm A.Ş. — Samsun Üniversitesi İleri CSS Dersi Web Projesi.
         </p>
-        <div class="d-flex gap-3 text-white-50 small">
+        <div class="d-flex gap-3 text-white-50 small align-items-center">
           <a href="sss.html" class="text-white-50">Gizlilik Politikası</a>
           <a href="sss.html" class="text-white-50">Kullanım Şartları</a>
           <a href="subeler-rotalar.html" class="text-white-50">Uçuş & Sefer Güzergahları</a>
+          <a href="#" class="altbilgi-basa-don-link ms-2">Başa Dön ↑</a>
         </div>
       </div>
     </div>
   </footer>
+
+  <!-- BAŞA DÖN BUTONU -->
+  <button type="button" id="basaDonButonu" class="basa-don-butonu" aria-label="Sayfa Başına Dön" title="Başa Dön">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
 
   <script src="css/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/script.js"></script>

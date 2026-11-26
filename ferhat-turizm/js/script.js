@@ -373,4 +373,196 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   });
+
+  // 9. Başa Dön (Scroll to Top) Düğmesi ve Altbilgi Bağlantısı
+  const basaDonButonu = document.getElementById("basaDonButonu");
+  const basaDonLinkleri = document.querySelectorAll(".altbilgi-basa-don-link");
+
+  function basaKaydir(e) {
+    if (e) e.preventDefault();
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+  if (basaDonButonu) {
+    window.addEventListener("scroll", function () {
+      if (window.scrollY > 300) {
+        basaDonButonu.classList.add("gorunur");
+      } else {
+        basaDonButonu.classList.remove("gorunur");
+      }
+    }, { passive: true });
+
+    basaDonButonu.addEventListener("click", basaKaydir);
+  }
+
+  basaDonLinkleri.forEach(function (link) {
+    link.addEventListener("click", basaKaydir);
+  });
+
+  // 10. Altbilgi Minimalist Şube Haritası Sekmeleri
+  const altbilgiMiniHaritalar = document.querySelectorAll(".altbilgi-mini-harita");
+  const miniHaritaUrlleri = {
+    baku: "https://maps.google.com/maps?q=Nizami+Street+Baku+Azerbaijan&t=&z=14&ie=UTF8&iwloc=&output=embed",
+    dubai: "https://maps.google.com/maps?q=Sheikh+Zayed+Road+Dubai&t=&z=14&ie=UTF8&iwloc=&output=embed",
+    riyad: "https://maps.google.com/maps?q=King+Fahd+Road+Al+Olaya+Riyadh&t=&z=14&ie=UTF8&iwloc=&output=embed",
+    kahire: "https://maps.google.com/maps?q=Tahrir+Square+Cairo+Egypt&t=&z=14&ie=UTF8&iwloc=&output=embed"
+  };
+
+  altbilgiMiniHaritalar.forEach(function (kapsayici) {
+    const sekmeler = kapsayici.querySelectorAll(".altbilgi-harita-sekme");
+    const iframe = kapsayici.querySelector(".altbilgi-harita-iframe");
+    if (!iframe || !sekmeler.length) return;
+
+    sekmeler.forEach(function (sekme) {
+      sekme.addEventListener("click", function () {
+        sekmeler.forEach(function (s) { s.classList.remove("aktif"); });
+        this.classList.add("aktif");
+        const sehir = this.getAttribute("data-sehir");
+        if (miniHaritaUrlleri[sehir]) {
+          iframe.src = miniHaritaUrlleri[sehir];
+        }
+      });
+    });
+  });
+
+  // 11. Turlar Sayfası Dinamik ve Efektif Filtreleme Motoru
+  const turIzgara = document.querySelector(".tur-izgara");
+  const turKartlari = document.querySelectorAll(".tur-karti");
+  const turAramaGirdi = document.getElementById("turAramaGirdi");
+  const turFiyatSurgu = document.getElementById("turFiyatSurgu");
+  const turFiyatGosterge = document.getElementById("turFiyatGosterge");
+  const sehirKutulari = document.querySelectorAll(".tur-filtre-sehir");
+  const ulasimHaplari = document.querySelectorAll(".filtre-hap-buton");
+  const turSayacBilgi = document.getElementById("turSayacBilgi");
+  const turFiltreSifirla = document.getElementById("turFiltreSifirla");
+
+  if (turKartlari.length && (turAramaGirdi || turFiyatSurgu || sehirKutulari.length || ulasimHaplari.length)) {
+    let aktifUlasim = "hepsi";
+
+    function turlariFiltrele() {
+      const aramaMetni = turAramaGirdi ? turAramaGirdi.value.trim().toLowerCase() : "";
+      const maxFiyat = turFiyatSurgu ? parseInt(turFiyatSurgu.value, 10) : 1000;
+
+      // Seçili şehirler
+      const seciliSehirler = [];
+      sehirKutulari.forEach(function (chk) {
+        if (chk.checked) seciliSehirler.push(chk.value.toLowerCase());
+      });
+
+      let gorunenAdet = 0;
+
+      turKartlari.forEach(function (kart) {
+        const sehir = (kart.getAttribute("data-sehir") || "").toLowerCase();
+        const ulasim = (kart.getAttribute("data-ulasim") || "").toLowerCase();
+        const fiyat = parseInt(kart.getAttribute("data-fiyat") || "0", 10);
+        const baslik = (kart.querySelector(".tur-baslik") ? kart.querySelector(".tur-baslik").textContent : "").toLowerCase();
+        const aciklama = (kart.querySelector(".tur-aciklama") ? kart.querySelector(".tur-aciklama").textContent : "").toLowerCase();
+
+        // 1. Şehir kontrolü: Seçili şehirlerden en az birisi kartın şehirlerinde geçiyor mu?
+        let sehirUygun = false;
+        if (seciliSehirler.length === 0) {
+          sehirUygun = false;
+        } else {
+          sehirUygun = seciliSehirler.some(function (s) {
+            return sehir.includes(s);
+          });
+        }
+
+        // 2. Ulaşım kontrolü
+        let ulasimUygun = true;
+        if (aktifUlasim !== "hepsi") {
+          ulasimUygun = ulasim.includes(aktifUlasim);
+        }
+
+        // 3. Fiyat kontrolü
+        const fiyatUygun = fiyat <= maxFiyat;
+
+        // 4. Arama metni kontrolü
+        let aramaUygun = true;
+        if (aramaMetni) {
+          aramaUygun = baslik.includes(aramaMetni) || aciklama.includes(aramaMetni) || sehir.includes(aramaMetni);
+        }
+
+        if (sehirUygun && ulasimUygun && fiyatUygun && aramaUygun) {
+          kart.style.display = "";
+          gorunenAdet++;
+        } else {
+          kart.style.display = "none";
+        }
+      });
+
+      // Sayaç metnini güncelle
+      if (turSayacBilgi) {
+        turSayacBilgi.textContent = "Toplam " + gorunenAdet + " Seçkin Tur & Sefer";
+      }
+
+      // Eğer hiç sonuç yoksa uyarı kutusu göster/gizle
+      let bosMesaj = document.getElementById("turBosMesaj");
+      if (gorunenAdet === 0) {
+        if (!bosMesaj && turIzgara) {
+          bosMesaj = document.createElement("div");
+          bosMesaj.id = "turBosMesaj";
+          bosMesaj.className = "alert alert-warning text-center w-100 py-4";
+          bosMesaj.innerHTML = "<strong>Filtreleme kriterlerinize uygun tur bulunamadı.</strong><br><small class='text-muted'>Lütfen fiyat aralığını genişletin veya şehir seçimlerini kontrol edin.</small><br><button type='button' class='btn btn-sm btn-outline-dark mt-3' id='turBosSifirlaBtn'>Filtreleri Sıfırla</button>";
+          turIzgara.parentNode.insertBefore(bosMesaj, turIzgara.nextSibling);
+
+          const bosSifirlaBtn = document.getElementById("turBosSifirlaBtn");
+          if (bosSifirlaBtn) {
+            bosSifirlaBtn.addEventListener("click", filtreleriSifirla);
+          }
+        } else if (bosMesaj) {
+          bosMesaj.style.display = "block";
+        }
+      } else if (bosMesaj) {
+        bosMesaj.style.display = "none";
+      }
+    }
+
+    function filtreleriSifirla(e) {
+      if (e) e.preventDefault();
+      if (turAramaGirdi) turAramaGirdi.value = "";
+      if (turFiyatSurgu) {
+        turFiyatSurgu.value = "800";
+        if (turFiyatGosterge) turFiyatGosterge.textContent = "$800";
+      }
+      sehirKutulari.forEach(function (chk) { chk.checked = true; });
+      ulasimHaplari.forEach(function (hap) {
+        hap.classList.remove("aktif");
+        if (hap.getAttribute("data-ulasim") === "hepsi") hap.classList.add("aktif");
+      });
+      aktifUlasim = "hepsi";
+      turlariFiltrele();
+    }
+
+    if (turAramaGirdi) {
+      turAramaGirdi.addEventListener("input", turlariFiltrele);
+    }
+
+    if (turFiyatSurgu) {
+      turFiyatSurgu.addEventListener("input", function () {
+        if (turFiyatGosterge) turFiyatGosterge.textContent = "$" + this.value;
+        turlariFiltrele();
+      });
+    }
+
+    sehirKutulari.forEach(function (chk) {
+      chk.addEventListener("change", turlariFiltrele);
+    });
+
+    ulasimHaplari.forEach(function (hap) {
+      hap.addEventListener("click", function () {
+        ulasimHaplari.forEach(function (h) { h.classList.remove("aktif"); });
+        this.classList.add("aktif");
+        aktifUlasim = this.getAttribute("data-ulasim") || "hepsi";
+        turlariFiltrele();
+      });
+    });
+
+    if (turFiltreSifirla) {
+      turFiltreSifirla.addEventListener("click", filtreleriSifirla);
+    }
+  }
 });

@@ -114,6 +114,9 @@
             <a class="nav-link navigasyon-link" href="sepet.html">🛒 Sepet <span class="badge bg-warning text-dark">1</span></a>
           </li>
           <li class="nav-item ms-lg-2">
+            <a class="nav-link navigasyon-link-kayit" href="kayit.html">Kayıt Ol</a>
+          </li>
+          <li class="nav-item ms-lg-1">
             <a class="nav-link navigasyon-buton" href="giris.html">Giriş Yap</a>
           </li>
         </ul>
@@ -141,83 +144,63 @@
         <!-- SOL PANEL: FİLTRELEME -->
         <div class="col-lg-3 col-md-4">
           <aside class="filtre-paneli">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <h3 class="h6 fw-bold m-0 text-primary">Detaylı Filtreleme</h3>
-              <a href="turlar.html" class="small text-muted text-decoration-underline">Sıfırla</a>
+            <div class="filtre-panel-baslik">
+              <h3><span>⚡</span> Akıllı Filtreleme</h3>
+              <button type="button" class="filtre-sifirla-btn" id="turFiltreSifirla" title="Filtreleri Temizle">Sıfırla ↺</button>
+            </div>
+
+            <!-- Hızlı Arama Kutusu -->
+            <div class="filtre-arama-kutusu">
+              <span class="filtre-arama-simge">🔍</span>
+              <input type="text" id="turAramaGirdi" placeholder="Tur veya şehir ara..." aria-label="Tur ara">
+            </div>
+
+            <!-- Ulaşım Türü Hap Butonları -->
+            <div class="mb-3">
+              <h4 class="filtre-kategori-baslik">Ulaşım Türü</h4>
+              <div class="filtre-hap-kapsayici">
+                <button type="button" class="filtre-hap-buton aktif" data-ulasim="hepsi">Tümü</button>
+                <button type="button" class="filtre-hap-buton" data-ulasim="ucak">✈️ Uçak</button>
+                <button type="button" class="filtre-hap-buton" data-ulasim="otobus">🚌 Otobüs</button>
+                <button type="button" class="filtre-hap-buton" data-ulasim="kombine">🌟 Kombine</button>
+              </div>
             </div>
 
             <!-- Şehir Filtresi -->
-            <div class="mb-4">
+            <div class="mb-3">
               <h4 class="filtre-kategori-baslik">Destinasyon Şehirleri</h4>
               <ul class="filtre-secenek-liste">
                 <li class="filtre-secenek">
-                  <label><input type="checkbox" checked> Bakü (Azerbaycan)</label>
-                  <span class="filtre-sayac-rozet">6</span>
+                  <label><input type="checkbox" class="tur-filtre-sehir" value="baku" checked> 🇦🇿 Bakü (Azerbaycan)</label>
+                  <span class="filtre-sayac-rozet">2</span>
                 </li>
                 <li class="filtre-secenek">
-                  <label><input type="checkbox" checked> Dubai (BAE)</label>
-                  <span class="filtre-sayac-rozet">8</span>
+                  <label><input type="checkbox" class="tur-filtre-sehir" value="dubai" checked> 🇦🇪 Dubai (BAE)</label>
+                  <span class="filtre-sayac-rozet">3</span>
                 </li>
                 <li class="filtre-secenek">
-                  <label><input type="checkbox" checked> Riyad (S. Arabistan)</label>
-                  <span class="filtre-sayac-rozet">5</span>
+                  <label><input type="checkbox" class="tur-filtre-sehir" value="riyad" checked> 🇸🇦 Riyad (S. Arabistan)</label>
+                  <span class="filtre-sayac-rozet">2</span>
                 </li>
                 <li class="filtre-secenek">
-                  <label><input type="checkbox" checked> Kahire (Mısır)</label>
-                  <span class="filtre-sayac-rozet">7</span>
-                </li>
-              </ul>
-            </div>
-
-            <!-- Ulaşım Türü -->
-            <div class="mb-4">
-              <h4 class="filtre-kategori-baslik">Ulaşım Türü</h4>
-              <ul class="filtre-secenek-liste">
-                <li class="filtre-secenek">
-                  <label><input type="checkbox" checked> ✈️ Uçak Seferi (3 Uçak)</label>
-                  <span class="filtre-sayac-rozet">14</span>
-                </li>
-                <li class="filtre-secenek">
-                  <label><input type="checkbox" checked> 🚌 2+1 Lüks Kara Filosu (80 Araç)</label>
-                  <span class="filtre-sayac-rozet">12</span>
-                </li>
-                <li class="filtre-secenek">
-                  <label><input type="checkbox"> 🚐 VIP Minibüs Konvoy</label>
-                  <span class="filtre-sayac-rozet">4</span>
-                </li>
-              </ul>
-            </div>
-
-            <!-- Süre Filtresi -->
-            <div class="mb-4">
-              <h4 class="filtre-kategori-baslik">Tur Süresi</h4>
-              <ul class="filtre-secenek-liste">
-                <li class="filtre-secenek">
-                  <label><input type="radio" name="sure" checked> Tümü</label>
-                </li>
-                <li class="filtre-secenek">
-                  <label><input type="radio" name="sure"> 1 - 3 Gün (Kısa Sefer)</label>
-                </li>
-                <li class="filtre-secenek">
-                  <label><input type="radio" name="sure"> 4 - 6 Gün (Paket Tur)</label>
-                </li>
-                <li class="filtre-secenek">
-                  <label><input type="radio" name="sure"> 7+ Gün (Büyük Ortadoğu)</label>
+                  <label><input type="checkbox" class="tur-filtre-sehir" value="kahire" checked> 🇪🇬 Kahire (Mısır)</label>
+                  <span class="filtre-sayac-rozet">1</span>
                 </li>
               </ul>
             </div>
 
             <!-- Fiyat Aralığı -->
-            <div class="mb-4">
-              <h4 class="filtre-kategori-baslik">Fiyat Aralığı (USD)</h4>
-              <div class="d-flex justify-content-between small text-muted mb-2">
-                <span>$200</span>
-                <span>$750+</span>
+            <div class="mb-2">
+              <div class="filtre-fiyat-bilgi">
+                <h4 class="filtre-kategori-baslik m-0">Maksimum Bütçe</h4>
+                <span class="filtre-fiyat-deger" id="turFiyatGosterge">$800</span>
               </div>
-              <input type="range" class="form-range" min="200" max="800" value="750">
+              <input type="range" class="form-range" id="turFiyatSurgu" min="100" max="800" step="10" value="800">
+              <div class="d-flex justify-content-between small text-muted">
+                <span>$100</span>
+                <span>$800</span>
+              </div>
             </div>
-
-            <button type="button" class="ozel-buton ozel-buton-lacivert w-100">Filtreleri Uygula</button>
           </aside>
         </div>
 
@@ -226,7 +209,7 @@
           <!-- Üst Sıralama ve Bilgi Çubuğu -->
           <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 bg-white p-3 rounded border">
             <div>
-              <span class="fw-bold text-primary">Toplam 6 Seçkin Tur & Sefer</span> bulundu
+              <span class="fw-bold text-primary" id="turSayacBilgi">Toplam 6 Seçkin Tur & Sefer</span> bulundu
             </div>
             <div class="d-flex align-items-center gap-2">
               <label class="small text-muted text-nowrap">Sıralama:</label>
@@ -242,7 +225,7 @@
           <!-- Tur Kartları Izgarası -->
           <div class="tur-izgara">
             <!-- 1. Bakü -->
-            <article class="tur-karti">
+            <article class="tur-karti" data-sehir="baku" data-ulasim="ucak kombine" data-fiyat="380">
               <div class="tur-gorsel-kapsayici">
                 <img src="assets/img/ft-baku-ozel.jpg" alt="Bakü Hazar Turu" class="tur-gorsel">
                 <span class="tur-rozet">✈️ Uçak + VIP Tur</span>
@@ -270,7 +253,7 @@
             </article>
 
             <!-- 2. Dubai -->
-            <article class="tur-karti">
+            <article class="tur-karti" data-sehir="dubai" data-ulasim="kombine ucak otobus" data-fiyat="520">
               <div class="tur-gorsel-kapsayici">
                 <img src="assets/img/ft-dubai-ozel.jpg" alt="Dubai Lüks Çöl Turu" class="tur-gorsel">
                 <span class="tur-rozet">⭐ Çok Satan</span>
@@ -298,7 +281,7 @@
             </article>
 
             <!-- 3. Riyad -->
-            <article class="tur-karti">
+            <article class="tur-karti" data-sehir="riyad" data-ulasim="otobus" data-fiyat="310">
               <div class="tur-gorsel-kapsayici">
                 <img src="assets/img/ft-riyad-ozel.jpg" alt="Riyad Krallık Turu" class="tur-gorsel">
                 <span class="tur-rozet">🚌 Kara Filosu</span>
@@ -326,7 +309,7 @@
             </article>
 
             <!-- 4. Kahire -->
-            <article class="tur-karti">
+            <article class="tur-karti" data-sehir="kahire" data-ulasim="ucak" data-fiyat="440">
               <div class="tur-gorsel-kapsayici">
                 <img src="assets/img/ft-kahire-ozel.jpg" alt="Kahire Piramitler Turu" class="tur-gorsel">
                 <span class="tur-rozet">🏛️ Tarih & Nil</span>
@@ -354,7 +337,7 @@
             </article>
 
             <!-- 5. Bakü - Dubai Seferi -->
-            <article class="tur-karti">
+            <article class="tur-karti" data-sehir="baku dubai" data-ulasim="ucak" data-fiyat="260">
               <div class="tur-gorsel-kapsayici">
                 <img src="assets/img/ft-ucak-ozel.jpg" alt="Bakü Dubai Karşılıklı Seferi" class="tur-gorsel">
                 <span class="tur-rozet">✈️ Hızlı Uçuş</span>
@@ -382,7 +365,7 @@
             </article>
 
             <!-- 6. Riyad - Dubai Karayolu -->
-            <article class="tur-karti">
+            <article class="tur-karti" data-sehir="riyad dubai" data-ulasim="otobus" data-fiyat="140">
               <div class="tur-gorsel-kapsayici">
                 <img src="assets/img/ft-otobus-ozel.jpg" alt="Riyad Dubai Karayolu Konvoyu" class="tur-gorsel">
                 <span class="tur-rozet">🚌 2+1 VIP Otobüs</span>
@@ -490,6 +473,22 @@
               <div class="small text-warning mt-1">Tel: +20 2 2578 4400</div>
             </div>
           </div>
+
+          <!-- Minimalist Şube Haritası Önizleme Modülü -->
+          <div class="altbilgi-mini-harita">
+            <div class="altbilgi-harita-baslik-satiri">
+              <span class="altbilgi-harita-etiket">📍 Şube Canlı Konumları</span>
+              <div class="altbilgi-harita-sekmeler">
+                <button type="button" class="altbilgi-harita-sekme aktif" data-sehir="baku">Bakü</button>
+                <button type="button" class="altbilgi-harita-sekme" data-sehir="dubai">Dubai</button>
+                <button type="button" class="altbilgi-harita-sekme" data-sehir="riyad">Riyad</button>
+                <button type="button" class="altbilgi-harita-sekme" data-sehir="kahire">Kahire</button>
+              </div>
+            </div>
+            <div class="altbilgi-harita-cerceve">
+              <iframe class="altbilgi-harita-iframe" src="https://maps.google.com/maps?q=Nizami+Street+Baku+Azerbaijan&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" title="Ferhat Turizm Şube Haritası"></iframe>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -497,14 +496,20 @@
         <p class="m-0 text-white-50">
           &copy; 2026 Ferhat Turizm A.Ş. — Samsun Üniversitesi İleri CSS Dersi Web Projesi.
         </p>
-        <div class="d-flex gap-3 text-white-50 small">
+        <div class="d-flex gap-3 text-white-50 small align-items-center">
           <a href="sss.html" class="text-white-50">Gizlilik Politikası</a>
           <a href="sss.html" class="text-white-50">Kullanım Şartları</a>
           <a href="subeler-rotalar.html" class="text-white-50">Uçuş & Sefer Güzergahları</a>
+          <a href="#" class="altbilgi-basa-don-link ms-2">Başa Dön ↑</a>
         </div>
       </div>
     </div>
   </footer>
+
+  <!-- BAŞA DÖN BUTONU -->
+  <button type="button" id="basaDonButonu" class="basa-don-butonu" aria-label="Sayfa Başına Dön" title="Başa Dön">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
 
   <script src="css/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/script.js"></script>
