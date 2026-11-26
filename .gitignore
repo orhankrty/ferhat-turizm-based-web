@@ -1,0 +1,7 @@
+# Remotion Video Studio Dependencies & Temp Outputs
+remotion-tanitim/node_modules/
+remotion-tanitim/out/
+remotion-tanitim/.remotion/
+remotion-tanitim/public/
+.DS_Store
+Thumbs.db

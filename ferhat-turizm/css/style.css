@@ -5444,6 +5444,397 @@ textarea:focus-visible {
   padding-left: 4px;
 }
 
+/* ==========================================================================
+   ANASAYFA RESMİ TANITIM FİLMİ — ERGONOMİK SİNEMA OYNATICISI (SADECE INDEX)
+   ========================================================================== */
+.tanitim-izle-buton {
+  background: rgba(6, 20, 36, 0.72) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fde68a !important;
+  border: 1.5px solid rgba(245, 208, 96, 0.68) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+}
+
+.tanitim-izle-buton:hover {
+  background: rgba(11, 34, 56, 0.94) !important;
+  color: #ffffff !important;
+  border-color: #fde68a !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(212, 175, 55, 0.35);
+}
+
+.tanitim-sinema-katman {
+  position: fixed;
+  inset: 0;
+  z-index: 1095;
+  background: rgba(3, 10, 20, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.32s ease, visibility 0.32s ease;
+}
+
+.tanitim-sinema-katman.acik {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.tanitim-sinema-pencere {
+  width: 100%;
+  max-width: 1120px;
+  background: linear-gradient(180deg, #071728 0%, #0b2238 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.58);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.75);
+  transform: scale(0.95) translateY(14px);
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tanitim-sinema-katman.acik .tanitim-sinema-pencere {
+  transform: scale(1) translateY(0);
+}
+
+.sinema-ust-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0.85rem 1.35rem;
+  background: rgba(5, 16, 29, 0.94);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+.sinema-kalite-rozet {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  color: #061524;
+  background: linear-gradient(135deg, #fde68a, #d4af37);
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+}
+
+.sinema-otomatik-secim {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  user-select: none;
+  margin: 0;
+}
+
+.sinema-otomatik-secim input {
+  accent-color: var(--vurgu-renk);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.sinema-kapat-btn {
+  height: 36px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.sinema-kapat-btn:hover {
+  background: var(--vurgu-renk);
+  color: #061524;
+  border-color: var(--vurgu-renk);
+}
+
+.sinema-sahne {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 62vh;
+  background: #030a14;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.sinema-sahne video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #030a14;
+}
+
+.sinema-ses-ac-banner {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.62rem 1.35rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(235, 208, 115, 0.96), rgba(212, 175, 55, 0.96));
+  color: #061524;
+  border: 2px solid #ffffff;
+  font-size: 0.88rem;
+  font-weight: 800;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  animation: cdNabiz 2s infinite;
+}
+
+.sinema-geri-bildirim {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  padding: 0.7rem 1.35rem;
+  border-radius: 999px;
+  background: rgba(5, 17, 31, 0.84);
+  border: 1.5px solid rgba(245, 208, 96, 0.7);
+  color: #fde68a;
+  font-size: 1.15rem;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 5;
+}
+
+.sinema-geri-bildirim.goster {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.sinema-kontrol-panel {
+  padding: 0.9rem 1.35rem 1.05rem;
+  background: linear-gradient(180deg, rgba(7, 23, 40, 0.98) 0%, rgba(5, 16, 29, 1) 100%);
+  border-top: 1px solid rgba(212, 175, 55, 0.24);
+}
+
+.sinema-ilerleme-alan {
+  position: relative;
+  padding: 10px 0 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sinema-hover-ipucu {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 0;
+  transform: translateX(-50%);
+  background: rgba(5, 17, 31, 0.95);
+  color: #fde68a;
+  border: 1px solid rgba(212, 175, 55, 0.65);
+  border-radius: 8px;
+  padding: 0.24rem 0.62rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.sinema-ilerleme-alan:hover .sinema-hover-ipucu {
+  opacity: 1;
+}
+
+.sinema-ilerleme-iz {
+  position: relative;
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: height 0.15s ease;
+}
+
+.sinema-ilerleme-alan:hover .sinema-ilerleme-iz {
+  height: 9px;
+}
+
+.sinema-ilerleme-tampon {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.sinema-ilerleme-dolgu {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d4af37, #fde68a, #f59e0b);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.65);
+}
+
+.sinema-ilerleme-nokta {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fde68a;
+  border: 2.5px solid #061524;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.85);
+  transform: translate(-50%, -50%);
+}
+
+.sinema-aksiyon-satir {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.sinema-kontrol-grup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sinema-btn {
+  height: 36px;
+  padding: 0 0.8rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sinema-btn:hover {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: var(--vurgu-renk);
+  color: #fde68a;
+}
+
+.sinema-btn-ana {
+  min-width: 44px;
+  background: linear-gradient(135deg, #ebd073, #d4af37);
+  color: #061524;
+  border-color: #fde68a;
+  font-size: 1rem;
+}
+
+.sinema-btn-ana:hover {
+  background: linear-gradient(135deg, #fde68a, #f59e0b);
+  color: #061524;
+}
+
+.sinema-ses-grup {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sinema-ses-surgu {
+  width: 78px;
+  accent-color: #d4af37;
+  cursor: pointer;
+}
+
+.sinema-sure-metin {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 0 6px;
+}
+
+.sinema-hiz-secim {
+  height: 36px;
+  padding: 0 0.7rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sinema-hiz-secim option {
+  background: #0b2238;
+  color: #ffffff;
+}
+
+.sinema-bolum-serit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sinema-bolum-cip {
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sinema-bolum-cip:hover {
+  border-color: rgba(212, 175, 55, 0.65);
+  color: #fde68a;
+}
+
+.sinema-bolum-cip.aktif {
+  background: rgba(212, 175, 55, 0.22);
+  border-color: #d4af37;
+  color: #fde68a;
+}
+
+@media (max-width: 767.98px) {
+  .tanitim-sinema-katman { padding: 10px; }
+  .sinema-ust-bar { padding: 0.7rem 0.9rem; }
+  .sinema-kontrol-panel { padding: 0.75rem 0.9rem; }
+  .sinema-ses-surgu,
+  .sinema-otomatik-secim span { display: none; }
+  .sinema-bolum-serit { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+  .sinema-bolum-cip { white-space: nowrap; }
+}
+
 
 
 

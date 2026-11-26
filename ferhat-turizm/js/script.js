@@ -1568,4 +1568,323 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     } catch (e) {}
   }
+
+  // =========================================================================
+  // 29. ANASAYFA RESMİ TANITIM FİLMİ — ERGONOMİK SİNEMA OYNATICI (INDEX.HTML)
+  // =========================================================================
+  const sinemaModal = document.getElementById("tanitimVideoModal");
+  const sinemaVideo = document.getElementById("tanitimVideoEl");
+  if (sinemaModal && sinemaVideo) {
+    const sinemaPencere = document.getElementById("tanitimSinemaPencere");
+    const sahne = document.getElementById("sinemaSahne");
+    const kapatBtn = document.getElementById("tanitimKapatBtn");
+    const tekrarBtn = document.getElementById("tanitimTekrarIzleBtn");
+    const gizleChk = document.getElementById("tanitimOtomatikGizle");
+    const oynatBtn = document.getElementById("sinemaOynatBtn");
+    const geriBtn = document.getElementById("sinemaGeriBtn");
+    const ileriBtn = document.getElementById("sinemaIleriBtn");
+    const sesBtn = document.getElementById("sinemaSesBtn");
+    const sesSurgu = document.getElementById("sinemaSesSurgu");
+    const sesBanner = document.getElementById("sinemaSesAcBanner");
+    const geriBildirim = document.getElementById("sinemaGeriBildirim");
+    const sureMetin = document.getElementById("sinemaSureMetin");
+    const hizSecim = document.getElementById("sinemaHizSecim");
+    const pipBtn = document.getElementById("sinemaPipBtn");
+    const tamEkranBtn = document.getElementById("sinemaTamEkranBtn");
+    const ilerlemeAlan = document.getElementById("sinemaIlerlemeAlan");
+    const ilerlemeDolgu = document.getElementById("sinemaIlerlemeDolgu");
+    const ilerlemeNokta = document.getElementById("sinemaIlerlemeNokta");
+    const tamponBar = document.getElementById("sinemaTamponBar");
+    const hoverIpucu = document.getElementById("sinemaHoverIpucu");
+    const bolumCipler = Array.from(document.querySelectorAll(".sinema-bolum-cip"));
+
+    const bolumler = [
+      { sn: 0, ad: "Giriş" },
+      { sn: 8, ad: "4 Başkent Rota Ağı" },
+      { sn: 18, ad: "Bakü · Dubai · Riyad · Kahire" },
+      { sn: 34, ad: "3 Özel Yolcu Uçağı" },
+      { sn: 48, ad: "80 Araçlık Kara Filosu" },
+      { sn: 60, ad: "Gurme Kabin & VIP Lounge" },
+      { sn: 72, ad: "Uzman Kadro & 7/24 OCC" },
+      { sn: 82, ad: "Ferhat Turizm Final" }
+    ];
+
+    let bildirimTimer = null;
+    let surukleniyor = false;
+
+    function sureBicimle(sn) {
+      if (!isFinite(sn) || sn < 0) return "00:00";
+      const d = Math.floor(sn / 60);
+      const s = Math.floor(sn % 60);
+      return String(d).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function bolumBul(sn) {
+      let bulunan = bolumler[0];
+      for (let i = 0; i < bolumler.length; i++) {
+        if (sn >= bolumler[i].sn) bulunan = bolumler[i];
+      }
+      return bulunan;
+    }
+
+    function ortaBildirim(metin) {
+      if (!geriBildirim) return;
+      geriBildirim.textContent = metin;
+      geriBildirim.classList.add("goster");
+      clearTimeout(bildirimTimer);
+      bildirimTimer = setTimeout(function () {
+        geriBildirim.classList.remove("goster");
+      }, 750);
+    }
+
+    function arayuzGuncelle() {
+      const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 90;
+      const guncel = sinemaVideo.currentTime || 0;
+      const yuzde = Math.min(100, Math.max(0, (guncel / toplam) * 100));
+      if (ilerlemeDolgu) ilerlemeDolgu.style.width = yuzde + "%";
+      if (ilerlemeNokta) ilerlemeNokta.style.left = yuzde + "%";
+      if (ilerlemeAlan) ilerlemeAlan.setAttribute("aria-valuenow", Math.round(guncel));
+      if (sureMetin) sureMetin.textContent = sureBicimle(guncel) + " / " + sureBicimle(toplam);
+      if (oynatBtn) oynatBtn.textContent = sinemaVideo.paused ? "▶" : "⏸";
+
+      if (sinemaVideo.buffered && sinemaVideo.buffered.length > 0 && tamponBar) {
+        const bEnd = sinemaVideo.buffered.end(sinemaVideo.buffered.length - 1);
+        tamponBar.style.width = Math.min(100, (bEnd / toplam) * 100) + "%";
+      }
+
+      const aktifSn = bolumBul(guncel).sn;
+      bolumCipler.forEach(function (cip) {
+        const cSn = parseInt(cip.getAttribute("data-saniye") || "0", 10);
+        cip.classList.toggle("aktif", cSn === aktifSn);
+      });
+    }
+
+    function sesArayuzuGuncelle() {
+      const sessiz = sinemaVideo.muted || sinemaVideo.volume === 0;
+      if (sesBtn) sesBtn.textContent = sessiz ? "🔇" : (sinemaVideo.volume < 0.45 ? "🔉" : "🔊");
+      if (sesSurgu) sesSurgu.value = sessiz ? "0" : String(sinemaVideo.volume);
+      if (sesBanner) sesBanner.style.display = (sinemaModal.classList.contains("acik") && sessiz) ? "inline-flex" : "none";
+    }
+
+    function oynatDuraklat() {
+      if (sinemaVideo.paused) {
+        sinemaVideo.play().catch(function () {});
+        ortaBildirim("▶ Oynatılıyor");
+      } else {
+        sinemaVideo.pause();
+        ortaBildirim("⏸ Duraklatıldı");
+      }
+      arayuzGuncelle();
+    }
+
+    function saniyeAtla(delta) {
+      const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 90;
+      sinemaVideo.currentTime = Math.min(toplam, Math.max(0, sinemaVideo.currentTime + delta));
+      ortaBildirim(delta > 0 ? "+10 sn ⏩" : "⏪ -10 sn");
+      arayuzGuncelle();
+    }
+
+    function sinemaAc(kullaniciTetikledi) {
+      sinemaModal.classList.add("acik");
+      sinemaModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      sinemaVideo.volume = 0.85;
+
+      if (kullaniciTetikledi) {
+        sinemaVideo.muted = false;
+        sinemaVideo.play().catch(function () {
+          sinemaVideo.muted = true;
+          sinemaVideo.play().catch(function () {});
+        });
+      } else {
+        // İlk açılışta önce sesli dene; tarayıcı engellerse anında sessiz başlatıp "Müziği Aç" rozetini göster
+        sinemaVideo.muted = false;
+        const p = sinemaVideo.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(function () {
+            sinemaVideo.muted = true;
+            sinemaVideo.play().catch(function () {});
+            sesArayuzuGuncelle();
+          });
+        }
+      }
+      arayuzGuncelle();
+      sesArayuzuGuncelle();
+    }
+
+    function sinemaKapat() {
+      sinemaModal.classList.remove("acik");
+      sinemaModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      sinemaVideo.pause();
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(function () {});
+      }
+    }
+
+    // "Bir daha otomatik açma" tercihi
+    try {
+      const gizli = localStorage.getItem("ferhat_turizm_intro_gizle") === "1";
+      if (gizleChk) gizleChk.checked = gizli;
+      const zorla = new URLSearchParams(window.location.search).get("tanitim") === "1";
+      if (!gizli || zorla) {
+        setTimeout(function () { sinemaAc(false); }, 350);
+      }
+    } catch (e) {
+      setTimeout(function () { sinemaAc(false); }, 350);
+    }
+
+    if (gizleChk) {
+      gizleChk.addEventListener("change", function () {
+        try {
+          localStorage.setItem("ferhat_turizm_intro_gizle", this.checked ? "1" : "0");
+        } catch (e) {}
+      });
+    }
+
+    if (tekrarBtn) {
+      tekrarBtn.addEventListener("click", function () {
+        sinemaVideo.currentTime = 0;
+        sinemaAc(true);
+      });
+    }
+
+    if (kapatBtn) kapatBtn.addEventListener("click", sinemaKapat);
+    sinemaModal.addEventListener("click", function (e) {
+      if (e.target === sinemaModal) sinemaKapat();
+    });
+
+    if (sahne) {
+      sahne.addEventListener("click", function (e) {
+        if (e.target.closest("#sinemaSesAcBanner")) return;
+        oynatDuraklat();
+      });
+    }
+    if (oynatBtn) oynatBtn.addEventListener("click", oynatDuraklat);
+    if (geriBtn) geriBtn.addEventListener("click", function () { saniyeAtla(-10); });
+    if (ileriBtn) ileriBtn.addEventListener("click", function () { saniyeAtla(10); });
+
+    if (sesBanner) {
+      sesBanner.addEventListener("click", function (e) {
+        e.stopPropagation();
+        sinemaVideo.muted = false;
+        sinemaVideo.volume = 0.85;
+        if (sinemaVideo.paused) sinemaVideo.play().catch(function () {});
+        sesArayuzuGuncelle();
+        ortaBildirim("🔊 Müzik Açıldı");
+      });
+    }
+
+    if (sesBtn) {
+      sesBtn.addEventListener("click", function () {
+        sinemaVideo.muted = !sinemaVideo.muted;
+        if (!sinemaVideo.muted && sinemaVideo.volume === 0) sinemaVideo.volume = 0.8;
+        sesArayuzuGuncelle();
+      });
+    }
+
+    if (sesSurgu) {
+      sesSurgu.addEventListener("input", function () {
+        const v = parseFloat(this.value);
+        sinemaVideo.volume = v;
+        sinemaVideo.muted = v === 0;
+        sesArayuzuGuncelle();
+      });
+    }
+
+    if (hizSecim) {
+      hizSecim.addEventListener("change", function () {
+        sinemaVideo.playbackRate = parseFloat(this.value) || 1;
+        ortaBildirim("⚡ " + this.value + "x Hız");
+      });
+    }
+
+    if (pipBtn) {
+      pipBtn.addEventListener("click", function () {
+        if (document.pictureInPictureElement) {
+          document.exitPictureInPicture().catch(function () {});
+        } else if (sinemaVideo.requestPictureInPicture) {
+          sinemaVideo.requestPictureInPicture().catch(function () {});
+        }
+      });
+    }
+
+    if (tamEkranBtn) {
+      tamEkranBtn.addEventListener("click", function () {
+        const hedef = sinemaPencere || sinemaVideo;
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(function () {});
+        } else if (hedef.requestFullscreen) {
+          hedef.requestFullscreen().catch(function () {});
+        }
+      });
+    }
+
+    // İlerleme çubuğu tıklama, sürükleme ve hover önizleme
+    function konumaSar(clientX) {
+      if (!ilerlemeAlan) return;
+      const rect = ilerlemeAlan.getBoundingClientRect();
+      const oran = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 90;
+      sinemaVideo.currentTime = oran * toplam;
+      arayuzGuncelle();
+    }
+
+    if (ilerlemeAlan) {
+      ilerlemeAlan.addEventListener("pointerdown", function (e) {
+        surukleniyor = true;
+        konumaSar(e.clientX);
+      });
+      window.addEventListener("pointermove", function (e) {
+        if (surukleniyor) konumaSar(e.clientX);
+      });
+      window.addEventListener("pointerup", function () { surukleniyor = false; });
+
+      ilerlemeAlan.addEventListener("mousemove", function (e) {
+        if (!hoverIpucu) return;
+        const rect = ilerlemeAlan.getBoundingClientRect();
+        const oran = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 90;
+        const hedefSn = oran * toplam;
+        const bolum = bolumBul(hedefSn);
+        hoverIpucu.style.left = (oran * 100) + "%";
+        hoverIpucu.textContent = sureBicimle(hedefSn) + " · " + bolum.ad;
+      });
+    }
+
+    bolumCipler.forEach(function (cip) {
+      cip.addEventListener("click", function () {
+        const hedefSn = parseFloat(this.getAttribute("data-saniye") || "0");
+        sinemaVideo.currentTime = hedefSn;
+        if (sinemaVideo.paused) sinemaVideo.play().catch(function () {});
+        ortaBildirim("🎬 " + this.textContent);
+        arayuzGuncelle();
+      });
+    });
+
+    sinemaVideo.addEventListener("timeupdate", arayuzGuncelle);
+    sinemaVideo.addEventListener("loadedmetadata", arayuzGuncelle);
+    sinemaVideo.addEventListener("progress", arayuzGuncelle);
+    sinemaVideo.addEventListener("play", arayuzGuncelle);
+    sinemaVideo.addEventListener("pause", arayuzGuncelle);
+    sinemaVideo.addEventListener("volumechange", sesArayuzuGuncelle);
+
+    // Sinema açıkken ergonomi klavye kısayolları
+    document.addEventListener("keydown", function (e) {
+      if (!sinemaModal.classList.contains("acik")) return;
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) return;
+      if (e.key === "Escape") { e.preventDefault(); sinemaKapat(); }
+      else if (e.key === " " || e.key.toLowerCase() === "k") { e.preventDefault(); oynatDuraklat(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); saniyeAtla(-10); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); saniyeAtla(10); }
+      else if (e.key.toLowerCase() === "m") {
+        e.preventDefault();
+        sinemaVideo.muted = !sinemaVideo.muted;
+        sesArayuzuGuncelle();
+      } else if (e.key.toLowerCase() === "f" && tamEkranBtn) {
+        e.preventDefault();
+        tamEkranBtn.click();
+      }
+    });
+  }
 });
