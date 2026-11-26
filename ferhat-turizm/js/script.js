@@ -262,18 +262,27 @@ document.addEventListener("DOMContentLoaded", function () {
   const navAramaKutulari = document.querySelectorAll(".nav-arama-kutusu");
 
   const siteAramaIndeksi = [
-    { baslik: "Bakü Seferleri & Başkent Şubesi", url: "subeler-rotalar.html", etiket: "Başkent", simge: "🇦🇿", anahtarlar: "baku azerbaycan nizami sehir rota ucus" },
-    { baslik: "Dubai VIP Seferleri & T3 Masası", url: "subeler-rotalar.html", etiket: "Başkent", simge: "🇦🇪", anahtarlar: "dubai bae körfez dxb kule sheikh zayed" },
-    { baslik: "Riyad Karayolu & Hava Üssü", url: "subeler-rotalar.html", etiket: "Başkent", simge: "🇸🇦", anahtarlar: "riyad riyadh suudi arabistan kral fahd" },
-    { baslik: "Kahire Seferleri & Nil Masası", url: "subeler-rotalar.html", etiket: "Başkent", simge: "🇪🇬", anahtarlar: "kahire cairo misir nil tahrir" },
+    { baslik: "Bakü Seferleri & Başkent Şubesi", url: "sube-tanitim.html#baku", etiket: "Şube", simge: "🇦🇿", anahtarlar: "baku azerbaycan nizami sehir rota ucus sube" },
+    { baslik: "Dubai VIP Seferleri & T3 Masası", url: "sube-tanitim.html#dubai", etiket: "Şube", simge: "🇦🇪", anahtarlar: "dubai bae körfez dxb kule sheikh zayed sube" },
+    { baslik: "Riyad Karayolu & Hava Üssü", url: "sube-tanitim.html#riyad", etiket: "Şube", simge: "🇸🇦", anahtarlar: "riyad riyadh suudi arabistan kral fahd sube" },
+    { baslik: "Kahire Seferleri & Nil Masası", url: "sube-tanitim.html#kahire", etiket: "Şube", simge: "🇪🇬", anahtarlar: "kahire cairo misir nil tahrir sube" },
+    { baslik: "Şehirler Rehberi (Bakü, Dubai, Riyad, Kahire)", url: "sehirler.html", etiket: "Rehber", simge: "🏙️", anahtarlar: "sehir sehirler tanitim rehber gezi iklim yemek gastronomi vize" },
+    { baslik: "Şube Tanıtımı & VIP Salonlar", url: "sube-tanitim.html", etiket: "Şubeler", simge: "🏢", anahtarlar: "sube tanitim lounge ofis mudur adres telefon harita" },
+    { baslik: "Seyahat Blogu & Makaleler", url: "blog.html", etiket: "Blog", simge: "📰", anahtarlar: "blog yazi makale haber rehber ipucu deneyim" },
     { baslik: "Bilet Al & Rezervasyon Motoru", url: "bilet-detay.html", etiket: "Bilet", simge: "✈️", anahtarlar: "bilet al rezervasyon koltuk secimi tarife ucus sefer kupon promosyon" },
     { baslik: "Turlar & Seyahat Kategorileri", url: "turlar.html", etiket: "Turlar", simge: "🌟", anahtarlar: "tur gezi kultur ekspres kombine paket rota kategori" },
-    { baslik: "Filomuz (3 Uçak & 80 VIP Araç)", url: "filomuz.html", etiket: "Filo", simge: "🚌", anahtarlar: "filo ucak travego otobus mercedes tourismo vip a320neo cabin" },
-    { baslik: "Bölgesel Şubelerimiz & Google Harita", url: "subeler-rotalar.html", etiket: "Şubeler", simge: "📍", anahtarlar: "sube subelerimiz harita adres telefon iletisim mudurluk" },
+    { baslik: "Filomuz (3 Uçak & 80 VIP Araç)", url: "filomuz.html", etiket: "Filo", simge: "🚌", anahtarlar: "filo ucak travego otobus mercedes tourismo vip a320neo" },
+    { baslik: "Personel Kadrosu & Kabin Hizmetleri", url: "ekibimiz-kabin.html", etiket: "Ekip", simge: "👨‍✈️", anahtarlar: "personel ekip kabin hostes pilot kaptan ikram yemek menu konfor" },
+    { baslik: "Seyahat Sigortası & Prim Hesapla", url: "seyahat-sigortasi.html", etiket: "Sigorta", simge: "🛡️", anahtarlar: "sigorta seyahat guvence saglik bagaj iptal police teminat" },
+    { baslik: "Kariyer & İş Başvurusu", url: "kariyer.html", etiket: "Kariyer", simge: "💼", anahtarlar: "kariyer is basvuru ilan cv pilot hostes sofor insan kaynaklari" },
+    { baslik: "Kurumsal Referanslar & İş Ortakları", url: "referanslar.html", etiket: "Referans", simge: "🏆", anahtarlar: "referans ortak kurumsal odul belge tursab iata vaka" },
+    { baslik: "Müşteri Memnuniyeti & NPS Anketi", url: "anket.html", etiket: "Anket", simge: "📊", anahtarlar: "anket memnuniyet degerlendirme puan yorum nps geri bildirim" },
+    { baslik: "KVKK, Gizlilik & Çerez Politikası", url: "kvkk.html", etiket: "Yasal", simge: "📜", anahtarlar: "kvkk gizlilik cerez cookie kisisel veri kanun haklar basvuru" },
+    { baslik: "Canlı Filo Radarı & Tarifeli Hatlar", url: "subeler-rotalar.html", etiket: "Radar", simge: "🗺️", anahtarlar: "radar rota harita hat sefer saatleri telemetri" },
     { baslik: "Hakkımızda & Kurumsal Vizyon", url: "hakkimizda.html", etiket: "Kurumsal", simge: "🏛️", anahtarlar: "hakkimizda tarihce vizyon misyon degerler kalite" },
     { baslik: "Sıkça Sorulan Sorular & Bagaj", url: "sss.html", etiket: "Yardım", simge: "❓", anahtarlar: "sss soru cevap bagaj vize iptal kurallar yardim checkin" },
-    { baslik: "İletişim Masası & 7/24 Çağrı", url: "iletisim.html", etiket: "İletişim", simge: "📞", anahtarlar: "iletisim destek telefon form eposta cagri merkez ulasim" },
-    { baslik: "Rezervasyon Sepeti", url: "sepet.html", etiket: "Sepet", simge: "🛒", anahtarlar: "sepet odeme bilet siparis satin al" },
+    { baslik: "İletişim Masası & Sosyal Medya", url: "iletisim.html", etiket: "İletişim", simge: "📞", anahtarlar: "iletisim destek telefon form eposta cagri merkez sosyal medya instagram whatsapp" },
+    { baslik: "Rezervasyon Sepeti & 3D Kartlı Ödeme", url: "sepet.html", etiket: "Ödeme", simge: "🛒", anahtarlar: "sepet odeme kredi karti taksit kupon havale ssl 3d secure satin al" },
     { baslik: "Kullanıcı Paneli & Miller", url: "profil.html", etiket: "Profil", simge: "👤", anahtarlar: "giris profil uyelik miller ferhat miles hesabim gecmis" }
   ];
 
@@ -633,4 +642,660 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
   } catch (e) {}
+
+  // =========================================================================
+  // 13. GLOBAL 7/24 CANLI DESTEK EKRANI (TÜM ANA SAYFALARDA OTOMATİK)
+  // =========================================================================
+  if (document.querySelector(".site-altbilgi") && !document.getElementById("canliDestekKapsayici")) {
+    const cdHtml = `
+      <div id="canliDestekKapsayici" class="canli-destek-kapsayici">
+        <span class="canli-destek-etiket" id="cdEtiket">7/24 Canlı Destek</span>
+        <button type="button" class="canli-destek-fab" id="cdAcButon" aria-label="7/24 Canlı Destek Ekranını Aç">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <line x1="8" y1="10" x2="16" y2="10"></line>
+            <line x1="8" y1="14" x2="13" y2="14"></line>
+          </svg>
+          <span class="canli-destek-durum-nokta"></span>
+          <span class="canli-destek-rozet" id="cdRozet">1</span>
+        </button>
+
+        <div class="canli-destek-pencere" id="cdPencere" role="dialog" aria-label="Ferhat Turizm Canlı Destek">
+          <div class="canli-destek-baslik">
+            <div class="d-flex align-items-center gap-2">
+              <div class="cd-temsilci-avatar">SY</div>
+              <div>
+                <div class="fw-bold small text-white lh-sm">Selin Yılmaz</div>
+                <div style="font-size:0.72rem; color:var(--vurgu-altin-acik);">VIP Seyahat Danışmanı &middot; Çevrimiçi</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-1">
+              <a href="tel:+97148003374" class="canli-destek-kapat text-decoration-none" title="Hemen Ara">📞</a>
+              <button type="button" class="canli-destek-kapat" id="cdKapatButon" aria-label="Kapat">&times;</button>
+            </div>
+          </div>
+
+          <div class="canli-destek-mesajlar" id="cdMesajlar">
+            <div class="cd-mesaj cd-bot">
+              Merhaba! 👋 <strong>Ferhat Turizm 7/24 Canlı Destek</strong> masasına hoş geldiniz. Bakü, Dubai, Riyad ve Kahire seferlerimiz, biletleriniz veya turlarımız hakkında size nasıl yardımcı olabilirim?
+              <span class="cd-mesaj-saat">Şimdi</span>
+            </div>
+          </div>
+
+          <div class="canli-destek-hizli-cipler">
+            <button type="button" class="cd-cip" data-soru="Bilet fiyatları ve sefer saatleri nedir?">✈️ Bilet & Fiyat</button>
+            <button type="button" class="cd-cip" data-soru="Bagaj hakkı ve vize bilgileri nelerdir?">🧳 Bagaj & Vize</button>
+            <button type="button" class="cd-cip" data-soru="Şube adresleriniz nerededir?">📍 Şubeler</button>
+            <button type="button" class="cd-cip" data-soru="Seyahat sigortası neleri kapsar?">🛡️ Sigorta</button>
+            <button type="button" class="cd-cip" data-soru="Aktif kampanya kupon kodu var mı?">🎁 Kupon Kodu</button>
+          </div>
+
+          <form class="canli-destek-form" id="cdForm">
+            <input type="text" id="cdGirdi" placeholder="Mesajınızı yazın..." autocomplete="off" required>
+            <button type="submit" class="canli-destek-gonder" aria-label="Gönder">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    `;
+    document.body.insertAdjacentHTML("beforeend", cdHtml);
+
+    const cdAc = document.getElementById("cdAcButon");
+    const cdKapat = document.getElementById("cdKapatButon");
+    const cdPencere = document.getElementById("cdPencere");
+    const cdRozet = document.getElementById("cdRozet");
+    const cdEtiket = document.getElementById("cdEtiket");
+    const cdMesajlar = document.getElementById("cdMesajlar");
+    const cdForm = document.getElementById("cdForm");
+    const cdGirdi = document.getElementById("cdGirdi");
+
+    function saatStr() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    }
+
+    function cdYanitUret(metin) {
+      const m = metin.toLowerCase();
+      if (m.includes("kupon") || m.includes("indirim") || m.includes("kampanya")) {
+        return '🎁 Online bilet ve tur ödemelerinde <strong>FERHAT2026</strong> (%15 indirim) veya <strong>ORTADOGU15</strong> ($15 indirim) kodlarını <a href="sepet.html">Sepet & Ödeme</a> sayfamızda hemen kullanabilirsiniz!';
+      }
+      if (m.includes("sigorta") || m.includes("teminat") || m.includes("sağlık")) {
+        return '🛡️ 50.000€ teminatlı sağlık, bagaj ve iptal güvencemiz kişi başı $15\'ten başlar. Detaylar ve prim hesaplayıcı için <a href="seyahat-sigortasi.html">Seyahat Sigortası</a> sayfamızı inceleyebilirsiniz.';
+      }
+      if (m.includes("şube") || m.includes("sube") || m.includes("adres") || m.includes("bakü") || m.includes("baku") || m.includes("dubai") || m.includes("riyad") || m.includes("kahire")) {
+        return '📍 Bakü (Nizami), Dubai (Sheikh Zayed), Riyad (Al Olaya) ve Kahire (Tahrir) merkez ofislerimiz haftanın 7 günü hizmetinizdedir. Tüm detaylar ve canlı haritalar: <a href="sube-tanitim.html">Şube Tanıtım Sayfası</a>.';
+      }
+      if (m.includes("bagaj") || m.includes("vize") || m.includes("iptal")) {
+        return '🧳 Uçak seferlerimizde 30 kg + 8 kg kabin bagajı, 2+1 otobüslerimizde 2 parça valiz ücretsizdir. Vize danışmanlığı şubelerimizce sağlanır. Detaylı kurallar: <a href="sss.html">Sıkça Sorulan Sorular</a>.';
+      }
+      if (m.includes("bilet") || m.includes("fiyat") || m.includes("sefer") || m.includes("uçuş") || m.includes("otobüs")) {
+        return '✈️ 3 özel uçağımız ($210\'dan başlayan) ve 80 araçlık 2+1 VIP kara filomuzla ($140\'dan başlayan) her gün karşılıklı seferler düzenliyoruz. Hemen koltuk seçmek için <a href="bilet-detay.html">Bilet Al</a> sayfamıza geçebilirsiniz.';
+      }
+      if (m.includes("kvkk") || m.includes("gizlilik") || m.includes("çerez")) {
+        return '📜 6698 sayılı KVKK süreçleri, çerez tercihleri ve veri sahibi başvuru formu için <a href="kvkk.html">KVKK & Gizlilik Portalı</a> sayfamızı ziyaret edebilirsiniz.';
+      }
+      if (m.includes("kariyer") || m.includes("iş") || m.includes("basvuru") || m.includes("başvuru")) {
+        return '💼 Pilot, kabin memuru, VIP kaptan ve şube pozisyonlarımız için <a href="kariyer.html">Kariyer & İş Başvurusu</a> sayfamızdan CV gönderebilirsiniz.';
+      }
+      return 'Teşekkürler! Talebinizi aldık. Daha hızlı işlem için <strong>+971 4 800 3374</strong> numaralı 7/24 hattımızdan veya <a href="iletisim.html">İletişim Sayfamızdan</a> doğrudan uzman temsilcimize bağlanabilirsiniz.';
+    }
+
+    function cdMesajGonder(metin) {
+      const temiz = metin.trim();
+      if (!temiz) return;
+
+      const userDiv = document.createElement("div");
+      userDiv.className = "cd-mesaj cd-kullanici";
+      userDiv.textContent = temiz;
+      const uSaat = document.createElement("span");
+      uSaat.className = "cd-mesaj-saat";
+      uSaat.textContent = saatStr();
+      userDiv.appendChild(uSaat);
+      cdMesajlar.appendChild(userDiv);
+      cdMesajlar.scrollTop = cdMesajlar.scrollHeight;
+
+      const yaziyorDiv = document.createElement("div");
+      yaziyorDiv.className = "cd-yaziyor";
+      yaziyorDiv.innerHTML = "<span></span><span></span><span></span>";
+      cdMesajlar.appendChild(yaziyorDiv);
+      cdMesajlar.scrollTop = cdMesajlar.scrollHeight;
+
+      setTimeout(function () {
+        yaziyorDiv.remove();
+        const botDiv = document.createElement("div");
+        botDiv.className = "cd-mesaj cd-bot";
+        botDiv.innerHTML = cdYanitUret(temiz) + '<span class="cd-mesaj-saat">' + saatStr() + '</span>';
+        cdMesajlar.appendChild(botDiv);
+        cdMesajlar.scrollTop = cdMesajlar.scrollHeight;
+      }, 650);
+    }
+
+    function cdAcKapat(zorlaKapat) {
+      const acik = cdPencere.classList.contains("acik");
+      if (zorlaKapat || acik) {
+        cdPencere.classList.remove("acik");
+        if (cdEtiket) cdEtiket.style.opacity = "1";
+      } else {
+        cdPencere.classList.add("acik");
+        if (cdRozet) cdRozet.style.display = "none";
+        if (cdEtiket) cdEtiket.style.opacity = "0";
+        setTimeout(function () { if (cdGirdi) cdGirdi.focus(); }, 250);
+      }
+    }
+
+    cdAc.addEventListener("click", function () { cdAcKapat(false); });
+    cdKapat.addEventListener("click", function () { cdAcKapat(true); });
+
+    cdForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      cdMesajGonder(cdGirdi.value);
+      cdGirdi.value = "";
+    });
+
+    document.querySelectorAll(".cd-cip").forEach(function (cip) {
+      cip.addEventListener("click", function () {
+        cdMesajGonder(this.getAttribute("data-soru") || this.textContent);
+      });
+    });
+  }
+
+  // =========================================================================
+  // 14. 3D DÖNEN KREDİ KARTI & MODERN SEPET / ÖDEME MOTORU (SEPET.HTML)
+  // =========================================================================
+  const kart3DKapsayici = document.getElementById("kart3DKapsayici");
+  if (kart3DKapsayici) {
+    const kartSahne = document.getElementById("kart3DSahne");
+    const kartCevirBtn = document.getElementById("kartCevirButon");
+    const inpNo = document.getElementById("kartNoGirdi");
+    const inpAd = document.getElementById("kartAdGirdi");
+    const inpSkt = document.getElementById("kartSktGirdi");
+    const inpCvv = document.getElementById("kartCvvGirdi");
+
+    const gorNo = document.getElementById("kartNoGorunum");
+    const gorAd = document.getElementById("kartAdGorunum");
+    const gorSkt = document.getElementById("kartSktGorunum");
+    const gorCvv = document.getElementById("kartCvvGorunum");
+    const gorAg = document.getElementById("kartAgLogosu");
+
+    function kartTemasiGuncelle(rakamlar) {
+      kart3DKapsayici.classList.remove("kart-tema-visa", "kart-tema-mastercard", "kart-tema-troy", "kart-tema-amex");
+      if (rakamlar.startsWith("4")) {
+        kart3DKapsayici.classList.add("kart-tema-visa");
+        if (gorAg) gorAg.innerHTML = '<span style="font-style:italic; letter-spacing:2px;">VISA</span>';
+      } else if (rakamlar.startsWith("9792")) {
+        kart3DKapsayici.classList.add("kart-tema-troy");
+        if (gorAg) gorAg.innerHTML = '<span style="letter-spacing:2px; color:#fde68a;">TROY</span>';
+      } else if (rakamlar.startsWith("34") || rakamlar.startsWith("37")) {
+        kart3DKapsayici.classList.add("kart-tema-amex");
+        if (gorAg) gorAg.innerHTML = '<span style="letter-spacing:1.5px;">AMEX</span>';
+      } else {
+        kart3DKapsayici.classList.add("kart-tema-mastercard");
+        if (gorAg) gorAg.innerHTML = '<span style="display:inline-flex;align-items:center;"><span style="width:20px;height:20px;border-radius:50%;background:#eb001b;display:inline-block;"></span><span style="width:20px;height:20px;border-radius:50%;background:#f79e1b;display:inline-block;margin-left:-8px;opacity:0.9;"></span></span>';
+      }
+    }
+
+    if (inpNo) {
+      inpNo.addEventListener("input", function () {
+        const sadeceRakam = this.value.replace(/\D/g, "").slice(0, 16);
+        const gruplu = sadeceRakam.replace(/(\d{4})(?=\d)/g, "$1 ");
+        this.value = gruplu;
+        const dolgu = (sadeceRakam + "••••••••••••••••").slice(0, 16).replace(/(.{4})/g, "$1 ").trim();
+        if (gorNo) gorNo.textContent = dolgu;
+        kartTemasiGuncelle(sadeceRakam);
+      });
+    }
+
+    if (inpAd) {
+      inpAd.addEventListener("input", function () {
+        if (gorAd) gorAd.textContent = (this.value.trim() || "AD SOYAD").toUpperCase();
+      });
+    }
+
+    if (inpSkt) {
+      inpSkt.addEventListener("input", function () {
+        let r = this.value.replace(/\D/g, "").slice(0, 4);
+        if (r.length >= 3) r = r.slice(0, 2) + "/" + r.slice(2);
+        this.value = r;
+        if (gorSkt) gorSkt.textContent = r || "AA/YY";
+      });
+    }
+
+    if (inpCvv) {
+      inpCvv.addEventListener("focus", function () {
+        kart3DKapsayici.classList.add("cevrildi");
+      });
+      inpCvv.addEventListener("blur", function () {
+        kart3DKapsayici.classList.remove("cevrildi");
+      });
+      inpCvv.addEventListener("input", function () {
+        const r = this.value.replace(/\D/g, "").slice(0, 4);
+        this.value = r;
+        if (gorCvv) gorCvv.textContent = r || "***";
+      });
+    }
+
+    if (kartSahne) {
+      kartSahne.addEventListener("click", function () {
+        kart3DKapsayici.classList.toggle("cevrildi");
+      });
+    }
+    if (kartCevirBtn) {
+      kartCevirBtn.addEventListener("click", function () {
+        kart3DKapsayici.classList.toggle("cevrildi");
+      });
+    }
+
+    // Ödeme Yöntemi Sekmeleri
+    const yontemButonlari = document.querySelectorAll(".odeme-yontem-btn");
+    const yontemPanelleri = document.querySelectorAll(".odeme-yontem-panel");
+    yontemButonlari.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        yontemButonlari.forEach(function (b) { b.classList.remove("aktif"); });
+        this.classList.add("aktif");
+        const hedef = this.getAttribute("data-yontem");
+        yontemPanelleri.forEach(function (p) {
+          p.style.display = p.id === "panel-" + hedef ? "block" : "none";
+        });
+      });
+    });
+
+    // IBAN Kopyalama
+    const ibanBtn = document.getElementById("ibanKopyalaBtn");
+    if (ibanBtn) {
+      ibanBtn.addEventListener("click", function () {
+        const iban = this.getAttribute("data-iban") || "";
+        if (navigator.clipboard) navigator.clipboard.writeText(iban).catch(function () {});
+        this.textContent = "✓ IBAN Kopyalandı";
+        setTimeout(() => { this.textContent = "📋 IBAN Kopyala"; }, 2000);
+      });
+    }
+
+    // Canlı Sepet Hesaplama, Yolcu Adedi, Ek Hizmetler, Kupon & Taksit Tablosu
+    let yolcuSayisi = 1;
+    const birimBilet = 120;
+    const birimVergi = 25;
+    let aktifKupon = "ORTADOGU15";
+
+    const adetGoster = document.getElementById("sepetYolcuAdet");
+    const btnAzalt = document.getElementById("sepetAdetAzalt");
+    const btnArtir = document.getElementById("sepetAdetArtir");
+    const ekstraSigorta = document.getElementById("sepetEkstraSigorta");
+    const ekstraTransfer = document.getElementById("sepetEkstraTransfer");
+    const kuponGirdi = document.getElementById("sepetKuponGirdi");
+    const kuponBtn = document.getElementById("sepetKuponUygula");
+    const kuponMesaj = document.getElementById("sepetKuponMesaj");
+
+    function sepetiHesapla() {
+      const biletTutar = yolcuSayisi * birimBilet;
+      const vergiTutar = yolcuSayisi * birimVergi;
+      let ekstraTutar = 0;
+      if (ekstraSigorta && ekstraSigorta.checked) ekstraTutar += yolcuSayisi * 15;
+      if (ekstraTransfer && ekstraTransfer.checked) ekstraTutar += 35;
+
+      const araToplam = biletTutar + vergiTutar + ekstraTutar;
+      let indirim = 0;
+      if (aktifKupon === "FERHAT2026") indirim = Math.round(araToplam * 0.15);
+      else if (aktifKupon === "ORTADOGU15") indirim = 15;
+      else if (aktifKupon === "ANKET5") indirim = Math.round(araToplam * 0.05);
+
+      const toplam = Math.max(0, araToplam - indirim);
+
+      if (adetGoster) adetGoster.textContent = yolcuSayisi;
+      const elBilet = document.getElementById("ozetBiletTutar");
+      const elVergi = document.getElementById("ozetVergiTutar");
+      const elEkstra = document.getElementById("ozetEkstraTutar");
+      const elIndirim = document.getElementById("ozetIndirimTutar");
+      const elToplam = document.getElementById("sepetToplamTutar");
+      const elButonTutar = document.getElementById("odemeButonTutar");
+      const elKalemFiyat = document.getElementById("sepetKalemFiyat");
+
+      if (elBilet) elBilet.textContent = "$" + biletTutar;
+      if (elVergi) elVergi.textContent = "$" + vergiTutar;
+      if (elEkstra) elEkstra.textContent = "$" + ekstraTutar;
+      if (elIndirim) elIndirim.textContent = "-$" + indirim;
+      if (elToplam) elToplam.textContent = "$" + toplam;
+      if (elButonTutar) elButonTutar.textContent = "$" + toplam;
+      if (elKalemFiyat) elKalemFiyat.textContent = "$" + (biletTutar + vergiTutar);
+
+      // Taksit tablosunu güncelle
+      const taksitGovde = document.getElementById("taksitTabloGovde");
+      if (taksitGovde) {
+        const oranlar = [
+          { ad: "Tek Çekim", ay: 1, vade: 0 },
+          { ad: "3 Taksit (Peşin Fiyatına)", ay: 3, vade: 0 },
+          { ad: "6 Taksit", ay: 6, vade: 0.04 },
+          { ad: "9 Taksit", ay: 9, vade: 0.07 },
+          { ad: "12 Taksit", ay: 12, vade: 0.10 }
+        ];
+        taksitGovde.innerHTML = oranlar.map(function (t, i) {
+          const vadeToplam = Math.round(toplam * (1 + t.vade));
+          const aylik = (vadeToplam / t.ay).toFixed(2);
+          return `<tr>
+            <td><label class="d-flex align-items-center gap-2 m-0 cursor-pointer"><input type="radio" name="taksitSecim" ${i === 0 ? "checked" : ""}> <strong>${t.ad}</strong></label></td>
+            <td>$${aylik} / ay</td>
+            <td class="text-end fw-bold text-primary">$${vadeToplam}</td>
+          </tr>`;
+        }).join("");
+      }
+    }
+
+    if (btnAzalt) btnAzalt.addEventListener("click", function () { if (yolcuSayisi > 1) { yolcuSayisi--; sepetiHesapla(); } });
+    if (btnArtir) btnArtir.addEventListener("click", function () { if (yolcuSayisi < 9) { yolcuSayisi++; sepetiHesapla(); } });
+    if (ekstraSigorta) ekstraSigorta.addEventListener("change", sepetiHesapla);
+    if (ekstraTransfer) ekstraTransfer.addEventListener("change", sepetiHesapla);
+
+    if (kuponBtn && kuponGirdi) {
+      kuponBtn.addEventListener("click", function () {
+        const kod = kuponGirdi.value.trim().toUpperCase();
+        if (kod === "FERHAT2026" || kod === "ORTADOGU15" || kod === "ANKET5") {
+          aktifKupon = kod;
+          if (kuponMesaj) {
+            kuponMesaj.className = "small text-success d-block mt-1 fw-bold";
+            kuponMesaj.textContent = "✓ " + kod + " kupon kodu başarıyla uygulandı!";
+          }
+        } else {
+          aktifKupon = "";
+          if (kuponMesaj) {
+            kuponMesaj.className = "small text-danger d-block mt-1";
+            kuponMesaj.textContent = "Geçersiz kod. Deneyebileceğiniz kodlar: FERHAT2026, ORTADOGU15, ANKET5";
+          }
+        }
+        sepetiHesapla();
+      });
+    }
+
+    // 3D Secure Ödeme Onay Simülasyonu
+    const odemeForm = document.getElementById("sepetOdemeForm");
+    if (odemeForm) {
+      odemeForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const modalEl = document.getElementById("odeme3DSModal");
+        const pnrEl = document.getElementById("olusanPnrKodu");
+        if (pnrEl) pnrEl.textContent = "FT-2026-" + Math.floor(1000 + Math.random() * 9000);
+        if (modalEl && window.bootstrap) {
+          new window.bootstrap.Modal(modalEl).show();
+        }
+      });
+    }
+
+    sepetiHesapla();
+  }
+
+  // =========================================================================
+  // 15. BLOG ARAMA, KATEGORİ FİLTRESİ & TAM MAKALE OKUMA MODALI (BLOG.HTML)
+  // =========================================================================
+  const blogKartlari = document.querySelectorAll(".blog-filtre-oge");
+  const blogArama = document.getElementById("blogAramaGirdi");
+  const blogHaplari = document.querySelectorAll(".blog-filtre-hap");
+
+  if (blogKartlari.length) {
+    let aktifBlogKat = "hepsi";
+
+    function blogFiltrele() {
+      const q = blogArama ? blogArama.value.trim().toLowerCase() : "";
+      let gorunen = 0;
+      blogKartlari.forEach(function (kart) {
+        const kat = (kart.getAttribute("data-kategori") || "").toLowerCase();
+        const metin = kart.textContent.toLowerCase();
+        const katUygun = aktifBlogKat === "hepsi" || kat === aktifBlogKat;
+        const araUygun = !q || metin.includes(q);
+        kart.style.display = katUygun && araUygun ? "" : "none";
+        if (katUygun && araUygun) gorunen++;
+      });
+      const sayac = document.getElementById("blogSayac");
+      if (sayac) sayac.textContent = gorunen + " makale listeleniyor";
+    }
+
+    if (blogArama) blogArama.addEventListener("input", blogFiltrele);
+    blogHaplari.forEach(function (hap) {
+      hap.addEventListener("click", function () {
+        blogHaplari.forEach(function (h) { h.classList.remove("aktif"); });
+        this.classList.add("aktif");
+        aktifBlogKat = this.getAttribute("data-kategori") || "hepsi";
+        blogFiltrele();
+      });
+    });
+
+    // Makale Okuma Modalı
+    const blogOkuButonlari = document.querySelectorAll(".blog-oku-btn");
+    const modalBaslik = document.getElementById("blogModalBaslik");
+    const modalKat = document.getElementById("blogModalKategori");
+    const modalMeta = document.getElementById("blogModalMeta");
+    const modalGorsel = document.getElementById("blogModalGorsel");
+    const modalIcerik = document.getElementById("blogModalIcerik");
+    const modalTurLink = document.getElementById("blogModalTurLink");
+
+    blogOkuButonlari.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (modalBaslik) modalBaslik.textContent = this.getAttribute("data-baslik") || "";
+        if (modalKat) modalKat.textContent = this.getAttribute("data-kategori") || "Rehber";
+        if (modalMeta) modalMeta.textContent = this.getAttribute("data-meta") || "";
+        if (modalGorsel) modalGorsel.src = this.getAttribute("data-gorsel") || "assets/img/vitrin-turlar.jpg";
+        if (modalIcerik) modalIcerik.innerHTML = this.getAttribute("data-icerik") || "";
+        if (modalTurLink) modalTurLink.href = this.getAttribute("data-tur-link") || "turlar.html";
+      });
+    });
+  }
+
+  // =========================================================================
+  // 16. ŞUBE TANITIM HASH VURGULAMA (SUBE-TANITIM.HTML)
+  // =========================================================================
+  const subeBolumleri = document.querySelectorAll(".sube-tanitim-bolum");
+  if (subeBolumleri.length) {
+    function hashSubeVurgula() {
+      const h = window.location.hash.replace("#", "").toLowerCase();
+      if (!h) return;
+      const hedef = document.getElementById(h);
+      if (hedef && hedef.classList.contains("sube-tanitim-bolum")) {
+        subeBolumleri.forEach(function (b) { b.classList.remove("vurgulu"); });
+        hedef.classList.add("vurgulu");
+      }
+    }
+    hashSubeVurgula();
+    window.addEventListener("hashchange", hashSubeVurgula);
+  }
+
+  // =========================================================================
+  // 17. KARİYER FİLTRELEME & İŞ BAŞVURU FORMU (KARIYER.HTML)
+  // =========================================================================
+  const ilanKartlari = document.querySelectorAll(".ilan-filtre-oge");
+  const ilanFiltreBtnler = document.querySelectorAll(".ilan-filtre-btn");
+  if (ilanKartlari.length) {
+    ilanFiltreBtnler.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        ilanFiltreBtnler.forEach(function (b) { b.classList.remove("aktif"); });
+        this.classList.add("aktif");
+        const dep = this.getAttribute("data-departman") || "hepsi";
+        ilanKartlari.forEach(function (k) {
+          k.style.display = (dep === "hepsi" || k.getAttribute("data-departman") === dep) ? "" : "none";
+        });
+      });
+    });
+
+    document.querySelectorAll(".ilan-basvur-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const pozisyon = this.getAttribute("data-pozisyon") || "";
+        const select = document.getElementById("kariyerPozisyonSecim");
+        if (select && pozisyon) {
+          select.value = pozisyon;
+        }
+        const formAlani = document.getElementById("basvuruFormAlani");
+        if (formAlani) formAlani.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  }
+
+  const cvDosyaGirdi = document.getElementById("cvDosyaGirdi");
+  const cvDosyaEtiket = document.getElementById("cvDosyaEtiket");
+  if (cvDosyaGirdi && cvDosyaEtiket) {
+    cvDosyaGirdi.addEventListener("change", function () {
+      if (this.files && this.files[0]) {
+        cvDosyaEtiket.innerHTML = "✅ Seçilen Dosya: <strong>" + this.files[0].name + "</strong>";
+      }
+    });
+  }
+
+  const kariyerForm = document.getElementById("kariyerBasvuruForm");
+  if (kariyerForm) {
+    kariyerForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const onayKutusu = document.getElementById("kariyerBasvuruOnay");
+      const kodAlani = document.getElementById("kariyerTakipKodu");
+      if (kodAlani) kodAlani.textContent = "FT-IK-2026-" + Math.floor(1000 + Math.random() * 9000);
+      if (onayKutusu) {
+        onayKutusu.style.display = "block";
+        onayKutusu.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      kariyerForm.reset();
+    });
+  }
+
+  // =========================================================================
+  // 18. REFERANSLAR SEKTÖR FİLTRESİ (REFERANSLAR.HTML)
+  // =========================================================================
+  const refKartlari = document.querySelectorAll(".referans-filtre-oge");
+  const refBtnler = document.querySelectorAll(".referans-filtre-btn");
+  if (refKartlari.length) {
+    refBtnler.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        refBtnler.forEach(function (b) { b.classList.remove("aktif"); });
+        this.classList.add("aktif");
+        const sek = this.getAttribute("data-sektor") || "hepsi";
+        refKartlari.forEach(function (k) {
+          k.style.display = (sek === "hepsi" || k.getAttribute("data-sektor") === sek) ? "" : "none";
+        });
+      });
+    });
+  }
+
+  // =========================================================================
+  // 19. MÜŞTERİ MEMNUNİYETİ ANKETİ: YILDIZ & NPS (ANKET.HTML)
+  // =========================================================================
+  const yildizGruplari = document.querySelectorAll(".anket-yildiz-grubu");
+  yildizGruplari.forEach(function (grup) {
+    const yildizlar = grup.querySelectorAll(".anket-yildiz");
+    const puanGosterge = grup.parentElement.querySelector(".anket-puan-etiket");
+
+    function boya(deger) {
+      yildizlar.forEach(function (y, i) {
+        y.classList.toggle("aktif", i < deger);
+      });
+      if (puanGosterge) puanGosterge.textContent = deger + " / 5";
+    }
+
+    yildizlar.forEach(function (yildiz, idx) {
+      yildiz.addEventListener("click", function () {
+        const val = idx + 1;
+        grup.setAttribute("data-puan", val);
+        boya(val);
+      });
+    });
+  });
+
+  const npsBtnler = document.querySelectorAll(".nps-btn");
+  const npsDurum = document.getElementById("npsDurumEtiket");
+  npsBtnler.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const val = parseInt(this.getAttribute("data-nps"), 10);
+      npsBtnler.forEach(function (b) { b.classList.remove("aktif-dusuk", "aktif-orta", "aktif-yuksek"); });
+      if (val <= 6) {
+        this.classList.add("aktif-dusuk");
+        if (npsDurum) npsDurum.textContent = "Puanınız: " + val + "/10 — Geliştirmemiz gereken alanları paylaşın.";
+      } else if (val <= 8) {
+        this.classList.add("aktif-orta");
+        if (npsDurum) npsDurum.textContent = "Puanınız: " + val + "/10 — Memnuniyetiniz bizim için değerli!";
+      } else {
+        this.classList.add("aktif-yuksek");
+        if (npsDurum) npsDurum.textContent = "Puanınız: " + val + "/10 — Harika! Marka elçimiz olduğunuz için teşekkürler.";
+      }
+    });
+  });
+
+  const anketForm = document.getElementById("anketForm");
+  if (anketForm) {
+    anketForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      anketForm.style.display = "none";
+      const sonuc = document.getElementById("anketSonucEkrani");
+      if (sonuc) {
+        sonuc.style.display = "block";
+        sonuc.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+  }
+
+  // =========================================================================
+  // 20. SEYAHAT SİGORTASI CANLI PRİM HESAPLAYICI (SEYAHAT-SIGORTASI.HTML)
+  // =========================================================================
+  const sigYolcu = document.getElementById("sigortaYolcu");
+  const sigGun = document.getElementById("sigortaGun");
+  const sigPaket = document.getElementById("sigortaPaket");
+  const sigTutar = document.getElementById("sigortaHesapTutar");
+  const sigDetay = document.getElementById("sigortaHesapDetay");
+
+  if (sigYolcu && sigGun && sigPaket && sigTutar) {
+    function sigortaHesapla() {
+      const y = parseInt(sigYolcu.value, 10) || 1;
+      const g = parseInt(sigGun.value, 10) || 4;
+      const paketFiyat = parseInt(sigPaket.value, 10) || 29;
+      const gunCarpan = g <= 5 ? 1 : (g <= 10 ? 1.35 : 1.75);
+      const toplam = Math.round(y * paketFiyat * gunCarpan);
+      sigTutar.textContent = "$" + toplam;
+      if (sigDetay) {
+        sigDetay.textContent = y + " Yolcu · " + g + " Gün · 4 Başkent Tam Kapsam";
+      }
+    }
+    sigYolcu.addEventListener("input", sigortaHesapla);
+    sigGun.addEventListener("input", sigortaHesapla);
+    sigPaket.addEventListener("change", sigortaHesapla);
+    sigortaHesapla();
+  }
+
+  // =========================================================================
+  // 21. KVKK ÇEREZ TERCİH YÖNETİMİ & BAŞVURU FORMU (KVKK.HTML)
+  // =========================================================================
+  const cerezKaydetBtn = document.getElementById("cerezTercihKaydet");
+  const cerezAnalitik = document.getElementById("cerezAnalitik");
+  const cerezPazarlama = document.getElementById("cerezPazarlama");
+  const cerezMesaj = document.getElementById("cerezKayitMesaj");
+
+  if (cerezKaydetBtn && cerezAnalitik && cerezPazarlama) {
+    try {
+      const kayitliCerez = JSON.parse(localStorage.getItem("ferhat_turizm_cerez") || "null");
+      if (kayitliCerez) {
+        cerezAnalitik.checked = !!kayitliCerez.analitik;
+        cerezPazarlama.checked = !!kayitliCerez.pazarlama;
+      }
+    } catch (e) {}
+
+    cerezKaydetBtn.addEventListener("click", function () {
+      try {
+        localStorage.setItem("ferhat_turizm_cerez", JSON.stringify({
+          zorunlu: true,
+          analitik: cerezAnalitik.checked,
+          pazarlama: cerezPazarlama.checked
+        }));
+      } catch (e) {}
+      if (cerezMesaj) {
+        cerezMesaj.style.display = "block";
+        setTimeout(function () { cerezMesaj.style.display = "none"; }, 3000);
+      }
+    });
+  }
+
+  const kvkkForm = document.getElementById("kvkkBasvuruForm");
+  if (kvkkForm) {
+    kvkkForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const onay = document.getElementById("kvkkBasvuruOnay");
+      const refNo = document.getElementById("kvkkRefNo");
+      if (refNo) refNo.textContent = "KVKK-2026-" + Math.floor(10000 + Math.random() * 90000);
+      if (onay) {
+        onay.style.display = "block";
+        onay.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      kvkkForm.reset();
+    });
+  }
 });

@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rezervasyon Sepeti — Ferhat Turizm</title>
-  <meta name="description" content="Ferhat Turizm seyahat ve bilet sepetiniz. Seçtiğiniz seferleri inceleyin, indirim kuponunuzu uygulayın ve güvenli ödeme ile tamamlayın.">
+  <title>Sepet &amp; Güvenli Ödeme — Ferhat Turizm</title>
+  <meta name="description" content="Ferhat Turizm 3D Secure korumalı modern sepet ve ödeme ekranı. Canlı 3D kart önizlemesi, taksit seçenekleri, indirim kuponları ve güvenli ödeme sertifikaları.">
   <link rel="stylesheet" href="css/bootstrap-5.3.8-dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ÜST GEZİNME ÇUBUĞU (NAVBAR) -->
+  <!-- ÜST GEZİNME ÇUBUĞU (NAVBAR — 2 SÜTUNLU MEGA MENÜ) -->
   <header class="site-ustbilgi">
     <nav class="navbar navbar-expand-lg navbar-dark navigasyon-kapsayici container-fluid px-xl-5 px-lg-4 px-3">
       <a class="marka" href="index.html">
@@ -27,80 +27,57 @@
           </li>
           <li class="nav-item dropdown nav-acilir-oge">
             <a class="nav-link navigasyon-link dropdown-toggle" href="#" id="seferlerMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              Seferler & Rotalar
+              Seferler &amp; Keşif
             </a>
-            <ul class="dropdown-menu nav-acilir-menu" aria-labelledby="seferlerMenu">
-              <li>
-                <a class="dropdown-item nav-acilir-item" href="bilet-detay.html">
-                  <span class="nav-acilir-simge">✈️</span>
-                  <div class="nav-acilir-metin">
-                    <span class="nav-acilir-baslik">Bilet Al & Rezervasyon</span>
-                    <span class="nav-acilir-altmetin">4 Başkent arası tarifeli seferler</span>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a class="dropdown-item nav-acilir-item" href="turlar.html">
-                  <span class="nav-acilir-simge">🌟</span>
-                  <div class="nav-acilir-metin">
-                    <span class="nav-acilir-baslik">Turlar & Kategoriler</span>
-                    <span class="nav-acilir-altmetin">Kültür, ekspres ve VIP turlar</span>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a class="dropdown-item nav-acilir-item" href="subeler-rotalar.html">
-                  <span class="nav-acilir-simge">📍</span>
-                  <div class="nav-acilir-metin">
-                    <span class="nav-acilir-baslik">Şubelerimiz & Harita</span>
-                    <span class="nav-acilir-altmetin">Bakü, Dubai, Riyad, Kahire</span>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a class="dropdown-item nav-acilir-item" href="filomuz.html">
-                  <span class="nav-acilir-simge">🚌</span>
-                  <div class="nav-acilir-metin">
-                    <span class="nav-acilir-baslik">Hava & Kara Filomuz</span>
-                    <span class="nav-acilir-altmetin">3 modern uçak ve 80 VIP araç</span>
-                  </div>
-                </a>
-              </li>
-            </ul>
+            <div class="dropdown-menu nav-acilir-menu nav-mega-menu" aria-labelledby="seferlerMenu">
+              <div class="nav-mega-izgara">
+                <div>
+                  <div class="nav-mega-sutun-baslik">Ulaşım &amp; Rezervasyon</div>
+                  <ul class="nav-mega-sutun">
+                    <li><a class="dropdown-item nav-acilir-item" href="bilet-detay.html"><span class="nav-acilir-simge">✈️</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Bilet Al &amp; Rezervasyon</span><span class="nav-acilir-altmetin">4 başkent arası tarifeli seferler</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="turlar.html"><span class="nav-acilir-simge">🌟</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Turlar &amp; Kategoriler</span><span class="nav-acilir-altmetin">Kültür, ekspres ve VIP turlar</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="filomuz.html"><span class="nav-acilir-simge">🚌</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Hava &amp; Kara Filomuz</span><span class="nav-acilir-altmetin">3 modern uçak ve 80 VIP araç</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="subeler-rotalar.html"><span class="nav-acilir-simge">🗺️</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Canlı Radar &amp; Hatlar</span><span class="nav-acilir-altmetin">Anlık telemetri ve sefer saatleri</span></div></a></li>
+                  </ul>
+                </div>
+                <div>
+                  <div class="nav-mega-sutun-baslik">Keşif &amp; Güvence</div>
+                  <ul class="nav-mega-sutun">
+                    <li><a class="dropdown-item nav-acilir-item" href="sehirler.html"><span class="nav-acilir-simge">🏙️</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Şehir Tanıtım Rehberi</span><span class="nav-acilir-altmetin">Bakü, Dubai, Riyad ve Kahire</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="sube-tanitim.html"><span class="nav-acilir-simge">🏢</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Şube Tanıtımı &amp; VIP</span><span class="nav-acilir-altmetin">Temsilcilikler ve bekleme salonları</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="blog.html"><span class="nav-acilir-simge">📰</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Seyahat Blogu</span><span class="nav-acilir-altmetin">Rota notları, gastronomi ve vize</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="seyahat-sigortasi.html"><span class="nav-acilir-simge">🛡️</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Seyahat Sigortası</span><span class="nav-acilir-altmetin">50.000€ teminat ve prim hesapla</span></div></a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </li>
           <li class="nav-item dropdown nav-acilir-oge">
             <a class="nav-link navigasyon-link dropdown-toggle" href="#" id="kurumsalMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              Kurumsal & Destek
+              Kurumsal &amp; Destek
             </a>
-            <ul class="dropdown-menu nav-acilir-menu" aria-labelledby="kurumsalMenu">
-              <li>
-                <a class="dropdown-item nav-acilir-item" href="hakkimizda.html">
-                  <span class="nav-acilir-simge">🏛️</span>
-                  <div class="nav-acilir-metin">
-                    <span class="nav-acilir-baslik">Hakkımızda</span>
-                    <span class="nav-acilir-altmetin">Vizyonumuz, misyonumuz ve tarihimiz</span>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a class="dropdown-item nav-acilir-item" href="sss.html">
-                  <span class="nav-acilir-simge">❓</span>
-                  <div class="nav-acilir-metin">
-                    <span class="nav-acilir-baslik">Sıkça Sorulan Sorular</span>
-                    <span class="nav-acilir-altmetin">Bagaj hakları, kurallar ve vize</span>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a class="dropdown-item nav-acilir-item" href="iletisim.html">
-                  <span class="nav-acilir-simge">📞</span>
-                  <div class="nav-acilir-metin">
-                    <span class="nav-acilir-baslik">İletişim & Şube Masaları</span>
-                    <span class="nav-acilir-altmetin">7/24 kesintisiz destek ve çağrı merkezi</span>
-                  </div>
-                </a>
-              </li>
-            </ul>
+            <div class="dropdown-menu nav-acilir-menu nav-mega-menu" aria-labelledby="kurumsalMenu">
+              <div class="nav-mega-izgara">
+                <div>
+                  <div class="nav-mega-sutun-baslik">Kurumsal &amp; Ekip</div>
+                  <ul class="nav-mega-sutun">
+                    <li><a class="dropdown-item nav-acilir-item" href="hakkimizda.html"><span class="nav-acilir-simge">🏛️</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Hakkımızda</span><span class="nav-acilir-altmetin">Vizyon, misyon ve tarihimiz</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="ekibimiz-kabin.html"><span class="nav-acilir-simge">👨‍✈️</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Personel &amp; Kabin Hizmetleri</span><span class="nav-acilir-altmetin">Kaptanlar, ekip ve gurme ikram</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="referanslar.html"><span class="nav-acilir-simge">🏆</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Referanslar &amp; Ortaklar</span><span class="nav-acilir-altmetin">Kurumsal iş birlikleri ve ödüller</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="kariyer.html"><span class="nav-acilir-simge">💼</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Kariyer &amp; İş Başvurusu</span><span class="nav-acilir-altmetin">Açık pozisyonlar ve online CV</span></div></a></li>
+                  </ul>
+                </div>
+                <div>
+                  <div class="nav-mega-sutun-baslik">Destek &amp; Yasal</div>
+                  <ul class="nav-mega-sutun">
+                    <li><a class="dropdown-item nav-acilir-item" href="iletisim.html"><span class="nav-acilir-simge">📞</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">İletişim &amp; Çağrı Merkezi</span><span class="nav-acilir-altmetin">7/24 destek ve sosyal medya</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="anket.html"><span class="nav-acilir-simge">📊</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Memnuniyet Anketi</span><span class="nav-acilir-altmetin">Deneyiminizi puanlayın, %5 kazanın</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="sss.html"><span class="nav-acilir-simge">❓</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Sıkça Sorulan Sorular</span><span class="nav-acilir-altmetin">Bagaj hakları, kurallar ve vize</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="kvkk.html"><span class="nav-acilir-simge">📜</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">KVKK &amp; Gizlilik</span><span class="nav-acilir-altmetin">Aydınlatma, çerezler ve haklarınız</span></div></a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </li>
           <li class="nav-item nav-arama-oge ms-lg-2 me-lg-1">
             <div class="nav-arama-kutusu">
@@ -116,30 +93,10 @@
               <span class="nav-dil-aktif-kod">TR</span>
             </a>
             <ul class="dropdown-menu dropdown-menu-end nav-acilir-menu nav-dil-menu" aria-labelledby="dilSeciciMenu">
-              <li>
-                <button type="button" class="dropdown-item nav-dil-secenek aktif" data-dil="tr" data-bayrak="🇹🇷" data-kod="TR">
-                  <span>🇹🇷 <span class="dil-ad">Türkçe</span></span>
-                  <span class="dil-tik">✓</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="dropdown-item nav-dil-secenek" data-dil="en" data-bayrak="🇬🇧" data-kod="EN">
-                  <span>🇬🇧 <span class="dil-ad">English</span></span>
-                  <span class="dil-tik">✓</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="dropdown-item nav-dil-secenek" data-dil="az" data-bayrak="🇦🇿" data-kod="AZ">
-                  <span>🇦🇿 <span class="dil-ad">Azərbaycan</span></span>
-                  <span class="dil-tik">✓</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="dropdown-item nav-dil-secenek" data-dil="ar" data-bayrak="🇸🇦" data-kod="AR">
-                  <span>🇸🇦 <span class="dil-ad">العربية</span></span>
-                  <span class="dil-tik">✓</span>
-                </button>
-              </li>
+              <li><button type="button" class="dropdown-item nav-dil-secenek aktif" data-dil="tr" data-bayrak="🇹🇷" data-kod="TR"><span>🇹🇷 <span class="dil-ad">Türkçe</span></span><span class="dil-tik">✓</span></button></li>
+              <li><button type="button" class="dropdown-item nav-dil-secenek" data-dil="en" data-bayrak="🇬🇧" data-kod="EN"><span>🇬🇧 <span class="dil-ad">English</span></span><span class="dil-tik">✓</span></button></li>
+              <li><button type="button" class="dropdown-item nav-dil-secenek" data-dil="az" data-bayrak="🇦🇿" data-kod="AZ"><span>🇦🇿 <span class="dil-ad">Azərbaycan</span></span><span class="dil-tik">✓</span></button></li>
+              <li><button type="button" class="dropdown-item nav-dil-secenek" data-dil="ar" data-bayrak="🇸🇦" data-kod="AR"><span>🇸🇦 <span class="dil-ad">العربية</span></span><span class="dil-tik">✓</span></button></li>
             </ul>
           </li>
           <li class="nav-item ms-lg-2">
@@ -159,137 +116,443 @@
   <!-- SAYFA VİTRİNİ -->
   <section class="sayfa-vitrini vitrin-sepet">
     <div class="container">
-      <h1 class="sayfa-vitrin-baslik">Rezervasyon Sepeti</h1>
-      <p class="sayfa-vitrin-aciklama">Seçtiğiniz Seferleri İnceleyin ve Güvenli Ödemeyle Seyahatinizi Kesinleştirin</p>
+      <h1 class="sayfa-vitrin-baslik">Rezervasyon Sepeti &amp; Güvenli Ödeme</h1>
+      <p class="sayfa-vitrin-aciklama">256-Bit SSL, 3D Secure 2.0 ve PCI-DSS Korumasıyla Hızlı, Şeffaf ve Ayrıcalıklı Ödeme Deneyimi</p>
       <div class="sayfa-ekmek-kirintisi">
         <a href="index.html">Anasayfa</a>
         <span>/</span>
-        <a href="turlar.html">Turlar</a>
+        <a href="bilet-detay.html">Bilet Al</a>
         <span>/</span>
-        <span>Sepet</span>
+        <span>Sepet &amp; Ödeme</span>
       </div>
     </div>
   </section>
 
-  <!-- SEPET VE ÖDEME ALANI -->
+  <!-- SEPET VE MODERN ÖDEME ALANI -->
   <section class="bolum bolum-acik">
     <div class="container">
-      <div class="row g-4">
-        <!-- SOL PANEL: SEPET ÜRÜNLERİ VE ÖDEME FORMU -->
+
+      <!-- 3 ADIMLI İLERLEME ÇUBUĞU -->
+      <div class="odeme-adim-cubugu">
+        <div class="odeme-adim tamamlandi">
+          <span class="odeme-adim-no">✓</span>
+          <span>1. Sefer &amp; Koltuk Seçimi</span>
+        </div>
+        <div class="odeme-adim-cizgi tamam"></div>
+        <div class="odeme-adim aktif">
+          <span class="odeme-adim-no">2</span>
+          <span>2. Sepet &amp; Güvenli Ödeme</span>
+        </div>
+        <div class="odeme-adim-cizgi"></div>
+        <div class="odeme-adim">
+          <span class="odeme-adim-no">3</span>
+          <span>3. Anında E-Bilet &amp; PNR Onayı</span>
+        </div>
+      </div>
+
+      <div class="row g-4 align-items-start">
+        <!-- SOL PANEL: SEPET KALEMLERİ, 3D KART & ÖDEME YÖNTEMLERİ -->
         <div class="col-lg-8">
-          <!-- Bilet Kalemleri Kartı -->
+
+          <!-- 1. SEPETTEKİ SEFERLER KARTI -->
           <div class="sepet-tablosu-karti">
-            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
-              <h3 class="h5 fw-bold text-primary m-0">Sepetteki Seferler (1 Bilet)</h3>
-              <a href="turlar.html" class="small text-decoration-none text-warning fw-bold">+ Yeni Sefer Ekle</a>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-3 border-bottom">
+              <div>
+                <h2 class="h5 fw-bold text-primary m-0">✈️ Sepetinizdeki Rezervasyonlar</h2>
+                <small class="text-muted">Yolcu adedini ve ek koruma paketlerini aşağıdan anlık güncelleyebilirsiniz.</small>
+              </div>
+              <a href="turlar.html" class="btn btn-sm btn-outline-primary">+ Yeni Sefer / Tur Ekle</a>
             </div>
 
-            <!-- Bilet 1 -->
+            <!-- Ana Bilet Kalemi -->
             <div class="sepet-urun-ogesi">
               <div class="sepet-urun-bilgi">
-                <h5>✈️ Bakü (GYD) &rarr; Dubai (DXB) Uçak Seferi</h5>
-                <span>Tarih: <strong>25 Kasım 2026, 10:30</strong> &middot; Sefer No: <strong>FT-302</strong></span>
-                <div class="small text-muted mt-1">
-                  Koltuk: <strong class="text-primary">4A</strong> &middot; Yolcu: <strong>Hüseyin Orhan Kırtay</strong> (Pasaport: U12345678)
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                  <span class="badge bg-primary">FT-302</span>
+                  <span class="badge bg-warning text-dark">Airbus A320neo</span>
+                  <span class="badge bg-success-subtle text-success border border-success-subtle">✓ Ücretsiz İptal (24 Saat)</span>
                 </div>
-                <div class="small text-success mt-1">✓ 30 kg Bagaj + Sıcak Yemek İkramı Dahil</div>
+                <h3 class="h5 fw-bold mb-1">Bakü (GYD) &rarr; Dubai (DXB) Doğrudan Uçuş</h3>
+                <div class="small text-muted">
+                  Tarih: <strong class="text-dark">25 Kasım 2026, 10:30</strong> &middot; Varış: <strong class="text-dark">13:45 (Yerel)</strong> &middot; Koltuk: <strong class="text-primary">4A (Cam Kenarı)</strong>
+                </div>
+                <div class="small text-muted mt-1">
+                  Yolcu: <strong>Hüseyin Orhan Kırtay</strong> (Pasaport: U12345678) &middot; 30 kg Bagaj + Sıcak Gurme Menü Dahil
+                </div>
               </div>
-              <div class="text-end">
-                <div class="sepet-fiyat">$145</div>
-                <button type="button" class="btn btn-sm btn-outline-danger mt-2" onclick="alert('Bilet sepetten kaldırıldı.');">Kaldır</button>
+              <div class="text-end d-flex flex-column align-items-end gap-2">
+                <div class="sepet-fiyat" id="sepetKalemFiyat">$145</div>
+                <div class="sepet-adet-kontrol" aria-label="Yolcu Sayısı">
+                  <button type="button" id="sepetAdetAzalt" title="Yolcu Azalt">&minus;</button>
+                  <span id="sepetYolcuAdet">1</span>
+                  <button type="button" id="sepetAdetArtir" title="Yolcu Artır">+</button>
+                </div>
+                <small class="text-muted">Yolcu Adedi</small>
+              </div>
+            </div>
+
+            <!-- Ek Hizmet Seçenekleri (Sigorta & Transfer) -->
+            <div class="row g-3 mt-3 pt-3 border-top">
+              <div class="col-md-6">
+                <label class="sepet-ekstra-kart w-100" for="sepetEkstraSigorta">
+                  <div class="d-flex align-items-start gap-2">
+                    <input class="form-check-input mt-1" type="checkbox" id="sepetEkstraSigorta" checked>
+                    <div>
+                      <strong class="d-block small text-primary">🛡️ Seyahat Sigortası (50.000€)</strong>
+                      <span class="small text-muted">Sağlık, bagaj ve iptal güvencesi &middot; <a href="seyahat-sigortasi.html" class="text-warning fw-bold text-decoration-underline">Detaylar</a></span>
+                    </div>
+                  </div>
+                  <span class="badge bg-primary-subtle text-primary fw-bold">+$15 / kişi</span>
+                </label>
+              </div>
+              <div class="col-md-6">
+                <label class="sepet-ekstra-kart w-100" for="sepetEkstraTransfer">
+                  <div class="d-flex align-items-start gap-2">
+                    <input class="form-check-input mt-1" type="checkbox" id="sepetEkstraTransfer">
+                    <div>
+                      <strong class="d-block small text-primary">🚐 VIP Havalimanı Transferi</strong>
+                      <span class="small text-muted">Dubai (DXB) Terminal 3'ten otele özel Mercedes VIP araç</span>
+                    </div>
+                  </div>
+                  <span class="badge bg-warning-subtle text-dark fw-bold">+$35</span>
+                </label>
               </div>
             </div>
 
             <!-- Kupon Kodu Alanı -->
-            <div class="mt-4 pt-3 border-top">
-              <label class="form-label small fw-bold text-muted">İndirim & Promosyon Kodu</label>
-              <div class="input-group" style="max-width: 360px;">
-                <input type="text" class="form-control" placeholder="Örn: ORTADOGU15" value="ORTADOGU15">
-                <button class="btn btn-primary" type="button" onclick="alert('İndirim kuponu başarıyla uygulandı! (-$15)');">Uygula</button>
+            <div class="mt-4 pt-3 border-top d-flex flex-wrap justify-content-between align-items-end gap-3">
+              <div style="flex: 1; min-width: 240px; max-width: 400px;">
+                <label class="form-label small fw-bold text-primary mb-1" for="sepetKuponGirdi">🎁 İndirim &amp; Promosyon Kodu</label>
+                <div class="input-group">
+                  <input type="text" class="form-control" id="sepetKuponGirdi" placeholder="Örn: FERHAT2026" value="ORTADOGU15">
+                  <button class="btn btn-primary fw-bold px-3" type="button" id="sepetKuponUygula">Uygula</button>
+                </div>
+                <span class="small text-success d-block mt-1 fw-bold" id="sepetKuponMesaj">✓ ORTADOGU15 kupon kodu başarıyla uygulandı!</span>
               </div>
-              <span class="small text-success d-block mt-1">✓ $15 İndirim kuponu uygulandı!</span>
+              <div class="small text-muted">
+                Aktif kodlar: <span class="badge bg-light text-dark border">FERHAT2026 (%15)</span> <span class="badge bg-light text-dark border">ORTADOGU15 ($15)</span> <span class="badge bg-light text-dark border">ANKET5 (%5)</span>
+              </div>
             </div>
           </div>
 
-          <!-- Kredi Kartı Ödeme Simülasyonu -->
+          <!-- 2. ÖDEME YÖNTEMLERİ & 3D DÖNEN KREDİ KARTI -->
           <div class="sepet-tablosu-karti">
-            <h3 class="h5 fw-bold text-primary mb-3">Güvenli Kart İle Ödeme</h3>
-            <form action="profil.html" method="get">
-              <div class="mb-3">
-                <label class="form-label small fw-bold">Kart Sahibinin Adı Soyadı</label>
-                <input type="text" class="form-control" value="Hüseyin Orhan Kırtay" required>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
+              <div>
+                <h2 class="h5 fw-bold text-primary m-0">🔒 Güvenli Ödeme Yöntemi Seçiniz</h2>
+                <small class="text-muted">Kart bilgilerinizi yazdıkça 3D kart anlık güncellenir; CVV alanına tıklayınca arka yüze döner.</small>
               </div>
+              <span class="badge bg-success-subtle text-success border border-success-subtle py-2 px-3">🔐 256-Bit SSL EV Şifreli</span>
+            </div>
 
-              <div class="mb-3">
-                <label class="form-label small fw-bold">Kredi / Banka Kart Numarası</label>
-                <input type="text" class="form-control" placeholder="**** **** **** ****" value="5412 7523 9814 4455" required>
-              </div>
+            <!-- Ödeme Yöntemi Sekmeleri -->
+            <div class="odeme-yontem-sekmeler" role="tablist">
+              <button type="button" class="odeme-yontem-btn aktif" data-yontem="kart">
+                <span class="fs-5">💳</span>
+                <span>Kredi / Banka Kartı</span>
+              </button>
+              <button type="button" class="odeme-yontem-btn" data-yontem="havale">
+                <span class="fs-5">🏦</span>
+                <span>Havale / EFT</span>
+              </button>
+              <button type="button" class="odeme-yontem-btn" data-yontem="mil">
+                <span class="fs-5">✨</span>
+                <span>Ferhat Miles</span>
+              </button>
+              <button type="button" class="odeme-yontem-btn" data-yontem="kurumsal">
+                <span class="fs-5">🏢</span>
+                <span>Kurumsal Cari</span>
+              </button>
+            </div>
 
-              <div class="row g-3 mb-3">
-                <div class="col-sm-6">
-                  <label class="form-label small fw-bold">Son Kullanma Tarihi (AA/YY)</label>
-                  <input type="text" class="form-control" placeholder="12/28" value="12/28" required>
+            <form id="sepetOdemeForm" action="profil.html" method="get">
+
+              <!-- PANEL 1: KREDİ KARTI & 3D DÖNEN KART -->
+              <div class="odeme-yontem-panel" id="panel-kart">
+                <!-- 3D DÖNEN KREDİ KARTI SAHNESİ -->
+                <div class="kart-3d-bolum">
+                  <div class="kart-3d-sahne" id="kart3DSahne" title="Kartı çevirmek için tıklayın">
+                    <div class="kart-3d-kapsayici kart-tema-mastercard" id="kart3DKapsayici">
+
+                      <!-- ÖN YÜZ -->
+                      <div class="kart-3d-yuz kart-3d-on">
+                        <div class="kart-parlama"></div>
+                        <div class="kart-ust-satir">
+                          <span class="kart-marka-etiket">FERHAT PRESTIGE CARD</span>
+                          <div class="kart-ag-logosu" id="kartAgLogosu">
+                            <span style="display:inline-flex;align-items:center;">
+                              <span style="width:20px;height:20px;border-radius:50%;background:#eb001b;display:inline-block;"></span>
+                              <span style="width:20px;height:20px;border-radius:50%;background:#f79e1b;display:inline-block;margin-left:-8px;opacity:0.9;"></span>
+                            </span>
+                          </div>
+                        </div>
+
+                        <div class="kart-cip-satir">
+                          <!-- Altın EMV Çip SVG -->
+                          <svg width="46" height="34" viewBox="0 0 46 34" fill="none" aria-hidden="true">
+                            <rect width="46" height="34" rx="6" fill="url(#chipGrad)"/>
+                            <path d="M0 12H15M31 12H46M0 22H15M31 22H46M15 0V34M31 0V34M15 17H31" stroke="#78520d" stroke-width="1.2"/>
+                            <defs>
+                              <linearGradient id="chipGrad" x1="0" y1="0" x2="46" y2="34" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#fde68a"/>
+                                <stop offset="0.5" stop-color="#d4af37"/>
+                                <stop offset="1" stop-color="#92630c"/>
+                              </linearGradient>
+                            </defs>
+                          </svg>
+                          <!-- Temassız NFC İkonu -->
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M8.5 14.5A3.5 3.5 0 0 0 8.5 9.5"/>
+                            <path d="M12 17A7 7 0 0 0 12 7"/>
+                            <path d="M15.5 19.5A10.5 10.5 0 0 0 15.5 4.5"/>
+                          </svg>
+                        </div>
+
+                        <div class="kart-numara-gorunum" id="kartNoGorunum">5412 7523 9814 4455</div>
+
+                        <div class="kart-alt-bilgi">
+                          <div>
+                            <span class="kart-alan-etiket">Kart Sahibi</span>
+                            <span class="kart-alan-deger" id="kartAdGorunum">HÜSEYİN ORHAN KIRTAY</span>
+                          </div>
+                          <div class="text-end">
+                            <span class="kart-alan-etiket">Son Kullanma</span>
+                            <span class="kart-alan-deger" id="kartSktGorunum">12/28</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- ARKA YÜZ -->
+                      <div class="kart-3d-yuz kart-3d-arka">
+                        <div class="kart-manyetik-serit"></div>
+                        <div class="kart-imza-alani">
+                          <div class="kart-imza-bandi">
+                            <span id="kartCvvGorunum">789</span>
+                          </div>
+                          <div class="text-center">
+                            <span class="kart-alan-etiket">CVV / CVC</span>
+                            <span class="badge bg-warning text-dark">3D SECURE</span>
+                          </div>
+                        </div>
+                        <div class="kart-arka-alt">
+                          <div>
+                            <strong class="d-block text-warning">Ferhat Turizm Güvenli Ödeme</strong>
+                            <span>7/24 Yardım: +971 4 800 3374 &middot; PCI-DSS Level 1</span>
+                          </div>
+                          <svg width="36" height="26" viewBox="0 0 36 26" fill="none" aria-hidden="true">
+                            <rect width="36" height="26" rx="4" fill="rgba(212,175,55,0.22)" stroke="#d4af37"/>
+                            <circle cx="18" cy="13" r="7" fill="url(#holoGrad)"/>
+                            <defs>
+                              <linearGradient id="holoGrad" x1="11" y1="6" x2="25" y2="20" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#fde68a"/>
+                                <stop offset="0.5" stop-color="#38bdf8"/>
+                                <stop offset="1" stop-color="#d4af37"/>
+                              </linearGradient>
+                            </defs>
+                          </svg>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                  <button type="button" class="kart-cevir-buton" id="kartCevirButon">🔄 Kartın Ön / Arka Yüzünü Çevir</button>
                 </div>
-                <div class="col-sm-6">
-                  <label class="form-label small fw-bold">Güvenlik Kodu (CVV)</label>
-                  <input type="password" class="form-control" maxlength="4" placeholder="***" value="789" required>
+
+                <!-- Kart Bilgi Giriş Formu -->
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold" for="kartAdGirdi">Kart Sahibinin Adı Soyadı</label>
+                    <input type="text" class="form-control" id="kartAdGirdi" value="Hüseyin Orhan Kırtay" placeholder="AD SOYAD" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold" for="kartNoGirdi">Kart Numarası (4: Visa, 5: MC, 9792: Troy)</label>
+                    <input type="text" class="form-control" id="kartNoGirdi" maxlength="19" value="5412 7523 9814 4455" placeholder="0000 0000 0000 0000" required>
+                  </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                  <div class="col-sm-6">
+                    <label class="form-label small fw-bold" for="kartSktGirdi">Son Kullanma Tarihi (AA/YY)</label>
+                    <input type="text" class="form-control" id="kartSktGirdi" maxlength="5" value="12/28" placeholder="AA/YY" required>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label small fw-bold" for="kartCvvGirdi">Güvenlik Kodu (CVV — Tıklayınca Kart Döner)</label>
+                    <input type="text" class="form-control" id="kartCvvGirdi" maxlength="4" value="789" placeholder="***" required>
+                  </div>
+                </div>
+
+                <!-- Canlı Taksit Seçenekleri Tablosu -->
+                <div class="p-3 bg-light rounded-3 border mb-4">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h3 class="h6 fw-bold text-primary m-0">💳 Taksit Seçenekleri (Canlı Hesaplama)</h3>
+                    <span class="badge bg-success-subtle text-success">3 Taksit Peşin Fiyatına</span>
+                  </div>
+                  <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0 small">
+                      <thead>
+                        <tr class="text-muted">
+                          <th>Seçenek</th>
+                          <th>Aylık Tutar</th>
+                          <th class="text-end">Toplam</th>
+                        </tr>
+                      </thead>
+                      <tbody id="taksitTabloGovde"></tbody>
+                    </table>
+                  </div>
                 </div>
               </div>
 
-              <div class="form-check small mb-3">
+              <!-- PANEL 2: HAVALE / EFT -->
+              <div class="odeme-yontem-panel" id="panel-havale" style="display:none;">
+                <div class="p-4 bg-light rounded-3 border mb-4">
+                  <h3 class="h6 fw-bold text-primary mb-2">🏦 Uluslararası &amp; Yurt İçi Banka Havalesi / FAST</h3>
+                  <p class="small text-muted mb-3">Aşağıdaki resmi Ferhat Turizm A.Ş. kurumsal hesabına PNR açıklamasıyla transfer yapabilirsiniz. Biletiniz anında onaylanır.</p>
+                  <div class="p-3 bg-white rounded border d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <div>
+                      <strong class="d-block small text-dark">Ferhat Turizm Havacılık ve Seyahat A.Ş. (USD / TRY)</strong>
+                      <code class="text-primary fw-bold">TR42 0001 0024 8590 4412 0050 01</code>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="ibanKopyalaBtn" data-iban="TR420001002485904412005001">📋 IBAN Kopyala</button>
+                  </div>
+                  <small class="text-muted">SWIFT Kodu (Uluslararası): <strong>FTURTRISXXX</strong></small>
+                </div>
+              </div>
+
+              <!-- PANEL 3: FERHAT MILES -->
+              <div class="odeme-yontem-panel" id="panel-mil" style="display:none;">
+                <div class="p-4 bg-light rounded-3 border mb-4">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h3 class="h6 fw-bold text-primary m-0">✨ Ferhat Miles Puan Bakiyeniz</h3>
+                    <span class="badge bg-warning text-dark fs-6">14.500 Mil</span>
+                  </div>
+                  <p class="small text-muted mb-2">Bu rezervasyon için <strong>13.000 Mil</strong> kullanarak biletinizi nakit ödemeden hemen onaylayabilirsiniz.</p>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="milKullanCheck" checked>
+                    <label class="form-check-label small fw-bold" for="milKullanCheck">Ferhat Miles puanlarımdan tahsil edilsin</label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANEL 4: KURUMSAL CARİ -->
+              <div class="odeme-yontem-panel" id="panel-kurumsal" style="display:none;">
+                <div class="p-4 bg-light rounded-3 border mb-4">
+                  <h3 class="h6 fw-bold text-primary mb-3">🏢 Kurumsal Fatura &amp; Cari Hesap Ödemesi</h3>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label small fw-bold">Şirket / Kurum Unvanı</label>
+                      <input type="text" class="form-control" placeholder="Örn: Hazar Enerji Holding A.Ş.">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-bold">Vergi Dairesi &amp; Vergi Numarası</label>
+                      <input type="text" class="form-control" placeholder="Örn: Boğaziçi VD / 3850492104">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Yasal & KVKK Onayları -->
+              <div class="form-check small mb-2">
                 <input class="form-check-input" type="checkbox" id="sozlesmeOnay" checked required>
                 <label class="form-check-label text-muted" for="sozlesmeOnay">
-                  <a href="sss.html" target="_blank">Taşıma Sözleşmesi</a> ve İptal/İade Kurallarını okudum, kabul ediyorum.
+                  <a href="sss.html" class="text-primary fw-bold text-decoration-underline">Mesafeli Satış &amp; Taşıma Sözleşmesi</a> ile İptal/İade Kurallarını okudum, onaylıyorum.
+                </label>
+              </div>
+              <div class="form-check small mb-4">
+                <input class="form-check-input" type="checkbox" id="sepetKvkkOnay" checked required>
+                <label class="form-check-label text-muted" for="sepetKvkkOnay">
+                  <a href="kvkk.html" class="text-primary fw-bold text-decoration-underline">KVKK Aydınlatma Metni</a> kapsamında kişisel verilerimin biletleme amacıyla işlenmesini kabul ediyorum.
                 </label>
               </div>
 
-              <button type="submit" class="ozel-buton ozel-buton-altin w-100 py-3 fw-bold">
-                <span>🔒 $130 Ödemeyi Tamamla & Bileti Onayla</span>
+              <button type="submit" class="ozel-buton ozel-buton-altin w-100 py-3 fw-bold fs-6">
+                <span>🔒</span>
+                <span><strong id="odemeButonTutar">$145</strong> Güvenli Ödemeyi Tamamla &amp; E-Bileti Oluştur</span>
                 <span>&rarr;</span>
               </button>
             </form>
+
+            <!-- GÜVENLİ ÖDEME SERTİFİKALARI & RESMİ YETKİ ROZETLERİ -->
+            <div class="mt-4 pt-4 border-top">
+              <div class="text-center small fw-bold text-uppercase text-muted mb-3" style="letter-spacing:1px;">Güvenli Ödeme Sertifikaları &amp; Resmi Akreditasyonlarımız</div>
+              <div class="guvenli-odeme-seridi">
+                <div class="sertifika-rozet-kart">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <strong>256-Bit SSL EV</strong>
+                  <span>Uçtan Uca Şifreli</span>
+                </div>
+                <div class="sertifika-rozet-kart">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b2238" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4" stroke="#d4af37" stroke-width="2.5"/></svg>
+                  <strong>3D Secure 2.0</strong>
+                  <span>SMS &amp; Mobil Onay</span>
+                </div>
+                <div class="sertifika-rozet-kart">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+                  <strong>PCI-DSS Level 1</strong>
+                  <span>Uluslararası Kart Güvenliği</span>
+                </div>
+                <div class="sertifika-rozet-kart">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="2"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg>
+                  <strong>TÜRSAB A-14820</strong>
+                  <span>IATA Akredite Acente</span>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mt-3">
+                <span class="badge bg-primary px-3 py-2">VISA Verified</span>
+                <span class="badge bg-dark px-3 py-2">Mastercard ID Check</span>
+                <span class="badge bg-info text-dark px-3 py-2">TROY Güvenli Öde</span>
+                <span class="badge bg-secondary px-3 py-2">AMEX SafeKey</span>
+                <span class="badge bg-success px-3 py-2">iyzico Korumalı Alışveriş</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- SAĞ PANEL: SİPARİŞ ÖZETİ -->
+        <!-- SAĞ PANEL: YAPIŞKAN SİPARİŞ ÖZETİ -->
         <div class="col-lg-4">
-          <div class="bilet-ozet-karti">
-            <h3 class="h6 fw-bold text-primary mb-3">Sipariş Özeti</h3>
+          <div class="bilet-ozet-karti yapiskan-ozet">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+              <h3 class="h6 fw-bold text-primary m-0">🧾 Sipariş &amp; Fiyat Özeti</h3>
+              <span class="badge bg-warning text-dark">Anında Onay</span>
+            </div>
 
-            <ul class="list-group list-group-flush mb-3">
+            <ul class="list-group list-group-flush mb-3 small" id="sepetOzetListe">
               <li class="list-group-item d-flex justify-content-between px-0 bg-transparent">
-                <span class="text-muted">Bilet Tutar:</span>
-                <span>$120</span>
+                <span class="text-muted">Bilet Taban Tutarı:</span>
+                <strong id="ozetBiletTutar">$120</strong>
               </li>
               <li class="list-group-item d-flex justify-content-between px-0 bg-transparent">
-                <span class="text-muted">Havalimanı & Güvenlik Vergisi:</span>
-                <span>$25</span>
+                <span class="text-muted">Havalimanı &amp; Güvenlik Vergisi:</span>
+                <strong id="ozetVergiTutar">$25</strong>
+              </li>
+              <li class="list-group-item d-flex justify-content-between px-0 bg-transparent">
+                <span class="text-muted">Ek Hizmetler (Sigorta / VIP):</span>
+                <strong id="ozetEkstraTutar">$15</strong>
               </li>
               <li class="list-group-item d-flex justify-content-between px-0 bg-transparent text-success">
-                <span>Promosyon İndirimi:</span>
-                <strong>-$15</strong>
+                <span>Promosyon Kupon İndirimi:</span>
+                <strong id="ozetIndirimTutar">-$15</strong>
               </li>
               <li class="list-group-item d-flex justify-content-between px-0 bg-transparent">
-                <span class="text-muted">KDV (%0 Uluslararası):</span>
-                <span>$0</span>
+                <span class="text-muted">Uluslararası Vergi / KDV:</span>
+                <span>$0 (Muaf)</span>
               </li>
-              <li class="list-group-item d-flex justify-content-between px-0 bg-transparent fs-5 border-top border-2">
-                <span class="fw-bold text-dark">Toplam Tutar:</span>
-                <strong class="text-danger">$130</strong>
+              <li class="list-group-item d-flex justify-content-between align-items-center px-0 pt-3 bg-transparent fs-5 border-top border-2">
+                <span class="fw-bold text-dark">Ödenecek Toplam:</span>
+                <strong class="text-danger fs-4" id="sepetToplamTutar">$145</strong>
               </li>
             </ul>
 
-            <div class="p-3 bg-light rounded border mb-3">
-              <div class="d-flex align-items-center gap-2 small text-primary fw-bold mb-1">
-                <span>🛡️ %100 Güvenli Altyapı</span>
-              </div>
-              <div class="small text-muted">
-                Ödemeniz 3D Secure ve 256-Bit SSL şifreleme ile korunmaktadır. Biletiniz anında SMS ve E-posta ile iletilir.
-              </div>
+            <div class="p-3 bg-light rounded-3 border mb-3 small">
+              <div class="fw-bold text-primary mb-1">🛡️ Ferhat Turizm Ödeme Garantisi</div>
+              <p class="text-muted m-0">Kart bilgileriniz hiçbir şekilde sunucularımızda saklanmaz. Tüm işlemler bankanızın 3D Secure 2.0 ekranı üzerinden doğrulanır.</p>
+            </div>
+
+            <div class="p-3 rounded-3 border border-warning bg-warning-subtle small mb-3">
+              <strong>💡 İpucu:</strong> Yolculuk sonrası <a href="anket.html" class="text-primary fw-bold text-decoration-underline">Memnuniyet Anketi</a> doldurarak sonraki uçuşunuzda <strong>ANKET5</strong> indirimini kazanabilirsiniz.
             </div>
 
             <div class="text-center">
-              <a href="turlar.html" class="small text-muted">&larr; Alışverişe / Turlara Devam Et</a>
+              <a href="turlar.html" class="small text-muted fw-semibold">&larr; Turlara &amp; Seferlere Dön</a>
             </div>
           </div>
         </div>
@@ -297,76 +560,115 @@
     </div>
   </section>
 
-  <!-- ALT BİLGİ (FOOTER) -->
+  <!-- 3D SECURE ÖDEME ONAY & E-BİLET MODALI -->
+  <div class="modal fade" id="odeme3DSModal" tabindex="-1" aria-labelledby="odeme3DSBaslik" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-kampanya-icerik">
+        <div class="modal-kampanya-baslik d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="modal-title fw-bold m-0 text-white" id="odeme3DSBaslik">✅ 3D Secure Ödeme Onaylandı</h5>
+            <small class="text-warning">E-Biletiniz SMS ve E-Posta adresinize iletildi</small>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Kapat"></button>
+        </div>
+        <div class="modal-body p-4 text-center">
+          <div class="display-4 mb-2">✈️</div>
+          <h4 class="h5 fw-bold text-primary mb-2">İyi Yolculuklar Dileriz!</h4>
+          <p class="small text-muted mb-3">Bakü (GYD) &rarr; Dubai (DXB) FT-302 rezervasyonunuz kesinleşmiştir.</p>
+          <div class="modal-kampanya-kupon mb-3">
+            <span class="small text-muted d-block fw-bold">ELEKTRONİK BİLET PNR KODUNUZ</span>
+            <span class="kupon-kodu" id="olusanPnrKodu">FT-2026-8492</span>
+            <p class="small text-muted m-0">Havalimanı check-in ve VIP Lounge girişinde bu kodu gösterebilirsiniz.</p>
+          </div>
+          <div class="d-flex justify-content-center gap-2">
+            <a href="profil.html" class="ozel-buton ozel-buton-altin btn-sm">Biletlerime Git &rarr;</a>
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Kapat</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALT BİLGİ (FOOTER — 4 SÜTUN + SOSYAL MEDYA + MİNİ HARİTA) -->
   <footer class="site-altbilgi">
     <div class="container">
       <div class="row g-4">
-        <!-- Kurumsal Tanıtım -->
-        <div class="col-lg-4 col-md-6">
+        <!-- Kurumsal Tanıtım & Sosyal Medya -->
+        <div class="col-lg-3 col-md-6">
           <div class="mb-3">
             <img src="assets/img/logo-ft.svg" alt="Ferhat Turizm" class="marka-vektor-logo mb-2">
           </div>
           <p class="text-white-50 small mb-3">
-            Ortadoğu'nun seçkin turizm kuruluşu. 3 uçak ve 80 araçlık kara filosuyla Bakü, Dubai, Riyad ve Kahire arasında kesintisiz, güvenli karşılıklı seyahat hizmeti.
+            3 yolcu uçağımız ve 80 araçlık lüks kara filomuzla Bakü, Dubai, Riyad ve Kahire arasında kesintisiz karşılıklı seyahat hizmeti.
           </p>
-          <p class="text-white small mb-1"><strong>Müşteri Hizmetleri:</strong> +971 4 800 3374</p>
-          <p class="text-white small"><strong>E-Posta:</strong> info@ferhatturizm.com</p>
+          <p class="text-white small mb-1"><strong>7/24 Çağrı:</strong> +971 4 800 3374</p>
+          <p class="text-white small mb-2"><strong>E-Posta:</strong> info@ferhatturizm.com</p>
+          <div class="sosyal-medya-bar" aria-label="Sosyal Medya Hesaplarımız">
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="sosyal-medya-btn sm-instagram" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.3-.1-1.6-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.3-.1 1.6-.1 4.9-.1zm0-2.2C8.7 0 8.3 0 7 .1 5.7.1 4.8.3 4 .6c-.8.3-1.5.7-2.2 1.4C1.1 2.7.7 3.4.4 4.2.1 5 0 5.9 0 7.2 0 8.5 0 8.9 0 12.2s0 3.7.1 5c.1 1.3.3 2.2.6 3 .3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 3 .6 1.3.1 1.7.1 5 .1s3.7 0 5-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.6-3 .1-1.3.1-1.7.1-5s0-3.7-.1-5c-.1-1.3-.3-2.2-.6-3-.3-.8-.7-1.5-1.4-2.2C20.5 1.3 19.8.9 19 .6c-.8-.3-1.7-.5-3-.6C14.7 0 14.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="sosyal-medya-btn sm-x" title="X (Twitter)" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.2 2.25h3.3l-7.2 8.23 8.5 11.27h-6.6l-5.2-6.8-6 6.8H1.7l7.7-8.8L1.2 2.25h6.8l4.7 6.2 5.5-6.2zm-1.2 17.5h1.8L7.1 4.1H5.1l11.9 15.65z"/></svg></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="sosyal-medya-btn sm-youtube" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="sosyal-medya-btn sm-linkedin" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4V9z"/></svg></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="sosyal-medya-btn sm-facebook" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22.7 12A10.7 10.7 0 1 0 10.3 22.6v-7.5H7.6V12h2.7V9.6c0-2.7 1.6-4.1 4-4.1 1.2 0 2.4.2 2.4.2v2.6h-1.3c-1.3 0-1.7.8-1.7 1.6V12h3l-.5 3.1h-2.5v7.5A10.7 10.7 0 0 0 22.7 12z"/></svg></a>
+            <a href="https://wa.me/97148003374" target="_blank" rel="noopener" class="sosyal-medya-btn sm-whatsapp" title="WhatsApp Destek" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.8 14.08c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.18-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg></a>
+          </div>
         </div>
 
-        <!-- Hızlı Bağlantılar -->
+        <!-- Keşfet & Seferler -->
         <div class="col-lg-2 col-md-6">
-          <h4 class="altbilgi-baslik">Hızlı Menü</h4>
-          <ul class="altbilgi-linkler">
+          <h4 class="altbilgi-baslik">Keşfet &amp; Seferler</h4>
+          <ul class="altbilgi-linkler small">
             <li><a href="index.html">Anasayfa</a></li>
             <li><a href="turlar.html">Tüm Turlar</a></li>
             <li><a href="bilet-detay.html">Bilet Satın Al</a></li>
-            <li><a href="filomuz.html">Hava & Kara Filomuz</a></li>
-            <li><a href="subeler-rotalar.html">Şubelerimiz</a></li>
+            <li><a href="sehirler.html">Şehir Rehberi</a></li>
+            <li><a href="sube-tanitim.html">Şube Tanıtımı</a></li>
+            <li><a href="blog.html">Seyahat Blogu</a></li>
+            <li><a href="filomuz.html">Hava &amp; Kara Filomuz</a></li>
+            <li><a href="seyahat-sigortasi.html">Seyahat Sigortası</a></li>
+          </ul>
+        </div>
+
+        <!-- Kurumsal & Destek -->
+        <div class="col-lg-2 col-md-6">
+          <h4 class="altbilgi-baslik">Kurumsal &amp; Destek</h4>
+          <ul class="altbilgi-linkler small">
             <li><a href="hakkimizda.html">Hakkımızda</a></li>
-            <li><a href="sss.html">Sıkça Sorulanlar</a></li>
+            <li><a href="ekibimiz-kabin.html">Personel &amp; Kabin</a></li>
+            <li><a href="referanslar.html">Referanslarımız</a></li>
+            <li><a href="kariyer.html">Kariyer &amp; Başvuru</a></li>
+            <li><a href="subeler-rotalar.html">Canlı Radar &amp; Hatlar</a></li>
+            <li><a href="anket.html">Memnuniyet Anketi</a></li>
+            <li><a href="kvkk.html">KVKK &amp; Gizlilik</a></li>
             <li><a href="iletisim.html">İletişim</a></li>
           </ul>
         </div>
 
-        <!-- Başkent Şubelerimiz -->
-        <div class="col-lg-6 col-md-12">
-          <h4 class="altbilgi-baslik">Ortadoğu Temsilciliklerimiz & Şubeler</h4>
+        <!-- Başkent Şubelerimiz & Mini Harita -->
+        <div class="col-lg-5 col-md-12">
+          <h4 class="altbilgi-baslik">Ortadoğu Temsilciliklerimiz &amp; Şubeler</h4>
           <div class="altbilgi-sube-izgara">
-            <div class="altbilgi-sube-kart">
-              <div class="altbilgi-sube-adi">
-                <img src="assets/img/bayrak-azerbaycan.svg" alt="Bakü" class="bayrak-simge">
-                <span>Bakü Şubesi</span>
-              </div>
-              <div class="small text-white-50">Nizami Küçesi No: 44, Haydar Aliyev Havalimanı Masası</div>
-              <div class="small text-warning mt-1">Tel: +994 12 490 8820</div>
-            </div>
-            <div class="altbilgi-sube-kart">
-              <div class="altbilgi-sube-adi">
-                <img src="assets/img/bayrak-bae.svg" alt="Dubai" class="bayrak-simge">
-                <span>Dubai Şubesi</span>
-              </div>
-              <div class="small text-white-50">Sheikh Zayed Rd. Tower 3, Kat 12, Dubai</div>
-              <div class="small text-warning mt-1">Tel: +971 4 330 9940</div>
-            </div>
-            <div class="altbilgi-sube-kart">
-              <div class="altbilgi-sube-adi">
-                <img src="assets/img/bayrak-suudi.svg" alt="Riyad" class="bayrak-simge">
-                <span>Riyad Şubesi</span>
-              </div>
-              <div class="small text-white-50">King Fahd Rd., Al Olaya İş Merkezi, Riyad</div>
-              <div class="small text-warning mt-1">Tel: +966 11 280 5510</div>
-            </div>
-            <div class="altbilgi-sube-kart">
-              <div class="altbilgi-sube-adi">
-                <img src="assets/img/bayrak-misir.svg" alt="Kahire" class="bayrak-simge">
-                <span>Kahire Şubesi</span>
-              </div>
-              <div class="small text-white-50">Tahrir Meydanı, Nil İş Kulesi No: 8, Kahire</div>
-              <div class="small text-warning mt-1">Tel: +20 2 2578 4400</div>
-            </div>
+            <a href="sube-tanitim.html#baku" class="altbilgi-sube-kart text-decoration-none">
+              <div class="altbilgi-sube-adi"><img src="assets/img/bayrak-azerbaycan.svg" alt="Bakü" class="bayrak-simge"><span>Bakü Şubesi</span></div>
+              <div class="small text-white-50">Nizami Küçesi No: 44, GYD Masası</div>
+              <div class="small text-warning mt-1">+994 12 490 8820</div>
+            </a>
+            <a href="sube-tanitim.html#dubai" class="altbilgi-sube-kart text-decoration-none">
+              <div class="altbilgi-sube-adi"><img src="assets/img/bayrak-bae.svg" alt="Dubai" class="bayrak-simge"><span>Dubai Şubesi</span></div>
+              <div class="small text-white-50">Sheikh Zayed Rd. Tower 3, Kat 12</div>
+              <div class="small text-warning mt-1">+971 4 330 9940</div>
+            </a>
+            <a href="sube-tanitim.html#riyad" class="altbilgi-sube-kart text-decoration-none">
+              <div class="altbilgi-sube-adi"><img src="assets/img/bayrak-suudi.svg" alt="Riyad" class="bayrak-simge"><span>Riyad Şubesi</span></div>
+              <div class="small text-white-50">King Fahd Rd., Al Olaya Merkezi</div>
+              <div class="small text-warning mt-1">+966 11 280 5510</div>
+            </a>
+            <a href="sube-tanitim.html#kahire" class="altbilgi-sube-kart text-decoration-none">
+              <div class="altbilgi-sube-adi"><img src="assets/img/bayrak-misir.svg" alt="Kahire" class="bayrak-simge"><span>Kahire Şubesi</span></div>
+              <div class="small text-white-50">Tahrir Meydanı, Nil Kulesi No: 8</div>
+              <div class="small text-warning mt-1">+20 2 2578 4400</div>
+            </a>
           </div>
 
-          <!-- Minimalist Şube Haritası Önizleme Modülü -->
           <div class="altbilgi-mini-harita">
             <div class="altbilgi-harita-baslik-satiri">
               <span class="altbilgi-harita-etiket">📍 Şube Canlı Konumları</span>
@@ -384,14 +686,15 @@
         </div>
       </div>
 
-      <div class="altbilgi-alt-cizgi d-flex flex-wrap justify-content-between align-items-center">
+      <div class="altbilgi-alt-cizgi d-flex flex-wrap justify-content-between align-items-center gap-2">
         <p class="m-0 text-white-50">
           &copy; 2026 Ferhat Turizm A.Ş. — Samsun Üniversitesi İleri CSS Dersi Web Projesi.
         </p>
-        <div class="d-flex gap-3 text-white-50 small align-items-center">
-          <a href="sss.html" class="text-white-50">Gizlilik Politikası</a>
-          <a href="sss.html" class="text-white-50">Kullanım Şartları</a>
-          <a href="subeler-rotalar.html" class="text-white-50">Uçuş & Sefer Güzergahları</a>
+        <div class="d-flex flex-wrap gap-3 text-white-50 small align-items-center">
+          <a href="kvkk.html" class="text-white-50">KVKK &amp; Gizlilik</a>
+          <a href="kvkk.html#cerezler" class="text-white-50">Çerez Politikası</a>
+          <a href="seyahat-sigortasi.html" class="text-white-50">Seyahat Sigortası</a>
+          <a href="anket.html" class="text-white-50">Memnuniyet Anketi</a>
           <a href="#" class="altbilgi-basa-don-link ms-2">Başa Dön ↑</a>
         </div>
       </div>

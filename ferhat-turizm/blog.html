@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seyahat Blogu &amp; Gezi Rehberi — Ferhat Turizm</title>
+  <meta name="description" content="Bakü, Dubai, Riyad ve Kahire seyahat rehberleri, Ortadoğu gastronomisi, vize ipuçları ve Ferhat Turizm kabin deneyimi makaleleri.">
+  <link rel="stylesheet" href="css/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ÜST GEZİNME ÇUBUĞU (NAVBAR) -->
+  <header class="site-ustbilgi">
+    <nav class="navbar navbar-expand-lg navbar-dark navigasyon-kapsayici container-fluid px-xl-5 px-lg-4 px-3">
+      <a class="marka" href="index.html">
+        <img src="assets/img/logo-ft.svg" alt="Ferhat Turizm Logo" class="marka-vektor-logo">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü Aç">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="anaMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-1 gap-xl-2">
+          <li class="nav-item"><a class="nav-link navigasyon-link" href="index.html">Anasayfa</a></li>
+          <li class="nav-item dropdown nav-acilir-oge">
+            <a class="nav-link navigasyon-link dropdown-toggle aktif" href="#" id="seferlerMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seferler &amp; Keşif</a>
+            <div class="dropdown-menu nav-acilir-menu nav-mega-menu" aria-labelledby="seferlerMenu">
+              <div class="nav-mega-izgara">
+                <div>
+                  <div class="nav-mega-sutun-baslik">Ulaşım &amp; Rezervasyon</div>
+                  <ul class="nav-mega-sutun">
+                    <li><a class="dropdown-item nav-acilir-item" href="bilet-detay.html"><span class="nav-acilir-simge">✈️</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Bilet Al &amp; Rezervasyon</span><span class="nav-acilir-altmetin">4 başkent arası tarifeli seferler</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="turlar.html"><span class="nav-acilir-simge">🌟</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Turlar &amp; Kategoriler</span><span class="nav-acilir-altmetin">Kültür, ekspres ve VIP turlar</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="filomuz.html"><span class="nav-acilir-simge">🚌</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Hava &amp; Kara Filomuz</span><span class="nav-acilir-altmetin">3 modern uçak ve 80 VIP araç</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="subeler-rotalar.html"><span class="nav-acilir-simge">🗺️</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Canlı Radar &amp; Hatlar</span><span class="nav-acilir-altmetin">Anlık telemetri ve sefer saatleri</span></div></a></li>
+                  </ul>
+                </div>
+                <div>
+                  <div class="nav-mega-sutun-baslik">Keşif &amp; Güvence</div>
+                  <ul class="nav-mega-sutun">
+                    <li><a class="dropdown-item nav-acilir-item" href="sehirler.html"><span class="nav-acilir-simge">🏙️</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Şehir Tanıtım Rehberi</span><span class="nav-acilir-altmetin">Bakü, Dubai, Riyad ve Kahire</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="sube-tanitim.html"><span class="nav-acilir-simge">🏢</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Şube Tanıtımı &amp; VIP</span><span class="nav-acilir-altmetin">Temsilcilikler ve bekleme salonları</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item aktif" href="blog.html"><span class="nav-acilir-simge">📰</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Seyahat Blogu</span><span class="nav-acilir-altmetin">Rota notları, gastronomi ve vize</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="seyahat-sigortasi.html"><span class="nav-acilir-simge">🛡️</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Seyahat Sigortası</span><span class="nav-acilir-altmetin">50.000€ teminat ve prim hesapla</span></div></a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item dropdown nav-acilir-oge">
+            <a class="nav-link navigasyon-link dropdown-toggle" href="#" id="kurumsalMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">Kurumsal &amp; Destek</a>
+            <div class="dropdown-menu nav-acilir-menu nav-mega-menu" aria-labelledby="kurumsalMenu">
+              <div class="nav-mega-izgara">
+                <div>
+                  <div class="nav-mega-sutun-baslik">Kurumsal &amp; Ekip</div>
+                  <ul class="nav-mega-sutun">
+                    <li><a class="dropdown-item nav-acilir-item" href="hakkimizda.html"><span class="nav-acilir-simge">🏛️</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Hakkımızda</span><span class="nav-acilir-altmetin">Vizyon, misyon ve tarihimiz</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="ekibimiz-kabin.html"><span class="nav-acilir-simge">👨‍✈️</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Personel &amp; Kabin Hizmetleri</span><span class="nav-acilir-altmetin">Kaptanlar, ekip ve gurme ikram</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="referanslar.html"><span class="nav-acilir-simge">🏆</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Referanslar &amp; Ortaklar</span><span class="nav-acilir-altmetin">Kurumsal iş birlikleri ve ödüller</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="kariyer.html"><span class="nav-acilir-simge">💼</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Kariyer &amp; İş Başvurusu</span><span class="nav-acilir-altmetin">Açık pozisyonlar ve online CV</span></div></a></li>
+                  </ul>
+                </div>
+                <div>
+                  <div class="nav-mega-sutun-baslik">Destek &amp; Yasal</div>
+                  <ul class="nav-mega-sutun">
+                    <li><a class="dropdown-item nav-acilir-item" href="iletisim.html"><span class="nav-acilir-simge">📞</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">İletişim &amp; Çağrı Merkezi</span><span class="nav-acilir-altmetin">7/24 destek ve sosyal medya</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="anket.html"><span class="nav-acilir-simge">📊</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Memnuniyet Anketi</span><span class="nav-acilir-altmetin">Deneyiminizi puanlayın, %5 kazanın</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="sss.html"><span class="nav-acilir-simge">❓</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">Sıkça Sorulan Sorular</span><span class="nav-acilir-altmetin">Bagaj hakları, kurallar ve vize</span></div></a></li>
+                    <li><a class="dropdown-item nav-acilir-item" href="kvkk.html"><span class="nav-acilir-simge">📜</span><div class="nav-acilir-metin"><span class="nav-acilir-baslik">KVKK &amp; Gizlilik</span><span class="nav-acilir-altmetin">Aydınlatma, çerezler ve haklarınız</span></div></a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item nav-arama-oge ms-lg-2 me-lg-1">
+            <div class="nav-arama-kutusu">
+              <span class="nav-arama-simge" aria-hidden="true">🔍</span>
+              <input type="text" class="nav-arama-girdi" placeholder="Hızlı ara..." aria-label="Site İçi Arama" autocomplete="off">
+              <button type="button" class="nav-arama-temizle" aria-label="Aramayı Temizle">&times;</button>
+              <div class="nav-arama-sonuc-paneli"></div>
+            </div>
+          </li>
+          <li class="nav-item dropdown nav-acilir-oge nav-dil-oge-kapsayici ms-lg-2 me-lg-1">
+            <a class="nav-link dropdown-toggle nav-dil-tetikleyici" href="#" id="dilSeciciMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="Dil Seçimi">
+              <span class="nav-dil-aktif-bayrak">🇹🇷</span><span class="nav-dil-aktif-kod">TR</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end nav-acilir-menu nav-dil-menu" aria-labelledby="dilSeciciMenu">
+              <li><button type="button" class="dropdown-item nav-dil-secenek aktif" data-dil="tr" data-bayrak="🇹🇷" data-kod="TR"><span>🇹🇷 <span class="dil-ad">Türkçe</span></span><span class="dil-tik">✓</span></button></li>
+              <li><button type="button" class="dropdown-item nav-dil-secenek" data-dil="en" data-bayrak="🇬🇧" data-kod="EN"><span>🇬🇧 <span class="dil-ad">English</span></span><span class="dil-tik">✓</span></button></li>
+              <li><button type="button" class="dropdown-item nav-dil-secenek" data-dil="az" data-bayrak="🇦🇿" data-kod="AZ"><span>🇦🇿 <span class="dil-ad">Azərbaycan</span></span><span class="dil-tik">✓</span></button></li>
+              <li><button type="button" class="dropdown-item nav-dil-secenek" data-dil="ar" data-bayrak="🇸🇦" data-kod="AR"><span>🇸🇦 <span class="dil-ad">العربية</span></span><span class="dil-tik">✓</span></button></li>
+            </ul>
+          </li>
+          <li class="nav-item ms-lg-2"><a class="nav-link navigasyon-link" href="sepet.html">🛒 Sepet <span class="badge bg-warning text-dark">1</span></a></li>
+          <li class="nav-item ms-lg-2"><a class="nav-link navigasyon-link-kayit" href="kayit.html">Kayıt Ol</a></li>
+          <li class="nav-item ms-lg-1"><a class="nav-link navigasyon-buton" href="giris.html">Giriş Yap</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- SAYFA VİTRİNİ -->
+  <section class="sayfa-vitrini vitrin-blog">
+    <div class="container">
+      <h1 class="sayfa-vitrin-baslik">Ferhat Turizm Seyahat Blogu</h1>
+      <p class="sayfa-vitrin-aciklama">Bakü, Dubai, Riyad ve Kahire Rotalarından Editör İpuçları, Gastronomi Keşifleri ve Kabin Günlükleri</p>
+      <div class="sayfa-ekmek-kirintisi">
+        <a href="index.html">Anasayfa</a>
+        <span>/</span>
+        <span>Seyahat Blogu</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG İÇERİK BÖLÜMÜ -->
+  <section class="bolum bolum-acik">
+    <div class="container">
+
+      <!-- ÖNE ÇIKAN MANŞET MAKALE -->
+      <article class="blog-one-cikan">
+        <div class="row g-0 align-items-stretch">
+          <div class="col-lg-6">
+            <img src="assets/img/ft-dubai-ozel.jpg" alt="Bakü Dubai 2026 Lüks Seyahat Rehberi" class="w-100 h-100" style="min-height: 320px; object-fit: cover;">
+          </div>
+          <div class="col-lg-6 p-4 p-lg-5 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                <span class="badge bg-warning text-dark fw-bold px-3 py-2">⭐ Editörün Seçimi</span>
+                <span class="badge bg-primary-subtle text-primary">Rota Rehberi</span>
+                <span class="small text-muted">22 Kasım 2026 &middot; 6 dk okuma</span>
+              </div>
+              <h2 class="h3 fw-bold text-primary mb-3">Bakü'den Dubai'ye 2026 Lüks Seyahat Rehberi: İklim, Vize ve En İyi 10 Durak</h2>
+              <p class="text-muted mb-4">
+                Hazar Denizi'nin tarihi rüzgarından Körfez'in gökdelenlerine uzanan 3 saatlik direkt Airbus A320neo uçuşumuzla iki dünyayı tek seyahatte keşfedin. En ideal seyahat takvimi, DXB Terminal 3 VIP geçiş ipuçları ve kaçırılmayacak noktalar...
+              </p>
+            </div>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-3 border-top">
+              <div class="d-flex align-items-center gap-2">
+                <img src="assets/img/ekip-1.jpg" alt="Kerem Demir" class="blog-yazar-foto">
+                <div class="small"><strong class="text-dark d-block">Kerem Demir</strong><span class="text-muted">Baş Seyahat Editörü</span></div>
+              </div>
+              <button type="button" class="ozel-buton ozel-buton-lacivert btn-sm blog-oku-btn" data-bs-toggle="modal" data-bs-target="#blogOkumaModali"
+                data-baslik="Bakü'den Dubai'ye 2026 Lüks Seyahat Rehberi: İklim, Vize ve En İyi 10 Durak"
+                data-kategori="Rota Rehberi"
+                data-meta="Kerem Demir · 22 Kasım 2026 · 6 dk okuma"
+                data-gorsel="assets/img/ft-dubai-ozel.jpg"
+                data-tur-link="turlar.html"
+                data-icerik="<p><strong>Bakü ile Dubai arasındaki hava köprüsü</strong>, 2026 yılında hem iş hem de kültür gezginlerinin en çok tercih ettiği bölgesel hat haline geldi. Ferhat Turizm'in haftada 5 gün düzenlediği Airbus A320neo direkt uçuşlarıyla sabah İçerişehir'de kahvaltı edip öğleden sonra Dubai Marina'da kahvenizi yudumlayabilirsiniz.</p><h5>1. En İdeal Ziyaret Dönemi</h5><p>Kasım ile Nisan ayları arası Dubai'de 24–28°C bandında kusursuz bir bahar havası yaşanır. Çöl safarisi, açık hava restoranları ve Palm Jumeirah yürüyüşleri için bu aralık rakipsizdir.</p><h5>2. Havalimanı &amp; VIP Transfer Kolaylığı</h5><p>Dubai Uluslararası Havalimanı (DXB) Terminal 3'te bulunan Ferhat Turizm VIP Masamız, pasaport sonrası karşılama ve 80 araçlık filomuzdan özel Mercedes Sprinter transferiyle bekleme sürenizi sıfıra indirir.</p><div class='alert alert-warning small'><strong>💡 Editör İpucu:</strong> Burj Khalifa gün batımı biletlerinizi uçuştan en az 1 hafta önce Bakü veya Dubai şubemiz aracılığıyla ayırtarak %20 avantaj sağlayabilirsiniz.</div>">
+                Tam Makaleyi Oku &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ARAMA & KATEGORİ FİLTRE ÇUBUĞU -->
+      <div class="bg-white p-3 p-md-4 rounded-3 border shadow-sm mb-4">
+        <div class="row g-3 align-items-center">
+          <div class="col-lg-4">
+            <div class="position-relative">
+              <span class="position-absolute top-50 start-0 translate-middle-y ps-3 opacity-50">🔍</span>
+              <input type="text" class="form-control ps-5" id="blogAramaGirdi" placeholder="Makale, şehir veya konu ara...">
+            </div>
+          </div>
+          <div class="col-lg-8 d-flex flex-wrap justify-content-lg-end align-items-center gap-2">
+            <button type="button" class="filtre-hap-buton blog-filtre-hap aktif" data-kategori="hepsi">Tümü</button>
+            <button type="button" class="filtre-hap-buton blog-filtre-hap" data-kategori="rota">🗺️ Rota Rehberi</button>
+            <button type="button" class="filtre-hap-buton blog-filtre-hap" data-kategori="konfor">✈️ Kabin &amp; Konfor</button>
+            <button type="button" class="filtre-hap-buton blog-filtre-hap" data-kategori="gastronomi">🍽️ Gastronomi</button>
+            <button type="button" class="filtre-hap-buton blog-filtre-hap" data-kategori="vize">🛂 Vize &amp; İpuçları</button>
+            <span class="small text-muted ms-2" id="blogSayac">6 makale listeleniyor</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 SİMETRİK BLOG KARTI (3x2 IZGARA) -->
+      <div class="row g-4">
+
+        <!-- Makale 1 -->
+        <div class="col-lg-4 col-md-6 blog-filtre-oge" data-kategori="rota">
+          <article class="blog-karti">
+            <div class="blog-gorsel-kapsayici">
+              <img src="assets/img/ft-baku-ozel.jpg" alt="Bakü İçerişehir Rehberi">
+              <span class="blog-kategori-rozet">Rota Rehberi</span>
+            </div>
+            <div class="blog-govde">
+              <div class="small text-muted mb-2">18 Kasım 2026 &middot; 5 dk okuma</div>
+              <h3 class="h5 fw-bold mb-2">Bakü İçerişehir'de 48 Saat: Hazar Kıyısında Tarih ve Modern Mimari</h3>
+              <p class="small text-muted mb-3">Kız Kulesi, Şirvanşahlar Sarayı ve Zaha Hadid imzalı Haydar Aliyev Merkezi'ni kapsayan kusursuz 2 günlük Bakü yürüyüş rotası.</p>
+              <div class="blog-yazar-satir">
+                <div class="d-flex align-items-center gap-2">
+                  <img src="assets/img/ekip-2.jpg" alt="Leyla Aliyeva" class="blog-yazar-foto">
+                  <span>Leyla Aliyeva</span>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-primary blog-oku-btn" data-bs-toggle="modal" data-bs-target="#blogOkumaModali"
+                  data-baslik="Bakü İçerişehir'de 48 Saat: Hazar Kıyısında Tarih ve Modern Mimari"
+                  data-kategori="Rota Rehberi"
+                  data-meta="Leyla Aliyeva · 18 Kasım 2026 · 5 dk okuma"
+                  data-gorsel="assets/img/ft-baku-ozel.jpg"
+                  data-tur-link="sehirler.html#baku"
+                  data-icerik="<p>UNESCO Dünya Mirası listesindeki <strong>İçerişehir</strong>, dar taş sokakları, antik kervansarayları ve mis kokulu Azerbaycan çayı sunan teras kafeleriyle Bakü'nün kalbidir.</p><h5>1. Gün: Tarihin İzinde</h5><p>Sabah Nizami Küçesi'ndeki Ferhat Turizm Bakü şubemizden alacağınız şehir haritasıyla Kız Kulesi'ne yürüyün. Öğleden sonra Şirvanşahlar Sarayı'nı gezip Hazar Bulvarı'nda gün batımını izleyin.</p><h5>2. Gün: Modern Bakü</h5><p>Haydar Aliyev Merkezi'nin akışkan mimarisini fotoğrafladıktan sonra akşam Alev Kuleleri'nin ışık şovunu Dağüstü Parkı'ndan seyredin.</p>">
+                  Oku &rarr;
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Makale 2 -->
+        <div class="col-lg-4 col-md-6 blog-filtre-oge" data-kategori="konfor">
+          <article class="blog-karti">
+            <div class="blog-gorsel-kapsayici">
+              <img src="assets/img/ft-ucak-ozel.jpg" alt="Airbus A320neo Kabin İkramları">
+              <span class="blog-kategori-rozet">Kabin &amp; Konfor</span>
+            </div>
+            <div class="blog-govde">
+              <div class="small text-muted mb-2">14 Kasım 2026 &middot; 4 dk okuma</div>
+              <h3 class="h5 fw-bold mb-2">36.000 Fitte Gurme Deneyim: A320neo Kabin İkram Standartlarımız</h3>
+              <p class="small text-muted mb-3">3 uçaklık özel filomuzda şeflerimiz tarafından günlük hazırlanan sıcak Ortadoğu mezeleri, helal sertifikalı menüler ve kahve servisi.</p>
+              <div class="blog-yazar-satir">
+                <div class="d-flex align-items-center gap-2">
+                  <img src="assets/img/ekip-3.jpg" alt="Selin Yılmaz" class="blog-yazar-foto">
+                  <span>Selin Yılmaz</span>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-primary blog-oku-btn" data-bs-toggle="modal" data-bs-target="#blogOkumaModali"
+                  data-baslik="36.000 Fitte Gurme Deneyim: A320neo Kabin İkram Standartlarımız"
+                  data-kategori="Kabin & Konfor"
+                  data-meta="Selin Yılmaz · 14 Kasım 2026 · 4 dk okuma"
+                  data-gorsel="assets/img/ft-ucak-ozel.jpg"
+                  data-tur-link="ekibimiz-kabin.html"
+                  data-icerik="<p>Yüksek irtifada tat alma duyusunun %30 azaldığını bilen mutfak şeflerimiz, uçuş menülerimizi aroması dengeli baharatlar ve taze yerel ürünlerle özel olarak reçetelendirir.</p><h5>Ücretsiz Sıcak İkram &amp; Özel Diyetler</h5><p>Tüm ekonomi ve business yolcularımıza sıcak ana yemek, taze salata ve geleneksel tatlı ikram edilir. Uçuştan 24 saat önce vegan, glutensiz veya çocuk menüsü talep edebilirsiniz.</p>">
+                  Oku &rarr;
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Makale 3 -->
+        <div class="col-lg-4 col-md-6 blog-filtre-oge" data-kategori="konfor">
+          <article class="blog-karti">
+            <div class="blog-gorsel-kapsayici">
+              <img src="assets/img/ft-otobus-ozel.jpg" alt="Riyad Dubai 2+1 Otobüs Yolculuğu">
+              <span class="blog-kategori-rozet">Kabin &amp; Konfor</span>
+            </div>
+            <div class="blog-govde">
+              <div class="small text-muted mb-2">10 Kasım 2026 &middot; 5 dk okuma</div>
+              <h3 class="h5 fw-bold mb-2">Riyad – Dubai 2+1 Mercedes Travego Konvoyuyla Çöl Otoyolu Deneyimi</h3>
+              <p class="small text-muted mb-3">80 araçlık kara filomuzun Al-Batha sınır geçişli, uydu internetli ve çift kaptanlı 10 saatlik lüks karayolu seferinin perde arkası.</p>
+              <div class="blog-yazar-satir">
+                <div class="d-flex align-items-center gap-2">
+                  <img src="assets/img/ekip-1.jpg" alt="Murat Kaya" class="blog-yazar-foto">
+                  <span>Murat Kaya</span>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-primary blog-oku-btn" data-bs-toggle="modal" data-bs-target="#blogOkumaModali"
+                  data-baslik="Riyad – Dubai 2+1 Mercedes Travego Konvoyuyla Çöl Otoyolu Deneyimi"
+                  data-kategori="Kabin & Konfor"
+                  data-meta="Murat Kaya · 10 Kasım 2026 · 5 dk okuma"
+                  data-gorsel="assets/img/ft-otobus-ozel.jpg"
+                  data-tur-link="filomuz.html"
+                  data-icerik="<p>Riyad ile Dubai arasındaki 1.050 km'lik modern otoyol hattı, <strong>2+1 geniş tekli deri koltuklu</strong> Mercedes Travego filomuzla yorucu bir sürüş değil, dinlendirici bir yolculuğa dönüşür.</p><h5>Kesintisiz Konfor ve Güvenlik</h5><p>Çift kaptan protokolü, 7/24 uydu telemetri hız kontrolü, her koltukta 220V priz ve yüksek hızlı uydu Wi-Fi ile sınır geçişlerinde dahi işlerinizi kesintisiz yürütebilirsiniz.</p>">
+                  Oku &rarr;
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Makale 4 -->
+        <div class="col-lg-4 col-md-6 blog-filtre-oge" data-kategori="rota">
+          <article class="blog-karti">
+            <div class="blog-gorsel-kapsayici">
+              <img src="assets/img/ft-kahire-ozel.jpg" alt="Kahire Piramitler ve Nil">
+              <span class="blog-kategori-rozet">Rota Rehberi</span>
+            </div>
+            <div class="blog-govde">
+              <div class="small text-muted mb-2">06 Kasım 2026 &middot; 6 dk okuma</div>
+              <h3 class="h5 fw-bold mb-2">Kahire'de Gize Piramitleri'nden Nil Gün Batımına En İyi Fotoğraf Noktaları</h3>
+              <p class="small text-muted mb-3">4.500 yıllık firavunlar tarihini en doğru ışıkta yakalamak isteyen gezginler için saat saat Kahire fotoğraf ve kültür takvimi.</p>
+              <div class="blog-yazar-satir">
+                <div class="d-flex align-items-center gap-2">
+                  <img src="assets/img/ekip-2.jpg" alt="Yasmin Mansour" class="blog-yazar-foto">
+                  <span>Yasmin Mansour</span>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-primary blog-oku-btn" data-bs-toggle="modal" data-bs-target="#blogOkumaModali"
+                  data-baslik="Kahire'de Gize Piramitleri'nden Nil Gün Batımına En İyi Fotoğraf Noktaları"
+                  data-kategori="Rota Rehberi"
+                  data-meta="Yasmin Mansour · 06 Kasım 2026 · 6 dk okuma"
+                  data-gorsel="assets/img/ft-kahire-ozel.jpg"
+                  data-tur-link="sehirler.html#kahire"
+                  data-icerik="<p>Kahire, antik çağ ile hareketli modern yaşamın iç içe geçtiği büyüleyici bir açık hava müzesidir. Gize Platosu'na sabah 08:00'de giriş yaparak kalabalık olmadan üç büyük piramidi tek kareye sığdırabilirsiniz.</p><h5>Akşam: Nil Nehri'nde Feluka Turu</h5><p>Büyük Mısır Müzesi ziyareti sonrası gün batımında geleneksel yelkenli felukalarla Nil'de süzülmek ve ardından Han el-Halili çarşısında nane çayı içmek Kahire'nin olmazsa olmazıdır.</p>">
+                  Oku &rarr;
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Makale 5 -->
+        <div class="col-lg-4 col-md-6 blog-filtre-oge" data-kategori="gastronomi">
+          <article class="blog-karti">
+            <div class="blog-gorsel-kapsayici">
+              <img src="assets/img/ft-riyad-ozel.jpg" alt="4 Başkent Gastronomi Rehberi">
+              <span class="blog-kategori-rozet">Gastronomi</span>
+            </div>
+            <div class="blog-govde">
+              <div class="small text-muted mb-2">01 Kasım 2026 &middot; 5 dk okuma</div>
+              <h3 class="h5 fw-bold mb-2">4 Başkentte Damak Çatlatan Lezzetler: Şah Pilavı, Machboos, Kabsa ve Koshary</h3>
+              <p class="small text-muted mb-3">Bakü'nün safranlı pilavından Riyad'ın kakuleli Arap kahvesine, Ortadoğu seyahatinizde mutlaka tatmanız gereken imza yemekler.</p>
+              <div class="blog-yazar-satir">
+                <div class="d-flex align-items-center gap-2">
+                  <img src="assets/img/ekip-3.jpg" alt="Tarık Al-Saud" class="blog-yazar-foto">
+                  <span>Tarık Al-Saud</span>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-primary blog-oku-btn" data-bs-toggle="modal" data-bs-target="#blogOkumaModali"
+                  data-baslik="4 Başkentte Damak Çatlatan Lezzetler: Şah Pilavı, Machboos, Kabsa ve Koshary"
+                  data-kategori="Gastronomi"
+                  data-meta="Tarık Al-Saud · 01 Kasım 2026 · 5 dk okuma"
+                  data-gorsel="assets/img/ft-riyad-ozel.jpg"
+                  data-tur-link="sehirler.html"
+                  data-icerik="<p>Bir coğrafyayı gerçekten tanımanın en keyifli yolu sofralarına konuk olmaktır. Ferhat Turizm'in 4 başkentindeki yerel rehberlerimizin favori gastronomi önerileri:</p><ul><li><strong>Bakü:</strong> Çıtır yufka içinde pişen safranlı <em>Şah Pilavı</em> ve taze <em>Düşbere</em>.</li><li><strong>Dubai:</strong> Kurutulmuş limonlu (loomi) baharatlı <em>Emirati Machboos</em> ve <em>Luqaimat</em> tatlısı.</li><li><strong>Riyad:</strong> Ağır ateşte pişen kuzu <em>Kabsa</em> ve hurma eşliğinde kakuleli <em>Gahwa</em> kahvesi.</li><li><strong>Kahire:</strong> Mısır'ın sokak klasiği <em>Koshary</em> ve taze nar suyu.</li></ul>">
+                  Oku &rarr;
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Makale 6 -->
+        <div class="col-lg-4 col-md-6 blog-filtre-oge" data-kategori="vize">
+          <article class="blog-karti">
+            <div class="blog-gorsel-kapsayici">
+              <img src="assets/img/ortadogu-tur.jpg" alt="2026 Güncel E-Vize Rehberi">
+              <span class="blog-kategori-rozet">Vize &amp; İpuçları</span>
+            </div>
+            <div class="blog-govde">
+              <div class="small text-muted mb-2">27 Ekim 2026 &middot; 4 dk okuma</div>
+              <h3 class="h5 fw-bold mb-2">Azerbaycan, BAE, Suudi Arabistan ve Mısır 2026 Güncel E-Vize Rehberi</h3>
+              <p class="small text-muted mb-3">Kimlikle giriş yapılabilen hatlar, 24 saatte onaylanan e-vizeler ve Ferhat Turizm şubelerinin ücretsiz vize danışmanlık süreçleri.</p>
+              <div class="blog-yazar-satir">
+                <div class="d-flex align-items-center gap-2">
+                  <img src="assets/img/ekip-1.jpg" alt="Ferhat Danışmanlık" class="blog-yazar-foto">
+                  <span>Vize Masası</span>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-primary blog-oku-btn" data-bs-toggle="modal" data-bs-target="#blogOkumaModali"
+                  data-baslik="Azerbaycan, BAE, Suudi Arabistan ve Mısır 2026 Güncel E-Vize Rehberi"
+                  data-kategori="Vize & İpuçları"
+                  data-meta="Ferhat Turizm Vize Masası · 27 Ekim 2026 · 4 dk okuma"
+                  data-gorsel="assets/img/ortadogu-tur.jpg"
+                  data-tur-link="sube-tanitim.html"
+                  data-icerik="<p>2026 yılında dört başkent arasındaki seyahat prosedürleri dijitalleşme sayesinde hiç olmadığı kadar hızlandı:</p><ul><li><strong>Bakü (Azerbaycan):</strong> T.C. yeni tip kimlik kartı ile vizesiz 90 güne kadar seyahat imkanı.</li><li><strong>Dubai (BAE):</strong> Ferhat Turizm biletiyle 48 saat içinde online turist e-vizesi.</li><li><strong>Riyad (Suudi Arabistan):</strong> Anında onaylanan 1 yıl çok girişli e-vize / kapıda vize.</li><li><strong>Kahire (Mısır):</strong> Havalimanı varışta hızlı vize (Visa on Arrival) ve e-vize kolaylığı.</li></ul><p>Tüm işlemlerinizde 4 başkentteki şube masalarımız yanınızdadır.</p>">
+                  Oku &rarr;
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+
+      <!-- E-BÜLTEN & SOSYAL MEDYA TAKİP BANDI -->
+      <div class="mt-5 p-4 p-lg-5 rounded-4 text-white shadow-lg" style="background: linear-gradient(135deg, var(--ana-renk) 0%, #15385c 100%); border: 1px solid rgba(212,175,55,0.45);">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7">
+            <span class="badge bg-warning text-dark mb-2">✉️ Haftalık Seyahat Bülteni</span>
+            <h3 class="h4 fw-bold text-white mb-2">Yeni Rotalar, Vize Güncellemeleri ve Özel İndirimlerden İlk Siz Haberdar Olun</h3>
+            <p class="small text-white-50 m-0">Ayda sadece 2 seçkin bülten gönderiyoruz. İstediğiniz an KVKK haklarınızla tek tıkla ayrılabilirsiniz.</p>
+          </div>
+          <div class="col-lg-5">
+            <form onsubmit="event.preventDefault(); document.getElementById('bultenOnay').style.display='block'; this.reset();" class="d-flex gap-2">
+              <input type="email" class="form-control" placeholder="E-posta adresiniz..." required>
+              <button type="submit" class="ozel-buton ozel-buton-altin px-4 text-nowrap">Abone Ol</button>
+            </form>
+            <div id="bultenOnay" class="small text-warning mt-2 fw-bold" style="display:none;">✓ Bülten aboneliğiniz onaylandı! İlk sayımız yakında gelen kutunuzda.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BLOG TAM MAKALE OKUMA MODALI -->
+  <div class="modal fade" id="blogOkumaModali" tabindex="-1" aria-labelledby="blogModalBaslik" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content modal-kampanya-icerik">
+        <div class="modal-kampanya-baslik d-flex justify-content-between align-items-start gap-3">
+          <div>
+            <span class="badge bg-warning text-dark mb-2" id="blogModalKategori">Rehber</span>
+            <h5 class="modal-title fw-bold text-white m-0" id="blogModalBaslik">Makale Başlığı</h5>
+            <small class="text-white-50" id="blogModalMeta"></small>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Kapat"></button>
+        </div>
+        <div class="modal-body p-4">
+          <img id="blogModalGorsel" src="assets/img/vitrin-turlar.jpg" alt="Makale Görseli" class="w-100 rounded-3 mb-4" style="max-height: 290px; object-fit: cover;">
+          <div id="blogModalIcerik" class="text-dark" style="line-height: 1.8;"></div>
+        </div>
+        <div class="modal-footer bg-light d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div class="d-flex align-items-center gap-2 small text-muted">
+            <span>Paylaş:</span>
+            <a href="https://x.com" target="_blank" rel="noopener" class="btn btn-sm btn-outline-dark">X</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">LinkedIn</a>
+            <a href="https://wa.me/" target="_blank" rel="noopener" class="btn btn-sm btn-outline-success">WhatsApp</a>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Kapat</button>
+            <a href="turlar.html" id="blogModalTurLink" class="ozel-buton ozel-buton-altin btn-sm">İlgili Rotaları İncele &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALT BİLGİ (FOOTER) -->
+  <footer class="site-altbilgi">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+          <div class="mb-3"><img src="assets/img/logo-ft.svg" alt="Ferhat Turizm" class="marka-vektor-logo mb-2"></div>
+          <p class="text-white-50 small mb-3">3 yolcu uçağımız ve 80 araçlık lüks kara filomuzla Bakü, Dubai, Riyad ve Kahire arasında kesintisiz karşılıklı seyahat hizmeti.</p>
+          <p class="text-white small mb-1"><strong>7/24 Çağrı:</strong> +971 4 800 3374</p>
+          <p class="text-white small mb-2"><strong>E-Posta:</strong> info@ferhatturizm.com</p>
+          <div class="sosyal-medya-bar" aria-label="Sosyal Medya Hesaplarımız">
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="sosyal-medya-btn sm-instagram" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.3-.1-1.6-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.3-.1 1.6-.1 4.9-.1zm0-2.2C8.7 0 8.3 0 7 .1 5.7.1 4.8.3 4 .6c-.8.3-1.5.7-2.2 1.4C1.1 2.7.7 3.4.4 4.2.1 5 0 5.9 0 7.2 0 8.5 0 8.9 0 12.2s0 3.7.1 5c.1 1.3.3 2.2.6 3 .3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.7.5 3 .6 1.3.1 1.7.1 5 .1s3.7 0 5-.1c1.3-.1 2.2-.3 3-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.7.6-3 .1-1.3.1-1.7.1-5s0-3.7-.1-5c-.1-1.3-.3-2.2-.6-3-.3-.8-.7-1.5-1.4-2.2C20.5 1.3 19.8.9 19 .6c-.8-.3-1.7-.5-3-.6C14.7 0 14.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="sosyal-medya-btn sm-x" title="X (Twitter)" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.2 2.25h3.3l-7.2 8.23 8.5 11.27h-6.6l-5.2-6.8-6 6.8H1.7l7.7-8.8L1.2 2.25h6.8l4.7 6.2 5.5-6.2zm-1.2 17.5h1.8L7.1 4.1H5.1l11.9 15.65z"/></svg></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="sosyal-medya-btn sm-youtube" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="sosyal-medya-btn sm-linkedin" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4V9z"/></svg></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="sosyal-medya-btn sm-facebook" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22.7 12A10.7 10.7 0 1 0 10.3 22.6v-7.5H7.6V12h2.7V9.6c0-2.7 1.6-4.1 4-4.1 1.2 0 2.4.2 2.4.2v2.6h-1.3c-1.3 0-1.7.8-1.7 1.6V12h3l-.5 3.1h-2.5v7.5A10.7 10.7 0 0 0 22.7 12z"/></svg></a>
+            <a href="https://wa.me/97148003374" target="_blank" rel="noopener" class="sosyal-medya-btn sm-whatsapp" title="WhatsApp Destek" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.8 14.08c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.18-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h4 class="altbilgi-baslik">Keşfet &amp; Seferler</h4>
+          <ul class="altbilgi-linkler small">
+            <li><a href="index.html">Anasayfa</a></li>
+            <li><a href="turlar.html">Tüm Turlar</a></li>
+            <li><a href="bilet-detay.html">Bilet Satın Al</a></li>
+            <li><a href="sehirler.html">Şehir Rehberi</a></li>
+            <li><a href="sube-tanitim.html">Şube Tanıtımı</a></li>
+            <li><a href="blog.html">Seyahat Blogu</a></li>
+            <li><a href="filomuz.html">Hava &amp; Kara Filomuz</a></li>
+            <li><a href="seyahat-sigortasi.html">Seyahat Sigortası</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h4 class="altbilgi-baslik">Kurumsal &amp; Destek</h4>
+          <ul class="altbilgi-linkler small">
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="ekibimiz-kabin.html">Personel &amp; Kabin</a></li>
+            <li><a href="referanslar.html">Referanslarımız</a></li>
+            <li><a href="kariyer.html">Kariyer &amp; Başvuru</a></li>
+            <li><a href="subeler-rotalar.html">Canlı Radar &amp; Hatlar</a></li>
+            <li><a href="anket.html">Memnuniyet Anketi</a></li>
+            <li><a href="kvkk.html">KVKK &amp; Gizlilik</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-5 col-md-12">
+          <h4 class="altbilgi-baslik">Ortadoğu Temsilciliklerimiz &amp; Şubeler</h4>
+          <div class="altbilgi-sube-izgara">
+            <a href="sube-tanitim.html#baku" class="altbilgi-sube-kart text-decoration-none"><div class="altbilgi-sube-adi"><img src="assets/img/bayrak-azerbaycan.svg" alt="Bakü" class="bayrak-simge"><span>Bakü Şubesi</span></div><div class="small text-white-50">Nizami Küçesi No: 44, GYD Masası</div><div class="small text-warning mt-1">+994 12 490 8820</div></a>
+            <a href="sube-tanitim.html#dubai" class="altbilgi-sube-kart text-decoration-none"><div class="altbilgi-sube-adi"><img src="assets/img/bayrak-bae.svg" alt="Dubai" class="bayrak-simge"><span>Dubai Şubesi</span></div><div class="small text-white-50">Sheikh Zayed Rd. Tower 3, Kat 12</div><div class="small text-warning mt-1">+971 4 330 9940</div></a>
+            <a href="sube-tanitim.html#riyad" class="altbilgi-sube-kart text-decoration-none"><div class="altbilgi-sube-adi"><img src="assets/img/bayrak-suudi.svg" alt="Riyad" class="bayrak-simge"><span>Riyad Şubesi</span></div><div class="small text-white-50">King Fahd Rd., Al Olaya Merkezi</div><div class="small text-warning mt-1">+966 11 280 5510</div></a>
+            <a href="sube-tanitim.html#kahire" class="altbilgi-sube-kart text-decoration-none"><div class="altbilgi-sube-adi"><img src="assets/img/bayrak-misir.svg" alt="Kahire" class="bayrak-simge"><span>Kahire Şubesi</span></div><div class="small text-white-50">Tahrir Meydanı, Nil Kulesi No: 8</div><div class="small text-warning mt-1">+20 2 2578 4400</div></a>
+          </div>
+          <div class="altbilgi-mini-harita">
+            <div class="altbilgi-harita-baslik-satiri">
+              <span class="altbilgi-harita-etiket">📍 Şube Canlı Konumları</span>
+              <div class="altbilgi-harita-sekmeler">
+                <button type="button" class="altbilgi-harita-sekme aktif" data-sehir="baku">Bakü</button>
+                <button type="button" class="altbilgi-harita-sekme" data-sehir="dubai">Dubai</button>
+                <button type="button" class="altbilgi-harita-sekme" data-sehir="riyad">Riyad</button>
+                <button type="button" class="altbilgi-harita-sekme" data-sehir="kahire">Kahire</button>
+              </div>
+            </div>
+            <div class="altbilgi-harita-cerceve">
+              <iframe class="altbilgi-harita-iframe" src="https://maps.google.com/maps?q=Nizami+Street+Baku+Azerbaijan&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" title="Ferhat Turizm Şube Haritası"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="altbilgi-alt-cizgi d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <p class="m-0 text-white-50">&copy; 2026 Ferhat Turizm A.Ş. — Samsun Üniversitesi İleri CSS Dersi Web Projesi.</p>
+        <div class="d-flex flex-wrap gap-3 text-white-50 small align-items-center">
+          <a href="kvkk.html" class="text-white-50">KVKK &amp; Gizlilik</a>
+          <a href="kvkk.html#cerezler" class="text-white-50">Çerez Politikası</a>
+          <a href="seyahat-sigortasi.html" class="text-white-50">Seyahat Sigortası</a>
+          <a href="anket.html" class="text-white-50">Memnuniyet Anketi</a>
+          <a href="#" class="altbilgi-basa-don-link ms-2">Başa Dön ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="basaDonButonu" class="basa-don-butonu" aria-label="Sayfa Başına Dön" title="Başa Dön">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="css/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
