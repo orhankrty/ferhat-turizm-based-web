@@ -1570,13 +1570,16 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // =========================================================================
-  // 29. ANASAYFA RESMİ TANITIM FİLMİ — ERGONOMİK SİNEMA OYNATICI (INDEX.HTML)
+  // 29. ANASAYFA RESMİ TANITIM FİLMİ — ŞEFFAF GENİŞ CAM SİNEMA SAHNESİ (03:00)
   // =========================================================================
   const sinemaModal = document.getElementById("tanitimVideoModal");
   const sinemaVideo = document.getElementById("tanitimVideoEl");
   if (sinemaModal && sinemaVideo) {
     const sinemaPencere = document.getElementById("tanitimSinemaPencere");
     const sahne = document.getElementById("sinemaSahne");
+    const ustBar = document.getElementById("sinemaUstBar");
+    const kontrolPanel = document.getElementById("sinemaKontrolPanel");
+    const idrakIpucu = document.getElementById("sinemaIdrakIpucu");
     const kapatBtn = document.getElementById("tanitimKapatBtn");
     const tekrarBtn = document.getElementById("tanitimTekrarIzleBtn");
     const gizleChk = document.getElementById("tanitimOtomatikGizle");
@@ -1586,6 +1589,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const sesBtn = document.getElementById("sinemaSesBtn");
     const sesSurgu = document.getElementById("sinemaSesSurgu");
     const sesBanner = document.getElementById("sinemaSesAcBanner");
+    const sesAcBtn = document.getElementById("sinemaSesAcBtn");
+    const bastanSesliBtn = document.getElementById("sinemaBastanSesliBtn");
     const geriBildirim = document.getElementById("sinemaGeriBildirim");
     const sureMetin = document.getElementById("sinemaSureMetin");
     const hizSecim = document.getElementById("sinemaHizSecim");
@@ -1593,24 +1598,33 @@ document.addEventListener("DOMContentLoaded", function () {
     const tamEkranBtn = document.getElementById("sinemaTamEkranBtn");
     const ilerlemeAlan = document.getElementById("sinemaIlerlemeAlan");
     const ilerlemeDolgu = document.getElementById("sinemaIlerlemeDolgu");
+    const inceDolgu = document.getElementById("sinemaInceDolgu");
     const ilerlemeNokta = document.getElementById("sinemaIlerlemeNokta");
     const tamponBar = document.getElementById("sinemaTamponBar");
     const hoverIpucu = document.getElementById("sinemaHoverIpucu");
     const bolumCipler = Array.from(document.querySelectorAll(".sinema-bolum-cip"));
 
     const bolumler = [
-      { sn: 0, ad: "Giriş" },
-      { sn: 8, ad: "4 Başkent Rota Ağı" },
-      { sn: 18, ad: "Bakü · Dubai · Riyad · Kahire" },
-      { sn: 34, ad: "3 Özel Yolcu Uçağı" },
-      { sn: 48, ad: "80 Araçlık Kara Filosu" },
-      { sn: 60, ad: "Gurme Kabin & VIP Lounge" },
-      { sn: 72, ad: "Uzman Kadro & 7/24 OCC" },
-      { sn: 82, ad: "Ferhat Turizm Final" }
+      { sn: 0, ad: "Premiere & Marka Açılışı" },
+      { sn: 15, ad: "4 Başkent Rota Ağı" },
+      { sn: 30, ad: "Bakü · Dubai · Riyad · Kahire" },
+      { sn: 54, ad: "3 Özel Yolcu Uçağı" },
+      { sn: 76, ad: "80 Araçlık Kara Filosu" },
+      { sn: 98, ad: "Business Kabin & Gurme" },
+      { sn: 116, ad: "4 Başkent Şubeler & CIP" },
+      { sn: 132, ad: "Çöl Safari & VIP Charter" },
+      { sn: 146, ad: "Havacılık Akademisi & OCC" },
+      { sn: 160, ad: "Rakamlar & Sertifikalar" },
+      { sn: 171, ad: "Ferhat Turizm Final" }
     ];
 
     let bildirimTimer = null;
+    let hudTimer = null;
+    let idrakTimer = null;
+    let rampaRaf = null;
     let surukleniyor = false;
+    let hudUzerinde = false;
+    let acilisDamgasi = 0;
 
     function sureBicimle(sn) {
       if (!isFinite(sn) || sn < 0) return "00:00";
@@ -1634,16 +1648,56 @@ document.addEventListener("DOMContentLoaded", function () {
       clearTimeout(bildirimTimer);
       bildirimTimer = setTimeout(function () {
         geriBildirim.classList.remove("goster");
-      }, 750);
+      }, 780);
+    }
+
+    // Yumuşak Ses Rampası (Ani ses patlamasını ve sert kesilmeyi engeller)
+    function sesRampa(baslangic, hedef, sureMs, bittiCb) {
+      if (rampaRaf) cancelAnimationFrame(rampaRaf);
+      const basla = performance.now();
+      sinemaVideo.volume = Math.min(1, Math.max(0, baslangic));
+      function adim(simdi) {
+        const oran = Math.min(1, (simdi - basla) / sureMs);
+        const eased = oran < 0.5 ? 2 * oran * oran : 1 - Math.pow(-2 * oran + 2, 2) / 2;
+        const val = baslangic + (hedef - baslangic) * eased;
+        sinemaVideo.volume = Math.min(1, Math.max(0, val));
+        if (sesSurgu && !sinemaVideo.muted) sesSurgu.value = String(sinemaVideo.volume);
+        if (oran < 1) {
+          rampaRaf = requestAnimationFrame(adim);
+        } else {
+          rampaRaf = null;
+          if (typeof bittiCb === "function") bittiCb();
+        }
+      }
+      rampaRaf = requestAnimationFrame(adim);
+    }
+
+    // Auto-Hide Cam HUD Yönetimi (İlk açılışta 5.5 sn tüm kontroller görünür kalır, sonra sinema moduna geçer)
+    function hudGosterVeZamanla(beklemeMs) {
+      if (!sinemaPencere) return;
+      const sure = typeof beklemeMs === "number" ? beklemeMs : 2800;
+      sinemaPencere.classList.remove("hud-gizli");
+      clearTimeout(hudTimer);
+      if (!sinemaVideo.paused && !hudUzerinde && !surukleniyor) {
+        hudTimer = setTimeout(function () {
+          if (!sinemaVideo.paused && !hudUzerinde && !surukleniyor && sinemaModal.classList.contains("acik")) {
+            sinemaPencere.classList.add("hud-gizli");
+          }
+        }, sure);
+      }
     }
 
     function arayuzGuncelle() {
-      const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 90;
+      const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 180;
       const guncel = sinemaVideo.currentTime || 0;
       const yuzde = Math.min(100, Math.max(0, (guncel / toplam) * 100));
       if (ilerlemeDolgu) ilerlemeDolgu.style.width = yuzde + "%";
+      if (inceDolgu) inceDolgu.style.width = yuzde + "%";
       if (ilerlemeNokta) ilerlemeNokta.style.left = yuzde + "%";
-      if (ilerlemeAlan) ilerlemeAlan.setAttribute("aria-valuenow", Math.round(guncel));
+      if (ilerlemeAlan) {
+        ilerlemeAlan.setAttribute("aria-valuemax", Math.round(toplam));
+        ilerlemeAlan.setAttribute("aria-valuenow", Math.round(guncel));
+      }
       if (sureMetin) sureMetin.textContent = sureBicimle(guncel) + " / " + sureBicimle(toplam);
       if (oynatBtn) oynatBtn.textContent = sinemaVideo.paused ? "▶" : "⏸";
 
@@ -1655,8 +1709,14 @@ document.addEventListener("DOMContentLoaded", function () {
       const aktifSn = bolumBul(guncel).sn;
       bolumCipler.forEach(function (cip) {
         const cSn = parseInt(cip.getAttribute("data-saniye") || "0", 10);
-        cip.classList.toggle("aktif", cSn === aktifSn);
+        const eslesti = cSn === aktifSn;
+        cip.classList.toggle("aktif", eslesti);
       });
+
+      if (sinemaVideo.paused && sinemaPencere) {
+        sinemaPencere.classList.remove("hud-gizli");
+        clearTimeout(hudTimer);
+      }
     }
 
     function sesArayuzuGuncelle() {
@@ -1670,6 +1730,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (sinemaVideo.paused) {
         sinemaVideo.play().catch(function () {});
         ortaBildirim("▶ Oynatılıyor");
+        hudGosterVeZamanla();
       } else {
         sinemaVideo.pause();
         ortaBildirim("⏸ Duraklatıldı");
@@ -1678,30 +1739,49 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function saniyeAtla(delta) {
-      const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 90;
+      const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 180;
       sinemaVideo.currentTime = Math.min(toplam, Math.max(0, sinemaVideo.currentTime + delta));
       ortaBildirim(delta > 0 ? "+10 sn ⏩" : "⏪ -10 sn");
+      hudGosterVeZamanla();
       arayuzGuncelle();
     }
 
     function sinemaAc(kullaniciTetikledi) {
+      acilisDamgasi = Date.now();
       sinemaModal.classList.add("acik");
       sinemaModal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
-      sinemaVideo.volume = 0.85;
+      if (sinemaPencere) sinemaPencere.classList.remove("hud-gizli");
+
+      // İlk 4 saniye nazik "saniyelik idrak" ipucu
+      if (idrakIpucu) {
+        idrakIpucu.classList.add("gorunur");
+        clearTimeout(idrakTimer);
+        idrakTimer = setTimeout(function () {
+          idrakIpucu.classList.remove("gorunur");
+        }, 4200);
+      }
 
       if (kullaniciTetikledi) {
         sinemaVideo.muted = false;
-        sinemaVideo.play().catch(function () {
+        sinemaVideo.volume = 0.05;
+        sinemaVideo.play().then(function () {
+          sesRampa(0.05, 0.82, 900);
+        }).catch(function () {
           sinemaVideo.muted = true;
           sinemaVideo.play().catch(function () {});
+          sesArayuzuGuncelle();
         });
       } else {
-        // İlk açılışta önce sesli dene; tarayıcı engellerse anında sessiz başlatıp "Müziği Aç" rozetini göster
+        // İlk açılışta yumuşak ses rampasıyla (0.04 -> 0.82) sesli dene; tarayıcı kısıtlarsa 60 FPS sessiz akıp tek tık müzik kapsülünü göster
         sinemaVideo.muted = false;
+        sinemaVideo.volume = 0.04;
         const p = sinemaVideo.play();
-        if (p && typeof p.catch === "function") {
-          p.catch(function () {
+        if (p && typeof p.then === "function") {
+          p.then(function () {
+            sesRampa(0.04, 0.82, 1800);
+            sesArayuzuGuncelle();
+          }).catch(function () {
             sinemaVideo.muted = true;
             sinemaVideo.play().catch(function () {});
             sesArayuzuGuncelle();
@@ -1710,28 +1790,39 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       arayuzGuncelle();
       sesArayuzuGuncelle();
+      hudGosterVeZamanla(5500);
     }
 
     function sinemaKapat() {
+      clearTimeout(hudTimer);
+      clearTimeout(idrakTimer);
+      if (idrakIpucu) idrakIpucu.classList.remove("gorunur");
       sinemaModal.classList.remove("acik");
       sinemaModal.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
-      sinemaVideo.pause();
+
+      if (!sinemaVideo.paused && !sinemaVideo.muted && sinemaVideo.volume > 0.02) {
+        sesRampa(sinemaVideo.volume, 0, 280, function () {
+          sinemaVideo.pause();
+        });
+      } else {
+        sinemaVideo.pause();
+      }
       if (document.fullscreenElement && document.exitFullscreen) {
         document.exitFullscreen().catch(function () {});
       }
     }
 
-    // "Bir daha otomatik açma" tercihi
+    // Doğal 550ms site görünürlüğü sonrası yumuşak süzülüşlü otomatik açılış
     try {
       const gizli = localStorage.getItem("ferhat_turizm_intro_gizle") === "1";
       if (gizleChk) gizleChk.checked = gizli;
       const zorla = new URLSearchParams(window.location.search).get("tanitim") === "1";
       if (!gizli || zorla) {
-        setTimeout(function () { sinemaAc(false); }, 350);
+        setTimeout(function () { sinemaAc(false); }, 550);
       }
     } catch (e) {
-      setTimeout(function () { sinemaAc(false); }, 350);
+      setTimeout(function () { sinemaAc(false); }, 550);
     }
 
     if (gizleChk) {
@@ -1749,14 +1840,32 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
 
-    if (kapatBtn) kapatBtn.addEventListener("click", sinemaKapat);
+    if (kapatBtn) {
+      kapatBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        sinemaKapat();
+      });
+    }
+
     sinemaModal.addEventListener("click", function (e) {
       if (e.target === sinemaModal) sinemaKapat();
     });
 
+    // HUD etkileşimleri fare hareketinde uyanır, kontrol çubukları üzerindeyken gizlenmez
+    if (sinemaPencere) {
+      sinemaPencere.addEventListener("mousemove", hudGosterVeZamanla);
+      sinemaPencere.addEventListener("touchstart", hudGosterVeZamanla, { passive: true });
+    }
+    [ustBar, kontrolPanel].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener("click", function (e) { e.stopPropagation(); });
+      el.addEventListener("mouseenter", function () { hudUzerinde = true; hudGosterVeZamanla(); });
+      el.addEventListener("mouseleave", function () { hudUzerinde = false; hudGosterVeZamanla(); });
+    });
+
     if (sahne) {
       sahne.addEventListener("click", function (e) {
-        if (e.target.closest("#sinemaSesAcBanner")) return;
+        if (e.target.closest("#sinemaUstBar") || e.target.closest("#sinemaKontrolPanel") || e.target.closest("#sinemaSesAcBanner")) return;
         oynatDuraklat();
       });
     }
@@ -1764,27 +1873,42 @@ document.addEventListener("DOMContentLoaded", function () {
     if (geriBtn) geriBtn.addEventListener("click", function () { saniyeAtla(-10); });
     if (ileriBtn) ileriBtn.addEventListener("click", function () { saniyeAtla(10); });
 
-    if (sesBanner) {
-      sesBanner.addEventListener("click", function (e) {
+    if (sesAcBtn) {
+      sesAcBtn.addEventListener("click", function (e) {
         e.stopPropagation();
         sinemaVideo.muted = false;
-        sinemaVideo.volume = 0.85;
         if (sinemaVideo.paused) sinemaVideo.play().catch(function () {});
+        sesRampa(0.05, 0.82, 800);
         sesArayuzuGuncelle();
         ortaBildirim("🔊 Müzik Açıldı");
+        hudGosterVeZamanla();
+      });
+    }
+
+    if (bastanSesliBtn) {
+      bastanSesliBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        sinemaVideo.currentTime = 0;
+        sinemaVideo.muted = false;
+        sinemaVideo.play().catch(function () {});
+        sesRampa(0.05, 0.82, 950);
+        sesArayuzuGuncelle();
+        ortaBildirim("↺ Baştan Sesli");
+        hudGosterVeZamanla();
       });
     }
 
     if (sesBtn) {
       sesBtn.addEventListener("click", function () {
         sinemaVideo.muted = !sinemaVideo.muted;
-        if (!sinemaVideo.muted && sinemaVideo.volume === 0) sinemaVideo.volume = 0.8;
+        if (!sinemaVideo.muted && sinemaVideo.volume < 0.05) sinemaVideo.volume = 0.82;
         sesArayuzuGuncelle();
       });
     }
 
     if (sesSurgu) {
       sesSurgu.addEventListener("input", function () {
+        if (rampaRaf) cancelAnimationFrame(rampaRaf);
         const v = parseFloat(this.value);
         sinemaVideo.volume = v;
         sinemaVideo.muted = v === 0;
@@ -1825,7 +1949,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!ilerlemeAlan) return;
       const rect = ilerlemeAlan.getBoundingClientRect();
       const oran = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-      const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 90;
+      const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 180;
       sinemaVideo.currentTime = oran * toplam;
       arayuzGuncelle();
     }
@@ -1834,17 +1958,23 @@ document.addEventListener("DOMContentLoaded", function () {
       ilerlemeAlan.addEventListener("pointerdown", function (e) {
         surukleniyor = true;
         konumaSar(e.clientX);
+        hudGosterVeZamanla();
       });
       window.addEventListener("pointermove", function (e) {
         if (surukleniyor) konumaSar(e.clientX);
       });
-      window.addEventListener("pointerup", function () { surukleniyor = false; });
+      window.addEventListener("pointerup", function () {
+        if (surukleniyor) {
+          surukleniyor = false;
+          hudGosterVeZamanla();
+        }
+      });
 
       ilerlemeAlan.addEventListener("mousemove", function (e) {
         if (!hoverIpucu) return;
         const rect = ilerlemeAlan.getBoundingClientRect();
         const oran = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-        const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 90;
+        const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 180;
         const hedefSn = oran * toplam;
         const bolum = bolumBul(hedefSn);
         hoverIpucu.style.left = (oran * 100) + "%";
@@ -1858,6 +1988,7 @@ document.addEventListener("DOMContentLoaded", function () {
         sinemaVideo.currentTime = hedefSn;
         if (sinemaVideo.paused) sinemaVideo.play().catch(function () {});
         ortaBildirim("🎬 " + this.textContent);
+        hudGosterVeZamanla();
         arayuzGuncelle();
       });
     });
@@ -1865,7 +1996,10 @@ document.addEventListener("DOMContentLoaded", function () {
     sinemaVideo.addEventListener("timeupdate", arayuzGuncelle);
     sinemaVideo.addEventListener("loadedmetadata", arayuzGuncelle);
     sinemaVideo.addEventListener("progress", arayuzGuncelle);
-    sinemaVideo.addEventListener("play", arayuzGuncelle);
+    sinemaVideo.addEventListener("play", function () {
+      arayuzGuncelle();
+      hudGosterVeZamanla(Date.now() - acilisDamgasi < 2500 ? 5500 : 2800);
+    });
     sinemaVideo.addEventListener("pause", arayuzGuncelle);
     sinemaVideo.addEventListener("volumechange", sesArayuzuGuncelle);
 

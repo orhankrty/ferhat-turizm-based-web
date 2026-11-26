@@ -166,7 +166,7 @@
             <span>🎉</span> Özel Kampanyalar &amp; Fırsatlar
           </button>
           <button type="button" class="ozel-buton tanitim-izle-buton" id="tanitimTekrarIzleBtn">
-            <span>🎬</span> Tanıtım Filmini İzle (01:30)
+            <span>🎬</span> Tanıtım Filmini İzle (03:00)
           </button>
         </div>
       </div>
@@ -724,97 +724,117 @@
     </div>
   </footer>
 
-  <!-- FERHAT TURİZM RESMİ TANITIM FİLMİ SİNEMA OYNATICISI (YALNIZCA ANASAYFA İLK AÇILIŞ) -->
+  <!-- FERHAT TURİZM RESMİ TANITIM FİLMİ — ŞEFFAF GENİŞ CAM SİNEMA SAHNESİ (YALNIZCA ANASAYFA) -->
   <div class="tanitim-sinema-katman" id="tanitimVideoModal" role="dialog" aria-modal="true" aria-labelledby="tanitimSinemaBaslik" aria-hidden="true">
     <div class="tanitim-sinema-pencere" id="tanitimSinemaPencere">
 
-      <!-- Üst Sinema Başlık Çubuğu -->
-      <div class="sinema-ust-bar">
-        <div class="d-flex align-items-center gap-3 flex-wrap">
-          <img src="assets/img/logo-ft.svg" alt="Ferhat Turizm" style="height: 28px; width: auto;">
-          <div class="d-flex align-items-center gap-2 flex-wrap">
-            <h2 class="h6 text-white fw-bold m-0" id="tanitimSinemaBaslik">Ferhat Turizm &middot; Resmi Kurumsal Tanıtım Filmi</h2>
-            <span class="sinema-kalite-rozet">1080p &middot; 60 FPS</span>
-          </div>
-        </div>
-        <div class="d-flex align-items-center gap-3">
-          <label class="sinema-otomatik-secim" title="Bir sonraki ziyaretinizde otomatik açılmaz; vitrin butonundan dilediğiniz zaman izleyebilirsiniz.">
-            <input type="checkbox" id="tanitimOtomatikGizle">
-            <span>Bir daha otomatik açma</span>
-          </label>
-          <button type="button" class="sinema-kapat-btn" id="tanitimKapatBtn" aria-label="Tanıtım Filmini Kapat ve Siteye Geç">
-            <span>Siteye Geç</span>
-            <span class="fs-6">&times;</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 16:9 Sinema Video Sahnesi -->
+      <!-- Kenardan Kenara Tam 16:9 Sinema Video Sahnesi -->
       <div class="sinema-sahne" id="sinemaSahne">
-        <video id="tanitimVideoEl" preload="metadata" playsinline poster="assets/img/ft-kampanya-2026.jpg">
+        <video id="tanitimVideoEl" preload="metadata" playsinline poster="assets/img/vitrin-anasayfa.jpg">
           <source src="assets/video/ferhat-turizm-tanitim.mp4" type="video/mp4">
           Tarayıcınız HTML5 video oynatmayı desteklemiyor.
         </video>
 
-        <!-- Tek Tıkla Ses Açma Balonu (Tarayıcı sessiz başlatırsa görünür) -->
-        <button type="button" class="sinema-ses-ac-banner" id="sinemaSesAcBanner" style="display: none;">
-          <span>🔊</span>
-          <span>Müziği Aç &middot; DYSTINCT - YAMA</span>
-        </button>
+        <!-- Üst Yüzen Yarı Saydam Cam Başlık Çubuğu (Otomatik Gizlenen HUD) -->
+        <div class="sinema-ust-bar" id="sinemaUstBar">
+          <div class="d-flex align-items-center gap-3 flex-wrap">
+            <img src="assets/img/logo-ft.svg" alt="Ferhat Turizm" style="height: 28px; width: auto;">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <h2 class="h6 text-white fw-bold m-0" id="tanitimSinemaBaslik">Ferhat Turizm &middot; Resmi Kurumsal Tanıtım Filmi</h2>
+              <span class="sinema-kalite-rozet">1080p &middot; 60 FPS &middot; 03:00</span>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <label class="sinema-otomatik-secim" title="Bir sonraki ziyaretinizde otomatik açılmaz; vitrin butonundan dilediğiniz zaman izleyebilirsiniz.">
+              <input type="checkbox" id="tanitimOtomatikGizle">
+              <span>Bir daha otomatik açma</span>
+            </label>
+            <button type="button" class="sinema-kapat-btn" id="tanitimKapatBtn" aria-label="Tanıtım Filmini Kapat ve Siteye Geç">
+              <span>Siteye Geç</span>
+              <span class="fs-6">&times;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- İlk 4 Saniye Nazik İdrak & Kontrol İpucu -->
+        <div class="sinema-idrak-ipucu" id="sinemaIdrakIpucu" aria-live="polite">
+          <span>🎬</span>
+          <span><strong>Resmi Tanıtım Filmi Başladı</strong> &middot; Dışarı tıklayarak veya <strong>Esc</strong> ile siteye geçebilirsiniz</span>
+        </div>
+
+        <!-- Tek Tıkla Ses Açma & Baştan Sesli İzleme Kapsülü (Tarayıcı sessiz başlatırsa görünür) -->
+        <div class="sinema-ses-ac-kapsayici" id="sinemaSesAcBanner" style="display: none;">
+          <button type="button" class="sinema-ses-ac-banner" id="sinemaSesAcBtn">
+            <span>🔊</span>
+            <span>Müziği Aç &middot; DYSTINCT - YAMA</span>
+          </button>
+          <button type="button" class="sinema-bastan-sesli-btn" id="sinemaBastanSesliBtn" title="00:00'dan itibaren müzikle izle">
+            <span>↺</span>
+            <span>Baştan Sesli</span>
+          </button>
+        </div>
 
         <!-- Orta Geri Bildirim Animasyonu (Oynat / Duraklat / -10s / +10s) -->
         <div class="sinema-geri-bildirim" id="sinemaGeriBildirim" aria-hidden="true"></div>
-      </div>
 
-      <!-- Ergonomik Özel Sinema Kontrol Paneli -->
-      <div class="sinema-kontrol-panel">
-        <!-- Satır 1: İnteraktif Sürüklenebilir İlerleme & Bölüm İpucu Çubuğu -->
-        <div class="sinema-ilerleme-alan" id="sinemaIlerlemeAlan" role="slider" aria-label="Video İlerleme Çubuğu" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0" tabindex="0">
-          <div class="sinema-hover-ipucu" id="sinemaHoverIpucu">00:00 &middot; Giriş</div>
-          <div class="sinema-ilerleme-iz">
-            <div class="sinema-ilerleme-tampon" id="sinemaTamponBar"></div>
-            <div class="sinema-ilerleme-dolgu" id="sinemaIlerlemeDolgu"></div>
-            <div class="sinema-ilerleme-nokta" id="sinemaIlerlemeNokta"></div>
-          </div>
+        <!-- HUD Gizliyken En Altta Kalan Zarif İnce İlerleme Çizgisi -->
+        <div class="sinema-ince-ilerleme" aria-hidden="true">
+          <div class="sinema-ince-ilerleme-dolgu" id="sinemaInceDolgu"></div>
         </div>
 
-        <!-- Satır 2: Oynatma, İleri/Geri Sarma, Ses, Hız, PiP & Tam Ekran -->
-        <div class="sinema-aksiyon-satir">
-          <div class="sinema-kontrol-grup">
-            <button type="button" class="sinema-btn sinema-btn-ana" id="sinemaOynatBtn" title="Oynat / Duraklat (Space)" aria-label="Oynat veya Duraklat">⏸</button>
-            <button type="button" class="sinema-btn" id="sinemaGeriBtn" title="10 Saniye Geri Sar (←)" aria-label="10 Saniye Geri Sar">⏪ -10s</button>
-            <button type="button" class="sinema-btn" id="sinemaIleriBtn" title="10 Saniye İleri Sar (→)" aria-label="10 Saniye İleri Sar">+10s ⏩</button>
-            <div class="sinema-ses-grup">
-              <button type="button" class="sinema-btn" id="sinemaSesBtn" title="Sesi Aç / Kapat (M)" aria-label="Sesi Aç veya Kapat">🔊</button>
-              <input type="range" class="sinema-ses-surgu" id="sinemaSesSurgu" min="0" max="1" step="0.02" value="0.85" aria-label="Ses Seviyesi">
+        <!-- Alt Yüzen Yarı Saydam Cam Kontrol HUD Paneli -->
+        <div class="sinema-kontrol-panel" id="sinemaKontrolPanel">
+          <!-- Satır 1: İnteraktif Sürüklenebilir İlerleme & Bölüm İpucu Çubuğu -->
+          <div class="sinema-ilerleme-alan" id="sinemaIlerlemeAlan" role="slider" aria-label="Video İlerleme Çubuğu" aria-valuemin="0" aria-valuemax="180" aria-valuenow="0" tabindex="0">
+            <div class="sinema-hover-ipucu" id="sinemaHoverIpucu">00:00 &middot; Açılış</div>
+            <div class="sinema-ilerleme-iz">
+              <div class="sinema-ilerleme-tampon" id="sinemaTamponBar"></div>
+              <div class="sinema-ilerleme-dolgu" id="sinemaIlerlemeDolgu"></div>
+              <div class="sinema-ilerleme-nokta" id="sinemaIlerlemeNokta"></div>
             </div>
-            <span class="sinema-sure-metin" id="sinemaSureMetin">00:00 / 01:30</span>
           </div>
 
-          <div class="sinema-kontrol-grup">
-            <select class="sinema-hiz-secim" id="sinemaHizSecim" aria-label="Oynatma Hızı" title="Oynatma Hızı">
-              <option value="0.5">0.5x</option>
-              <option value="0.75">0.75x</option>
-              <option value="1" selected>1x Normal</option>
-              <option value="1.25">1.25x</option>
-              <option value="1.5">1.5x</option>
-              <option value="2">2x</option>
-            </select>
-            <button type="button" class="sinema-btn" id="sinemaPipBtn" title="Resim İçinde Resim (PiP)" aria-label="Resim İçinde Resim">⧉ PiP</button>
-            <button type="button" class="sinema-btn" id="sinemaTamEkranBtn" title="Tam Ekran (F)" aria-label="Tam Ekran">⛶ Tam Ekran</button>
-          </div>
-        </div>
+          <!-- Satır 2: Oynatma, İleri/Geri Sarma, Ses, Hız, PiP & Tam Ekran -->
+          <div class="sinema-aksiyon-satir">
+            <div class="sinema-kontrol-grup">
+              <button type="button" class="sinema-btn sinema-btn-ana" id="sinemaOynatBtn" title="Oynat / Duraklat (Space)" aria-label="Oynat veya Duraklat">⏸</button>
+              <button type="button" class="sinema-btn" id="sinemaGeriBtn" title="10 Saniye Geri Sar (←)" aria-label="10 Saniye Geri Sar">⏪ -10s</button>
+              <button type="button" class="sinema-btn" id="sinemaIleriBtn" title="10 Saniye İleri Sar (→)" aria-label="10 Saniye İleri Sar">+10s ⏩</button>
+              <div class="sinema-ses-grup">
+                <button type="button" class="sinema-btn" id="sinemaSesBtn" title="Sesi Aç / Kapat (M)" aria-label="Sesi Aç veya Kapat">🔊</button>
+                <input type="range" class="sinema-ses-surgu" id="sinemaSesSurgu" min="0" max="1" step="0.02" value="0.82" aria-label="Ses Seviyesi">
+              </div>
+              <span class="sinema-sure-metin" id="sinemaSureMetin">00:00 / 03:00</span>
+            </div>
 
-        <!-- Satır 3: Tek Tıkla Sahneye Atlama (Chapter) Çipleri -->
-        <div class="sinema-bolum-serit" id="sinemaBolumSerit" aria-label="Video Sahneleri">
-          <button type="button" class="sinema-bolum-cip aktif" data-saniye="0">0:00 Giriş</button>
-          <button type="button" class="sinema-bolum-cip" data-saniye="8">0:08 Rota Ağı</button>
-          <button type="button" class="sinema-bolum-cip" data-saniye="18">0:18 4 Başkent</button>
-          <button type="button" class="sinema-bolum-cip" data-saniye="34">0:34 Hava Filosu</button>
-          <button type="button" class="sinema-bolum-cip" data-saniye="48">0:48 Kara Filosu</button>
-          <button type="button" class="sinema-bolum-cip" data-saniye="60">1:00 Kabin &amp; VIP</button>
-          <button type="button" class="sinema-bolum-cip" data-saniye="72">1:12 Ekip &amp; Güven</button>
-          <button type="button" class="sinema-bolum-cip" data-saniye="82">1:22 Final</button>
+            <div class="sinema-kontrol-grup">
+              <select class="sinema-hiz-secim" id="sinemaHizSecim" aria-label="Oynatma Hızı" title="Oynatma Hızı">
+                <option value="0.5">0.5x</option>
+                <option value="0.75">0.75x</option>
+                <option value="1" selected>1x Normal</option>
+                <option value="1.25">1.25x</option>
+                <option value="1.5">1.5x</option>
+                <option value="2">2x</option>
+              </select>
+              <button type="button" class="sinema-btn" id="sinemaPipBtn" title="Resim İçinde Resim (PiP)" aria-label="Resim İçinde Resim">⧉ PiP</button>
+              <button type="button" class="sinema-btn" id="sinemaTamEkranBtn" title="Tam Ekran (F)" aria-label="Tam Ekran">⛶ Tam Ekran</button>
+            </div>
+          </div>
+
+          <!-- Satır 3: 11 Bölüm Tek Tıkla Sahneye Atlama (Chapter) Şeridi -->
+          <div class="sinema-bolum-serit" id="sinemaBolumSerit" aria-label="Video Sahneleri">
+            <button type="button" class="sinema-bolum-cip aktif" data-saniye="0">0:00 Açılış</button>
+            <button type="button" class="sinema-bolum-cip" data-saniye="15">0:15 Rota Ağı</button>
+            <button type="button" class="sinema-bolum-cip" data-saniye="30">0:30 4 Başkent</button>
+            <button type="button" class="sinema-bolum-cip" data-saniye="54">0:54 Hava Filosu</button>
+            <button type="button" class="sinema-bolum-cip" data-saniye="76">1:16 Kara Filosu</button>
+            <button type="button" class="sinema-bolum-cip" data-saniye="98">1:38 Kabin &amp; Gurme</button>
+            <button type="button" class="sinema-bolum-cip" data-saniye="116">1:56 Şubeler &amp; CIP</button>
+            <button type="button" class="sinema-bolum-cip" data-saniye="132">2:12 Deneyimler</button>
+            <button type="button" class="sinema-bolum-cip" data-saniye="146">2:26 Ekip &amp; OCC</button>
+            <button type="button" class="sinema-bolum-cip" data-saniye="160">2:40 Güvence</button>
+            <button type="button" class="sinema-bolum-cip" data-saniye="171">2:51 Final</button>
+          </div>
         </div>
       </div>
 

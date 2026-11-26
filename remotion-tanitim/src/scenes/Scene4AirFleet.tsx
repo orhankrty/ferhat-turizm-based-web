@@ -1,17 +1,15 @@
 import React from "react";
-import {
-  AbsoluteFill,
-  Sequence,
-  interpolate,
-  spring,
-  useCurrentFrame,
-  useVideoConfig,
-} from "remotion";
+import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { TransitionSeries, springTiming } from "@remotion/transitions";
+import { slide } from "@remotion/transitions/slide";
+import { wipe } from "@remotion/transitions/wipe";
 import {
   BRAND,
   GoldAccentLine,
   GoldPillBadge,
   KenBurnsBg,
+  LightSweep,
+  MaskedHeadline,
 } from "../components/CinematicHelpers";
 
 interface PlaneData {
@@ -29,8 +27,8 @@ const PLANES: PlaneData[] = [
     tag: "HAVA FİLOSU · UÇAK 01",
     model: "FT-AIRBUS A320neo",
     nickname: "GÖKBÖRÜ",
-    route: "Bakü (GYD) ↔ Dubai (DXB) · Riyad (RUH)",
-    img: "img/ft-ucak-ozel.jpg",
+    route: "Bakü (GYD) ↔ Dubai (DXB) · Riyad (RUH) · Menzil 6.300 km",
+    img: "img-hd/ft-ucak-ozel.jpg",
     specs: [
       { label: "KAPASİTE", value: "180 Koltuk" },
       { label: "DİZ MESAFESİ", value: "34 İnç Konfor" },
@@ -42,8 +40,8 @@ const PLANES: PlaneData[] = [
     tag: "HAVA FİLOSU · UÇAK 02",
     model: "FT-BOEING 737-800",
     nickname: "NİL ŞAHİNİ",
-    route: "Kahire (CAI) ↔ Riyad (RUH) · Dubai (DXB)",
-    img: "img/ft-boeing-nil-sahini.jpg",
+    route: "Kahire (CAI) ↔ Riyad (RUH) · Dubai (DXB) · Menzil 5.436 km",
+    img: "img-hd/ft-boeing-nil-sahini.jpg",
     specs: [
       { label: "KAPASİTE", value: "174 Koltuk" },
       { label: "BAGAJ HAKKI", value: "30 kg + 8 kg Kabin" },
@@ -55,8 +53,8 @@ const PLANES: PlaneData[] = [
     tag: "HAVA FİLOSU · UÇAK 03",
     model: "FT-EMBRAER E195-E2",
     nickname: "KÖRFEZ YILDIZI",
-    route: "Dubai (DXB) ↔ Riyad (RUH) · VIP Charter",
-    img: "img/ft-embraer-korfez.jpg",
+    route: "Dubai (DXB) ↔ Riyad (RUH) · VIP Charter · Menzil 4.815 km",
+    img: "img-hd/ft-embraer-korfez.jpg",
     specs: [
       { label: "DÜZEN", value: "2+2 Orta Koltuksuz" },
       { label: "KAPASİTE", value: "132 Deri Koltuk" },
@@ -70,25 +68,21 @@ const PlaneSlide: React.FC<{ plane: PlaneData; dur: number }> = ({ plane, dur })
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const enter = spring({ frame, fps, config: { damping: 16, stiffness: 110 } });
-  const fadeIn = interpolate(frame, [0, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const fadeOut = interpolate(frame, [dur - 20, dur], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-
   return (
-    <AbsoluteFill style={{ opacity: Math.min(fadeIn, fadeOut), fontFamily: BRAND.font }}>
+    <AbsoluteFill style={{ fontFamily: BRAND.font }}>
       <KenBurnsBg
         src={plane.img}
         durationInFrames={dur}
         scaleFrom={1.03}
-        scaleTo={1.13}
-        panXFrom={plane.panDir * -22}
-        panXTo={plane.panDir * 22}
-        overlayGradient="linear-gradient(180deg, rgba(5,17,31,0.58) 0%, rgba(5,17,31,0.16) 44%, rgba(5,17,31,0.92) 100%)"
+        scaleTo={1.11}
+        panXFrom={plane.panDir * -24}
+        panXTo={plane.panDir * 24}
+        overlayGradient="linear-gradient(180deg, rgba(4,15,28,0.56) 0%, rgba(4,15,28,0.14) 44%, rgba(4,15,28,0.92) 100%)"
       />
+      <LightSweep delay={16} duration={64} opacity={0.22} />
 
-      {/* Top Left Fleet Title */}
-      <div style={{ position: "absolute", top: 64, left: 96 }}>
-        <GoldPillBadge icon="✈️" text="GÖKYÜZÜNDEKİ GÜCÜMÜZ · 3 ÖZEL YOLCU UÇAĞI" delay={4} />
+      <div style={{ position: "absolute", top: 62, left: 96 }}>
+        <GoldPillBadge icon="✈️" text="GÖKYÜZÜNDEKİ GÜCÜMÜZ · 3 ÖZEL YOLCU UÇAĞI" delay={6} />
       </div>
 
       {/* Bottom Luxury Specification Deck */}
@@ -102,7 +96,6 @@ const PlaneSlide: React.FC<{ plane: PlaneData; dur: number }> = ({ plane, dur })
           justifyContent: "space-between",
           alignItems: "flex-end",
           gap: 40,
-          transform: `translateY(${interpolate(enter, [0, 1], [36, 0])}px)`,
         }}
       >
         <div>
@@ -118,31 +111,23 @@ const PlaneSlide: React.FC<{ plane: PlaneData; dur: number }> = ({ plane, dur })
             {plane.tag}
           </div>
           <div style={{ display: "flex", alignItems: "baseline", gap: 22 }}>
-            <h2
-              style={{
-                color: BRAND.white,
-                fontSize: 70,
-                fontWeight: 900,
-                margin: 0,
-                letterSpacing: -1,
-                textShadow: "0 8px 28px rgba(0,0,0,0.7)",
-              }}
-            >
+            <MaskedHeadline delay={8} fontSize={72}>
               {plane.model}
-            </h2>
+            </MaskedHeadline>
             <span
               style={{
                 color: BRAND.goldLight,
                 fontSize: 34,
                 fontWeight: 800,
                 letterSpacing: 2,
+                opacity: interpolate(frame, [16, 36], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
               }}
             >
               “{plane.nickname}”
             </span>
           </div>
-          <GoldAccentLine width={220} delay={14} align="left" />
-          <div style={{ color: "rgba(255,255,255,0.88)", fontSize: 24, fontWeight: 600 }}>
+          <GoldAccentLine width={230} delay={16} align="left" />
+          <div style={{ color: "rgba(255,255,255,0.9)", fontSize: 24, fontWeight: 600 }}>
             {plane.route}
           </div>
         </div>
@@ -159,14 +144,14 @@ const PlaneSlide: React.FC<{ plane: PlaneData; dur: number }> = ({ plane, dur })
               <div
                 key={sp.label}
                 style={{
-                  minWidth: 215,
+                  minWidth: 218,
                   padding: "20px 24px",
                   borderRadius: 18,
-                  background: "rgba(6, 20, 36, 0.84)",
-                  border: "1.5px solid rgba(212, 175, 55, 0.52)",
-                  boxShadow: "0 14px 32px rgba(0,0,0,0.45)",
-                  transform: `translateY(${interpolate(tileS, [0, 1], [24, 0])}px)`,
-                  opacity: interpolate(frame - 16 - i * 10, [0, 16], [0, 1], {
+                  background: "rgba(5, 18, 34, 0.86)",
+                  border: "1.5px solid rgba(212, 175, 55, 0.56)",
+                  boxShadow: "0 16px 36px rgba(0,0,0,0.48)",
+                  transform: `translateY(${interpolate(tileS, [0, 1], [28, 0])}px)`,
+                  opacity: interpolate(frame - 16 - i * 10, [0, 18], [0, 1], {
                     extrapolateLeft: "clamp",
                     extrapolateRight: "clamp",
                   }),
@@ -183,9 +168,7 @@ const PlaneSlide: React.FC<{ plane: PlaneData; dur: number }> = ({ plane, dur })
                 >
                   {sp.label}
                 </div>
-                <div style={{ color: BRAND.white, fontSize: 24, fontWeight: 800 }}>
-                  {sp.value}
-                </div>
+                <div style={{ color: BRAND.white, fontSize: 24, fontWeight: 800 }}>{sp.value}</div>
               </div>
             );
           })}
@@ -195,16 +178,24 @@ const PlaneSlide: React.FC<{ plane: PlaneData; dur: number }> = ({ plane, dur })
   );
 };
 
+// Exact total = 464 * 3 - 24 * 2 = 1392 - 48 = 1344 frames (ZERO dip-to-black cuts!)
 export const Scene4AirFleet: React.FC = () => {
-  // Total = 864 frames (3 x 288 frames = 4.8s per aircraft)
-  const dur = 288;
+  const dur = 464;
+  const t = () => springTiming({ config: { damping: 200 }, durationInFrames: 24 });
+
   return (
-    <AbsoluteFill style={{ backgroundColor: BRAND.navyDark }}>
-      {PLANES.map((p, i) => (
-        <Sequence key={p.nickname} from={i * dur} durationInFrames={dur}>
-          <PlaneSlide plane={p} dur={dur} />
-        </Sequence>
-      ))}
-    </AbsoluteFill>
+    <TransitionSeries>
+      <TransitionSeries.Sequence durationInFrames={dur}>
+        <PlaneSlide plane={PLANES[0]} dur={dur} />
+      </TransitionSeries.Sequence>
+      <TransitionSeries.Transition presentation={wipe({ direction: "from-right" })} timing={t()} />
+      <TransitionSeries.Sequence durationInFrames={dur}>
+        <PlaneSlide plane={PLANES[1]} dur={dur} />
+      </TransitionSeries.Sequence>
+      <TransitionSeries.Transition presentation={slide({ direction: "from-right" })} timing={t()} />
+      <TransitionSeries.Sequence durationInFrames={dur}>
+        <PlaneSlide plane={PLANES[2]} dur={dur} />
+      </TransitionSeries.Sequence>
+    </TransitionSeries>
   );
 };

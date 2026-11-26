@@ -1,17 +1,15 @@
 import React from "react";
-import {
-  AbsoluteFill,
-  Sequence,
-  interpolate,
-  spring,
-  useCurrentFrame,
-  useVideoConfig,
-} from "remotion";
+import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { TransitionSeries, springTiming } from "@remotion/transitions";
+import { slide } from "@remotion/transitions/slide";
+import { wipe } from "@remotion/transitions/wipe";
 import {
   BRAND,
   GoldAccentLine,
   GoldPillBadge,
   KenBurnsBg,
+  LightSweep,
+  MaskedHeadline,
 } from "../components/CinematicHelpers";
 
 interface LandSlideData {
@@ -29,7 +27,7 @@ const LAND_SLIDES: LandSlideData[] = [
     count: "45 ADET",
     title: "2+1 Mercedes-Benz Travego & Tourismo",
     desc: "Riyad – Dubai otoyol konvoyları ve uluslararası kültür turları için çift kaptan güvencesi.",
-    img: "img/ft-otobus-ozel.jpg",
+    img: "img-hd/ft-otobus-ozel.jpg",
     panDir: 1,
   },
   {
@@ -37,7 +35,7 @@ const LAND_SLIDES: LandSlideData[] = [
     count: "50 CM DİZ MESAFESİ",
     title: "2+1 Yatabilen Deri Koltuk & 4K Multimedya",
     desc: "Her koltukta kişisel 4K ekran, 220V priz, 4.5G uydu interneti ve yol boyu sıcak ikram servisi.",
-    img: "img/ft-kabin-kara.jpg",
+    img: "img-hd/ft-kabin-kara.jpg",
     panDir: -1,
   },
   {
@@ -45,7 +43,7 @@ const LAND_SLIDES: LandSlideData[] = [
     count: "25 ADET",
     title: "Özel Şoförlü VIP Mercedes Sprinter",
     desc: "Bakü, Dubai, Riyad ve Kahire terminallerinden otelinize sıfır bekleme ile kapıdan kapıya ulaşım.",
-    img: "img/ft-vip-sprinter.jpg",
+    img: "img-hd/ft-vip-sprinter.jpg",
     panDir: 1,
   },
   {
@@ -53,7 +51,7 @@ const LAND_SLIDES: LandSlideData[] = [
     count: "10 ADET",
     title: "Özel Donanımlı 4x4 Çöl Safari Konvoyu",
     desc: "Sertifikalı çöl kaptanları ve uydu takip desteğiyle altın kum tepelerinde unutulmaz safari.",
-    img: "img/ft-col-safari.jpg",
+    img: "img-hd/ft-col-safari.jpg",
     panDir: -1,
   },
 ];
@@ -61,35 +59,26 @@ const LAND_SLIDES: LandSlideData[] = [
 const LandSlide: React.FC<{ data: LandSlideData; dur: number }> = ({ data, dur }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const s = spring({ frame, fps, config: { damping: 16, stiffness: 115 } });
-  const fadeIn = interpolate(frame, [0, 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const fadeOut = interpolate(frame, [dur - 16, dur], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const s = spring({ frame: frame - 8, fps, config: { damping: 18, stiffness: 110 } });
 
   return (
-    <AbsoluteFill style={{ opacity: Math.min(fadeIn, fadeOut), fontFamily: BRAND.font }}>
+    <AbsoluteFill style={{ fontFamily: BRAND.font }}>
       <KenBurnsBg
         src={data.img}
         durationInFrames={dur}
-        scaleFrom={1.04}
-        scaleTo={1.14}
-        panXFrom={data.panDir * -20}
-        panXTo={data.panDir * 20}
-        overlayGradient="linear-gradient(180deg, rgba(5,17,31,0.52) 0%, rgba(5,17,31,0.18) 45%, rgba(5,17,31,0.90) 100%)"
+        scaleFrom={1.03}
+        scaleTo={1.12}
+        panXFrom={data.panDir * -22}
+        panXTo={data.panDir * 22}
+        overlayGradient="linear-gradient(180deg, rgba(4,15,28,0.50) 0%, rgba(4,15,28,0.16) 45%, rgba(4,15,28,0.92) 100%)"
       />
+      <LightSweep delay={14} duration={56} opacity={0.18} />
 
-      <div style={{ position: "absolute", top: 64, left: 96 }}>
-        <GoldPillBadge icon="🚌" text={data.badge} delay={4} />
+      <div style={{ position: "absolute", top: 62, left: 96 }}>
+        <GoldPillBadge icon="🚌" text={data.badge} delay={5} />
       </div>
 
-      <div
-        style={{
-          position: "absolute",
-          left: 96,
-          right: 96,
-          bottom: 92,
-          transform: `translateY(${interpolate(s, [0, 1], [34, 0])}px)`,
-        }}
-      >
+      <div style={{ position: "absolute", left: 96, right: 96, bottom: 90 }}>
         <div
           style={{
             display: "inline-block",
@@ -98,36 +87,29 @@ const LandSlide: React.FC<{ data: LandSlideData; dur: number }> = ({ data, dur }
             fontSize: 22,
             fontWeight: 900,
             letterSpacing: 2,
-            padding: "8px 24px",
+            padding: "8px 26px",
             borderRadius: 999,
-            marginBottom: 16,
-            boxShadow: "0 8px 22px rgba(212,175,55,0.45)",
+            marginBottom: 14,
+            boxShadow: "0 8px 24px rgba(212,175,55,0.48)",
+            transform: `scale(${interpolate(s, [0, 1], [0.85, 1])})`,
           }}
         >
           {data.count}
         </div>
-        <h2
-          style={{
-            color: BRAND.white,
-            fontSize: 64,
-            fontWeight: 900,
-            margin: 0,
-            letterSpacing: -0.8,
-            textShadow: "0 8px 28px rgba(0,0,0,0.7)",
-          }}
-        >
+        <MaskedHeadline delay={8} fontSize={66}>
           {data.title}
-        </h2>
-        <GoldAccentLine width={200} delay={10} align="left" />
+        </MaskedHeadline>
+        <GoldAccentLine width={210} delay={14} align="left" />
         <p
           style={{
-            color: "rgba(255,255,255,0.9)",
+            color: "rgba(255,255,255,0.92)",
             fontSize: 28,
             fontWeight: 500,
-            maxWidth: 1120,
+            maxWidth: 1160,
             margin: 0,
-            lineHeight: 1.4,
-            textShadow: "0 4px 16px rgba(0,0,0,0.65)",
+            lineHeight: 1.42,
+            opacity: interpolate(frame, [16, 40], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+            textShadow: "0 4px 16px rgba(0,0,0,0.68)",
           }}
         >
           {data.desc}
@@ -137,16 +119,28 @@ const LandSlide: React.FC<{ data: LandSlideData; dur: number }> = ({ data, dur }
   );
 };
 
+// Exact total = 354 * 4 - 24 * 3 = 1416 - 72 = 1344 frames (ZERO dip-to-black cuts!)
 export const Scene5LandFleet: React.FC = () => {
-  // Total = 744 frames -> 4 slides x 186 frames (3.1s each)
-  const dur = 186;
+  const dur = 354;
+  const t = () => springTiming({ config: { damping: 200 }, durationInFrames: 24 });
+
   return (
-    <AbsoluteFill style={{ backgroundColor: BRAND.navyDark }}>
-      {LAND_SLIDES.map((item, i) => (
-        <Sequence key={item.title} from={i * dur} durationInFrames={dur}>
-          <LandSlide data={item} dur={dur} />
-        </Sequence>
-      ))}
-    </AbsoluteFill>
+    <TransitionSeries>
+      <TransitionSeries.Sequence durationInFrames={dur}>
+        <LandSlide data={LAND_SLIDES[0]} dur={dur} />
+      </TransitionSeries.Sequence>
+      <TransitionSeries.Transition presentation={slide({ direction: "from-right" })} timing={t()} />
+      <TransitionSeries.Sequence durationInFrames={dur}>
+        <LandSlide data={LAND_SLIDES[1]} dur={dur} />
+      </TransitionSeries.Sequence>
+      <TransitionSeries.Transition presentation={wipe({ direction: "from-top-right" })} timing={t()} />
+      <TransitionSeries.Sequence durationInFrames={dur}>
+        <LandSlide data={LAND_SLIDES[2]} dur={dur} />
+      </TransitionSeries.Sequence>
+      <TransitionSeries.Transition presentation={slide({ direction: "from-left" })} timing={t()} />
+      <TransitionSeries.Sequence durationInFrames={dur}>
+        <LandSlide data={LAND_SLIDES[3]} dur={dur} />
+      </TransitionSeries.Sequence>
+    </TransitionSeries>
   );
 };

@@ -2,20 +2,29 @@ import React from "react";
 import {
   AbsoluteFill,
   Img,
-  Sequence,
   interpolate,
   spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { BRAND, GoldAccentLine, KenBurnsBg } from "../components/CinematicHelpers";
+import { TransitionSeries, springTiming } from "@remotion/transitions";
+import { slide } from "@remotion/transitions/slide";
+import { wipe } from "@remotion/transitions/wipe";
+import {
+  BRAND,
+  GoldAccentLine,
+  KenBurnsBg,
+  LightSweep,
+  MaskedHeadline,
+} from "../components/CinematicHelpers";
 
 interface CitySlideData {
   name: string;
   subtitle: string;
   tagline: string;
   hub: string;
+  flightInfo: string;
   flag: string;
   img: string;
   panDir: number;
@@ -27,8 +36,9 @@ const CITIES: CitySlideData[] = [
     subtitle: "AZERBAYCAN · HAZAR'IN İNCİSİ",
     tagline: "İçerişehir'in kadim dokusundan Alev Kuleleri'nin modern silüetine uzanan Kafkasya kapısı.",
     hub: "Nizami Merkez Şubesi · Haydar Aliyev Havalimanı (GYD)",
+    flightInfo: "GYD ↔ DXB · RUH · CAI Direkt Uçuş",
     flag: "img/bayrak-azerbaycan.svg",
-    img: "img/ft-baku-ozel.jpg",
+    img: "img-hd/ft-baku-ozel.jpg",
     panDir: 1,
   },
   {
@@ -36,8 +46,9 @@ const CITIES: CitySlideData[] = [
     subtitle: "BİRLEŞİK ARAP EMİRLİKLERİ · KÖRFEZ HUB",
     tagline: "Burj Khalifa, lüks çöl safarileri ve 7/24 kesintisiz körfez operasyon merkezimiz.",
     hub: "Sheikh Zayed Tower 3 · Dubai Terminal 3 VIP Masası (DXB)",
+    flightInfo: "DXB ↔ Günlük Hava & 2+1 Otoyol Seferi",
     flag: "img/bayrak-bae.svg",
-    img: "img/ft-dubai-ozel.jpg",
+    img: "img-hd/ft-dubai-ozel.jpg",
     panDir: -1,
   },
   {
@@ -45,8 +56,9 @@ const CITIES: CitySlideData[] = [
     subtitle: "SUUDİ ARABİSTAN · KRALLIĞIN KALBİ",
     tagline: "Tarihi Diriyah, Kingdom Centre ve 80 araçlık lüks kara filomuzun ana operasyon üssü.",
     hub: "Al Olaya İş Merkezi · Kral Halid Havalimanı (RUH)",
+    flightInfo: "RUH ↔ Körfez & Kızıldeniz Ana Aktarma",
     flag: "img/bayrak-suudi.svg",
-    img: "img/ft-riyad-ozel.jpg",
+    img: "img-hd/ft-riyad-ozel.jpg",
     panDir: 1,
   },
   {
@@ -54,8 +66,9 @@ const CITIES: CitySlideData[] = [
     subtitle: "MISIR · 4.500 YILLIK MEDENİYET",
     tagline: "Gize Piramitleri, Büyük Mısır Müzesi ve Nil gün batımında unutulmaz kültür yolculuğu.",
     hub: "Tahrir Nil İş Kulesi · Kahire Uluslararası (CAI)",
+    flightInfo: "CAI ↔ Arkeolog Rehberli Özel Kültür Turları",
     flag: "img/bayrak-misir.svg",
-    img: "img/ft-kahire-ozel.jpg",
+    img: "img-hd/ft-kahire-ozel.jpg",
     panDir: -1,
   },
 ];
@@ -67,49 +80,52 @@ const CityCardSlide: React.FC<{ data: CitySlideData; index: number; dur: number 
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-
-  const enter = spring({ frame, fps, config: { damping: 16, stiffness: 105 } });
-  const fadeOut = interpolate(frame, [dur - 20, dur], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const fadeIn = interpolate(frame, [0, 18], [0, 1], {
+  const enter = spring({ frame: frame - 8, fps, config: { damping: 18, stiffness: 105 } });
+  const subOp = interpolate(frame, [20, 48], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   return (
-    <AbsoluteFill style={{ opacity: Math.min(fadeIn, fadeOut), fontFamily: BRAND.font }}>
+    <AbsoluteFill style={{ fontFamily: BRAND.font }}>
       <KenBurnsBg
         src={data.img}
         durationInFrames={dur}
-        scaleFrom={1.04}
-        scaleTo={1.15}
-        panXFrom={data.panDir * -26}
-        panXTo={data.panDir * 26}
-        overlayGradient="linear-gradient(90deg, rgba(5,17,31,0.88) 0%, rgba(5,17,31,0.52) 52%, rgba(5,17,31,0.18) 100%)"
+        scaleFrom={1.03}
+        scaleTo={1.12}
+        panXFrom={data.panDir * -28}
+        panXTo={data.panDir * 28}
+        overlayGradient="linear-gradient(90deg, rgba(4,15,28,0.88) 0%, rgba(4,15,28,0.50) 52%, rgba(4,15,28,0.16) 100%)"
       />
+      <LightSweep delay={12} duration={60} opacity={0.18} />
 
       {/* Left Editorial Cinema Block */}
       <div
         style={{
           position: "absolute",
-          left: 110,
-          bottom: 120,
-          maxWidth: 920,
-          transform: `translateY(${interpolate(enter, [0, 1], [42, 0])}px)`,
+          left: 108,
+          bottom: 112,
+          maxWidth: 960,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 18, marginBottom: 18 }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 18,
+            marginBottom: 16,
+            opacity: interpolate(frame, [4, 24], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+          }}
+        >
           <Img
             src={staticFile(data.flag)}
             style={{
-              width: 58,
+              width: 60,
               height: 40,
               borderRadius: 6,
               objectFit: "cover",
-              boxShadow: "0 4px 16px rgba(0,0,0,0.45)",
-              border: "1.5px solid rgba(255,255,255,0.4)",
+              boxShadow: "0 6px 18px rgba(0,0,0,0.48)",
+              border: "1.5px solid rgba(255,255,255,0.45)",
             }}
           />
           <span
@@ -124,70 +140,74 @@ const CityCardSlide: React.FC<{ data: CitySlideData; index: number; dur: number 
           </span>
         </div>
 
-        <h2
-          style={{
-            color: BRAND.white,
-            fontSize: 116,
-            fontWeight: 900,
-            lineHeight: 0.98,
-            margin: 0,
-            letterSpacing: -2,
-            textShadow: "0 10px 34px rgba(0,0,0,0.7)",
-          }}
-        >
+        <MaskedHeadline delay={10} fontSize={118} style={{ letterSpacing: -2.5 }}>
           {data.name}
-        </h2>
+        </MaskedHeadline>
 
-        <GoldAccentLine width={220} delay={12} align="left" />
+        <GoldAccentLine width={240} delay={16} align="left" />
 
         <p
           style={{
-            color: "rgba(255,255,255,0.92)",
+            color: "rgba(255,255,255,0.93)",
             fontSize: 30,
             fontWeight: 500,
             lineHeight: 1.42,
             margin: "0 0 26px",
-            textShadow: "0 4px 16px rgba(0,0,0,0.7)",
+            opacity: subOp,
+            transform: `translateY(${interpolate(enter, [0, 1], [24, 0])}px)`,
+            textShadow: "0 4px 18px rgba(0,0,0,0.72)",
           }}
         >
           {data.tagline}
         </p>
 
-        <div
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 12,
-            padding: "14px 26px",
-            borderRadius: 14,
-            background: "rgba(6, 20, 36, 0.78)",
-            border: "1px solid rgba(212, 175, 55, 0.55)",
-            color: BRAND.goldLight,
-            fontSize: 21,
-            fontWeight: 700,
-          }}
-        >
-          <span>📍</span>
-          <span>{data.hub}</span>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 14, opacity: subOp }}>
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 12,
+              padding: "13px 24px",
+              borderRadius: 14,
+              background: "rgba(5, 18, 34, 0.82)",
+              border: "1.5px solid rgba(212, 175, 55, 0.58)",
+              color: BRAND.goldLight,
+              fontSize: 20,
+              fontWeight: 700,
+            }}
+          >
+            <span>📍</span>
+            <span>{data.hub}</span>
+          </div>
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 10,
+              padding: "13px 22px",
+              borderRadius: 14,
+              background: "rgba(212, 175, 55, 0.16)",
+              border: "1.5px solid rgba(253, 230, 138, 0.45)",
+              color: BRAND.white,
+              fontSize: 19,
+              fontWeight: 700,
+            }}
+          >
+            <span>✈️</span>
+            <span>{data.flightInfo}</span>
+          </div>
         </div>
       </div>
 
-      {/* Right-Side Chapter Counter (01 / 04) */}
-      <div
-        style={{
-          position: "absolute",
-          right: 110,
-          bottom: 125,
-          textAlign: "right",
-        }}
-      >
+      {/* Right-Side Chapter Counter */}
+      <div style={{ position: "absolute", right: 108, bottom: 118, textAlign: "right" }}>
         <div
           style={{
-            fontSize: 82,
+            fontSize: 88,
             fontWeight: 900,
-            color: "rgba(253, 230, 138, 0.9)",
+            color: "rgba(253, 230, 138, 0.92)",
             lineHeight: 1,
-            textShadow: "0 6px 24px rgba(0,0,0,0.6)",
+            textShadow: "0 8px 28px rgba(0,0,0,0.65)",
           }}
         >
           0{index + 1}
@@ -196,7 +216,7 @@ const CityCardSlide: React.FC<{ data: CitySlideData; index: number; dur: number 
           style={{
             fontSize: 20,
             fontWeight: 700,
-            color: "rgba(255,255,255,0.72)",
+            color: "rgba(255,255,255,0.74)",
             letterSpacing: 3,
             marginTop: 6,
           }}
@@ -208,16 +228,28 @@ const CityCardSlide: React.FC<{ data: CitySlideData; index: number; dur: number 
   );
 };
 
+// Exact total = 384 * 4 - 24 * 3 = 1536 - 72 = 1464 frames (ZERO dip-to-black cuts!)
 export const Scene3Capitals: React.FC = () => {
-  // Total Scene3Capitals duration = 984 frames -> 4 slides x 246 frames (4.1s each)
-  const slideDur = 246;
+  const slideDur = 384;
+  const t = () => springTiming({ config: { damping: 200 }, durationInFrames: 24 });
+
   return (
-    <AbsoluteFill style={{ backgroundColor: BRAND.navyDark }}>
-      {CITIES.map((city, i) => (
-        <Sequence key={city.name} from={i * slideDur} durationInFrames={slideDur}>
-          <CityCardSlide data={city} index={i} dur={slideDur} />
-        </Sequence>
-      ))}
-    </AbsoluteFill>
+    <TransitionSeries>
+      <TransitionSeries.Sequence durationInFrames={slideDur}>
+        <CityCardSlide data={CITIES[0]} index={0} dur={slideDur} />
+      </TransitionSeries.Sequence>
+      <TransitionSeries.Transition presentation={slide({ direction: "from-right" })} timing={t()} />
+      <TransitionSeries.Sequence durationInFrames={slideDur}>
+        <CityCardSlide data={CITIES[1]} index={1} dur={slideDur} />
+      </TransitionSeries.Sequence>
+      <TransitionSeries.Transition presentation={wipe({ direction: "from-bottom-left" })} timing={t()} />
+      <TransitionSeries.Sequence durationInFrames={slideDur}>
+        <CityCardSlide data={CITIES[2]} index={2} dur={slideDur} />
+      </TransitionSeries.Sequence>
+      <TransitionSeries.Transition presentation={slide({ direction: "from-right" })} timing={t()} />
+      <TransitionSeries.Sequence durationInFrames={slideDur}>
+        <CityCardSlide data={CITIES[3]} index={3} dur={slideDur} />
+      </TransitionSeries.Sequence>
+    </TransitionSeries>
   );
 };
