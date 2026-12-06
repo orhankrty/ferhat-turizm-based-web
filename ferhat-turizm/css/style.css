@@ -6945,6 +6945,346 @@ body.preloader-aktif {
   border-color: #fde68a;
 }
 
+/* ==========================================================================
+   İNTERAKTİF CANLI 4 BAŞKENT GÖK & ROTA SAHNESİ + SOFT AMBIENT ORBLAR
+   ========================================================================== */
+.ft-rota-sahnesi,
+.bolum-koyu {
+  position: relative;
+  overflow: hidden;
+}
+
+.ft-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+.ft-orb-1 {
+  width: 440px;
+  height: 440px;
+  top: -140px;
+  left: -120px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, transparent 68%);
+}
+
+.ft-orb-2 {
+  width: 520px;
+  height: 520px;
+  bottom: -180px;
+  right: -130px;
+  background: radial-gradient(circle, rgba(46, 108, 164, 0.22) 0%, transparent 68%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ftOrbSuzul {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50%      { transform: translate3d(28px, -22px, 0) scale(1.07); }
+  }
+  .ft-orb-1 { animation: ftOrbSuzul 14s ease-in-out infinite; }
+  .ft-orb-2 { animation: ftOrbSuzul 18s ease-in-out infinite reverse; }
+}
+
+.ft-gok-kart,
+.ft-telemetri-kart {
+  background: linear-gradient(160deg, rgba(11, 34, 56, 0.84) 0%, rgba(5, 17, 31, 0.94) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  border-radius: 22px;
+  padding: 1.5rem;
+  box-shadow: 0 22px 54px rgba(2, 9, 18, 0.45);
+  display: flex;
+  flex-direction: column;
+}
+
+.ft-gok-ust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0.75rem;
+}
+
+.ft-gok-canli-etiket {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: #fde68a;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.36);
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+}
+
+.ft-gok-nokta {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.85);
+}
+
+.ft-gok-ipucu {
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.ft-gok-svg-kapsayici {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ft-gok-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.ft-rota-yay {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1.8;
+  stroke-dasharray: 5 6;
+  transition: stroke 0.3s ease, stroke-width 0.3s ease, opacity 0.3s ease;
+}
+
+.ft-rota-yay.vurgulu {
+  stroke: url(#ftKoridorAltin);
+  stroke-width: 3;
+  stroke-dasharray: none;
+  filter: drop-shadow(0 0 6px rgba(253, 230, 138, 0.65));
+}
+
+.ft-sehir-dugum {
+  cursor: pointer;
+  outline: none;
+}
+
+.ft-dugum-halka {
+  fill: rgba(212, 175, 55, 0.12);
+  stroke: rgba(253, 230, 138, 0.38);
+  stroke-width: 1.2;
+  transition: fill 0.25s ease, stroke 0.25s ease;
+}
+
+.ft-sehir-dugum.aktif .ft-dugum-halka,
+.ft-sehir-dugum:hover .ft-dugum-halka {
+  fill: rgba(212, 175, 55, 0.28);
+  stroke: #fde68a;
+}
+
+.ft-dugum-cekirdek {
+  fill: #d4af37;
+  stroke: #061524;
+  stroke-width: 2.5;
+  transition: fill 0.25s ease;
+}
+
+.ft-sehir-dugum.aktif .ft-dugum-cekirdek,
+.ft-sehir-dugum:hover .ft-dugum-cekirdek {
+  fill: #fde68a;
+}
+
+.ft-dugum-etiket-kutu {
+  fill: rgba(5, 17, 31, 0.88);
+  stroke: rgba(212, 175, 55, 0.34);
+  stroke-width: 1.1;
+  transition: stroke 0.25s ease, fill 0.25s ease;
+}
+
+.ft-sehir-dugum.aktif .ft-dugum-etiket-kutu,
+.ft-sehir-dugum:hover .ft-dugum-etiket-kutu {
+  fill: rgba(11, 34, 56, 0.96);
+  stroke: #fde68a;
+}
+
+.ft-dugum-sehir {
+  fill: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.ft-dugum-kod {
+  fill: #fde68a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.ft-dugum-ulke {
+  fill: rgba(255, 255, 255, 0.62);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.ft-telemetri-sekmeler {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 1.35rem;
+}
+
+.ft-rota-sekme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0.5rem 0.4rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.ft-rota-sekme:hover {
+  border-color: rgba(212, 175, 55, 0.55);
+  color: #ffffff;
+  transform: translate3d(0, -1px, 0);
+}
+
+.ft-rota-sekme.aktif {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: #fde68a;
+  color: #fde68a;
+}
+
+.ft-telemetri-baslik {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 1rem;
+}
+
+.ft-telemetri-kod {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #fde68a;
+  margin-bottom: 4px;
+}
+
+.ft-telemetri-sehir {
+  color: #ffffff !important;
+  font-size: 1.45rem;
+  margin: 0;
+}
+
+.ft-telemetri-saat-kutu {
+  text-align: right;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  border-radius: 12px;
+  padding: 0.42rem 0.8rem;
+  flex-shrink: 0;
+}
+
+.ft-telemetri-saat-etiket {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ft-telemetri-saat {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #fde68a;
+  font-variant-numeric: tabular-nums;
+}
+
+.ft-telemetri-ozet {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.ft-telemetri-metrikler {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 1.35rem;
+}
+
+.ft-tel-kutu {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+}
+
+.ft-tel-kutu span {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  color: rgba(253, 230, 138, 0.82);
+  margin-bottom: 3px;
+}
+
+.ft-tel-kutu strong {
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.ft-telemetri-aksiyon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.ft-tel-sube-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 1.15rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff !important;
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ft-tel-sube-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fde68a;
+  color: #fde68a !important;
+}
+
+@media (max-width: 575.98px) {
+  .ft-telemetri-sekmeler {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ft-telemetri-metrikler {
+    grid-template-columns: 1fr;
+  }
+  .ft-telemetri-aksiyon .ft-tel-sube-btn {
+    width: 100%;
+    height: 44px;
+  }
+}
+
 /* Yatay Telefon (Landscape Mobile · max-height: 520px) Sinema Modalı Sığdırma */
 @media (max-height: 520px) and (orientation: landscape) {
   .tanitim-sinema-katman {

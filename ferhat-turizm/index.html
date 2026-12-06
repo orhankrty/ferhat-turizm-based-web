@@ -460,6 +460,189 @@
     </div>
   </section>
 
+  <!-- İNTERAKTİF CANLI 4 BAŞKENT GÖK & ROTA SAHNESİ (UÇAN JETLER & CANLI YEREL SAAT) -->
+  <section class="bolum bolum-koyu ft-rota-sahnesi" id="canliRotaSahnesi">
+    <div class="ft-orb ft-orb-1" aria-hidden="true"></div>
+    <div class="ft-orb ft-orb-2" aria-hidden="true"></div>
+
+    <div class="container position-relative" style="z-index: 2;">
+      <div class="bolum-baslik mb-5">
+        <span class="ust-baslik">✦ Etkileşimli Canlı Hava &amp; Kara Koridoru</span>
+        <h2 class="bolum-ana-baslik">4 Başkent Arasında Canlı Uçuş Sahnesi</h2>
+        <p class="giris-metni">
+          Haritadaki herhangi bir başkente tıklayın veya üzerine gelin; canlı yerel saati, aktif uçak modelini, uçuş süresini ve bağlantılı koridorları anlık keşfedin.
+        </p>
+      </div>
+
+      <div class="row g-4 align-items-stretch">
+        <!-- SOL: CANLI UÇAN JETLİ İNTERAKTİF SVG RADAR SAHNESİ -->
+        <div class="col-lg-7">
+          <div class="ft-gok-kart h-100">
+            <div class="ft-gok-ust">
+              <span class="ft-gok-canli-etiket">
+                <span class="ft-gok-nokta" aria-hidden="true"></span>
+                CANLI 4 BAŞKENT KORİDORU
+              </span>
+              <span class="ft-gok-ipucu">Başkente dokunun veya üzerine gelin</span>
+            </div>
+
+            <div class="ft-gok-svg-kapsayici">
+              <svg class="ft-gok-svg" viewBox="0 0 760 430" role="img" aria-label="Bakü, Dubai, Riyad ve Kahire arası canlı uçuş koridorları">
+                <defs>
+                  <linearGradient id="ftKoridorAltin" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#d4af37"/>
+                    <stop offset="50%" stop-color="#fde68a"/>
+                    <stop offset="100%" stop-color="#f59e0b"/>
+                  </linearGradient>
+                  <radialGradient id="ftRadarZemin" cx="50%" cy="50%" r="52%">
+                    <stop offset="0%" stop-color="rgba(212, 175, 55, 0.13)"/>
+                    <stop offset="60%" stop-color="rgba(11, 34, 56, 0.08)"/>
+                    <stop offset="100%" stop-color="transparent"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Arka Radar Halesi & Eşmerkezli Halkalar -->
+                <circle cx="380" cy="215" r="205" fill="url(#ftRadarZemin)"/>
+                <circle cx="380" cy="215" r="88" fill="none" stroke="rgba(212, 175, 55, 0.14)" stroke-dasharray="4 7"/>
+                <circle cx="380" cy="215" r="154" fill="none" stroke="rgba(212, 175, 55, 0.11)" stroke-dasharray="6 10"/>
+                <circle cx="380" cy="215" r="214" fill="none" stroke="rgba(255, 255, 255, 0.06)"/>
+
+                <!-- 6 Eğrisel Uçuş Koridoru -->
+                <path id="ftYolBakuDubai" class="ft-rota-yay" data-sehirler="baku dubai" d="M 455 86 Q 590 120 635 242"/>
+                <path id="ftYolDubaiRiyad" class="ft-rota-yay" data-sehirler="dubai riyad" d="M 635 242 Q 525 342 405 330"/>
+                <path id="ftYolRiyadKahire" class="ft-rota-yay" data-sehirler="riyad kahire" d="M 405 330 Q 245 348 122 238"/>
+                <path id="ftYolKahireBaku" class="ft-rota-yay" data-sehirler="kahire baku" d="M 122 238 Q 258 95 455 86"/>
+                <path id="ftYolBakuRiyad" class="ft-rota-yay" data-sehirler="baku riyad" d="M 455 86 Q 402 208 405 330"/>
+                <path id="ftYolKahireDubai" class="ft-rota-yay" data-sehirler="kahire dubai" d="M 122 238 Q 382 158 635 242"/>
+
+                <!-- Rotalar Boyunca Gerçek Zamanlı Uçan 3 Altın Jet -->
+                <g class="ft-hareketli-jet">
+                  <polygon points="10,0 -6,-5 -3,0 -6,5" fill="#fde68a" stroke="#061524" stroke-width="1"/>
+                  <animateMotion dur="6.8s" repeatCount="indefinite" rotate="auto">
+                    <mpath href="#ftYolBakuDubai"/>
+                  </animateMotion>
+                </g>
+                <g class="ft-hareketli-jet">
+                  <polygon points="10,0 -6,-5 -3,0 -6,5" fill="#fde68a" stroke="#061524" stroke-width="1"/>
+                  <animateMotion dur="8.4s" repeatCount="indefinite" rotate="auto">
+                    <mpath href="#ftYolKahireDubai"/>
+                  </animateMotion>
+                </g>
+                <g class="ft-hareketli-jet">
+                  <polygon points="10,0 -6,-5 -3,0 -6,5" fill="#fde68a" stroke="#061524" stroke-width="1"/>
+                  <animateMotion dur="7.5s" repeatCount="indefinite" rotate="auto">
+                    <mpath href="#ftYolKahireBaku"/>
+                  </animateMotion>
+                </g>
+
+                <!-- 4 Tıklanabilir / Hover Etkileşimli Başkent Noktası -->
+                <g class="ft-sehir-dugum aktif" data-sehir="baku" tabindex="0" role="button" aria-label="Bakü merkezini seç">
+                  <circle class="ft-dugum-halka" cx="455" cy="86" r="22"/>
+                  <circle class="ft-dugum-cekirdek" cx="455" cy="86" r="8"/>
+                  <rect x="476" y="64" width="118" height="44" rx="12" class="ft-dugum-etiket-kutu"/>
+                  <text x="490" y="84" class="ft-dugum-sehir">Bakü</text>
+                  <text x="550" y="84" class="ft-dugum-kod">GYD</text>
+                  <text x="490" y="100" class="ft-dugum-ulke">Azerbaycan</text>
+                </g>
+
+                <g class="ft-sehir-dugum" data-sehir="dubai" tabindex="0" role="button" aria-label="Dubai merkezini seç">
+                  <circle class="ft-dugum-halka" cx="635" cy="242" r="22"/>
+                  <circle class="ft-dugum-cekirdek" cx="635" cy="242" r="8"/>
+                  <rect x="556" y="264" width="124" height="44" rx="12" class="ft-dugum-etiket-kutu"/>
+                  <text x="570" y="284" class="ft-dugum-sehir">Dubai</text>
+                  <text x="636" y="284" class="ft-dugum-kod">DXB</text>
+                  <text x="570" y="300" class="ft-dugum-ulke">B.A.E · Körfez</text>
+                </g>
+
+                <g class="ft-sehir-dugum" data-sehir="riyad" tabindex="0" role="button" aria-label="Riyad merkezini seç">
+                  <circle class="ft-dugum-halka" cx="405" cy="330" r="22"/>
+                  <circle class="ft-dugum-cekirdek" cx="405" cy="330" r="8"/>
+                  <rect x="336" y="352" width="138" height="44" rx="12" class="ft-dugum-etiket-kutu"/>
+                  <text x="350" y="372" class="ft-dugum-sehir">Riyad</text>
+                  <text x="424" y="372" class="ft-dugum-kod">RUH</text>
+                  <text x="350" y="388" class="ft-dugum-ulke">Suudi Arabistan</text>
+                </g>
+
+                <g class="ft-sehir-dugum" data-sehir="kahire" tabindex="0" role="button" aria-label="Kahire merkezini seç">
+                  <circle class="ft-dugum-halka" cx="122" cy="238" r="22"/>
+                  <circle class="ft-dugum-cekirdek" cx="122" cy="238" r="8"/>
+                  <rect x="46" y="260" width="132" height="44" rx="12" class="ft-dugum-etiket-kutu"/>
+                  <text x="60" y="280" class="ft-dugum-sehir">Kahire</text>
+                  <text x="134" y="280" class="ft-dugum-kod">CAI</text>
+                  <text x="60" y="296" class="ft-dugum-ulke">Mısır · Nil</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- SAĞ: CANLI YEREL SAAT & ROTA TELEMETRİ CAM KARTI -->
+        <div class="col-lg-5">
+          <div class="ft-telemetri-kart h-100" id="rotaTelemetriKart">
+            <!-- 4 Başkent Hızlı Seçim Hapları -->
+            <div class="ft-telemetri-sekmeler" role="tablist" aria-label="Başkent Seçimi">
+              <button type="button" class="ft-rota-sekme aktif" data-sehir="baku">
+                <img src="assets/img/bayrak-azerbaycan.svg" alt="Bakü" class="bayrak-simge" decoding="async">
+                <span>Bakü</span>
+              </button>
+              <button type="button" class="ft-rota-sekme" data-sehir="dubai">
+                <img src="assets/img/bayrak-bae.svg" alt="Dubai" class="bayrak-simge" decoding="async">
+                <span>Dubai</span>
+              </button>
+              <button type="button" class="ft-rota-sekme" data-sehir="riyad">
+                <img src="assets/img/bayrak-suudi.svg" alt="Riyad" class="bayrak-simge" decoding="async">
+                <span>Riyad</span>
+              </button>
+              <button type="button" class="ft-rota-sekme" data-sehir="kahire">
+                <img src="assets/img/bayrak-misir.svg" alt="Kahire" class="bayrak-simge" decoding="async">
+                <span>Kahire</span>
+              </button>
+            </div>
+
+            <div class="ft-telemetri-baslik">
+              <div>
+                <span class="ft-telemetri-kod" id="ftTelKod">GYD &middot; AZERBAYCAN</span>
+                <h3 class="ft-telemetri-sehir" id="ftTelAd">Bakü Hazar Merkezi</h3>
+              </div>
+              <div class="ft-telemetri-saat-kutu">
+                <span class="ft-telemetri-saat-etiket">YEREL SAAT</span>
+                <strong class="ft-telemetri-saat" id="ftTelSaat">--:--</strong>
+              </div>
+            </div>
+
+            <p class="ft-telemetri-ozet" id="ftTelOzet">
+              Haydar Aliyev Havalimanı VIP terminalinden Dubai, Riyad ve Kahire'ye her gün direkt özel uçak seferleri ve Nizami Merkez Şube karşılama hizmeti.
+            </p>
+
+            <div class="ft-telemetri-metrikler">
+              <div class="ft-tel-kutu">
+                <span>ÖNE ÇIKAN UÇAK</span>
+                <strong id="ftTelUcak">Airbus A320neo “Gökbörü”</strong>
+              </div>
+              <div class="ft-tel-kutu">
+                <span>ORT. UÇUŞ SÜRESİ</span>
+                <strong id="ftTelSure">2s 55dk (DXB)</strong>
+              </div>
+              <div class="ft-tel-kutu">
+                <span>HAFTALIK SEFER</span>
+                <strong id="ftTelFrekans">14 Direkt Uçuş</strong>
+              </div>
+              <div class="ft-tel-kutu">
+                <span>VIP LOUNGE &amp; TRANSFER</span>
+                <strong id="ftTelLounge">7/24 CIP + Sprinter</strong>
+              </div>
+            </div>
+
+            <div class="ft-telemetri-aksiyon">
+              <a href="bilet-detay.html?tur=baku" class="ozel-buton ozel-buton-altin flex-grow-1" id="ftTelBiletLink">Bakü Seferlerini İncele &rarr;</a>
+              <a href="sube-tanitim.html#baku" class="ft-tel-sube-btn" id="ftTelSubeLink">Şube Detayı</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- KEŞİF & KURUMSAL AYRICALIKLAR VİTRİNİ -->
   <section class="bolum bolum-beyaz">
     <div class="container">

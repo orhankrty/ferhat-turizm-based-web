@@ -2231,4 +2231,142 @@ document.addEventListener("DOMContentLoaded", function () {
       this.setAttribute("aria-label", durdu ? "Kayan şeridi oynat" : "Kayan şeridi duraklat");
     });
   }
+
+  // =========================================================================
+  // 32. İNTERAKTİF CANLI 4 BAŞKENT GÖK & ROTA SAHNESİ (CANLI YEREL SAAT)
+  // =========================================================================
+  const rotaSahnesi = document.getElementById("canliRotaSahnesi");
+  if (rotaSahnesi) {
+    const sehirVeri = {
+      baku: {
+        kod: "GYD · AZERBAYCAN",
+        ad: "Bakü Hazar Merkezi",
+        tz: "Asia/Baku",
+        ozet: "Haydar Aliyev Havalimanı VIP terminalinden Dubai, Riyad ve Kahire'ye her gün direkt özel uçak seferleri ve Nizami Merkez Şube karşılama hizmeti.",
+        ucak: "Airbus A320neo “Gökbörü”",
+        sure: "2s 55dk (DXB)",
+        frekans: "14 Direkt Uçuş",
+        lounge: "7/24 CIP + Sprinter",
+        bilet: "bilet-detay.html?tur=baku",
+        biletYazi: "Bakü Seferlerini İncele →",
+        sube: "sube-tanitim.html#baku"
+      },
+      dubai: {
+        kod: "DXB · BİRLEŞİK ARAP EMİRLİKLERİ",
+        ad: "Dubai Körfez Hub",
+        tz: "Asia/Dubai",
+        ozet: "Sheikh Zayed Tower 3 merkez ofisimiz ve Terminal 3 VIP masamızla Körfez uçuşları, 2+1 Riyad otoyol konvoyları ve çöl safari organizasyonları.",
+        ucak: "Embraer E195-E2 “Körfez Yıldızı”",
+        sure: "1s 45dk (RUH)",
+        frekans: "18 Direkt Uçuş",
+        lounge: "Terminal 3 VIP Lounge",
+        bilet: "bilet-detay.html?tur=dubai",
+        biletYazi: "Dubai Seferlerini İncele →",
+        sube: "sube-tanitim.html#dubai"
+      },
+      riyad: {
+        kod: "RUH · SUUDİ ARABİSTAN",
+        ad: "Riyad Krallık Filo Üssü",
+        tz: "Asia/Riyadh",
+        ozet: "80 araçlık 2+1 Mercedes Travego kara filomuzun ana operasyon merkezi; Kral Halid Havalimanı direkt uçuşları ve Al Olaya VIP şube desteği.",
+        ucak: "Boeing 737-800 “Nil Şahini”",
+        sure: "2s 40dk (CAI)",
+        frekans: "Günlük Hava & 2+1 Filo",
+        lounge: "Al Olaya VIP + 80 Araç",
+        bilet: "bilet-detay.html?tur=riyad",
+        biletYazi: "Riyad Seferlerini İncele →",
+        sube: "sube-tanitim.html#riyad"
+      },
+      kahire: {
+        kod: "CAI · MISIR · NİL VADİSİ",
+        ad: "Kahire Medeniyet Kapısı",
+        tz: "Africa/Cairo",
+        ozet: "Tahrir Nil İş Kulesi merkezimizden Gize Piramitleri arkeolog rehberli kültür turları, Nil akşam turları ve 3 başkente karşılıklı uçuş ağı.",
+        ucak: "Boeing 737-800 “Nil Şahini”",
+        sure: "3s 20dk (GYD)",
+        frekans: "12 Direkt Uçuş",
+        lounge: "CAI VIP Karşılama",
+        bilet: "bilet-detay.html?tur=kahire",
+        biletYazi: "Kahire Seferlerini İncele →",
+        sube: "sube-tanitim.html#kahire"
+      }
+    };
+
+    const dugumler = Array.from(rotaSahnesi.querySelectorAll(".ft-sehir-dugum"));
+    const sekmeler = Array.from(rotaSahnesi.querySelectorAll(".ft-rota-sekme"));
+    const yaylar = Array.from(rotaSahnesi.querySelectorAll(".ft-rota-yay"));
+    const elKod = document.getElementById("ftTelKod");
+    const elAd = document.getElementById("ftTelAd");
+    const elSaat = document.getElementById("ftTelSaat");
+    const elOzet = document.getElementById("ftTelOzet");
+    const elUcak = document.getElementById("ftTelUcak");
+    const elSure = document.getElementById("ftTelSure");
+    const elFrekans = document.getElementById("ftTelFrekans");
+    const elLounge = document.getElementById("ftTelLounge");
+    const elBilet = document.getElementById("ftTelBiletLink");
+    const elSube = document.getElementById("ftTelSubeLink");
+
+    let aktifSehir = "baku";
+
+    function yerelSaatYaz(tz) {
+      if (!elSaat) return;
+      try {
+        elSaat.textContent = new Intl.DateTimeFormat("tr-TR", {
+          timeZone: tz,
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        }).format(new Date());
+      } catch (e) {
+        elSaat.textContent = "14:30";
+      }
+    }
+
+    function sehirSec(anahtar) {
+      const v = sehirVeri[anahtar];
+      if (!v) return;
+      aktifSehir = anahtar;
+
+      dugumler.forEach(function (d) {
+        d.classList.toggle("aktif", d.getAttribute("data-sehir") === anahtar);
+      });
+      sekmeler.forEach(function (s) {
+        s.classList.toggle("aktif", s.getAttribute("data-sehir") === anahtar);
+      });
+      yaylar.forEach(function (y) {
+        const list = (y.getAttribute("data-sehirler") || "").split(" ");
+        y.classList.toggle("vurgulu", list.indexOf(anahtar) !== -1);
+      });
+
+      if (elKod) elKod.textContent = v.kod;
+      if (elAd) elAd.textContent = v.ad;
+      if (elOzet) elOzet.textContent = v.ozet;
+      if (elUcak) elUcak.textContent = v.ucak;
+      if (elSure) elSure.textContent = v.sure;
+      if (elFrekans) elFrekans.textContent = v.frekans;
+      if (elLounge) elLounge.textContent = v.lounge;
+      if (elBilet) { elBilet.href = v.bilet; elBilet.textContent = v.biletYazi; }
+      if (elSube) elSube.href = v.sube;
+      yerelSaatYaz(v.tz);
+    }
+
+    dugumler.forEach(function (d) {
+      const key = d.getAttribute("data-sehir");
+      d.addEventListener("click", function () { sehirSec(key); });
+      d.addEventListener("mouseenter", function () { sehirSec(key); });
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sehirSec(key); }
+      });
+    });
+
+    sekmeler.forEach(function (s) {
+      s.addEventListener("click", function () { sehirSec(this.getAttribute("data-sehir")); });
+    });
+
+    sehirSec("baku");
+    setInterval(function () {
+      if (sehirVeri[aktifSehir]) yerelSaatYaz(sehirVeri[aktifSehir].tz);
+    }, 1000);
+  }
 });
