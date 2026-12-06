@@ -7446,6 +7446,398 @@ body.preloader-aktif .ft-imlec-halka {
   }
 }
 
+/* ==========================================================================
+   FAZ 2: SİTE GENELİ UÇAN KAÇAN KİNETİK MOTOR (21 SAYFA · %100 GPU)
+   - Kaydırmayla Uçan Altın Jet · Altın Uçuş İzi & Şok Halkası Tuvali
+   - 19 Sayfa Canlı Hero Gökyüzü + 3D Parallax · View Transitions Kart Morflama
+   - Uçan Sepet Parabolü · Ctrl+K Komut Paleti · Canlı Hareketlilik Bildirimi
+   ========================================================================== */
+
+/* 18 İç Sayfa Hero'sunda Canlı Yıldız Tozu + Ufukta Jet Güvenli Katmanlama */
+.sayfa-vitrini {
+  position: relative;
+  overflow: hidden;
+}
+
+.sayfa-vitrini > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.vitrin-icerik,
+.sayfa-vitrin-icerik {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Kaydırmayla Uçan Altın Jet (Üst Altın İlerleme Çubuğu Ucunda) */
+.ft-scroll-jet {
+  position: fixed;
+  top: 1px;
+  left: 0;
+  z-index: 1205;
+  width: 24px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  color: #fde68a;
+  filter: drop-shadow(0 0 8px rgba(253, 230, 138, 0.95));
+  will-change: transform, opacity;
+  transition: opacity 0.25s ease;
+}
+
+.ft-scroll-jet.gorunur {
+  opacity: 1;
+}
+
+body.preloader-aktif .ft-scroll-jet,
+body.sinema-acik .ft-scroll-jet,
+body.ft-sakin-mod .ft-scroll-jet {
+  opacity: 0 !important;
+}
+
+/* Fare İmleci Altın Uçuş İzi & Tıklama Şok Halkası Canvası */
+.ft-ucus-izi-tuval {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1985;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+body.preloader-aktif .ft-ucus-izi-tuval,
+body.sinema-acik .ft-ucus-izi-tuval,
+body.ft-sakin-mod .ft-ucus-izi-tuval {
+  opacity: 0 !important;
+  visibility: hidden;
+}
+
+/* Sakin Mod (Kullanıcı İsteğiyle Tüm Sürekli Efektleri Yumuşatır) */
+body.ft-sakin-mod .ft-imlec-halka,
+body.ft-sakin-mod .vitrin-ucan-ucak,
+body.ft-sakin-mod .ft-orb {
+  opacity: 0 !important;
+  animation-play-state: paused !important;
+}
+
+body.ft-sakin-mod .ft-kayan-iz {
+  animation-play-state: paused !important;
+}
+
+/* Modern View Transitions API — Kart Filtreleme & Sıralama Morflaması */
+:root {
+  view-transition-name: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+.ft-vt-kart {
+  view-transition-class: ft-kart-gecis;
+}
+
+::view-transition-group(.ft-kart-gecis) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 3D Kartlar için Genişletilmiş Altın Spot + Parıltı Efekti */
+.ft-tilt-kart::after {
+  background:
+    radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 175, 55, 0.19) 0%, rgba(253, 230, 138, 0.07) 36%, transparent 72%),
+    linear-gradient(125deg, transparent 36%, rgba(253, 230, 138, 0.12) 50%, transparent 64%);
+}
+
+/* Parabolik Uçan Sepet Küresi & Rozet Yaylanması */
+.ft-ucan-sepet-kure {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2150;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fde68a 0%, #d4af37 60%, #b48a1e 100%);
+  color: #061524;
+  font-size: 0.92rem;
+  font-weight: 900;
+  box-shadow: 0 0 22px rgba(253, 230, 138, 0.9), 0 8px 18px rgba(6, 21, 36, 0.45);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+@keyframes ftSepetZipla {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.26) rotate(-5deg); }
+  70% { transform: scale(0.94) rotate(3deg); }
+  100% { transform: scale(1); }
+}
+
+.ft-sepet-zipla {
+  animation: ftSepetZipla 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Klavye Hızlı Komut Paleti (Ctrl+K / /) */
+.ft-komut-katman {
+  position: fixed;
+  inset: 0;
+  z-index: 2050;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(12vh, 96px) 16px 24px;
+  background: rgba(5, 16, 28, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.ft-komut-katman.acik {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ft-komut-kutu {
+  width: min(640px, 100%);
+  background: linear-gradient(160deg, rgba(11, 34, 56, 0.98) 0%, rgba(6, 18, 32, 0.99) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  border-radius: 20px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(253, 230, 138, 0.1) inset;
+  overflow: hidden;
+  transform: translate3d(0, -14px, 0) scale(0.97);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ft-komut-katman.acik .ft-komut-kutu {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.ft-komut-ust {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+.ft-komut-girdi {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.ft-komut-girdi::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.ft-komut-kapat {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  padding: 3px 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ft-komut-liste {
+  max-height: min(54vh, 380px);
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.ft-komut-oge {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.ft-komut-oge:hover,
+.ft-komut-oge.aktif {
+  background: rgba(212, 175, 55, 0.14);
+  border-color: rgba(212, 175, 55, 0.34);
+  transform: translate3d(3px, 0, 0);
+}
+
+.ft-komut-sol {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ft-komut-ikon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.ft-komut-baslik {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ft-komut-alt {
+  display: block;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.ft-komut-etiket {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.18);
+  color: #fde68a;
+  flex-shrink: 0;
+}
+
+.ft-komut-altbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 16px;
+  background: rgba(0, 0, 0, 0.25);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.ft-komut-altbar kbd {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fde68a;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.7rem;
+}
+
+/* Zarif Kapatılabilir Canlı Yolcu Hareketlilik Bildirimi (Sol Alt · Sosyal Kanıt) */
+.ft-canli-bildirim {
+  position: fixed;
+  left: 24px;
+  bottom: 84px;
+  z-index: 1045;
+  max-width: min(335px, calc(100vw - 32px));
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: rgba(8, 25, 43, 0.94);
+  border: 1px solid rgba(212, 175, 55, 0.36);
+  box-shadow: 0 16px 36px rgba(4, 14, 26, 0.42);
+  color: #ffffff;
+  opacity: 0;
+  transform: translate3d(-18px, 12px, 0);
+  pointer-events: none;
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ft-canli-bildirim.gorunur {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.ft-canli-bildirim-ikon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.ft-canli-bildirim-metin {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.ft-canli-bildirim-metin strong {
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.ft-canli-bildirim-zaman {
+  display: block;
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 2px;
+}
+
+.ft-canli-bildirim-kapat {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.05rem;
+  line-height: 1;
+  padding: 2px 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ft-canli-bildirim-kapat:hover {
+  color: #fde68a;
+}
+
+@media (max-width: 767.98px) {
+  .ft-canli-bildirim {
+    display: none !important;
+  }
+}
+
+
 
 
 

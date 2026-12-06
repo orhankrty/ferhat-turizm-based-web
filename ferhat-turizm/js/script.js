@@ -558,7 +558,11 @@ document.addEventListener("DOMContentLoaded", function () {
         ulasimHaplari.forEach(function (h) { h.classList.remove("aktif"); });
         this.classList.add("aktif");
         aktifUlasim = this.getAttribute("data-ulasim") || "hepsi";
-        turlariFiltrele();
+        if (typeof document.startViewTransition === "function" && !document.body.classList.contains("ft-sakin-mod")) {
+          document.startViewTransition(turlariFiltrele);
+        } else {
+          turlariFiltrele();
+        }
       });
     });
 
@@ -1292,15 +1296,24 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // =========================================================================
-  // 22. TEK rAF + GPU scaleX KAYDIRMA MOTORU, DİNAMİK NAVBAR & SCROLL-REVEAL
+  // 22. TEK rAF + GPU scaleX KAYDIRMA MOTORU, UÇAN SCROLL JET & SCROLL-REVEAL
   // =========================================================================
   const ustBilgi = document.querySelector(".site-ustbilgi");
   let sayfaBar = document.getElementById("sayfaIlerlemeCubugu");
+  let scrollJet = document.getElementById("ftScrollJet");
   if (ustBilgi && !sayfaBar) {
     sayfaBar = document.createElement("div");
     sayfaBar.id = "sayfaIlerlemeCubugu";
     sayfaBar.className = "sayfa-ilerleme-cubugu";
     document.body.prepend(sayfaBar);
+  }
+  if (sayfaBar && !scrollJet) {
+    scrollJet = document.createElement("span");
+    scrollJet.id = "ftScrollJet";
+    scrollJet.className = "ft-scroll-jet";
+    scrollJet.setAttribute("aria-hidden", "true");
+    scrollJet.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)"/></svg>';
+    document.body.prepend(scrollJet);
   }
 
   if (ustBilgi || basaDonButonu || sayfaBar) {
@@ -1319,6 +1332,11 @@ document.addEventListener("DOMContentLoaded", function () {
       if (sayfaBar) {
         const oran = Math.min(1, Math.max(0, y / cachedMaxScroll));
         sayfaBar.style.transform = "scaleX(" + oran.toFixed(4) + ")";
+        if (scrollJet) {
+          const xPx = Math.max(0, Math.min(window.innerWidth - 22, oran * window.innerWidth - 12));
+          scrollJet.style.transform = "translate3d(" + xPx.toFixed(1) + "px, 0, 0)";
+          scrollJet.classList.toggle("gorunur", oran > 0.015 && oran < 0.995);
+        }
       }
     }
 
@@ -1372,7 +1390,14 @@ document.addEventListener("DOMContentLoaded", function () {
         if (mod === "sure") return sA - sB;
         return 0;
       });
-      dizi.forEach(function (kart) { turIzgara.appendChild(kart); });
+      const siralaDom = function () {
+        dizi.forEach(function (kart) { turIzgara.appendChild(kart); });
+      };
+      if (typeof document.startViewTransition === "function" && !document.body.classList.contains("ft-sakin-mod")) {
+        document.startViewTransition(siralaDom);
+      } else {
+        siralaDom();
+      }
     });
 
     // Anasayfadan gelen URL sorgularını uygula (?kalkis=baku&varis=dubai&ulasim=ucak)
@@ -2110,27 +2135,52 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // =========================================================================
-  // 31. HERO ETKİLEŞİMLİ ALTIN YILDIZ TOZU TUVALİ & KAYAN ŞERİT KONTROLÜ
+  // 31. 19 SAYFA HERO ALTIN YILDIZ TOZU + UFUKTA JET + 3D PARALLAX & KAYAN ŞERİT
   // =========================================================================
-  const heroCanvas = document.getElementById("ftHeroCanvas");
   const azaltilmisHareket = false;
-  if (heroCanvas && !azaltilmisHareket) {
+  try {
+    if (localStorage.getItem("ft_sakin_mod") === "1") {
+      document.body.classList.add("ft-sakin-mod");
+    }
+  } catch (e) {}
+
+  let heroBolum = document.getElementById("anaVitrin") || document.querySelector(".sayfa-vitrini");
+  let heroCanvas = document.getElementById("ftHeroCanvas");
+
+  // 18 iç sayfanın .sayfa-vitrini alanlarına da otomatik canlı yıldız tozu & ufukta jet ekle
+  if (heroBolum && !heroCanvas) {
+    heroCanvas = document.createElement("canvas");
+    heroCanvas.className = "vitrin-yildiz-tuval";
+    heroCanvas.id = "ftHeroCanvas";
+    heroCanvas.setAttribute("aria-hidden", "true");
+    heroBolum.prepend(heroCanvas);
+
+    if (!heroBolum.querySelector(".vitrin-ucan-ucak")) {
+      const ucakEl = document.createElement("div");
+      ucakEl.className = "vitrin-ucan-ucak";
+      ucakEl.setAttribute("aria-hidden", "true");
+      ucakEl.innerHTML = '<span class="vitrin-ucak-iz"></span><svg viewBox="0 0 24 24" width="20" height="20" fill="#fde68a"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)"/></svg>';
+      heroBolum.insertBefore(ucakEl, heroCanvas.nextSibling);
+    }
+  }
+
+  if (heroCanvas && heroBolum && !azaltilmisHareket) {
     const ctx = heroCanvas.getContext("2d");
-    const heroBolum = document.getElementById("anaVitrin") || heroCanvas.parentElement;
-    if (ctx && heroBolum) {
+    const heroIcerikEl = heroBolum.querySelector(".vitrin-icerik, .sayfa-vitrin-icerik");
+    if (ctx) {
       let w = 0;
       let h = 0;
       let gorunur = true;
       let fareX = -9999;
       let fareY = -9999;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const adet = window.innerWidth < 768 ? 20 : 40;
+      const adet = window.innerWidth < 768 ? 18 : (heroBolum.id === "anaVitrin" ? 42 : 28);
       const taneler = [];
 
       function tuvalBoyutla() {
         const r = heroBolum.getBoundingClientRect();
         w = Math.max(300, Math.round(r.width));
-        h = Math.max(300, Math.round(r.height));
+        h = Math.max(260, Math.round(r.height));
         heroCanvas.width = Math.round(w * dpr);
         heroCanvas.height = Math.round(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2154,10 +2204,16 @@ document.addEventListener("DOMContentLoaded", function () {
         const rect = heroBolum.getBoundingClientRect();
         fareX = e.clientX - rect.left;
         fareY = e.clientY - rect.top;
+        if (heroIcerikEl && !document.body.classList.contains("ft-sakin-mod") && window.innerWidth >= 992) {
+          const px = (fareX / Math.max(1, rect.width) - 0.5) * -10;
+          const py = (fareY / Math.max(1, rect.height) - 0.5) * -7;
+          heroIcerikEl.style.transform = "translate3d(" + px.toFixed(1) + "px, " + py.toFixed(1) + "px, 0)";
+        }
       }, { passive: true });
       heroBolum.addEventListener("mouseleave", function () {
         fareX = -9999;
         fareY = -9999;
+        if (heroIcerikEl) heroIcerikEl.style.transform = "";
       }, { passive: true });
 
       if ("IntersectionObserver" in window) {
@@ -2170,7 +2226,7 @@ document.addEventListener("DOMContentLoaded", function () {
       let tSay = 0;
       function yildizCiz() {
         requestAnimationFrame(yildizCiz);
-        if (!gorunur || document.body.classList.contains("sinema-acik")) return;
+        if (!gorunur || document.body.classList.contains("sinema-acik") || document.body.classList.contains("ft-sakin-mod")) return;
         tSay += 0.018;
         ctx.clearRect(0, 0, w, h);
 
@@ -2192,7 +2248,6 @@ document.addEventListener("DOMContentLoaded", function () {
           if (p.x > w + 12) p.x = -12;
           if (p.x < -12) p.x = w + 12;
 
-          // Yakın yıldızlar arası çok ince altın takımyıldız çizgisi
           for (let j = i + 1; j < taneler.length; j++) {
             const q = taneler[j];
             const ddx = p.x - q.x;
@@ -2412,14 +2467,14 @@ document.addEventListener("DOMContentLoaded", function () {
     sayaclar.forEach(function (s) { sayacGoz.observe(s); });
   }
 
-  // B. 3D Perspektif Kart Eğimi + Fare Takip Eden Altın Spot Işığı (Masaüstü)
+  // B. 3D Perspektif Kart Eğimi + Fare Takip Eden Altın Spot Işığı (Masaüstü · Genişletilmiş Kapsam)
   if (inceFare && !azaltilmisHareket) {
-    const tiltKartlar = document.querySelectorAll(".tur-karti, .filo-karti, .ayricalik-karti, .kesif-vitrin-kart, .yorum-karti, .kurumsal-vitrin-kart, .sayac-karti, .sigorta-paket-kart, .blog-karti");
+    const tiltKartlar = document.querySelectorAll(".tur-karti, .filo-karti, .ayricalik-karti, .kesif-vitrin-kart, .yorum-karti, .kurumsal-vitrin-kart, .sayac-karti, .sigorta-paket-kart, .blog-karti, .sube-vitrin-kart, .personel-karti, .kabin-hizmet-kart, .ilan-karti, .referans-logo-kart, .sehir-yer-karti");
     tiltKartlar.forEach(function (kart) {
       kart.classList.add("ft-tilt-kart");
       let tiltRaf = null;
       kart.addEventListener("mousemove", function (e) {
-        if (tiltRaf) return;
+        if (document.body.classList.contains("ft-sakin-mod") || tiltRaf) return;
         const cx = e.clientX;
         const cy = e.clientY;
         tiltRaf = requestAnimationFrame(function () {
@@ -2539,4 +2594,375 @@ document.addEventListener("DOMContentLoaded", function () {
       altinKivilcimSac(e.clientX, e.clientY);
     }
   });
+
+  window.ftAltinKivilcimSac = altinKivilcimSac;
+
+  // =========================================================================
+  // 34. ALTIN UÇUŞ İZİ & ŞOK HALKASI TUVALİ, PARABOLİK SEPET, VIEW TRANSITIONS,
+  //     CTRL+K KOMUT PALETİ & CANLI HAREKETLİLİK BİLDİRİMİ (21 SAYFA GENELİ)
+  // =========================================================================
+
+  // 34A. Parabolik Uçan Sepet Animasyonu (Global Yardımcı)
+  window.ftSepeteUcur = function (kaynakEl, simge) {
+    const sepetLink = document.querySelector(".navigasyon-sepet-link");
+    if (!kaynakEl || !sepetLink || document.body.classList.contains("ft-sakin-mod")) {
+      if (sepetLink) {
+        sepetLink.classList.remove("ft-sepet-zipla");
+        void sepetLink.offsetWidth;
+        sepetLink.classList.add("ft-sepet-zipla");
+      }
+      return;
+    }
+    const bas = kaynakEl.getBoundingClientRect();
+    const son = sepetLink.getBoundingClientRect();
+    const x0 = bas.left + bas.width / 2;
+    const y0 = bas.top + bas.height / 2;
+    const x2 = son.left + son.width / 2;
+    const y2 = son.top + son.height / 2;
+    const x1 = (x0 + x2) / 2;
+    const y1 = Math.min(y0, y2) - 115;
+
+    const kure = document.createElement("span");
+    kure.className = "ft-ucan-sepet-kure";
+    kure.textContent = simge || "✈";
+    document.body.appendChild(kure);
+
+    const sure = 640;
+    const basZaman = performance.now();
+    function ucurAdim(simdi) {
+      const t = Math.min(1, (simdi - basZaman) / sure);
+      const e = 1 - Math.pow(1 - t, 3);
+      const u = 1 - e;
+      const x = u * u * x0 + 2 * u * e * x1 + e * e * x2;
+      const y = u * u * y0 + 2 * u * e * y1 + e * e * y2;
+      const sc = 1 - 0.52 * e;
+      kure.style.transform = "translate3d(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px, 0) scale(" + sc.toFixed(3) + ") rotate(" + (e * 340).toFixed(0) + "deg)";
+      kure.style.opacity = String(1 - Math.max(0, (t - 0.78) / 0.22));
+      if (t < 1) {
+        requestAnimationFrame(ucurAdim);
+      } else {
+        kure.remove();
+        sepetLink.classList.remove("ft-sepet-zipla");
+        void sepetLink.offsetWidth;
+        sepetLink.classList.add("ft-sepet-zipla");
+        altinKivilcimSac(x2, y2);
+      }
+    }
+    requestAnimationFrame(ucurAdim);
+  };
+
+  // 34B. View Transitions Kart Kimlikleri (turlar.html & blog.html)
+  document.querySelectorAll(".tur-karti").forEach(function (k, idx) {
+    k.classList.add("ft-vt-kart");
+    k.style.viewTransitionName = "ft-tur-" + (idx + 1);
+  });
+  document.querySelectorAll(".blog-karti").forEach(function (k, idx) {
+    k.classList.add("ft-vt-kart");
+    k.style.viewTransitionName = "ft-blog-" + (idx + 1);
+  });
+
+  // 34C. Altın İmleç Uçuş İzi (Contrail) & Tıklama Şok Halkası Tuvali (Boşta 0% CPU)
+  if (inceFare) {
+    const izTuval = document.createElement("canvas");
+    izTuval.id = "ftUcusIziTuval";
+    izTuval.className = "ft-ucus-izi-tuval";
+    izTuval.setAttribute("aria-hidden", "true");
+    document.body.appendChild(izTuval);
+
+    const ictx = izTuval.getContext("2d");
+    if (ictx) {
+      let tw = window.innerWidth;
+      let th = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const izParcalar = [];
+      const halkalar = [];
+      let izCalisiyor = false;
+      let sonX = -999;
+      let sonY = -999;
+
+      function izBoyutla() {
+        tw = window.innerWidth;
+        th = window.innerHeight;
+        izTuval.width = Math.round(tw * dpr);
+        izTuval.height = Math.round(th * dpr);
+        ictx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      izBoyutla();
+      window.addEventListener("resize", izBoyutla, { passive: true });
+
+      function izDongusu() {
+        ictx.clearRect(0, 0, tw, th);
+        if (document.body.classList.contains("ft-sakin-mod") || document.body.classList.contains("sinema-acik") || document.body.classList.contains("preloader-aktif")) {
+          izParcalar.length = 0;
+          halkalar.length = 0;
+          izCalisiyor = false;
+          return;
+        }
+
+        // Uçuş izi parçacıkları
+        for (let i = izParcalar.length - 1; i >= 0; i--) {
+          const p = izParcalar[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.omur -= 0.032;
+          if (p.omur <= 0) {
+            izParcalar.splice(i, 1);
+            continue;
+          }
+          ictx.fillStyle = "rgba(253, 230, 138, " + (p.omur * 0.65).toFixed(3) + ")";
+          ictx.beginPath();
+          ictx.arc(p.x, p.y, p.r * p.omur, 0, Math.PI * 2);
+          ictx.fill();
+        }
+
+        // Tıklama şok halkaları
+        for (let j = halkalar.length - 1; j >= 0; j--) {
+          const h = halkalar[j];
+          h.r += 2.6;
+          h.a -= 0.036;
+          if (h.a <= 0) {
+            halkalar.splice(j, 1);
+            continue;
+          }
+          ictx.strokeStyle = "rgba(212, 175, 55, " + h.a.toFixed(3) + ")";
+          ictx.lineWidth = 1.6;
+          ictx.beginPath();
+          ictx.arc(h.x, h.y, h.r, 0, Math.PI * 2);
+          ictx.stroke();
+        }
+
+        if (izParcalar.length > 0 || halkalar.length > 0) {
+          requestAnimationFrame(izDongusu);
+        } else {
+          izCalisiyor = false;
+        }
+      }
+
+      function izTetikle() {
+        if (!izCalisiyor) {
+          izCalisiyor = true;
+          requestAnimationFrame(izDongusu);
+        }
+      }
+
+      window.addEventListener("mousemove", function (e) {
+        if (document.body.classList.contains("ft-sakin-mod") || document.body.classList.contains("sinema-acik") || document.body.classList.contains("preloader-aktif")) return;
+        const dx = e.clientX - sonX;
+        const dy = e.clientY - sonY;
+        if (dx * dx + dy * dy < 38) return;
+        sonX = e.clientX;
+        sonY = e.clientY;
+        if (izParcalar.length < 48) {
+          izParcalar.push({
+            x: e.clientX + (Math.random() - 0.5) * 4,
+            y: e.clientY + (Math.random() - 0.5) * 4,
+            vx: -dx * 0.035 + (Math.random() - 0.5) * 0.45,
+            vy: -dy * 0.035 - 0.25 + (Math.random() - 0.5) * 0.45,
+            r: 1.6 + Math.random() * 1.9,
+            omur: 1
+          });
+        }
+        izTetikle();
+      }, { passive: true });
+
+      window.addEventListener("pointerdown", function (e) {
+        if (document.body.classList.contains("ft-sakin-mod") || document.body.classList.contains("sinema-acik") || document.body.classList.contains("preloader-aktif")) return;
+        halkalar.push({ x: e.clientX, y: e.clientY, r: 6, a: 0.72 });
+        for (let k = 0; k < 6; k++) {
+          const aci = (Math.PI * 2 * k) / 6 + Math.random() * 0.4;
+          izParcalar.push({
+            x: e.clientX,
+            y: e.clientY,
+            vx: Math.cos(aci) * (1.2 + Math.random() * 1.5),
+            vy: Math.sin(aci) * (1.2 + Math.random() * 1.5),
+            r: 2.3,
+            omur: 1
+          });
+        }
+        izTetikle();
+      }, { passive: true });
+    }
+  }
+
+  // 34D. Klavye Hızlı Komut Paleti (Ctrl+K veya / · Tüm 21 Sayfada)
+  const komutVeri = [
+    { ad: "Anasayfa & Canlı 4 Başkent Sahnesi", alt: "Vitrin, PNR, Split-Flap pano ve Seyahat Stüdyosu", etiket: "Sayfa", ikon: "🏛️", url: "index.html" },
+    { ad: "Tüm Turlar & Destinasyonlar", alt: "Bakü, Dubai, Riyad ve Kahire seçkin paketleri", etiket: "Keşfet", ikon: "🌟", url: "turlar.html" },
+    { ad: "Bilet Al & Kabin Koltuk Seçimi", alt: "Tarifeli seferler, Business koltuk ve kupon", etiket: "Rezervasyon", ikon: "✈️", url: "bilet-detay.html" },
+    { ad: "3D Kredi Kartlı Sepet & Ödeme", alt: "Canlı taksit, IBAN ve FERHAT2026 indirimi", etiket: "Ödeme", ikon: "🛒", url: "sepet.html" },
+    { ad: "Hava & Kara Filomuz (3 Uçak · 80 Araç)", alt: "A320neo Gökbörü, B737 Nil Şahini, E195-E2 & Travego", etiket: "Filo", ikon: "🚌", url: "filomuz.html" },
+    { ad: "Canlı Radar & Karşılıklı Hatlar", alt: "4 başkent arası sefer saatleri ve şube haritaları", etiket: "Radar", ikon: "🗺️", url: "subeler-rotalar.html" },
+    { ad: "4 Başkent Şehir Rehberi", alt: "Bakü, Dubai, Riyad ve Kahire gezi ve iklim rehberi", etiket: "Rehber", ikon: "🏙️", url: "sehirler.html" },
+    { ad: "Şube Tanıtımları & VIP CIP Lounge", alt: "4 merkez ofis, müdür profilleri ve bekleme salonları", etiket: "VIP", ikon: "🏢", url: "sube-tanitim.html" },
+    { ad: "Personel Kadrosu & Kabin Hizmetleri", alt: "Kaptan pilotlar ve gurme ikram standartları", etiket: "Hizmet", ikon: "👨‍✈️", url: "ekibimiz-kabin.html" },
+    { ad: "Seyahat Sigortası & Prim Hesaplayıcı", alt: "50.000€ sağlık ve bagaj teminatı", etiket: "Güvence", ikon: "🛡️", url: "seyahat-sigortasi.html" },
+    { ad: "Seyahat Blogu & Editör Günlükleri", alt: "Vize ipuçları, gastronomi ve çöl safarisi notları", etiket: "Blog", ikon: "📰", url: "blog.html" },
+    { ad: "Yolcu Memnuniyet Anketi (%5 Ödül)", alt: "ANKET5 indirim kodu ve 4.9/5 memnuniyet karnesi", etiket: "Ödül", ikon: "📊", url: "anket.html" },
+    { ad: "Sıkça Sorulan Sorular (SSS)", alt: "Bagaj hakları, vize, ödeme ve iptal kuralları", etiket: "Destek", ikon: "❓", url: "sss.html" },
+    { ad: "İletişim & 7/24 Çağrı Merkezi", alt: "Tüm başkent şubeleri ve sosyal medya kanalları", etiket: "İletişim", ikon: "📞", url: "iletisim.html" },
+    { ad: "Hakkımızda & Kurumsal Referanslar", alt: "Tarihçemiz, ödüller ve uluslararası sertifikalar", etiket: "Kurumsal", ikon: "🏆", url: "hakkimizda.html" },
+    { ad: "Kariyer & Online CV Başvurusu", alt: "Açık havacılık ve turizm pozisyonları", etiket: "Kariyer", ikon: "💼", url: "kariyer.html" },
+    { ad: "KVKK & Çerez Tercih Yönetimi", alt: "6698 sayılı kanun aydınlatma ve gizlilik portalı", etiket: "Yasal", ikon: "📜", url: "kvkk.html" },
+    { ad: "Yolcu Profilim & Dijital QR Biniş Kartı", alt: "14.500 Ferhat Miles puanı ve geçmiş seferler", etiket: "Üyelik", ikon: "👤", url: "profil.html" },
+    { ad: "PNR & Online Check-In Sorgula", alt: "Örnek kodlar: FT2026BK · FT2026DX", etiket: "Hızlı İşlem", ikon: "🎫", url: "index.html#aramaBolumu" },
+    { ad: "3D Biniş Kartı & Rota Sihirbazı Stüdyosu", alt: "Kendi rotanı kur veya PNG biniş kartı indir", etiket: "Stüdyo", ikon: "🧭", url: "index.html#ftSeyahatStudyosu" }
+  ];
+
+  const komutKatman = document.createElement("div");
+  komutKatman.id = "ftKomutPalet";
+  komutKatman.className = "ft-komut-katman";
+  komutKatman.setAttribute("role", "dialog");
+  komutKatman.setAttribute("aria-modal", "true");
+  komutKatman.setAttribute("aria-label", "Hızlı Komut ve Gezinme Paleti");
+  komutKatman.innerHTML =
+    '<div class="ft-komut-kutu">' +
+      '<div class="ft-komut-ust">' +
+        '<span aria-hidden="true" style="font-size:1.1rem;">✦</span>' +
+        '<input type="text" class="ft-komut-girdi" id="ftKomutGirdi" placeholder="Sayfa, başkent, PNR, filo veya araç ara..." autocomplete="off">' +
+        '<button type="button" class="ft-komut-kapat" id="ftKomutKapat">ESC</button>' +
+      '</div>' +
+      '<div class="ft-komut-liste" id="ftKomutListe"></div>' +
+      '<div class="ft-komut-altbar">' +
+        '<span><kbd>↑</kbd> <kbd>↓</kbd> Gezin &nbsp; <kbd>Enter</kbd> Git &nbsp; <kbd>Esc</kbd> Kapat</span>' +
+        '<span>Ferhat Turizm Hızlı Erişim · <kbd>Ctrl</kbd>+<kbd>K</kbd></span>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(komutKatman);
+
+  const komutGirdi = document.getElementById("ftKomutGirdi");
+  const komutListe = document.getElementById("ftKomutListe");
+  const komutKapatBtn = document.getElementById("ftKomutKapat");
+  let komutSecili = 0;
+  let komutEslesen = komutVeri.slice();
+
+  function komutListele(q) {
+    const aranan = (q || "").trim().toLowerCase();
+    komutEslesen = komutVeri.filter(function (k) {
+      return !aranan || (k.ad + " " + k.alt + " " + k.etiket).toLowerCase().includes(aranan);
+    });
+    komutSecili = 0;
+    if (!komutListe) return;
+    if (komutEslesen.length === 0) {
+      komutListe.innerHTML = '<div class="text-center py-4 text-white-50 small">Eşleşen sonuç bulunamadı. Bakü, Dubai, PNR veya Sepet yazmayı deneyin.</div>';
+      return;
+    }
+    komutListe.innerHTML = komutEslesen.map(function (k, idx) {
+      return '<button type="button" class="ft-komut-oge' + (idx === 0 ? ' aktif' : '') + '" data-idx="' + idx + '">' +
+        '<span class="ft-komut-sol"><span class="ft-komut-ikon">' + k.ikon + '</span><span><span class="ft-komut-baslik">' + k.ad + '</span><span class="ft-komut-alt">' + k.alt + '</span></span></span>' +
+        '<span class="ft-komut-etiket">' + k.etiket + '</span>' +
+      '</button>';
+    }).join("");
+
+    komutListe.querySelectorAll(".ft-komut-oge").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const i = parseInt(this.getAttribute("data-idx") || "0", 10);
+        if (komutEslesen[i]) window.location.href = komutEslesen[i].url;
+      });
+    });
+  }
+
+  function komutPaletAc() {
+    komutKatman.classList.add("acik");
+    if (komutGirdi) {
+      komutGirdi.value = "";
+      komutListele("");
+      setTimeout(function () { komutGirdi.focus(); }, 40);
+    }
+  }
+  function komutPaletKapat() {
+    komutKatman.classList.remove("acik");
+  }
+  window.ftKomutPaletAc = komutPaletAc;
+
+  if (komutKapatBtn) komutKapatBtn.addEventListener("click", komutPaletKapat);
+  komutKatman.addEventListener("click", function (e) {
+    if (e.target === komutKatman) komutPaletKapat();
+  });
+  if (komutGirdi) {
+    komutGirdi.addEventListener("input", function () { komutListele(this.value); });
+    komutGirdi.addEventListener("keydown", function (e) {
+      const butonlar = komutListe ? Array.from(komutListe.querySelectorAll(".ft-komut-oge")) : [];
+      if (e.key === "ArrowDown" && butonlar.length) {
+        e.preventDefault();
+        komutSecili = (komutSecili + 1) % butonlar.length;
+      } else if (e.key === "ArrowUp" && butonlar.length) {
+        e.preventDefault();
+        komutSecili = (komutSecili - 1 + butonlar.length) % butonlar.length;
+      } else if (e.key === "Enter" && komutEslesen[komutSecili]) {
+        e.preventDefault();
+        window.location.href = komutEslesen[komutSecili].url;
+        return;
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        komutPaletKapat();
+        return;
+      } else {
+        return;
+      }
+      butonlar.forEach(function (b, i) { b.classList.toggle("aktif", i === komutSecili); });
+      if (butonlar[komutSecili]) butonlar[komutSecili].scrollIntoView({ block: "nearest" });
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (komutKatman.classList.contains("acik")) komutPaletKapat();
+      else komutPaletAc();
+    } else if (e.key === "Escape" && komutKatman.classList.contains("acik")) {
+      komutPaletKapat();
+    }
+  });
+
+  // 34E. Zarif Kapatılabilir Canlı Yolcu Hareketlilik Bildirimi (Sosyal Kanıt · Ana Sayfalarda)
+  if (ustBilgi) {
+    let susturuldu = false;
+    try { susturuldu = sessionStorage.getItem("ft_canli_bildirim_kapali") === "1"; } catch (e) {}
+    if (!susturuldu) {
+      const canliOlaylar = [
+        { ikon: "✈️", metin: "<strong>Bakü'den</strong> 2 yolcu Dubai Lüks Safarisi için koltuk ayırttı.", zaman: "Az önce · Airbus A320neo" },
+        { ikon: "🚌", metin: "<strong>Riyad'dan</strong> bir aile 2+1 VIP Karayolu konvoyuna katıldı.", zaman: "2 dk önce · Mercedes Travego" },
+        { ikon: "🏛️", metin: "<strong>Kahire Nil &amp; Piramitler</strong> turunda son 4 Business koltuk.", zaman: "4 dk önce · Canlı Kontenjan" },
+        { ikon: "🛡️", metin: "<strong>Dubai'den</strong> 1 yolcu 50.000€ Prestij Sigorta paketi ekledi.", zaman: "6 dk önce · Tam Güvence" }
+      ];
+      const bildirimEl = document.createElement("aside");
+      bildirimEl.className = "ft-canli-bildirim";
+      bildirimEl.setAttribute("aria-live", "polite");
+      bildirimEl.innerHTML =
+        '<span class="ft-canli-bildirim-ikon" id="ftCbIkon">✈️</span>' +
+        '<div class="ft-canli-bildirim-metin"><span id="ftCbMetin"></span><span class="ft-canli-bildirim-zaman" id="ftCbZaman"></span></div>' +
+        '<button type="button" class="ft-canli-bildirim-kapat" id="ftCbKapat" aria-label="Canlı bildirimleri kapat">&times;</button>';
+      document.body.appendChild(bildirimEl);
+
+      let cbIdx = Math.floor(Math.random() * canliOlaylar.length);
+      let cbAktif = true;
+      const cbKapat = document.getElementById("ftCbKapat");
+      if (cbKapat) {
+        cbKapat.addEventListener("click", function () {
+          cbAktif = false;
+          bildirimEl.classList.remove("gorunur");
+          try { sessionStorage.setItem("ft_canli_bildirim_kapali", "1"); } catch (e) {}
+        });
+      }
+
+      function canliBildirimGoster() {
+        if (!cbAktif || document.body.classList.contains("sinema-acik") || document.body.classList.contains("preloader-aktif") || document.body.classList.contains("ft-sakin-mod")) return;
+        const o = canliOlaylar[cbIdx % canliOlaylar.length];
+        cbIdx++;
+        const iEl = document.getElementById("ftCbIkon");
+        const mEl = document.getElementById("ftCbMetin");
+        const zEl = document.getElementById("ftCbZaman");
+        if (iEl) iEl.textContent = o.ikon;
+        if (mEl) mEl.innerHTML = o.metin;
+        if (zEl) zEl.textContent = o.zaman;
+        bildirimEl.classList.add("gorunur");
+        setTimeout(function () { bildirimEl.classList.remove("gorunur"); }, 4800);
+      }
+
+      setTimeout(function () {
+        canliBildirimGoster();
+        setInterval(canliBildirimGoster, 26000);
+      }, 9500);
+    }
+  }
 });
