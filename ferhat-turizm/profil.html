@@ -178,137 +178,290 @@
     </div>
   </section>
 
-  <!-- PROFİL İÇERİĞİ -->
+  <!-- PROFİL İÇERİĞİ (CANLI OTURUM KONTROLLÜ 5 SEKMELİ YOLCU PORTALI) -->
   <section class="bolum bolum-acik">
     <div class="container">
-      <!-- Kullanıcı Başlık Kartı -->
-      <div class="profil-baslik-karti">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-          <div class="d-flex align-items-center gap-3">
-            <div class="profil-avatar-alani">HK</div>
-            <div>
-              <h2 class="h4 text-white m-0 fw-bold" id="profilBaslikAd">Hüseyin Orhan Kırtay</h2>
-              <div class="text-white-50 small">huseyin@orhan.com &middot; <span id="profilTelGoster">+90 555 123 4567</span></div>
+
+      <!-- OTURUM KAPALIYSA GÖSTERİLEN GİRİŞ KAPISI -->
+      <div id="profilGirisKapisi" class="d-none">
+        <div class="profil-icerik-karti text-center mx-auto py-5 px-4" style="max-width: 560px;">
+          <span class="ust-baslik mb-3">Ferhat Miles Üyelik Portalı</span>
+          <h2 class="h3 fw-bold text-primary mb-2">Hesabınıza Giriş Yapın</h2>
+          <p class="small text-muted mb-4">
+            Aktif PNR biletlerinizi, dijital QR biniş kartlarınızı, kayıtlı yolcularınızı, favori turlarınızı ve Ferhat Miles puanlarınızı yönetmek için oturum açın.
+          </p>
+          <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
+            <a href="giris.html" class="ozel-buton ozel-buton-altin">Giriş Yap &rarr;</a>
+            <a href="kayit.html" class="btn btn-outline-primary fw-semibold px-4">Yeni Üyelik (+2.500 Mil)</a>
+          </div>
+          <button type="button" class="btn btn-link btn-sm text-primary fw-semibold" id="profilHizliDemoBtn">
+            Veya Tek Tıkla Demo Üye ile Profili İncele
+          </button>
+        </div>
+      </div>
+
+      <!-- OTURUM AÇIKSA GÖSTERİLEN 5 SEKMELİ CANLI PROFİL PANELİ -->
+      <div id="profilAnaPanel">
+        <!-- Kullanıcı Üst Özet Kartı -->
+        <div class="profil-baslik-karti mb-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-lg-7">
+              <div class="d-flex align-items-center gap-3">
+                <div class="profil-avatar-alani" id="profilAvatarHarf">HK</div>
+                <div>
+                  <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                    <h2 class="h4 text-white m-0 fw-bold" id="profilBaslikAd">Hüseyin Orhan Kırtay</h2>
+                    <span class="badge bg-warning text-dark" id="profilSeviyeRozet">Gold Gezgin</span>
+                  </div>
+                  <div class="text-white-50 small">
+                    <span id="profilEpostaGoster">orhan@ferhatturizm.com</span> &middot;
+                    <span id="profilTelGoster">+90 555 123 4567</span> &middot;
+                    <span class="text-warning fw-semibold" id="profilUyeNoGoster">FM-2026-8841</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="d-flex flex-wrap align-items-center justify-content-lg-end gap-2">
+                <div class="profil-mil-rozet" id="profilMilRozet">14.500 Ferhat Miles</div>
+                <a href="bilet-detay.html" class="ozel-buton ozel-buton-altin btn-sm">Yeni Bilet Al</a>
+                <button type="button" class="btn btn-sm btn-outline-light" id="profilCikisBtn">Çıkış Yap</button>
+              </div>
             </div>
           </div>
-          <div class="d-flex flex-wrap align-items-center gap-2">
-            <div class="profil-mil-rozet">
-              ⭐ Gold Gezgin &middot; 14.500 Mil Puanı
+        </div>
+
+        <!-- 5 SİMETRİK EŞİT PROFİL SEKMESİ -->
+        <div class="ft-profil-sekmeler mb-4" role="tablist" aria-label="Profil Bölümleri">
+          <button type="button" class="ft-profil-sekme aktif" data-profil-tab="biletler" role="tab" aria-selected="true">Biletlerim &amp; PNR</button>
+          <button type="button" class="ft-profil-sekme" data-profil-tab="favoriler" role="tab" aria-selected="false">Favorilerim (<span id="profilFavSayi">0</span>)</button>
+          <button type="button" class="ft-profil-sekme" data-profil-tab="miller" role="tab" aria-selected="false">Ferhat Miles</button>
+          <button type="button" class="ft-profil-sekme" data-profil-tab="yolcular" role="tab" aria-selected="false">Kayıtlı Yolcular</button>
+          <button type="button" class="ft-profil-sekme" data-profil-tab="ayarlar" role="tab" aria-selected="false">Hesap &amp; Tercihler</button>
+        </div>
+
+        <!-- SEKME 1: BİLETLERİM & REZERVASYONLAR -->
+        <div class="ft-profil-tab-panel" id="pTabBiletler">
+          <div class="row g-4">
+            <div class="col-lg-8">
+              <div class="profil-icerik-karti mb-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
+                  <h3 class="h6 fw-bold text-primary m-0">Aktif &amp; Yaklaşan Rezervasyonlarınız</h3>
+                  <a href="bilet-detay.html" class="btn btn-sm btn-outline-primary">+ Yeni Sefer Rezerve Et</a>
+                </div>
+                <div id="profilAktifBiletListe"></div>
+              </div>
+
+              <div class="profil-icerik-karti">
+                <h3 class="h6 fw-bold text-primary mb-3">Geçmiş Seyahatleriniz</h3>
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light small">
+                      <tr>
+                        <th>PNR</th>
+                        <th>Rota</th>
+                        <th>Tarih</th>
+                        <th>Ulaşım</th>
+                        <th>Tutar</th>
+                        <th>Durum</th>
+                      </tr>
+                    </thead>
+                    <tbody class="small" id="profilGecmisBiletTablo"></tbody>
+                  </table>
+                </div>
+              </div>
             </div>
-            <a href="giris.html" class="btn btn-sm btn-outline-light">Çıkış Yap</a>
+
+            <div class="col-lg-4">
+              <div class="profil-icerik-karti mb-4">
+                <span class="ft-studyo-adim-etiket">FERHAT MILES DURUMU</span>
+                <div class="d-flex justify-content-between align-items-baseline mb-2">
+                  <strong class="fs-2 fw-bold text-primary" id="profilSagMil">14.500</strong>
+                  <span class="small text-muted">Hedef: 20.000 (Platinum)</span>
+                </div>
+                <div class="progress mb-3" style="height: 8px;">
+                  <div class="progress-bar bg-warning" id="profilMilIlerleme" style="width: 72%;"></div>
+                </div>
+                <p class="small text-muted mb-3">Her yeni biletinizde harcadığınız tutarın 3 katı Ferhat Miles puanı hesabınıza işlenir.</p>
+                <button type="button" class="ozel-buton ozel-buton-altin btn-sm w-100" data-profil-tab-git="miller">Milleri Kupona Dönüştür &rarr;</button>
+              </div>
+
+              <div class="profil-icerik-karti">
+                <h4 class="h6 fw-bold text-primary mb-3">Hızlı Yolcu Kartı</h4>
+                <ul class="list-unstyled small mb-3">
+                  <li class="mb-2 d-flex justify-content-between"><span class="text-muted">Ad Soyad:</span><strong id="profilAdGoster">Hüseyin Orhan Kırtay</strong></li>
+                  <li class="mb-2 d-flex justify-content-between"><span class="text-muted">Pasaport No:</span><strong id="profilPasaportGoster">U12345678</strong></li>
+                  <li class="mb-2 d-flex justify-content-between"><span class="text-muted">Koltuk Tercihi:</span><strong id="profilKoltukTercihGoster">Cam Kenarı</strong></li>
+                  <li class="mb-0 d-flex justify-content-between"><span class="text-muted">Yemek Tercihi:</span><strong id="profilYemekTercihGoster">Helal Gurme</strong></li>
+                </ul>
+                <button type="button" class="btn btn-outline-primary btn-sm w-100 fw-semibold" data-profil-tab-git="ayarlar">Bilgileri &amp; Tercihleri Düzenle</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEKME 2: KAYITLI FAVORİLERİM -->
+        <div class="ft-profil-tab-panel d-none" id="pTabFavoriler">
+          <div class="profil-icerik-karti">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
+              <h3 class="h6 fw-bold text-primary m-0">Kaydettiğiniz Favori Turlar &amp; Rotalar</h3>
+              <a href="turlar.html" class="btn btn-sm btn-outline-primary">Tüm Turlara Göz At</a>
+            </div>
+            <div id="profilFavoriIzgara" class="row g-3"></div>
+          </div>
+        </div>
+
+        <!-- SEKME 3: FERHAT MİLES & ÖDÜL KUPONLARI -->
+        <div class="ft-profil-tab-panel d-none" id="pTabMiller">
+          <div class="row g-4 align-items-stretch">
+            <div class="col-lg-5">
+              <div class="ft-studyo-ozet-kart h-100">
+                <span class="ft-telemetri-kod">SADAKAT BAKİYENİZ</span>
+                <div class="fs-1 fw-bold text-warning my-1" id="profilMilBuyuk">14.500 Mil</div>
+                <p class="small text-white-50 mb-3">2.500 Ferhat Miles puanınızı bozdurarak tüm uçuş ve turlarda geçerli anlık <strong>$25 indirim kuponu (MIL25)</strong> oluşturabilirsiniz.</p>
+                <button type="button" class="ozel-buton ozel-buton-altin w-100 mt-auto" id="profilMilBozdurBtn">2.500 Mil Bozdur → $25 Kupon (MIL25) Al</button>
+                <div id="profilMilKuponSonuc" class="small text-warning fw-bold mt-3 d-none"></div>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="profil-icerik-karti h-100">
+                <h3 class="h6 fw-bold text-primary mb-3">Üyelik Kademe Ayrıcalıkları</h3>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="p-3 rounded-3 border bg-light h-100">
+                      <span class="badge bg-warning text-dark mb-2">GOLD · 0 – 19.999 Mil</span>
+                      <ul class="small text-muted ps-3 mb-0">
+                        <li>Öncelikli Online Check-In</li>
+                        <li>+5 kg Ücretsiz Ek Bagaj</li>
+                        <li>Doğum Günü %10 İndirim</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="p-3 rounded-3 border bg-light h-100">
+                      <span class="badge bg-primary mb-2">PLATINUM · 20.000+ Mil</span>
+                      <ul class="small text-muted ps-3 mb-0">
+                        <li>Sınırsız 4 Başkent CIP Lounge</li>
+                        <li>Ücretsiz Business Yükseltme Hakkı</li>
+                        <li>Özel VIP Sprinter Transfer</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEKME 4: KAYITLI YOLCULARIM (HIZLI BİLET DOLDURMA) -->
+        <div class="ft-profil-tab-panel d-none" id="pTabYolcular">
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-7">
+              <div class="profil-icerik-karti">
+                <h3 class="h6 fw-bold text-primary mb-1">Kayıtlı Aile &amp; Eşlik Eden Yolcularınız</h3>
+                <p class="small text-muted mb-3">Buraya eklediğiniz yolcular Bilet Al sayfasında tek tıkla forma otomatik doldurulur.</p>
+                <div id="profilYolcuListe"></div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="profil-icerik-karti">
+                <h3 class="h6 fw-bold text-primary mb-3">Yeni Yolcu Ekle</h3>
+                <form id="profilYolcuEkleForm">
+                  <div class="mb-2">
+                    <label class="form-label small fw-bold" for="yeniYolcuAd">Ad Soyad</label>
+                    <input type="text" class="form-control" id="yeniYolcuAd" placeholder="Örn: Zeynep Kırtay" required>
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label small fw-bold" for="yeniYolcuPasaport">T.C. / Pasaport No</label>
+                    <input type="text" class="form-control" id="yeniYolcuPasaport" placeholder="Örn: U98765432" required>
+                  </div>
+                  <div class="row g-2 mb-3">
+                    <div class="col-6">
+                      <label class="form-label small fw-bold" for="yeniYolcuUyruk">Uyruk</label>
+                      <select class="form-select" id="yeniYolcuUyruk">
+                        <option value="tr">Türkiye (TR)</option>
+                        <option value="az">Azerbaycan (AZ)</option>
+                        <option value="ae">BAE (AE)</option>
+                        <option value="sa">Suudi Arabistan (SA)</option>
+                        <option value="eg">Mısır (EG)</option>
+                      </select>
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label small fw-bold" for="yeniYolcuDogum">Doğum Tarihi</label>
+                      <input type="date" class="form-control" id="yeniYolcuDogum" value="2000-01-15">
+                    </div>
+                  </div>
+                  <button type="submit" class="ozel-buton ozel-buton-altin btn-sm w-100">Yolcuyu Kaydet</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEKME 5: HESAP, TERCİHLER & GÜVENLİK -->
+        <div class="ft-profil-tab-panel d-none" id="pTabAyarlar">
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="profil-icerik-karti">
+                <h3 class="h6 fw-bold text-primary mb-3">Profil Bilgileri &amp; Seyahat Tercihleri</h3>
+                <form id="profilAyarForm">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label small fw-bold" for="ayarAdSoyad">Ad Soyad</label>
+                      <input type="text" class="form-control" id="ayarAdSoyad" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-bold" for="ayarTelefon">Cep Telefonu</label>
+                      <input type="tel" class="form-control" id="ayarTelefon" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-bold" for="ayarPasaport">T.C. / Pasaport No</label>
+                      <input type="text" class="form-control" id="ayarPasaport">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-bold" for="ayarKoltuk">Koltuk Tercihi</label>
+                      <select class="form-select" id="ayarKoltuk">
+                        <option value="Cam Kenarı">Cam Kenarı</option>
+                        <option value="Koridor">Koridor</option>
+                        <option value="Ön Sıra / Business">Ön Sıra / Business</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-bold" for="ayarYemek">Kabin İkram Tercihi</label>
+                      <select class="form-select" id="ayarYemek">
+                        <option value="Helal Gurme">Helal Gurme (Standart)</option>
+                        <option value="Vejetaryen">Vejetaryen Menü</option>
+                        <option value="Glutensiz">Glutensiz Menü</option>
+                        <option value="Diyabetik">Diyabetik Menü</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="ozel-buton ozel-buton-altin btn-sm">Değişiklikleri Kaydet</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="profil-icerik-karti">
+                <h3 class="h6 fw-bold text-primary mb-3">Şifre &amp; Oturum Güvenliği</h3>
+                <form id="profilSifreForm" class="mb-4">
+                  <div class="mb-2">
+                    <label class="form-label small fw-bold" for="ayarYeniSifre">Yeni Şifre (En az 6 karakter)</label>
+                    <input type="password" class="form-control" id="ayarYeniSifre" autocomplete="new-password" minlength="6" placeholder="Yeni şifreniz" required>
+                  </div>
+                  <button type="submit" class="btn btn-outline-primary btn-sm w-100 fw-semibold">Şifremi Güncelle</button>
+                </form>
+                <div class="border-top pt-3">
+                  <p class="small text-muted mb-2">Bu cihazdaki aktif oturumunuzu güvenle kapatabilirsiniz.</p>
+                  <button type="button" class="btn btn-outline-danger btn-sm w-100 fw-semibold" id="profilAyarCikisBtn">Güvenli Çıkış Yap</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="row g-4">
-        <!-- SOL PANEL: AKTİF BİLET VE PNR BİLGİSİ -->
-        <div class="col-lg-8">
-          <div class="profil-icerik-karti">
-            <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
-              <h3 class="h5 fw-bold text-primary m-0">✈️ Yaklaşan Aktif Seyahatiniz</h3>
-              <span class="badge bg-success px-3 py-2">Onaylandı</span>
-            </div>
-
-            <div class="p-3 bg-light rounded border mb-4">
-              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                <span class="text-muted small">PNR Kodu: <strong class="text-dark fs-6">FT-89421B</strong></span>
-                <span class="badge bg-warning text-dark">FT-Airbus A320neo &middot; "Gökbörü"</span>
-              </div>
-              <div class="row g-3 align-items-center my-2">
-                <div class="col-sm-5">
-                  <div class="fw-bold fs-5 text-primary">Bakü (GYD)</div>
-                  <div class="small text-muted">25 Kasım 2026, 10:30</div>
-                  <div class="small text-muted">Haydar Aliyev Havalimanı</div>
-                </div>
-                <div class="col-sm-2 text-center">
-                  <span class="text-warning fs-4">&rarr;</span>
-                  <div class="small text-muted">Direkt</div>
-                </div>
-                <div class="col-sm-5 text-sm-end">
-                  <div class="fw-bold fs-5 text-primary">Dubai (DXB)</div>
-                  <div class="small text-muted">25 Kasım 2026, 13:45</div>
-                  <div class="small text-muted">Dubai Uluslararası Terminal 3</div>
-                </div>
-              </div>
-              <div class="border-top pt-2 mt-2 d-flex flex-wrap justify-content-between gap-2 small text-muted">
-                <span>Koltuk: <strong class="text-primary">4A (Pencere)</strong></span>
-                <span>Yolcu: <strong>Hüseyin Orhan Kırtay</strong></span>
-                <span>Bagaj: <strong>30 kg + 8 kg Kabin</strong></span>
-              </div>
-            </div>
-
-            <div class="d-flex flex-wrap gap-2">
-              <button type="button" class="ozel-buton ozel-buton-lacivert btn-sm" data-bs-toggle="modal" data-bs-target="#qrBinisModal">📄 Dijital Biniş Kartı &amp; QR</button>
-              <button type="button" class="btn btn-outline-secondary btn-sm" data-toast-mesaj="SMS biniş kartı +90 555 123 4567 numarasına iletildi!">📲 SMS Biniş Kartı Al</button>
-              <a href="bilet-detay.html?hat=baku-dubai" class="btn btn-outline-warning btn-sm text-dark">💺 Koltuğu Güncelle</a>
-              <a href="anket.html" class="btn btn-outline-success btn-sm">⭐ Seyahati Değerlendir</a>
-            </div>
-          </div>
-
-          <!-- Geçmiş Seyahatlerim Tablosu -->
-          <div class="profil-icerik-karti">
-            <h3 class="h5 fw-bold text-primary mb-3">Geçmiş Seyahatleriniz</h3>
-            <div class="table-responsive">
-              <table class="table table-hover align-middle mb-0">
-                <thead class="table-light small">
-                  <tr>
-                    <th>PNR</th>
-                    <th>Rota</th>
-                    <th>Tarih</th>
-                    <th>Ulaşım</th>
-                    <th>Tutar</th>
-                    <th>Durum</th>
-                  </tr>
-                </thead>
-                <tbody class="small">
-                  <tr>
-                    <td><strong>FT-77102C</strong></td>
-                    <td>Riyad &rarr; Dubai</td>
-                    <td>14 Ekim 2026</td>
-                    <td>🚌 2+1 Lüks Otobüs</td>
-                    <td>$140</td>
-                    <td><span class="badge bg-secondary">Tamamlandı</span></td>
-                  </tr>
-                  <tr>
-                    <td><strong>FT-65490A</strong></td>
-                    <td>Kahire Nil Turu</td>
-                    <td>02 Eylül 2026</td>
-                    <td>✈️ Özel Uçak Seferi</td>
-                    <td>$440</td>
-                    <td><span class="badge bg-secondary">Tamamlandı</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- SAĞ PANEL: HESAP BİLGİLERİ & MİL PUANLARI -->
-        <div class="col-lg-4">
-          <div class="profil-icerik-karti mb-4">
-            <h4 class="h6 fw-bold text-primary mb-3">Ortadoğu Mil Programı</h4>
-            <div class="text-center p-3 bg-light rounded mb-3">
-              <div class="display-6 fw-bold text-warning">14.500</div>
-              <div class="small text-muted">Kullanılabilir Gezgin Mili</div>
-            </div>
-            <p class="small text-muted">
-              Bakü, Dubai, Riyad ve Kahire uçuş ve kara turlarınızda mil kazanın; bir sonraki biletinizde %50'ye varan indirim yakalayın.
-            </p>
-            <a href="turlar.html" class="ozel-buton ozel-buton-anahat btn-sm w-100">Milleri Kullan &amp; Sefer Seç</a>
-          </div>
-
-          <div class="profil-icerik-karti">
-            <h4 class="h6 fw-bold text-primary mb-3">Kayıtlı Yolcu Bilgisi</h4>
-            <ul class="list-unstyled small mb-3">
-              <li class="mb-2"><strong>Ad Soyad:</strong> <span id="profilAdGoster">Hüseyin Orhan Kırtay</span></li>
-              <li class="mb-2"><strong>Pasaport No:</strong> <span id="profilPasaportGoster">U12345678</span></li>
-              <li class="mb-2"><strong>Uyruk:</strong> Türkiye Cumhuriyeti</li>
-              <li class="mb-2"><strong>Doğum Tarihi:</strong> 15.05.2002</li>
-            </ul>
-            <button type="button" class="ozel-buton ozel-buton-altin btn-sm w-100" data-bs-toggle="modal" data-bs-target="#profilDuzenleModal">✏️ Bilgileri Güncelle</button>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 

@@ -64,50 +64,51 @@
         <p class="small text-muted">Ortadoğu turlarında özel avantajlar ve mil puanları için aramıza katılın.</p>
       </div>
 
-      <form action="profil.html" method="get">
+      <form id="ftKayitForm" novalidate>
+        <div id="ftKayitHata" class="alert alert-danger small py-2 d-none" role="alert"></div>
+
         <div class="mb-3">
-          <label class="form-label small fw-bold">Adınız ve Soyadınız</label>
-          <input type="text" class="form-control" name="ad_soyad" placeholder="Örn: Hüseyin Orhan Kırtay" value="Hüseyin Orhan Kırtay" required>
+          <label class="form-label small fw-bold" for="kayitAdSoyad">Adınız ve Soyadınız</label>
+          <input type="text" class="form-control" id="kayitAdSoyad" name="fullname" autocomplete="name" enterkeyhint="next" placeholder="Örn: Hüseyin Orhan Kırtay" required>
         </div>
 
         <div class="row g-2 mb-3">
           <div class="col-sm-6">
-            <label class="form-label small fw-bold">E-Posta Adresi</label>
-            <input type="email" class="form-control" name="eposta" placeholder="ornek@ferhatturizm.com" value="huseyin@orhan.com" required>
+            <label class="form-label small fw-bold" for="kayitEposta">E-Posta Adresi</label>
+            <input type="email" class="form-control" id="kayitEposta" name="email" autocomplete="username" spellcheck="false" enterkeyhint="next" placeholder="ornek@ferhatturizm.com" required>
           </div>
           <div class="col-sm-6">
-            <label class="form-label small fw-bold">Cep Telefonu</label>
-            <input type="tel" class="form-control" name="telefon" placeholder="+90 555 123 4567" value="+90 555 123 4567" required>
+            <label class="form-label small fw-bold" for="kayitTelefon">Cep Telefonu</label>
+            <input type="tel" class="form-control" id="kayitTelefon" name="tel" autocomplete="tel" enterkeyhint="next" placeholder="+90 555 123 4567" required>
           </div>
         </div>
 
         <div class="mb-3">
-          <label class="form-label small fw-bold">T.C. Kimlik / Pasaport Numarası</label>
-          <input type="text" class="form-control" name="pasaport" placeholder="U12345678" value="U12345678" required>
+          <label class="form-label small fw-bold" for="kayitPasaport">T.C. Kimlik / Pasaport No <span class="text-muted fw-normal">(Opsiyonel)</span></label>
+          <input type="text" class="form-control" id="kayitPasaport" name="pasaport" enterkeyhint="next" placeholder="Örn: U12345678">
         </div>
 
-        <div class="row g-2 mb-3">
-          <div class="col-sm-6">
-            <label class="form-label small fw-bold">Şifre Belirleyin</label>
-            <div class="sifre-alan-kapsayici">
-              <input type="password" class="form-control" name="sifre1" placeholder="••••••••" value="123456" required>
-              <button type="button" class="sifre-goster-btn" aria-label="Şifreyi Göster/Gizle">👁️</button>
-            </div>
+        <div class="mb-3">
+          <label class="form-label small fw-bold" for="kayitSifre">Şifre Belirleyin (En az 6 karakter)</label>
+          <div class="sifre-alan-kapsayici">
+            <input type="password" class="form-control" id="kayitSifre" name="new-password" autocomplete="new-password" enterkeyhint="done" minlength="6" placeholder="Güçlü bir şifre oluşturun" required>
+            <button type="button" class="sifre-goster-btn" aria-label="Şifreyi Göster veya Gizle">👁️</button>
           </div>
-          <div class="col-sm-6">
-            <label class="form-label small fw-bold">Şifre Tekrarı</label>
-            <div class="sifre-alan-kapsayici">
-              <input type="password" class="form-control" name="sifre2" placeholder="••••••••" value="123456" required>
-              <button type="button" class="sifre-goster-btn" aria-label="Şifreyi Göster/Gizle">👁️</button>
-            </div>
+          <div class="ft-sifre-guc mt-2">
+            <div class="ft-sifre-guc-iz"><div class="ft-sifre-guc-bar" id="ftSifreGucBar"></div></div>
+            <span class="small text-muted" id="ftSifreGucMetin">Şifre gücü</span>
           </div>
         </div>
 
-        <div class="form-check small mb-4">
+        <div class="form-check small mb-3">
           <input class="form-check-input" type="checkbox" id="kvkkOnay" checked required>
           <label class="form-check-label text-muted" for="kvkkOnay">
             Ferhat Turizm <a href="sss.html" target="_blank" class="text-primary fw-bold">Üyelik Koşulları</a> ve <a href="kvkk.html" target="_blank" class="text-primary fw-bold">KVKK Aydınlatma Metnini</a> okudum, kabul ediyorum.
           </label>
+        </div>
+
+        <div class="p-2 px-3 rounded-3 small mb-3 text-center" style="background: rgba(212, 175, 55, 0.12); border: 1px solid rgba(212, 175, 55, 0.35); color: #0b2238;">
+          Yeni üyeliğinize anında <strong>+2.500 Hoş Geldin Ferhat Miles</strong> tanımlanır.
         </div>
 
         <button type="submit" class="ozel-buton ozel-buton-altin w-100 fw-bold mb-3">

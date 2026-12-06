@@ -9872,6 +9872,131 @@ html[dir="rtl"] .tur-kart-mini-aksiyon {
   left: 12px;
 }
 
+/* ==========================================================================
+   FAZ 5: CANLI ÜYE NAVBAR MENÜSÜ, ŞİFRE GÜCÜ & 5 SEKMELİ PROFİL PORTALI
+   ========================================================================== */
+
+.nav-uye-tetikleyici {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px 0 5px !important;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(212, 175, 55, 0.52);
+  color: #ffffff !important;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nav-uye-tetikleyici:hover {
+  background: rgba(212, 175, 55, 0.28);
+  color: #fde68a !important;
+}
+
+.nav-uye-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fde68a, #d4af37);
+  color: #061524;
+  font-size: 0.72rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nav-uye-menu {
+  min-width: 225px;
+  padding: 8px;
+}
+
+.nav-uye-ozet {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+  margin-bottom: 6px;
+}
+
+.ft-sifre-guc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ft-sifre-guc-iz {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: #e5dfd1;
+  overflow: hidden;
+}
+
+.ft-sifre-guc-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: #d4af37;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.ft-profil-sekmeler {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.ft-profil-sekme {
+  min-block-size: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(11, 34, 56, 0.12);
+  background: #ffffff;
+  color: #0b2238;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.ft-profil-sekme:hover {
+  border-color: #d4af37;
+  transform: translateY(-1px);
+}
+
+.ft-profil-sekme.aktif {
+  background: linear-gradient(135deg, #0b2238, #143657);
+  border-color: #d4af37;
+  color: #fde68a;
+}
+
+.ft-yolcu-satir {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f8f7f4;
+  border: 1px solid rgba(11, 34, 56, 0.08);
+  margin-bottom: 10px;
+}
+
+@media (max-width: 991.98px) {
+  .ft-profil-sekmeler {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ft-profil-sekmeler {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 
 
 

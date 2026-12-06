@@ -1248,6 +1248,7 @@ document.addEventListener("DOMContentLoaded", function () {
       let indirim = 0;
       if (aktifKupon === "FERHAT2026") indirim = Math.round(araToplam * 0.15);
       else if (aktifKupon === "ORTADOGU15") indirim = 15;
+      else if (aktifKupon === "MIL25") indirim = 25;
       else if (aktifKupon === "PUSULA10" || aktifKupon === "HOSGELDIN10") indirim = Math.round(araToplam * 0.10);
       else if (aktifKupon === "ANKET5") indirim = Math.round(araToplam * 0.05);
 
@@ -1306,7 +1307,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (kuponBtn && kuponGirdi) {
       kuponBtn.addEventListener("click", function () {
         const kod = kuponGirdi.value.trim().toUpperCase();
-        if (kod === "FERHAT2026" || kod === "ORTADOGU15" || kod === "ANKET5" || kod === "PUSULA10" || kod === "HOSGELDIN10") {
+        if (kod === "FERHAT2026" || kod === "ORTADOGU15" || kod === "ANKET5" || kod === "PUSULA10" || kod === "HOSGELDIN10" || kod === "MIL25") {
           aktifKupon = kod;
           if (kuponMesaj) {
             kuponMesaj.className = "small text-success d-block mt-1 fw-bold";
@@ -4324,8 +4325,555 @@ document.addEventListener("DOMContentLoaded", function () {
       vipBultenSonuc.innerHTML = '🎉 Ferhat VIP Club üyeliğiniz aktif! <a href="sepet.html?kupon=HOSGELDIN10" class="text-white text-decoration-underline">HOSGELDIN10 (%10) kodunu sepette kullanın &rarr;</a>';
       const rect = vipBultenForm.getBoundingClientRect();
       altinKivilcimSac(rect.left + rect.width * 0.75, rect.top + 10);
-      miniToastGoster("✉️ VIP Club kaydınız tamamlandı · Kuponunuz: HOSGELDIN10");
+      miniToastGoster("VIP Club kaydınız tamamlandı · Kuponunuz: HOSGELDIN10");
       if (email) email.value = "";
     });
+  }
+
+  // =========================================================================
+  // 39. GERÇEK KAYIT OL / GİRİŞ YAP / 19 SAYFA NAVBAR OTURUM & 5 SEKMELİ PROFİL
+  // =========================================================================
+  const DEMO_UYE = {
+    uyeNo: "FM-2026-8841",
+    adSoyad: "Hüseyin Orhan Kırtay",
+    eposta: "orhan@ferhatturizm.com",
+    telefon: "+90 555 123 4567",
+    pasaport: "U12345678",
+    sifre: "Ferhat2026!",
+    mil: 14500,
+    koltukTercih: "Cam Kenarı",
+    yemekTercih: "Helal Gurme"
+  };
+
+  function uyeleriGetir() {
+    let uyeler = lsOku("ft_uyeler", []);
+    if (!Array.isArray(uyeler) || !uyeler.some(function (u) { return u.eposta === DEMO_UYE.eposta; })) {
+      uyeler = Array.isArray(uyeler) ? uyeler : [];
+      uyeler.unshift(Object.assign({}, DEMO_UYE));
+      lsYaz("ft_uyeler", uyeler);
+    }
+    return uyeler;
+  }
+
+  function aktifUyeEpostaAl() {
+    try {
+      return localStorage.getItem("ft_aktif_uye") || sessionStorage.getItem("ft_aktif_uye") || "";
+    } catch (e) { return ""; }
+  }
+
+  function aktifUyeAl() {
+    const ep = aktifUyeEpostaAl();
+    if (!ep) return null;
+    const uyeler = uyeleriGetir();
+    return uyeler.find(function (u) { return u.eposta.toLowerCase() === ep.toLowerCase(); }) || null;
+  }
+
+  function uyeGuncelle(yeniVeri) {
+    const uyeler = uyeleriGetir();
+    const idx = uyeler.findIndex(function (u) { return u.eposta.toLowerCase() === yeniVeri.eposta.toLowerCase(); });
+    if (idx >= 0) uyeler[idx] = yeniVeri;
+    else uyeler.push(yeniVeri);
+    lsYaz("ft_uyeler", uyeler);
+  }
+
+  function oturumAc(eposta, hatirla) {
+    try {
+      if (hatirla !== false) {
+        localStorage.setItem("ft_aktif_uye", eposta);
+        sessionStorage.removeItem("ft_aktif_uye");
+      } else {
+        sessionStorage.setItem("ft_aktif_uye", eposta);
+        localStorage.removeItem("ft_aktif_uye");
+      }
+    } catch (e) {}
+  }
+
+  function oturumKapat() {
+    try {
+      localStorage.removeItem("ft_aktif_uye");
+      sessionStorage.removeItem("ft_aktif_uye");
+    } catch (e) {}
+  }
+
+  function basHarf(ad) {
+    const p = String(ad || "FT").trim().split(/\s+/);
+    return ((p[0] ? p[0][0] : "F") + (p[p.length - 1] && p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
+  }
+
+  function rezervasyonlariGetir() {
+    let rez = lsOku("ft_rezervasyonlar", null);
+    if (!Array.isArray(rez)) {
+      rez = [
+        { pnr: "FT-89421B", sefer: "FT-302", kalkis: "Bakü (GYD)", varis: "Dubai (DXB)", tarih: "25 Kasım 2026 · 10:30", arac: "Airbus A320neo “Gökbörü”", koltuk: "4A Business", yolcu: "Hüseyin Orhan Kırtay", tutarUsd: 195, durum: "Onaylandı", aktif: true },
+        { pnr: "FT-77102C", sefer: "FT-801", kalkis: "Riyad (RUH)", varis: "Dubai (DXB)", tarih: "14 Ekim 2026", arac: "2+1 Mercedes Travego VIP", koltuk: "2A Tekli", yolcu: "Hüseyin Orhan Kırtay", tutarUsd: 140, durum: "Tamamlandı", aktif: false },
+        { pnr: "FT-65490A", sefer: "FT-412", kalkis: "Kahire (CAI)", varis: "Bakü (GYD)", tarih: "02 Eylül 2026", arac: "Boeing 737-800 “Nil Şahini”", koltuk: "3C", yolcu: "Hüseyin Orhan Kırtay", tutarUsd: 440, durum: "Tamamlandı", aktif: false }
+      ];
+      lsYaz("ft_rezervasyonlar", rez);
+    }
+    return rez;
+  }
+
+  function kayitliYolculariGetir() {
+    let liste = lsOku("ft_kayitli_yolcular", null);
+    if (!Array.isArray(liste)) {
+      liste = [
+        { ad: "Mehmet Kırtay", pasaport: "U84521093", uyruk: "tr", dogum: "1998-03-21" }
+      ];
+      lsYaz("ft_kayitli_yolcular", liste);
+    }
+    return liste;
+  }
+
+  window.ftAuth = {
+    aktifUyeAl: aktifUyeAl,
+    uyeGuncelle: uyeGuncelle,
+    rezervasyonlariGetir: rezervasyonlariGetir,
+    rezervasyonEkle: function (kayit) {
+      const rez = rezervasyonlariGetir();
+      rez.unshift(kayit);
+      lsYaz("ft_rezervasyonlar", rez);
+      const u = aktifUyeAl();
+      if (u) {
+        u.mil = (Number(u.mil) || 0) + Math.round((Number(kayit.tutarUsd) || 150) * 3);
+        uyeGuncelle(u);
+      }
+    },
+    kayitliYolculariGetir: kayitliYolculariGetir
+  };
+
+  // 39A. 19 Sayfanın Navbarında Canlı Oturum Durumu (Giriş Yap / Kayıt Ol ↔ Avatar Profilim Menüsü)
+  function navbarAuthSenkronize() {
+    const uye = aktifUyeAl();
+    const sagGruplar = document.querySelectorAll(".navigasyon-sag-grup");
+    sagGruplar.forEach(function (grup) {
+      const kayitLi = grup.querySelector(".navigasyon-link-kayit") ? grup.querySelector(".navigasyon-link-kayit").closest("li") : null;
+      const girisLi = grup.querySelector(".navigasyon-buton") ? grup.querySelector(".navigasyon-buton").closest("li") : null;
+      const mevcutUyeLi = grup.querySelector(".nav-uye-dropdown");
+
+      if (uye) {
+        if (kayitLi) kayitLi.classList.add("d-none");
+        if (girisLi) girisLi.classList.add("d-none");
+        const kisaAd = uye.adSoyad.split(" ")[0];
+        if (mevcutUyeLi) mevcutUyeLi.remove();
+
+        const li = document.createElement("li");
+        li.className = "nav-item dropdown nav-acilir-oge nav-uye-dropdown";
+        li.innerHTML =
+          '<a class="nav-link dropdown-toggle nav-uye-tetikleyici" href="profil.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">' +
+            '<span class="nav-uye-avatar">' + basHarf(uye.adSoyad) + '</span>' +
+            '<span>' + kisaAd + '</span>' +
+          '</a>' +
+          '<ul class="dropdown-menu dropdown-menu-end nav-acilir-menu nav-uye-menu">' +
+            '<li class="nav-uye-ozet"><div class="fw-bold text-white small">' + uye.adSoyad + '</div><div class="text-warning" style="font-size:0.72rem;">' + Number(uye.mil || 0).toLocaleString("tr-TR") + ' Ferhat Miles</div></li>' +
+            '<li><a class="dropdown-item nav-acilir-item py-2" href="profil.html">Profilim &amp; Panel</a></li>' +
+            '<li><a class="dropdown-item nav-acilir-item py-2" href="profil.html#biletler">Biletlerim &amp; PNR</a></li>' +
+            '<li><a class="dropdown-item nav-acilir-item py-2" href="profil.html#favoriler">Favorilerim</a></li>' +
+            '<li><a class="dropdown-item nav-acilir-item py-2" href="profil.html#miller">Ferhat Miles</a></li>' +
+            '<li><hr class="dropdown-divider border-secondary opacity-25 my-1"></li>' +
+            '<li><button type="button" class="dropdown-item nav-acilir-item py-2 text-warning ft-nav-cikis-btn">Çıkış Yap</button></li>' +
+          '</ul>';
+        grup.appendChild(li);
+
+        li.querySelector(".ft-nav-cikis-btn").addEventListener("click", function () {
+          oturumKapat();
+          navbarAuthSenkronize();
+          if (typeof window.ftProfilCiz === "function") window.ftProfilCiz();
+          miniToastGoster("Oturumunuz güvenle kapatıldı.");
+        });
+      } else {
+        if (mevcutUyeLi) mevcutUyeLi.remove();
+        if (kayitLi) kayitLi.classList.remove("d-none");
+        if (girisLi) {
+          girisLi.classList.remove("d-none");
+          const a = girisLi.querySelector("a");
+          if (a && a.getAttribute("href") === "profil.html") {
+            a.setAttribute("href", "giris.html");
+            a.textContent = "Giriş Yap";
+          }
+        }
+      }
+    });
+  }
+  navbarAuthSenkronize();
+
+  // 39B. KAYIT.HTML — Gerçek Hesap Oluşturma & Canlı Şifre Gücü
+  const kayitForm = document.getElementById("ftKayitForm");
+  const kayitSifreInp = document.getElementById("kayitSifre");
+  if (kayitSifreInp) {
+    kayitSifreInp.addEventListener("input", function () {
+      const v = this.value || "";
+      let puan = 0;
+      if (v.length >= 6) puan++;
+      if (v.length >= 9) puan++;
+      if (/[A-Z]/.test(v) && /[0-9]/.test(v)) puan++;
+      if (/[^A-Za-z0-9]/.test(v)) puan++;
+      const bar = document.getElementById("ftSifreGucBar");
+      const metin = document.getElementById("ftSifreGucMetin");
+      const renkler = ["#e5dfd1", "#ef4444", "#f59e0b", "#10b981", "#0b2238"];
+      const etiketler = ["Şifre gücü", "Zayıf", "Orta", "Güçlü", "Çok Güçlü"];
+      if (bar) { bar.style.width = (puan * 25) + "%"; bar.style.backgroundColor = renkler[puan]; }
+      if (metin) metin.textContent = etiketler[puan];
+    });
+  }
+
+  if (kayitForm) {
+    kayitForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const hataEl = document.getElementById("ftKayitHata");
+      const ad = (document.getElementById("kayitAdSoyad").value || "").trim();
+      const eposta = (document.getElementById("kayitEposta").value || "").trim().toLowerCase();
+      const tel = (document.getElementById("kayitTelefon").value || "").trim();
+      const pasaport = (document.getElementById("kayitPasaport").value || "").trim() || "U" + Math.floor(10000000 + Math.random() * 89999999);
+      const sifre = document.getElementById("kayitSifre").value || "";
+      const kvkk = document.getElementById("kvkkOnay") ? document.getElementById("kvkkOnay").checked : true;
+
+      const hataGoster = function (m) {
+        if (hataEl) { hataEl.textContent = m; hataEl.classList.remove("d-none"); }
+      };
+
+      if (ad.length < 3) return hataGoster("Lütfen geçerli bir ad ve soyad giriniz.");
+      if (!eposta.includes("@")) return hataGoster("Lütfen geçerli bir e-posta adresi giriniz.");
+      if (sifre.length < 6) return hataGoster("Şifreniz en az 6 karakter olmalıdır.");
+      if (!kvkk) return hataGoster("Devam etmek için KVKK aydınlatma metnini onaylayınız.");
+
+      const uyeler = uyeleriGetir();
+      if (uyeler.some(function (u) { return u.eposta.toLowerCase() === eposta; })) {
+        return hataGoster("Bu e-posta adresi zaten kayıtlı. Giriş Yap sayfasından oturum açabilirsiniz.");
+      }
+
+      const yeniUye = {
+        uyeNo: "FM-2026-" + Math.floor(1000 + Math.random() * 9000),
+        adSoyad: ad,
+        eposta: eposta,
+        telefon: tel || "+90 555 000 0000",
+        pasaport: pasaport,
+        sifre: sifre,
+        mil: 2500,
+        koltukTercih: "Cam Kenarı",
+        yemekTercih: "Helal Gurme"
+      };
+      uyeler.push(yeniUye);
+      lsYaz("ft_uyeler", uyeler);
+      oturumAc(eposta, true);
+      window.location.href = "profil.html";
+    });
+  }
+
+  // 39C. GIRIS.HTML — Gerçek Kimlik Doğrulama & Demo Giriş
+  const girisForm = document.getElementById("ftGirisForm");
+  if (girisForm) {
+    const demoBtn = document.getElementById("ftDemoGirisBtn");
+    if (demoBtn) {
+      demoBtn.addEventListener("click", function () {
+        uyeleriGetir();
+        oturumAc(DEMO_UYE.eposta, true);
+        window.location.href = "profil.html";
+      });
+    }
+
+    girisForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const hataEl = document.getElementById("ftGirisHata");
+      const eposta = (document.getElementById("girisEposta").value || "").trim().toLowerCase();
+      const sifre = document.getElementById("girisSifre").value || "";
+      const hatirla = document.getElementById("beniHatirla") ? document.getElementById("beniHatirla").checked : true;
+
+      const uyeler = uyeleriGetir();
+      const bulunan = uyeler.find(function (u) {
+        return u.eposta.toLowerCase() === eposta && u.sifre === sifre;
+      });
+      if (!bulunan) {
+        if (hataEl) {
+          hataEl.textContent = "E-posta veya şifre hatalı. Demo hesap: orhan@ferhatturizm.com / Ferhat2026!";
+          hataEl.classList.remove("d-none");
+        }
+        return;
+      }
+      oturumAc(bulunan.eposta, hatirla);
+      window.location.href = "profil.html";
+    });
+  }
+
+  // 39D. PROFIL.HTML — 5 Sekmeli Canlı Üye Portalı Kontrolcüsü
+  const profilAnaPanel = document.getElementById("profilAnaPanel");
+  const profilGirisKapisi = document.getElementById("profilGirisKapisi");
+  if (profilAnaPanel && profilGirisKapisi) {
+    const tabBtnler = document.querySelectorAll(".ft-profil-sekme");
+    const tabPaneller = {
+      biletler: document.getElementById("pTabBiletler"),
+      favoriler: document.getElementById("pTabFavoriler"),
+      miller: document.getElementById("pTabMiller"),
+      yolcular: document.getElementById("pTabYolcular"),
+      ayarlar: document.getElementById("pTabAyarlar")
+    };
+
+    function profilSekmeAc(ad) {
+      tabBtnler.forEach(function (b) {
+        const aktifMi = b.getAttribute("data-profil-tab") === ad;
+        b.classList.toggle("aktif", aktifMi);
+        b.setAttribute("aria-selected", aktifMi ? "true" : "false");
+      });
+      Object.keys(tabPaneller).forEach(function (k) {
+        if (tabPaneller[k]) tabPaneller[k].classList.toggle("d-none", k !== ad);
+      });
+    }
+
+    tabBtnler.forEach(function (b) {
+      b.addEventListener("click", function () { profilSekmeAc(this.getAttribute("data-profil-tab")); });
+    });
+    document.querySelectorAll("[data-profil-tab-git]").forEach(function (b) {
+      b.addEventListener("click", function () { profilSekmeAc(this.getAttribute("data-profil-tab-git")); });
+    });
+
+    const hizliDemoBtn = document.getElementById("profilHizliDemoBtn");
+    if (hizliDemoBtn) {
+      hizliDemoBtn.addEventListener("click", function () {
+        uyeleriGetir();
+        oturumAc(DEMO_UYE.eposta, true);
+        navbarAuthSenkronize();
+        profilCiz();
+        miniToastGoster("Demo üye oturumu açıldı: " + DEMO_UYE.adSoyad);
+      });
+    }
+
+    function profilCiz() {
+      const uye = aktifUyeAl();
+      if (!uye) {
+        profilAnaPanel.classList.add("d-none");
+        profilGirisKapisi.classList.remove("d-none");
+        return;
+      }
+      profilGirisKapisi.classList.add("d-none");
+      profilAnaPanel.classList.remove("d-none");
+
+      const setT = function (id, v) { const e = document.getElementById(id); if (e) e.textContent = v; };
+      const milSayi = Number(uye.mil || 0);
+      const seviye = milSayi >= 20000 ? "Platinum Gezgin" : "Gold Gezgin";
+
+      setT("profilAvatarHarf", basHarf(uye.adSoyad));
+      setT("profilBaslikAd", uye.adSoyad);
+      setT("profilEpostaGoster", uye.eposta);
+      setT("profilTelGoster", uye.telefon);
+      setT("profilUyeNoGoster", uye.uyeNo || "FM-2026-8841");
+      setT("profilSeviyeRozet", seviye);
+      setT("profilMilRozet", milSayi.toLocaleString("tr-TR") + " Ferhat Miles");
+      setT("profilSagMil", milSayi.toLocaleString("tr-TR"));
+      setT("profilMilBuyuk", milSayi.toLocaleString("tr-TR") + " Mil");
+      setT("profilAdGoster", uye.adSoyad);
+      setT("profilPasaportGoster", uye.pasaport || "-");
+      setT("profilKoltukTercihGoster", uye.koltukTercih || "Cam Kenarı");
+      setT("profilYemekTercihGoster", uye.yemekTercih || "Helal Gurme");
+      setT("profilFavSayi", String(favoriler.length));
+
+      const milBar = document.getElementById("profilMilIlerleme");
+      if (milBar) milBar.style.width = Math.min(100, Math.round((milSayi / 20000) * 100)) + "%";
+
+      // Ayar formunu doldur
+      const setV = function (id, v) { const e = document.getElementById(id); if (e) e.value = v || ""; };
+      setV("ayarAdSoyad", uye.adSoyad);
+      setV("ayarTelefon", uye.telefon);
+      setV("ayarPasaport", uye.pasaport);
+      setV("ayarKoltuk", uye.koltukTercih || "Cam Kenarı");
+      setV("ayarYemek", uye.yemekTercih || "Helal Gurme");
+
+      // 1. Biletleri çiz
+      const rezler = rezervasyonlariGetir();
+      const aktifler = rezler.filter(function (r) { return r.aktif; });
+      const gecmisler = rezler.filter(function (r) { return !r.aktif; });
+
+      const aktifKap = document.getElementById("profilAktifBiletListe");
+      if (aktifKap) {
+        if (!aktifler.length) {
+          aktifKap.innerHTML = '<div class="p-4 text-center small text-muted bg-light rounded-3">Aktif rezervasyonunuz bulunmuyor. <a href="bilet-detay.html" class="fw-bold text-primary">Hemen yeni bilet arayın →</a></div>';
+        } else {
+          aktifKap.innerHTML = aktifler.map(function (r, idx) {
+            return '<div class="p-3 bg-light rounded-3 border mb-3">' +
+              '<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">' +
+                '<span class="small text-muted">PNR: <strong class="text-primary fs-6">' + r.pnr + '</strong> · ' + r.sefer + '</span>' +
+                '<span class="badge bg-warning text-dark">' + r.arac + '</span>' +
+              '</div>' +
+              '<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 my-2">' +
+                '<div><strong class="text-primary">' + r.kalkis + '</strong> → <strong class="text-primary">' + r.varis + '</strong><div class="small text-muted">' + r.tarih + ' · Koltuk: <strong>' + r.koltuk + '</strong></div></div>' +
+                '<div class="text-end"><strong class="text-primary fs-5">' + paraBicimle(r.tutarUsd, false) + '</strong><div class="small text-success fw-semibold">' + r.durum + '</div></div>' +
+              '</div>' +
+              '<div class="d-flex flex-wrap gap-2 pt-2 border-top">' +
+                '<button type="button" class="ozel-buton ozel-buton-lacivert btn-sm" data-bs-toggle="modal" data-bs-target="#qrBinisModal">Dijital QR Biniş Kartı</button>' +
+                '<button type="button" class="btn btn-outline-primary btn-sm ft-profil-checkin-btn" data-pnr="' + r.pnr + '">Online Check-In</button>' +
+                '<button type="button" class="btn btn-outline-danger btn-sm ft-profil-iptal-btn" data-idx="' + idx + '">İptal Et</button>' +
+              '</div>' +
+            '</div>';
+          }).join("");
+
+          aktifKap.querySelectorAll(".ft-profil-checkin-btn").forEach(function (b) {
+            b.addEventListener("click", function (ev) {
+              this.textContent = "Check-In Onaylandı";
+              this.disabled = true;
+              altinKivilcimSac(ev.clientX, ev.clientY);
+              miniToastGoster(this.getAttribute("data-pnr") + " için Online Check-In tamamlandı!");
+            });
+          });
+          aktifKap.querySelectorAll(".ft-profil-iptal-btn").forEach(function (b) {
+            b.addEventListener("click", function () {
+              const pnr = aktifler[parseInt(this.getAttribute("data-idx") || "0", 10)].pnr;
+              const tum = rezervasyonlariGetir();
+              const target = tum.find(function (x) { return x.pnr === pnr; });
+              if (target) { target.aktif = false; target.durum = "İptal Edildi"; lsYaz("ft_rezervasyonlar", tum); profilCiz(); miniToastGoster(pnr + " rezervasyonu iptal edildi."); }
+            });
+          });
+        }
+      }
+
+      const gecmisTablo = document.getElementById("profilGecmisBiletTablo");
+      if (gecmisTablo) {
+        gecmisTablo.innerHTML = gecmisler.map(function (r) {
+          return '<tr><td><strong>' + r.pnr + '</strong></td><td>' + r.kalkis + ' → ' + r.varis + '</td><td>' + r.tarih + '</td><td>' + r.arac + '</td><td>' + paraBicimle(r.tutarUsd, false) + '</td><td><span class="badge bg-secondary">' + r.durum + '</span></td></tr>';
+        }).join("");
+      }
+
+      // 2. Favorileri çiz
+      const favKap = document.getElementById("profilFavoriIzgara");
+      if (favKap) {
+        if (!favoriler.length) {
+          favKap.innerHTML = '<div class="col-12 text-center py-4 small text-muted">Henüz favori tur kaydetmediniz.</div>';
+        } else {
+          favKap.innerHTML = favoriler.map(function (f, i) {
+            return '<div class="col-md-4"><div class="border rounded-4 overflow-hidden bg-light h-100 d-flex flex-column">' +
+              '<img src="' + f.img + '" alt="' + f.baslik + '" style="aspect-ratio:16/10;object-fit:cover;width:100%;" decoding="async">' +
+              '<div class="p-3 d-flex flex-column flex-grow-1">' +
+                '<strong class="small text-primary mb-1">' + f.baslik + '</strong>' +
+                '<div class="small text-muted mb-2">' + f.bolge + ' · <strong class="text-primary">' + paraBicimle(f.fiyatUsd, false) + '</strong></div>' +
+                '<div class="d-flex gap-2 mt-auto">' +
+                  '<button type="button" class="ozel-buton ozel-buton-altin btn-sm flex-grow-1 ft-pfav-sepet" data-i="' + i + '">+ Sepet</button>' +
+                  '<button type="button" class="btn btn-sm btn-outline-danger ft-pfav-sil" data-i="' + i + '">&times;</button>' +
+                '</div>' +
+              '</div></div></div>';
+          }).join("");
+          favKap.querySelectorAll(".ft-pfav-sepet").forEach(function (b) {
+            b.addEventListener("click", function () { dinamikSepeteEkle(favoriler[parseInt(this.getAttribute("data-i"), 10)], this); });
+          });
+          favKap.querySelectorAll(".ft-pfav-sil").forEach(function (b) {
+            b.addEventListener("click", function () {
+              favoriler.splice(parseInt(this.getAttribute("data-i"), 10), 1);
+              lsYaz("ft_favori_turlar", favoriler);
+              kartDurumlariniYansit();
+              profilCiz();
+            });
+          });
+        }
+      }
+
+      // 3. Kayıtlı yolcuları çiz
+      const yolcuKap = document.getElementById("profilYolcuListe");
+      if (yolcuKap) {
+        const yListe = kayitliYolculariGetir();
+        yolcuKap.innerHTML = yListe.length ? yListe.map(function (y, idx) {
+          return '<div class="ft-yolcu-satir"><div><strong class="text-primary d-block">' + y.ad + '</strong><small class="text-muted">Pasaport: ' + y.pasaport + ' · Uyruk: ' + (y.uyruk || "TR").toUpperCase() + ' · ' + (y.dogum || "") + '</small></div><button type="button" class="btn btn-sm btn-outline-danger ft-yolcu-sil" data-i="' + idx + '">Kaldır</button></div>';
+        }).join("") : '<div class="small text-muted">Henüz ek yolcu kaydetmediniz.</div>';
+
+        yolcuKap.querySelectorAll(".ft-yolcu-sil").forEach(function (b) {
+          b.addEventListener("click", function () {
+            const arr = kayitliYolculariGetir();
+            arr.splice(parseInt(this.getAttribute("data-i"), 10), 1);
+            lsYaz("ft_kayitli_yolcular", arr);
+            profilCiz();
+          });
+        });
+      }
+    }
+
+    window.ftProfilCiz = profilCiz;
+    window.addEventListener("ft:kurDegisti", profilCiz);
+
+    // Çıkış butonları
+    ["profilCikisBtn", "profilAyarCikisBtn"].forEach(function (id) {
+      const btn = document.getElementById(id);
+      if (btn) btn.addEventListener("click", function () {
+        oturumKapat();
+        navbarAuthSenkronize();
+        profilCiz();
+        miniToastGoster("Güvenli çıkış yapıldı.");
+      });
+    });
+
+    // Mil bozdurma -> MIL25 ($25 kupon)
+    const milBozdurBtn = document.getElementById("profilMilBozdurBtn");
+    if (milBozdurBtn) {
+      milBozdurBtn.addEventListener("click", function (ev) {
+        const uye = aktifUyeAl();
+        const sonucEl = document.getElementById("profilMilKuponSonuc");
+        if (!uye || (Number(uye.mil) || 0) < 2500) {
+          miniToastGoster("En az 2.500 Ferhat Miles puanına ihtiyacınız var.");
+          return;
+        }
+        uye.mil -= 2500;
+        uyeGuncelle(uye);
+        navbarAuthSenkronize();
+        profilCiz();
+        if (sonucEl) {
+          sonucEl.classList.remove("d-none");
+          sonucEl.innerHTML = 'Kuponunuz hazır: <strong>MIL25 (-$25)</strong> · <a href="sepet.html?kupon=MIL25" class="text-white text-decoration-underline">Sepette Hemen Kullan →</a>';
+        }
+        altinKivilcimSac(ev.clientX, ev.clientY);
+        miniToastGoster("2.500 Mil bozduruldu! MIL25 ($25) kuponunuz tanımlandı.");
+      });
+    }
+
+    // Yeni kayıtlı yolcu ekle
+    const yolcuForm = document.getElementById("profilYolcuEkleForm");
+    if (yolcuForm) {
+      yolcuForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const arr = kayitliYolculariGetir();
+        arr.push({
+          ad: document.getElementById("yeniYolcuAd").value.trim(),
+          pasaport: document.getElementById("yeniYolcuPasaport").value.trim(),
+          uyruk: document.getElementById("yeniYolcuUyruk").value,
+          dogum: document.getElementById("yeniYolcuDogum").value
+        });
+        lsYaz("ft_kayitli_yolcular", arr);
+        this.reset();
+        profilCiz();
+        miniToastGoster("Yeni yolcu profilinize kaydedildi.");
+      });
+    }
+
+    // Profil bilgi/tercih güncelleme
+    const ayarForm = document.getElementById("profilAyarForm");
+    if (ayarForm) {
+      ayarForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const uye = aktifUyeAl();
+        if (!uye) return;
+        uye.adSoyad = document.getElementById("ayarAdSoyad").value.trim() || uye.adSoyad;
+        uye.telefon = document.getElementById("ayarTelefon").value.trim() || uye.telefon;
+        uye.pasaport = document.getElementById("ayarPasaport").value.trim() || uye.pasaport;
+        uye.koltukTercih = document.getElementById("ayarKoltuk").value;
+        uye.yemekTercih = document.getElementById("ayarYemek").value;
+        uyeGuncelle(uye);
+        navbarAuthSenkronize();
+        profilCiz();
+        miniToastGoster("Profil bilgileriniz ve seyahat tercihleriniz güncellendi.");
+      });
+    }
+
+    // Şifre güncelleme
+    const sifreForm = document.getElementById("profilSifreForm");
+    if (sifreForm) {
+      sifreForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const uye = aktifUyeAl();
+        const yeni = document.getElementById("ayarYeniSifre").value || "";
+        if (!uye || yeni.length < 6) return;
+        uye.sifre = yeni;
+        uyeGuncelle(uye);
+        this.reset();
+        miniToastGoster("Şifreniz güvenle güncellendi.");
+      });
+    }
+
+    // URL hash'e göre sekme aç (#biletler, #favoriler, #miller, #yolcular, #ayarlar)
+    const hashTab = (window.location.hash || "").replace("#", "");
+    if (tabPaneller[hashTab]) profilSekmeAc(hashTab);
+    profilCiz();
   }
 });
