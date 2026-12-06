@@ -1879,24 +1879,14 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
+    // Anasayfa açılır açılmaz video otomatik başlamaz; sadece Hero "Tanıtım Filmini İzle" butonundan
+    // veya açıkça ?tanitim=1 bağlantısıyla istendiğinde anında müzikle açılır.
     try {
-      const gizli = localStorage.getItem("ferhat_turizm_intro_gizle") === "1";
-      if (gizleChk) gizleChk.checked = gizli;
       const zorla = new URLSearchParams(window.location.search).get("tanitim") === "1";
-      if (!gizli || zorla) {
-        setTimeout(function () { sinemaAc(false); }, 550);
+      if (zorla) {
+        setTimeout(function () { sinemaAc(false); }, 650);
       }
-    } catch (e) {
-      setTimeout(function () { sinemaAc(false); }, 550);
-    }
-
-    if (gizleChk) {
-      gizleChk.addEventListener("change", function () {
-        try {
-          localStorage.setItem("ferhat_turizm_intro_gizle", this.checked ? "1" : "0");
-        } catch (e) {}
-      });
-    }
+    } catch (e) {}
 
     if (tekrarBtn) {
       tekrarBtn.addEventListener("click", function () {
@@ -2062,5 +2052,59 @@ document.addEventListener("DOMContentLoaded", function () {
         tamEkranBtn.click();
       }
     });
+  }
+
+  // =========================================================================
+  // 30. LÜKS HAVACILIK PRELOADER (2.25 SN · YÖRÜNGEDE UÇAN JET & ÇİFT PERDE)
+  // =========================================================================
+  const ftPreloader = document.getElementById("ftPreloader");
+  if (ftPreloader) {
+    const halka = document.getElementById("ftPreloaderHalka");
+    const jet = document.getElementById("ftPreloaderJet");
+    const dolgu = document.getElementById("ftPreloaderDolgu");
+    const yuzdeEl = document.getElementById("ftPreloaderYuzde");
+    const duraklar = Array.from(ftPreloader.querySelectorAll(".ft-pr-durak"));
+    const cevre = 590.6;
+    const azaltilmis = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const sureMs = azaltilmis ? 420 : 2250;
+    const basla = performance.now();
+    let kapandi = false;
+
+    function preloaderKapat() {
+      if (kapandi) return;
+      kapandi = true;
+      ftPreloader.classList.add("kapaniyor");
+      document.body.classList.remove("preloader-aktif");
+      setTimeout(function () {
+        ftPreloader.classList.add("bitti");
+      }, 760);
+    }
+
+    function preloaderAdim(simdi) {
+      const ham = Math.min(1, (simdi - basla) / sureMs);
+      // Soft S-eğrisi (cubic easeInOut)
+      const p = ham < 0.5 ? 4 * ham * ham * ham : 1 - Math.pow(-2 * ham + 2, 3) / 2;
+      const pct = Math.round(p * 100);
+
+      if (halka) halka.setAttribute("stroke-dashoffset", String((cevre * (1 - p)).toFixed(2)));
+      if (jet) jet.setAttribute("transform", "rotate(" + (p * 360).toFixed(2) + " 120 120)");
+      if (dolgu) dolgu.style.transform = "scaleX(" + p.toFixed(4) + ")";
+      if (yuzdeEl) yuzdeEl.textContent = String(pct).padStart(2, "0") + "%";
+
+      for (let i = 0; i < duraklar.length; i++) {
+        const esik = parseInt(duraklar[i].getAttribute("data-esik") || "0", 10);
+        if (pct >= esik) duraklar[i].classList.add("aktif");
+      }
+
+      if (ham < 1) {
+        requestAnimationFrame(preloaderAdim);
+      } else {
+        setTimeout(preloaderKapat, 140);
+      }
+    }
+
+    requestAnimationFrame(preloaderAdim);
+    // Güvenlik ağı: hiçbir durumda 3.8 saniyeden uzun takılı kalmaz
+    setTimeout(preloaderKapat, 3800);
   }
 });

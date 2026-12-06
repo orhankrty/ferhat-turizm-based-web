@@ -6605,6 +6605,200 @@ body {
   }
 }
 
+/* ==========================================================================
+   LÜKS HAVACILIK PRELOADER (2.25 SN · YÖRÜNGEDE UÇAN JET & ÇİFT İPEK PERDE)
+   ========================================================================== */
+body.preloader-aktif {
+  overflow: hidden;
+}
+
+.ft-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  contain: layout style;
+}
+
+.ft-preloader-perde {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: radial-gradient(circle at 50% 50%, #0b2238 0%, #051222 65%, #030b16 100%);
+  will-change: transform;
+  transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.ft-preloader-perde-ust {
+  top: 0;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+.ft-preloader-perde-alt {
+  bottom: 0;
+  border-top: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+.ft-preloader.kapaniyor {
+  pointer-events: none;
+}
+
+.ft-preloader.kapaniyor .ft-preloader-perde-ust {
+  transform: translate3d(0, -102%, 0);
+}
+
+.ft-preloader.kapaniyor .ft-preloader-perde-alt {
+  transform: translate3d(0, 102%, 0);
+}
+
+.ft-preloader.bitti {
+  display: none !important;
+}
+
+.ft-preloader-merkez {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  will-change: opacity, transform;
+  transition: opacity 0.42s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ft-preloader.kapaniyor .ft-preloader-merkez {
+  opacity: 0;
+  transform: translate3d(0, -18px, 0) scale(0.94);
+}
+
+.ft-preloader-hale {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0.04) 48%, transparent 72%);
+  pointer-events: none;
+}
+
+.ft-preloader-yorunge {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.ft-preloader-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ft-preloader-logo {
+  position: relative;
+  z-index: 2;
+  height: 46px;
+  width: auto;
+  filter: drop-shadow(0 6px 22px rgba(212, 175, 55, 0.35));
+}
+
+.ft-preloader-rotalar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 1.15rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.6px;
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.ft-pr-durak {
+  transition: color 0.32s ease, transform 0.32s ease;
+}
+
+.ft-pr-durak strong {
+  color: rgba(253, 230, 138, 0.45);
+  font-weight: 800;
+  margin-right: 3px;
+  transition: color 0.32s ease;
+}
+
+.ft-pr-durak.aktif {
+  color: #ffffff;
+  transform: translate3d(0, -1px, 0);
+}
+
+.ft-pr-durak.aktif strong {
+  color: #fde68a;
+  text-shadow: 0 0 12px rgba(253, 230, 138, 0.65);
+}
+
+.ft-pr-nokta {
+  color: rgba(212, 175, 55, 0.45);
+}
+
+.ft-preloader-iz {
+  width: min(260px, 72vw);
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.ft-preloader-dolgu {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #d4af37, #fde68a, #f59e0b);
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.85);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.ft-preloader-alt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(260px, 72vw);
+  font-size: 0.72rem;
+  letter-spacing: 0.7px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.ft-preloader-yuzde {
+  font-weight: 800;
+  color: #fde68a;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tanıtım Filmi Hero Butonu: Soft Nefes Alan Altın Işıltı */
+.tanitim-izle-buton {
+  position: relative;
+  gap: 8px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes tanitimSoftNefes {
+    0%, 100% { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34), 0 0 0 0 rgba(212, 175, 55, 0.35); }
+    50% { box-shadow: 0 8px 26px rgba(0, 0, 0, 0.4), 0 0 0 7px rgba(212, 175, 55, 0); }
+  }
+  .tanitim-izle-buton {
+    animation: tanitimSoftNefes 3.2s ease-in-out infinite;
+  }
+}
+
 /* Yatay Telefon (Landscape Mobile · max-height: 520px) Sinema Modalı Sığdırma */
 @media (max-height: 520px) and (orientation: landscape) {
   .tanitim-sinema-katman {
