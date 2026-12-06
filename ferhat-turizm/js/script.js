@@ -1344,7 +1344,8 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
 
-    animElemanlar.forEach(function (el) {
+    animElemanlar.forEach(function (el, idx) {
+      el.style.setProperty("--stagger-gecikme", ((idx % 4) * 65) + "ms");
       el.classList.add("animasyon-hazir");
       gozlemci.observe(el);
     });
@@ -2369,4 +2370,173 @@ document.addEventListener("DOMContentLoaded", function () {
       if (sehirVeri[aktifSehir]) yerelSaatYaz(sehirVeri[aktifSehir].tz);
     }, 1000);
   }
+
+  // =========================================================================
+  // 33. 3D KART EĞİMİ + ALTIN SPOT IŞIĞI, MANYETİK İMLEÇ, CANLI SAYAÇ & KIVILCIM
+  // =========================================================================
+  const inceFare = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // A. Canlı Yükselen İstatistik Sayaçları (0 -> Hedef)
+  const sayaclar = document.querySelectorAll(".sayac-sayi");
+  if (sayaclar.length && "IntersectionObserver" in window && !azaltilmisHareket) {
+    const sayacGoz = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        sayacGoz.unobserve(el);
+        const ham = el.textContent.trim();
+        const m = ham.match(/^([^\d]*)(\d+(?:[.,]\d+)?)(.*)$/);
+        if (!m) return;
+        const onek = m[1] || "";
+        const hedef = parseFloat(m[2].replace(",", "."));
+        const sonek = m[3] || "";
+        const ondalik = m[2].includes(".") || m[2].includes(",") ? 1 : 0;
+        const sure = 1350;
+        const bas = performance.now();
+
+        function sayAdim(simdi) {
+          const oran = Math.min(1, (simdi - bas) / sure);
+          const eased = 1 - Math.pow(1 - oran, 3);
+          const deger = hedef * eased;
+          el.textContent = onek + (ondalik ? deger.toFixed(1) : Math.round(deger)) + sonek;
+          if (oran < 1) {
+            requestAnimationFrame(sayAdim);
+          } else {
+            el.textContent = ham;
+          }
+        }
+        requestAnimationFrame(sayAdim);
+      });
+    }, { threshold: 0.35 });
+
+    sayaclar.forEach(function (s) { sayacGoz.observe(s); });
+  }
+
+  // B. 3D Perspektif Kart Eğimi + Fare Takip Eden Altın Spot Işığı (Masaüstü)
+  if (inceFare && !azaltilmisHareket) {
+    const tiltKartlar = document.querySelectorAll(".tur-karti, .filo-karti, .ayricalik-karti, .kesif-vitrin-kart, .yorum-karti, .kurumsal-vitrin-kart, .sayac-karti, .sigorta-paket-kart, .blog-karti");
+    tiltKartlar.forEach(function (kart) {
+      kart.classList.add("ft-tilt-kart");
+      let tiltRaf = null;
+      kart.addEventListener("mousemove", function (e) {
+        if (tiltRaf) return;
+        const cx = e.clientX;
+        const cy = e.clientY;
+        tiltRaf = requestAnimationFrame(function () {
+          tiltRaf = null;
+          const r = kart.getBoundingClientRect();
+          const px = (cx - r.left) / r.width;
+          const py = (cy - r.top) / r.height;
+          const rx = (0.5 - py) * 7.5;
+          const ry = (px - 0.5) * 7.5;
+          kart.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+          kart.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+          kart.classList.add("ft-tilt-aktif");
+          kart.style.transform = "perspective(950px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) translate3d(0, -5px, 0)";
+        });
+      }, { passive: true });
+
+      kart.addEventListener("mouseleave", function () {
+        kart.classList.remove("ft-tilt-aktif");
+        kart.style.transform = "";
+      }, { passive: true });
+    });
+
+    // C. Soft Manyetik Altın İmleç Halkası
+    const halka = document.createElement("div");
+    halka.className = "ft-imlec-halka";
+    halka.setAttribute("aria-hidden", "true");
+    document.body.appendChild(halka);
+
+    let hedefX = -100;
+    let hedefY = -100;
+    let mevcutX = -100;
+    let mevcutY = -100;
+    let imlecAktif = false;
+
+    function imlecDongu() {
+      mevcutX += (hedefX - mevcutX) * 0.18;
+      mevcutY += (hedefY - mevcutY) * 0.18;
+      halka.style.transform = "translate3d(" + mevcutX.toFixed(1) + "px, " + mevcutY.toFixed(1) + "px, 0)";
+      if (imlecAktif) requestAnimationFrame(imlecDongu);
+    }
+
+    window.addEventListener("mousemove", function (e) {
+      hedefX = e.clientX;
+      hedefY = e.clientY;
+      if (!imlecAktif) {
+        mevcutX = hedefX;
+        mevcutY = hedefY;
+        imlecAktif = true;
+        halka.classList.add("gorunur");
+        requestAnimationFrame(imlecDongu);
+      }
+      const hedef = e.target && e.target.closest("a, button, input, select, .ft-sehir-dugum, .koltuk-ogesi");
+      halka.classList.toggle("etkilesim", Boolean(hedef));
+    }, { passive: true });
+
+    window.addEventListener("mousedown", function () { halka.classList.add("basili"); }, { passive: true });
+    window.addEventListener("mouseup", function () { halka.classList.remove("basili"); }, { passive: true });
+    document.addEventListener("mouseleave", function () {
+      imlecAktif = false;
+      halka.classList.remove("gorunur");
+    });
+
+    // D. Manyetik CTA Buton Çekimi (Yumuşak 4-6px Yaylanma)
+    const manyetikler = document.querySelectorAll(".ozel-buton, .vitrin-sube-link, .navigasyon-buton");
+    manyetikler.forEach(function (btn) {
+      btn.addEventListener("mousemove", function (e) {
+        const r = btn.getBoundingClientRect();
+        const dx = ((e.clientX - r.left) / r.width - 0.5) * 9;
+        const dy = ((e.clientY - r.top) / r.height - 0.5) * 7;
+        btn.style.transform = "translate3d(" + dx.toFixed(1) + "px, " + dy.toFixed(1) + "px, 0)";
+      }, { passive: true });
+      btn.addEventListener("mouseleave", function () {
+        btn.style.transform = "";
+      }, { passive: true });
+    });
+  }
+
+  // E. Altın Tıklama Dalgası (Ripple) & Kutlama Kıvılcımı (Micro-Sparkle)
+  function altinKivilcimSac(x, y) {
+    if (azaltilmisHareket) return;
+    const adet = 14;
+    for (let i = 0; i < adet; i++) {
+      const p = document.createElement("span");
+      p.className = "ft-kivilcim";
+      p.style.left = x + "px";
+      p.style.top = y + "px";
+      document.body.appendChild(p);
+      const aci = (Math.PI * 2 * i) / adet + (Math.random() - 0.5) * 0.35;
+      const mesafe = 38 + Math.random() * 54;
+      const tx = Math.cos(aci) * mesafe;
+      const ty = Math.sin(aci) * mesafe - 18;
+      requestAnimationFrame(function () {
+        p.style.transform = "translate3d(" + tx.toFixed(1) + "px, " + ty.toFixed(1) + "px, 0) scale(0.15)";
+        p.style.opacity = "0";
+      });
+      setTimeout(function () { p.remove(); }, 760);
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    const btn = e.target && e.target.closest(".ozel-buton");
+    if (btn && !azaltilmisHareket) {
+      const r = btn.getBoundingClientRect();
+      const cap = Math.max(r.width, r.height) * 0.7;
+      const dalga = document.createElement("span");
+      dalga.className = "ft-ripple";
+      dalga.style.width = cap + "px";
+      dalga.style.height = cap + "px";
+      dalga.style.left = (e.clientX - r.left - cap / 2) + "px";
+      dalga.style.top = (e.clientY - r.top - cap / 2) + "px";
+      btn.appendChild(dalga);
+      setTimeout(function () { dalga.remove(); }, 650);
+    }
+
+    const kutlamaTetik = e.target && e.target.closest("#kampanyaKuponKopyala, #sepetKuponUygula, #kuponUygulaButon");
+    if (kutlamaTetik) {
+      altinKivilcimSac(e.clientX, e.clientY);
+    }
+  });
 });

@@ -7285,6 +7285,157 @@ body.preloader-aktif {
   }
 }
 
+/* ==========================================================================
+   3D KART EĞİMİ, ALTIN SPOT IŞIĞI, MANYETİK İMLEÇ, RİPPLE & KIVILCIM KATMANI
+   (21 Sayfa Geneli · %100 GPU Kompozitör · Masaüstü Hassas İşaretçi Odaklı)
+   ========================================================================== */
+
+/* 3D Kart Spot Işığı Katmanı */
+.ft-tilt-kart {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.ft-tilt-kart::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(212, 175, 55, 0.16) 0%,
+    rgba(253, 230, 138, 0.06) 35%,
+    transparent 70%
+  );
+  transition: opacity 0.28s ease;
+  z-index: 4;
+}
+
+.ft-tilt-kart.ft-tilt-aktif::after {
+  opacity: 1;
+}
+
+/* Soft Altın Tıklama Dalgası (Ripple) */
+.ozel-buton {
+  position: relative;
+  overflow: hidden;
+}
+
+.ft-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(253, 230, 138, 0.52) 0%, rgba(212, 175, 55, 0.14) 55%, transparent 72%);
+  transform: scale(0);
+  opacity: 0.9;
+  animation: ftRippleYayil 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ftRippleYayil {
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* Altın Kıvılcım Kutlama Parçacığı (Kupon Kopyalama & Form Onayı) */
+.ft-kivilcim {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2100;
+  background: radial-gradient(circle, #fef08a 0%, #d4af37 65%, transparent 100%);
+  box-shadow: 0 0 10px rgba(253, 230, 138, 0.9);
+  will-change: transform, opacity;
+  transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.72s ease;
+}
+
+/* Yumuşak Manyetik Altın İmleç Halkası (Yalnızca Masaüstü İnce Fare Cihazları) */
+.ft-imlec-halka {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  margin-top: -15px;
+  border-radius: 50%;
+  border: 1.4px solid rgba(212, 175, 55, 0.58);
+  background: rgba(212, 175, 55, 0.04);
+  pointer-events: none;
+  z-index: 1990;
+  opacity: 0;
+  will-change: transform, opacity, width, height;
+  transition: opacity 0.25s ease, width 0.22s ease, height 0.22s ease, margin 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.ft-imlec-halka.gorunur {
+  opacity: 1;
+}
+
+.ft-imlec-halka.etkilesim {
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  margin-top: -23px;
+  border-color: rgba(253, 230, 138, 0.88);
+  background: rgba(212, 175, 55, 0.11);
+}
+
+.ft-imlec-halka.basili {
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  background: rgba(212, 175, 55, 0.22);
+}
+
+body.sinema-acik .ft-imlec-halka,
+body.preloader-aktif .ft-imlec-halka {
+  opacity: 0 !important;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .ft-imlec-halka {
+    display: none !important;
+  }
+}
+
+/* Modern CSS Scroll-Driven Depth (Destekleyen Tarayıcılarda Progresif Zenginleştirme) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes ftBolumGiris {
+      from {
+        opacity: 0.72;
+        transform: translate3d(0, 22px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+    .bolum-baslik {
+      animation: ftBolumGiris linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 38%;
+    }
+  }
+}
+
+/* Kademeli Kart Girişi (IntersectionObserver Stagger) */
+.animasyon-hazir {
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition-delay: var(--stagger-gecikme, 0ms) !important;
+}
+
+.animasyon-gorunur {
+  transition-delay: 0ms !important;
+}
+
 /* Yatay Telefon (Landscape Mobile · max-height: 520px) Sinema Modalı Sığdırma */
 @media (max-height: 520px) and (orientation: landscape) {
   .tanitim-sinema-katman {
