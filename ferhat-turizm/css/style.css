@@ -9028,6 +9028,214 @@ body.sinema-acik .ft-seyahat-kiti {
   }
 }
 
+/* ==========================================================================
+   FAZ 6: SÜRÜKLENEBİLİR HAVA/KARA KABİN KIYASLAMA PERDESİ &
+   AKILLI SEYAHAT ASİSTANI (HAVA DURUMU · VİZE · BAGAJ HESAPLAYICI)
+   ========================================================================== */
+
+.ft-kabin-kiyas-sarici {
+  background: #ffffff;
+  border: 1px solid #e4ddce;
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: 0 18px 42px rgba(11, 34, 56, 0.1);
+}
+
+.ft-kabin-kiyasla {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  min-height: 250px;
+  max-height: 460px;
+  border-radius: 16px;
+  overflow: hidden;
+  user-select: none;
+  background: #061524;
+}
+
+.ft-kk-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.ft-kk-sol {
+  clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0);
+}
+
+.ft-kk-etiket {
+  position: absolute;
+  top: 16px;
+  z-index: 3;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(6, 21, 36, 0.78);
+  border: 1px solid rgba(212, 175, 55, 0.52);
+  color: #fde68a;
+  font-size: 0.76rem;
+  font-weight: 800;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+}
+
+.ft-kk-etiket-sol { left: 16px; }
+.ft-kk-etiket-sag { right: 16px; }
+
+.ft-kk-cizgi {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos, 50%);
+  width: 3px;
+  margin-left: -1.5px;
+  background: linear-gradient(180deg, #fde68a, #d4af37, #fde68a);
+  box-shadow: 0 0 18px rgba(253, 230, 138, 0.9);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.ft-kk-tutamac {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fde68a, #d4af37);
+  color: #061524;
+  border: 3px solid #061524;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.ft-kk-surgu {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 5;
+}
+
+.ft-kk-metrik-izgara {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.ft-kk-metrik {
+  background: #f8f7f4;
+  border: 1px solid #e7e1d4;
+  border-radius: 12px;
+  padding: 10px 14px;
+  text-align: center;
+}
+
+.ft-kk-metrik span {
+  display: block;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  color: #8f6b0c;
+}
+
+.ft-kk-metrik strong {
+  font-size: 0.84rem;
+  color: #0b2238;
+}
+
+@media (max-width: 767.98px) {
+  .ft-kabin-kiyasla {
+    aspect-ratio: 16 / 10;
+  }
+  .ft-kk-metrik-izgara {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ft-kk-etiket {
+    font-size: 0.66rem;
+    padding: 4px 10px;
+  }
+}
+
+/* Akıllı Seyahat Asistanı: 4 Başkent Hava Kartları & Bagaj Barı */
+.ft-hava-kart {
+  background: #ffffff;
+  border: 1px solid #e5dfd1;
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 26px rgba(11, 34, 56, 0.06);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ft-hava-kart:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 175, 55, 0.55);
+  box-shadow: 0 16px 34px rgba(11, 34, 56, 0.12);
+}
+
+.ft-hava-saat {
+  font-family: ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #0b2238;
+  color: #fde68a;
+}
+
+.ft-hava-derece {
+  font-size: 2.3rem;
+  font-weight: 900;
+  color: #0b2238;
+  line-height: 1;
+}
+
+.ft-hava-alt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px dashed #e2dccd;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.ft-hava-alt strong {
+  color: #0b2238;
+}
+
+.ft-bagaj-bar-iz {
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.ft-bagaj-bar-dolgu {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d4af37, #fde68a);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+.ft-bagaj-bar-dolgu.asim {
+  background: linear-gradient(90deg, #ef4444, #f97316);
+}
+
+
 
 
 

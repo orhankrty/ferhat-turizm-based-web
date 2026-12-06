@@ -4002,4 +4002,180 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
   }
+
+  // =========================================================================
+  // 38. SÜRÜKLENEBİLİR HAVA/KARA KABİN KIYASLAMA, AKILLI SEYAHAT ASİSTANI &
+  //     VIP CLUB E-BÜLTEN (INDEX.HTML & FILOMUZ.HTML)
+  // =========================================================================
+
+  // 38A. Sürüklenebilir Before/After Kabin Kıyaslama Perdesi
+  document.querySelectorAll(".ft-kabin-kiyasla").forEach(function (kapsayici) {
+    const surgu = kapsayici.querySelector(".ft-kk-surgu");
+    if (!surgu) return;
+    function guncellePos() {
+      kapsayici.style.setProperty("--pos", surgu.value + "%");
+    }
+    surgu.addEventListener("input", guncellePos);
+    guncellePos();
+  });
+
+  // 38B. Akıllı Seyahat Asistanı (Hava · Vize · Bagaj)
+  const asistanBolum = document.getElementById("ftSeyahatAsistani");
+  if (asistanBolum) {
+    const asSekmeler = asistanBolum.querySelectorAll("[data-asistan]");
+    const asPaneller = {
+      hava: document.getElementById("ftAsistanHava"),
+      vize: document.getElementById("ftAsistanVize"),
+      bagaj: document.getElementById("ftAsistanBagaj")
+    };
+    asSekmeler.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const hedef = this.getAttribute("data-asistan");
+        asSekmeler.forEach(function (x) {
+          const aktifMi = x === btn;
+          x.classList.toggle("aktif", aktifMi);
+          x.setAttribute("aria-selected", aktifMi ? "true" : "false");
+        });
+        Object.keys(asPaneller).forEach(function (k) {
+          if (asPaneller[k]) asPaneller[k].classList.toggle("d-none", k !== hedef);
+        });
+      });
+    });
+
+    // 4 Başkent Canlı Hava Saatleri
+    const havaSaatler = asistanBolum.querySelectorAll(".ft-hava-saat[data-tz]");
+    function havaSaatleriGuncelle() {
+      const simdi = new Date();
+      havaSaatler.forEach(function (el) {
+        try {
+          el.textContent = new Intl.DateTimeFormat("tr-TR", {
+            timeZone: el.getAttribute("data-tz"),
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+          }).format(simdi);
+        } catch (e) {}
+      });
+    }
+    havaSaatleriGuncelle();
+    setInterval(havaSaatleriGuncelle, 30000);
+
+    // Anlık Vize & Pasaport Matrisi
+    const vizeUyruk = document.getElementById("ftVizeUyruk");
+    const vizeHedef = document.getElementById("ftVizeHedef");
+    const vizeAdlar = {
+      "tr-bordo": "Türkiye (Bordo)",
+      "tr-yesil": "Türkiye (Yeşil)",
+      az: "Azerbaycan",
+      gcc: "BAE / Suudi Arabistan",
+      eu: "AB / ABD / BK",
+      baku: "Bakü (Azerbaycan)",
+      dubai: "Dubai (BAE)",
+      riyad: "Riyad (Suudi Arabistan)",
+      kahire: "Kahire (Mısır)"
+    };
+    const vizeKurallar = {
+      "tr-bordo:baku": { rozet: "✓ VİZESİZ · KİMLİKLE GİRİŞ", kalis: "90 Gün", sure: "Anında Geçiş", aciklama: "T.C. vatandaşları yeni tip çipli kimlik kartı veya pasaportla Bakü'ye vizesiz seyahat edebilir.", evrak: "Yeni tip T.C. Kimlik Kartı veya en az 6 ay geçerli pasaport." },
+      "tr-bordo:dubai": { rozet: "⚡ HIZLI E-VİZE · 24 SAAT", kalis: "30 Gün", sure: "12 – 24 Saat Online", aciklama: "BAE turistik e-Vizesi Ferhat Turizm vize masası üzerinden konsolosluğa gitmeden PDF olarak çıkarılır.", evrak: "Pasaport kopyası, biyometrik fotoğraf ve gidiş-dönüş rezervasyonu." },
+      "tr-bordo:riyad": { rozet: "⚡ ANLIK E-VİZE / KAPIDA", kalis: "90 Gün (Çoklu)", sure: "15 Dakika Online", aciklama: "Suudi Arabistan 1 yıllık çok girişli turistik e-Vizesi dakikalar içinde onaylanır.", evrak: "Pasaport, dijital fotoğraf ve Ferhat Turizm konaklama belgesi." },
+      "tr-bordo:kahire": { rozet: "🛂 KAPIDA VİZE ($25)", kalis: "30 Gün", sure: "Kahire Havalimanında Anında", aciklama: "T.C. Bordo pasaport sahipleri Kahire Havalimanı'nda Ferhat Turizm VIP karşılama eşliğinde kapıda vize alabilir.", evrak: "En az 6 ay geçerli pasaport, dönüş bileti ve otel rezervasyonu." },
+      "tr-yesil:baku": { rozet: "✓ VİZESİZ SERBEST GİRİŞ", kalis: "90 Gün", sure: "Anında Geçiş", aciklama: "Yeşil pasaportla Azerbaycan'a tamamen vizesiz giriş yapabilirsiniz.", evrak: "Geçerli Hususi (Yeşil) Pasaport." },
+      "tr-yesil:dubai": { rozet: "✓ VİZESİZ SERBEST GİRİŞ", kalis: "90 Gün", sure: "Anında Geçiş", aciklama: "T.C. Yeşil pasaport sahipleri 180 gün içinde 90 güne kadar Dubai'ye vizesiz seyahat edebilir.", evrak: "En az 6 ay geçerli Yeşil Pasaport ve dönüş bileti." },
+      "tr-yesil:riyad": { rozet: "⚡ HIZLI E-VİZE · 15 DK", kalis: "90 Gün", sure: "15 Dakika Online", aciklama: "Suudi Arabistan e-Vizesi online başvuruda dakikalar içinde düzenlenir.", evrak: "Yeşil Pasaport ve dijital fotoğraf." },
+      "tr-yesil:kahire": { rozet: "✓ VİZESİZ SERBEST GİRİŞ", kalis: "90 Gün", sure: "Anında Geçiş", aciklama: "T.C. Yeşil pasaport sahipleri Mısır'a vizesiz giriş yapabilir.", evrak: "Geçerli Yeşil Pasaport." }
+    };
+
+    function vizeGuncelle() {
+      if (!vizeUyruk || !vizeHedef) return;
+      const u = vizeUyruk.value;
+      const h = vizeHedef.value;
+      let veri = vizeKurallar[u + ":" + h];
+      if (!veri) {
+        if ((u === "az" && h === "baku") || (u === "gcc" && (h === "dubai" || h === "riyad"))) {
+          veri = { rozet: "✓ SERBEST GİRİŞ · EV SAHİBİ", kalis: "Sınırsız", sure: "Anında Geçiş", aciklama: "Seçili pasaport ile hedef başkent arasında tam serbest dolaşım hakkı bulunmaktadır.", evrak: "Kimlik veya geçerli pasaport." };
+        } else if (u === "eu" || u === "gcc") {
+          veri = { rozet: "✓ VİZESİZ / ANLIK E-VİZE", kalis: "30 – 90 Gün", sure: "Havalimanında Anında", aciklama: "Pasaportunuz hedef başkentte vizesiz veya kapıda anında elektronik giriş hakkına sahiptir.", evrak: "En az 6 ay geçerli pasaport ve Ferhat Turizm uçuş onayı." };
+        } else {
+          veri = { rozet: "⚡ FERHAT VIP E-VİZE DESTEĞİ", kalis: "30 Gün", sure: "24 Saat Online", aciklama: "Azerbaycan vatandaşları için hedef başkent e-Vizesi Ferhat Turizm Bakü şubesi tarafından 24 saatte hazırlanır.", evrak: "Pasaport, vesikalık ve tur rezervasyon belgesi." };
+        }
+      }
+      const set = function (id, txt) { const e = document.getElementById(id); if (e) e.textContent = txt; };
+      set("ftVizeDurumRozet", veri.rozet);
+      set("ftVizeKalis", "Maks. Kalış: " + veri.kalis);
+      set("ftVizeBaslik", (vizeAdlar[u] || u) + " → " + (vizeAdlar[h] || h));
+      set("ftVizeAciklama", veri.aciklama);
+      set("ftVizeSure", veri.sure);
+      const evEl = document.getElementById("ftVizeEvrak");
+      if (evEl) evEl.innerHTML = '<strong class="text-warning">Gerekli Belgeler:</strong> ' + veri.evrak;
+    }
+
+    if (vizeUyruk) vizeUyruk.addEventListener("change", vizeGuncelle);
+    if (vizeHedef) vizeHedef.addEventListener("change", vizeGuncelle);
+    vizeGuncelle();
+
+    // İnteraktif Bagaj & Kabin Hesaplayıcı
+    const bagajBtnler = asistanBolum.querySelectorAll("#ftBagajSiniflar .ft-wiz-sehir");
+    const bagajKgEl = document.getElementById("ftBagajKg");
+    let bagajHak = 30;
+    let bagajKabin = 8;
+
+    function bagajHesapla() {
+      const kg = parseInt(bagajKgEl ? bagajKgEl.value : "24", 10);
+      const asimKg = Math.max(0, kg - bagajHak);
+      const ekUsd = asimKg * 8;
+      const oran = Math.min(100, Math.round((kg / bagajHak) * 100));
+
+      const kgG = document.getElementById("ftBagajKgGoster");
+      const basG = document.getElementById("ftBagajDurumBaslik");
+      const barG = document.getElementById("ftBagajDolgu");
+      const hakG = document.getElementById("ftBagajHakMetin");
+      const kabG = document.getElementById("ftBagajKabinMetin");
+      const ucrG = document.getElementById("ftBagajEkUcret");
+
+      if (kgG) kgG.textContent = kg + " kg";
+      if (hakG) hakG.textContent = bagajHak + " kg Uçak Altı";
+      if (kabG) kabG.textContent = "55×40×23 cm · " + bagajKabin + " kg";
+      if (barG) {
+        barG.style.width = oran + "%";
+        barG.classList.toggle("asim", asimKg > 0);
+      }
+      if (basG) {
+        basG.textContent = asimKg > 0
+          ? ("⚠️ +" + asimKg + " kg Ek Bagaj Gerekiyor")
+          : ("✓ Ücretsiz Hakkınız İçinde (" + (bagajHak - kg) + " kg Boşluk)");
+      }
+      if (ucrG) {
+        ucrG.textContent = asimKg > 0 ? (paraBicimle(ekUsd, false) + " (" + asimKg + " kg)") : (paraBicimle(0, false) + " (Ücretsiz)");
+      }
+    }
+
+    bagajBtnler.forEach(function (b) {
+      b.addEventListener("click", function () {
+        bagajBtnler.forEach(function (x) { x.classList.remove("aktif"); });
+        this.classList.add("aktif");
+        bagajHak = parseInt(this.getAttribute("data-hak") || "30", 10);
+        bagajKabin = parseInt(this.getAttribute("data-kabin") || "8", 10);
+        bagajHesapla();
+      });
+    });
+    if (bagajKgEl) bagajKgEl.addEventListener("input", bagajHesapla);
+    window.addEventListener("ft:kurDegisti", bagajHesapla);
+    bagajHesapla();
+  }
+
+  // 38C. Ferhat VIP Club E-Bülten Aboneliği (HOSGELDIN10)
+  const vipBultenForm = document.getElementById("ftVipBultenForm");
+  const vipBultenSonuc = document.getElementById("ftVipBultenSonuc");
+  if (vipBultenForm && vipBultenSonuc) {
+    vipBultenForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const email = document.getElementById("ftVipBultenEmail");
+      vipBultenSonuc.classList.remove("d-none");
+      vipBultenSonuc.innerHTML = '🎉 Ferhat VIP Club üyeliğiniz aktif! <a href="sepet.html?kupon=HOSGELDIN10" class="text-white text-decoration-underline">HOSGELDIN10 (%10) kodunu sepette kullanın &rarr;</a>';
+      const rect = vipBultenForm.getBoundingClientRect();
+      altinKivilcimSac(rect.left + rect.width * 0.75, rect.top + 10);
+      miniToastGoster("✉️ VIP Club kaydınız tamamlandı · Kuponunuz: HOSGELDIN10");
+      if (email) email.value = "";
+    });
+  }
 });

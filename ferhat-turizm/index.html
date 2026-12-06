@@ -1054,9 +1054,35 @@
     </div>
   </section>
 
-  <!-- KEŞİF & KURUMSAL AYRICALIKLAR VİTRİNİ -->
-  <section class="bolum bolum-beyaz">
+  <!-- HAVA & KARA VIP KABİN KIYASLAMA + KEŞİF & GÜVENCE EKOSİSTEMİ -->
+  <section class="bolum bolum-krem" id="ftKabinVeKesif">
     <div class="container">
+      <!-- SÜRÜKLENEBİLİR HAVA vs. KARA VIP KABİN KIYASLAMA PERDESİ -->
+      <div class="bolum-baslik mb-4">
+        <span class="ust-baslik">✦ Etkileşimli Kabin Karşılaştırma Perdesi</span>
+        <h2 class="bolum-ana-baslik">Gökyüzü Business &amp; 2+1 Kara Filosu Kabinlerini Canlı Kıyaslayın</h2>
+        <p class="giris-metni">Altın ayırıcıyı sağa veya sola sürükleyerek Airbus A320neo Business kabinimiz ile 80 araçlık 2+1 Mercedes Travego VIP kabinimizi karşılaştırın.</p>
+      </div>
+
+      <div class="ft-kabin-kiyas-sarici mb-5">
+        <div class="ft-kabin-kiyasla" style="--pos: 50%;">
+          <img src="assets/img/ft-kabin-kara.jpg" alt="80 Araçlık 2+1 Mercedes Travego VIP Kara Kabini" class="ft-kk-img ft-kk-sag" loading="lazy" decoding="async">
+          <img src="assets/img/ft-kabin-hava.jpg" alt="Airbus A320neo Business Class Hava Kabini" class="ft-kk-img ft-kk-sol" loading="lazy" decoding="async">
+          <span class="ft-kk-etiket ft-kk-etiket-sol">✈️ Hava · A320neo Business</span>
+          <span class="ft-kk-etiket ft-kk-etiket-sag">🚌 Kara · 2+1 Travego VIP</span>
+          <div class="ft-kk-cizgi" aria-hidden="true">
+            <span class="ft-kk-tutamac">⇄</span>
+          </div>
+          <input type="range" class="ft-kk-surgu" min="8" max="92" value="50" aria-label="Hava ve Kara kabin görselini karşılaştır">
+        </div>
+        <div class="ft-kk-metrik-izgara">
+          <div class="ft-kk-metrik"><span>HAVA KONFORU</span><strong>34" Business + Sıcak Gurme</strong></div>
+          <div class="ft-kk-metrik"><span>KARA KONFORU</span><strong>2+1 Deri Koltuk + 4K Ekran</strong></div>
+          <div class="ft-kk-metrik"><span>BAĞLANTI</span><strong>Kesintisiz Uydu Wi-Fi</strong></div>
+          <div class="ft-kk-metrik"><span>İKRAM &amp; LOUNGE</span><strong>7/24 CIP + Türk Kahvesi</strong></div>
+        </div>
+      </div>
+
       <div class="bolum-baslik">
         <span class="ust-baslik">Seyahatinizin Her Adımında Yanınızdayız</span>
         <h2 class="bolum-ana-baslik">Ferhat Turizm Keşif &amp; Güvence Ekosistemi</h2>
@@ -1181,6 +1207,183 @@
     </div>
   </section>
 
+  <!-- AKILLI SEYAHAT ASİSTANI (3 SİMETRİK SEKME: HAVA DURUMU · ANLIK VİZE · BAGAJ HESAPLAYICI) -->
+  <section class="bolum bolum-acik" id="ftSeyahatAsistani">
+    <div class="container">
+      <div class="bolum-baslik mb-4">
+        <span class="ust-baslik">✦ Yolculuk Öncesi Akıllı Rehber</span>
+        <h2 class="bolum-ana-baslik">4 Başkent Hava Durumu, Anlık Vize &amp; Bagaj Asistanı</h2>
+        <p class="giris-metni">Seyahate çıkmadan önce tüm başkentlerin iklimini, uyruğunuza göre anlık vize gereksinimini ve kabin sınıfınıza göre bagaj hakkınızı tek ekrandan kontrol edin.</p>
+      </div>
+
+      <div class="ft-studyo-sekmeler" role="tablist" aria-label="Akıllı Seyahat Asistanı">
+        <button type="button" class="ft-studyo-sekme aktif" data-asistan="hava" role="tab" aria-selected="true">
+          <span>🌤️</span><span>4 Başkent Hava &amp; İklim</span>
+        </button>
+        <button type="button" class="ft-studyo-sekme" data-asistan="vize" role="tab" aria-selected="false">
+          <span>🛂</span><span>Anlık Vize Denetleyici</span>
+        </button>
+        <button type="button" class="ft-studyo-sekme" data-asistan="bagaj" role="tab" aria-selected="false">
+          <span>🧳</span><span>Bagaj &amp; Kabin Hesaplayıcı</span>
+        </button>
+      </div>
+
+      <!-- ASİSTAN 1: 4 BAŞKENT CANLI HAVA DURUMU & BAVUL İPUCU -->
+      <div class="ft-asistan-panel" id="ftAsistanHava">
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6">
+            <div class="ft-hava-kart h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="d-flex align-items-center gap-2"><img src="assets/img/bayrak-azerbaycan.svg" alt="Bakü" class="bayrak-simge" decoding="async"><strong>Bakü (GYD)</strong></div>
+                <span class="ft-hava-saat" data-tz="Asia/Baku">--:--</span>
+              </div>
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="ft-hava-derece">15°C</span>
+                <span class="fs-1" aria-hidden="true">⛅</span>
+              </div>
+              <div class="small fw-bold text-primary mb-1">Parçalı Bulutlu · Hazar Meltemi</div>
+              <p class="small text-muted mb-3">Nem: %58 · Rüzgar: 22 km/s. Hazar bulvarı akşamları için ince bir trençkot idealdir.</p>
+              <div class="ft-hava-alt mt-auto"><span>İdeal Mevsim:</span><strong>Nis – Eki</strong></div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="ft-hava-kart h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="d-flex align-items-center gap-2"><img src="assets/img/bayrak-bae.svg" alt="Dubai" class="bayrak-simge" decoding="async"><strong>Dubai (DXB)</strong></div>
+                <span class="ft-hava-saat" data-tz="Asia/Dubai">--:--</span>
+              </div>
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="ft-hava-derece">27°C</span>
+                <span class="fs-1" aria-hidden="true">☀️</span>
+              </div>
+              <div class="small fw-bold text-primary mb-1">Açık &amp; Güneşli · Altın Sezon</div>
+              <p class="small text-muted mb-3">Nem: %42 · Rüzgar: 12 km/s. Çöl safarisi ve Marina yürüyüşleri için mükemmel hava.</p>
+              <div class="ft-hava-alt mt-auto"><span>İdeal Mevsim:</span><strong>Kas – Nis</strong></div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="ft-hava-kart h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="d-flex align-items-center gap-2"><img src="assets/img/bayrak-suudi.svg" alt="Riyad" class="bayrak-simge" decoding="async"><strong>Riyad (RUH)</strong></div>
+                <span class="ft-hava-saat" data-tz="Asia/Riyadh">--:--</span>
+              </div>
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="ft-hava-derece">23°C</span>
+                <span class="fs-1" aria-hidden="true">🌤️</span>
+              </div>
+              <div class="small fw-bold text-primary mb-1">Ilık &amp; Kuru · Berrak Gökyüzü</div>
+              <p class="small text-muted mb-3">Nem: %24 · Rüzgar: 14 km/s. Tarihi Diriyah ve çöl geceleri için hafif şal önerilir.</p>
+              <div class="ft-hava-alt mt-auto"><span>İdeal Mevsim:</span><strong>Eki – Mar</strong></div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="ft-hava-kart h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="d-flex align-items-center gap-2"><img src="assets/img/bayrak-misir.svg" alt="Kahire" class="bayrak-simge" decoding="async"><strong>Kahire (CAI)</strong></div>
+                <span class="ft-hava-saat" data-tz="Africa/Cairo">--:--</span>
+              </div>
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="ft-hava-derece">22°C</span>
+                <span class="fs-1" aria-hidden="true">☀️</span>
+              </div>
+              <div class="small fw-bold text-primary mb-1">Ilık Nil Esintisi · Açık</div>
+              <p class="small text-muted mb-3">Nem: %46 · Rüzgar: 16 km/s. Gize Piramitleri için güneş gözlüğü ve rahat ayakkabı alın.</p>
+              <div class="ft-hava-alt mt-auto"><span>İdeal Mevsim:</span><strong>Eki – Nis</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ASİSTAN 2: ANLIK VİZE & PASAPORT KONTROLÜ -->
+      <div class="ft-asistan-panel d-none" id="ftAsistanVize">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-5">
+            <div class="ft-studyo-kart h-100 bg-white">
+              <span class="ft-studyo-adim-etiket">PASAPORT &amp; HEDEF BAŞKENT SEÇİN</span>
+              <div class="mb-3">
+                <label class="arama-etiket" for="ftVizeUyruk">Pasaport Türü / Uyruk</label>
+                <select class="form-select" id="ftVizeUyruk">
+                  <option value="tr-bordo" selected>🇹🇷 Türkiye — Umuma Mahsus (Bordo)</option>
+                  <option value="tr-yesil">🇹🇷 Türkiye — Hususi / Hizmet (Yeşil)</option>
+                  <option value="az">🇦🇿 Azerbaycan Cumhuriyeti Pasaportu</option>
+                  <option value="gcc">🇦🇪 🇸🇦 BAE / Suudi Arabistan (GCC)</option>
+                  <option value="eu">🇪🇺 Avrupa Birliği / ABD / Birleşik Krallık</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="arama-etiket" for="ftVizeHedef">Hedef Başkent</label>
+                <select class="form-select" id="ftVizeHedef">
+                  <option value="baku">🇦🇿 Bakü (Azerbaycan)</option>
+                  <option value="dubai" selected>🇦🇪 Dubai (Birleşik Arap Emirlikleri)</option>
+                  <option value="riyad">🇸🇦 Riyad (Suudi Arabistan)</option>
+                  <option value="kahire">🇪🇬 Kahire (Mısır)</option>
+                </select>
+              </div>
+              <p class="small text-muted mt-auto mb-0">✦ Ferhat Turizm şubeleri, seçtiğiniz tüm turlarda e-vize ve VIP havalimanı karşılama işlemlerini sizin adınıza takip eder.</p>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="ft-studyo-ozet-kart h-100" id="ftVizeSonucKart">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <span class="badge bg-warning text-dark px-3 py-2" id="ftVizeDurumRozet">⚡ HIZLI E-VİZE · 24 SAAT</span>
+                <span class="small text-white-50" id="ftVizeKalis">Maks. Kalış: 30 Gün</span>
+              </div>
+              <h3 class="h4 text-white fw-bold mb-2" id="ftVizeBaslik">Türkiye (Bordo) → Dubai (BAE)</h3>
+              <p class="small text-white-50 mb-3" id="ftVizeAciklama">Online BAE e-Vizesi Ferhat Turizm vize masası üzerinden 24 saat içinde PDF olarak çıkarılır; konsolosluk randevusu gerekmez.</p>
+              <div class="ft-telemetri-metrikler mb-3">
+                <div class="ft-tel-kutu"><span>ONAY SÜRESİ</span><strong id="ftVizeSure">12 – 24 Saat Online</strong></div>
+                <div class="ft-tel-kutu"><span>PASAPORT GEÇERLİLİK</span><strong>En Az 6 Ay</strong></div>
+              </div>
+              <div class="small text-white-50" id="ftVizeEvrak"><strong class="text-warning">Gerekli Belgeler:</strong> Pasaport fotoğrafı, biyometrik vesikalık ve Ferhat Turizm gidiş-dönüş rezervasyon onayı.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ASİSTAN 3: İNTERAKTİF BAGAJ & KABİN ÖLÇÜ HESAPLAYICI -->
+      <div class="ft-asistan-panel d-none" id="ftAsistanBagaj">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-6">
+            <div class="ft-studyo-kart h-100 bg-white">
+              <span class="ft-studyo-adim-etiket">1. TARİFE / KABİN SINIFINI SEÇİN</span>
+              <div class="ft-wiz-sehir-izgara mb-4" id="ftBagajSiniflar">
+                <button type="button" class="ft-wiz-sehir" data-hak="20" data-kabin="8" data-ad="Eco Standart"><div><strong>Eco Standart</strong><span>20 kg + 8 kg Kabin</span></div></button>
+                <button type="button" class="ft-wiz-sehir aktif" data-hak="30" data-kabin="8" data-ad="Avantaj Plus"><div><strong>Avantaj Plus</strong><span>30 kg + 8 kg Kabin</span></div></button>
+                <button type="button" class="ft-wiz-sehir" data-hak="40" data-kabin="12" data-ad="Business VIP"><div><strong>Business VIP</strong><span>40 kg + 12 kg Kabin</span></div></button>
+                <button type="button" class="ft-wiz-sehir" data-hak="35" data-kabin="10" data-ad="2+1 Travego VIP"><div><strong>2+1 Travego VIP</strong><span>35 kg + 10 kg Kabin</span></div></button>
+              </div>
+              <div class="ft-wiz-surgu-kutu mt-auto">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <label class="small fw-bold text-primary m-0" for="ftBagajKg">2. Tahmini Valiz Ağırlığınız</label>
+                  <span class="badge bg-primary fs-6" id="ftBagajKgGoster">24 kg</span>
+                </div>
+                <input type="range" class="form-range" id="ftBagajKg" min="5" max="55" value="24">
+                <div class="d-flex justify-content-between small text-muted"><span>5 kg</span><span>30 kg</span><span>55 kg</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="ft-studyo-ozet-kart h-100">
+              <span class="ft-telemetri-kod">ANLIK BAGAJ KAPASİTE RAPORU</span>
+              <h3 class="h4 text-white fw-bold mt-1 mb-2" id="ftBagajDurumBaslik">✓ Ücretsiz Hakkınız İçinde (6 kg Boşluk)</h3>
+              <div class="ft-bagaj-bar-iz my-3">
+                <div class="ft-bagaj-bar-dolgu" id="ftBagajDolgu" style="width: 80%;"></div>
+              </div>
+              <div class="ft-telemetri-metrikler my-2">
+                <div class="ft-tel-kutu"><span>ÜCRETSİZ HAK</span><strong id="ftBagajHakMetin">30 kg Uçak Altı</strong></div>
+                <div class="ft-tel-kutu"><span>EL BAGAJI ÖLÇÜSÜ</span><strong id="ftBagajKabinMetin">55×40×23 cm · 8 kg</strong></div>
+              </div>
+              <div class="p-3 rounded-3 mt-auto d-flex justify-content-between align-items-center" style="background:rgba(255,255,255,0.06);border:1px solid rgba(212,175,55,0.34);">
+                <span class="small text-white-50">Ek Bagaj Tutarı</span>
+                <strong class="fs-4 text-warning" id="ftBagajEkUcret">$0 (Ücretsiz)</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- NEDEN FERHAT TURİZM? / AYRICALIKLAR -->
   <section class="bolum bolum-krem">
     <div class="container">
@@ -1229,7 +1432,7 @@
   </section>
 
   <!-- YOLCU DEĞERLENDİRMELERİ -->
-  <section class="bolum bolum-acik">
+  <section class="bolum bolum-beyaz">
     <div class="container">
       <div class="bolum-baslik">
         <span class="ust-baslik">Misafir Yorumları</span>
@@ -1283,16 +1486,35 @@
         </div>
       </div>
 
-      <!-- MEMNUNİYET ANKETİ & REFERANS CTA BANDI -->
-      <div class="mt-5 p-4 bg-white rounded-4 border shadow-sm d-flex flex-wrap justify-content-between align-items-center gap-3">
-        <div>
-          <span class="badge bg-warning text-dark mb-1">⭐ 4.9 / 5.0 Doğrulanmış Yolcu Puanı</span>
-          <h3 class="h5 fw-bold text-primary m-0">Seyahatinizi Değerlendirin, Sonraki Biletinizde %5 İndirim Kazanın</h3>
-          <small class="text-muted">12.480+ yolcu geri bildirimi ile Ortadoğu'nun en yüksek memnuniyet oranına sahibiz.</small>
+      <!-- SİMETRİK 2 KOLONLU MEMNUNİYET ANKETİ & FERHAT VIP CLUB E-BÜLTEN BANDI -->
+      <div class="row g-4 mt-4 align-items-stretch">
+        <div class="col-lg-6">
+          <div class="p-4 bg-light rounded-4 border h-100 d-flex flex-column justify-content-between gap-3">
+            <div>
+              <span class="badge bg-warning text-dark mb-2">⭐ 4.9 / 5.0 Doğrulanmış Yolcu Puanı</span>
+              <h3 class="h5 fw-bold text-primary mb-2">Seyahatinizi Değerlendirin, %5 İndirim Kazanın</h3>
+              <p class="small text-muted mb-0">12.480+ doğrulanmış yolcu geri bildirimi ile Ortadoğu'nun en yüksek memnuniyet oranına sahibiz.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="referanslar.html" class="btn btn-sm btn-outline-primary">Kurumsal Referanslar</a>
+              <a href="anket.html" class="ozel-buton ozel-buton-altin btn-sm">Memnuniyet Anketine Katıl &rarr;</a>
+            </div>
+          </div>
         </div>
-        <div class="d-flex flex-wrap gap-2">
-          <a href="referanslar.html" class="btn btn-sm btn-outline-primary">Kurumsal Referanslar</a>
-          <a href="anket.html" class="ozel-buton ozel-buton-altin btn-sm">Memnuniyet Anketine Katıl &rarr;</a>
+
+        <div class="col-lg-6">
+          <div class="p-4 rounded-4 h-100 d-flex flex-column justify-content-between gap-3 text-white" style="background: linear-gradient(135deg, #0b2238 0%, #143554 100%); border: 1px solid rgba(212, 175, 55, 0.42);">
+            <div>
+              <span class="badge bg-warning text-dark mb-2">✉️ FERHAT VIP CLUB · ANINDA %10 KUPON</span>
+              <h3 class="h5 fw-bold text-white mb-2">Erken Rezervasyon &amp; Gizli Fırsatlardan İlk Siz Haberdar Olun</h3>
+              <p class="small text-white-50 mb-0">Haftalık 4 başkent özel tarife bültenine katılın, anında <strong class="text-warning">HOSGELDIN10</strong> kodunu kazanın.</p>
+            </div>
+            <form id="ftVipBultenForm" class="d-flex flex-wrap gap-2">
+              <input type="email" class="form-control flex-grow-1" id="ftVipBultenEmail" placeholder="E-posta adresiniz..." aria-label="VIP Bülten E-posta" required style="min-width: 200px;">
+              <button type="submit" class="ozel-buton ozel-buton-altin btn-sm">VIP Katıl &rarr;</button>
+            </form>
+            <div id="ftVipBultenSonuc" class="small text-warning fw-bold d-none" aria-live="polite"></div>
+          </div>
         </div>
       </div>
     </div>
