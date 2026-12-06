@@ -2066,8 +2066,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const yuzdeEl = document.getElementById("ftPreloaderYuzde");
     const duraklar = Array.from(ftPreloader.querySelectorAll(".ft-pr-durak"));
     const cevre = 590.6;
-    const azaltilmis = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const sureMs = azaltilmis ? 420 : 2250;
+    const sureMs = 2250;
     const basla = performance.now();
     let kapandi = false;
 
@@ -2113,7 +2112,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // 31. HERO ETKİLEŞİMLİ ALTIN YILDIZ TOZU TUVALİ & KAYAN ŞERİT KONTROLÜ
   // =========================================================================
   const heroCanvas = document.getElementById("ftHeroCanvas");
-  const azaltilmisHareket = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const azaltilmisHareket = false;
   if (heroCanvas && !azaltilmisHareket) {
     const ctx = heroCanvas.getContext("2d");
     const heroBolum = document.getElementById("anaVitrin") || heroCanvas.parentElement;

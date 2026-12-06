@@ -6196,12 +6196,6 @@ body.sinema-acik .canli-destek-durum-nokta {
   html {
     scroll-behavior: auto !important;
   }
-  .canli-destek-durum-nokta,
-  .ft-kayan-iz,
-  .vitrin-ucan-ucak,
-  .ft-orb {
-    animation: none !important;
-  }
 }
 
 /* ==========================================================================
@@ -6787,16 +6781,12 @@ body.preloader-aktif {
 .tanitim-izle-buton {
   position: relative;
   gap: 8px;
+  animation: tanitimSoftNefes 3.2s ease-in-out infinite;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes tanitimSoftNefes {
-    0%, 100% { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34), 0 0 0 0 rgba(212, 175, 55, 0.35); }
-    50% { box-shadow: 0 8px 26px rgba(0, 0, 0, 0.4), 0 0 0 7px rgba(212, 175, 55, 0); }
-  }
-  .tanitim-izle-buton {
-    animation: tanitimSoftNefes 3.2s ease-in-out infinite;
-  }
+@keyframes tanitimSoftNefes {
+  0%, 100% { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34), 0 0 0 0 rgba(212, 175, 55, 0.35); }
+  50% { box-shadow: 0 8px 26px rgba(0, 0, 0, 0.4), 0 0 0 7px rgba(212, 175, 55, 0); }
 }
 
 /* ==========================================================================
@@ -6838,16 +6828,15 @@ body.preloader-aktif {
   border-radius: 999px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes ftUfukUcus {
-    0%   { transform: translate3d(0, 26px, 0) rotate(-6deg); opacity: 0; }
-    10%  { opacity: 0.72; }
-    85%  { opacity: 0.65; }
-    100% { transform: translate3d(calc(100vw + 280px), -86px, 0) rotate(-6deg); opacity: 0; }
-  }
-  .vitrin-ucan-ucak {
-    animation: ftUfukUcus 20s linear infinite;
-  }
+@keyframes ftUfukUcus {
+  0%   { transform: translate3d(0, 26px, 0) rotate(-6deg); opacity: 0; }
+  10%  { opacity: 0.78; }
+  85%  { opacity: 0.72; }
+  100% { transform: translate3d(calc(100vw + 280px), -86px, 0) rotate(-6deg); opacity: 0; }
+}
+
+.vitrin-ucan-ucak {
+  animation: ftUfukUcus 20s linear infinite;
 }
 
 /* Yumuşak Kayan Prestij Uçuş & Filo Şeridi (Marquee) */
@@ -6874,14 +6863,13 @@ body.preloader-aktif {
   will-change: transform;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes ftMarqueeAkis {
-    from { transform: translate3d(0, 0, 0); }
-    to   { transform: translate3d(-50%, 0, 0); }
-  }
-  .ft-kayan-iz {
-    animation: ftMarqueeAkis 36s linear infinite;
-  }
+@keyframes ftMarqueeAkis {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+.ft-kayan-iz {
+  animation: ftMarqueeAkis 36s linear infinite;
 }
 
 .ft-kayan-serit:hover .ft-kayan-iz,
@@ -6978,14 +6966,13 @@ body.preloader-aktif {
   background: radial-gradient(circle, rgba(46, 108, 164, 0.22) 0%, transparent 68%);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes ftOrbSuzul {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-    50%      { transform: translate3d(28px, -22px, 0) scale(1.07); }
-  }
-  .ft-orb-1 { animation: ftOrbSuzul 14s ease-in-out infinite; }
-  .ft-orb-2 { animation: ftOrbSuzul 18s ease-in-out infinite reverse; }
+@keyframes ftOrbSuzul {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(28px, -22px, 0) scale(1.07); }
 }
+
+.ft-orb-1 { animation: ftOrbSuzul 14s ease-in-out infinite; }
+.ft-orb-2 { animation: ftOrbSuzul 18s ease-in-out infinite reverse; }
 
 .ft-gok-kart,
 .ft-telemetri-kart {
