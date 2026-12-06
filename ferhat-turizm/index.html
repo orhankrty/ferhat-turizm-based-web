@@ -732,6 +732,328 @@
     </div>
   </section>
 
+  <!-- İNTERAKTİF SEYAHAT STÜDYOSU (3 SİMETRİK SEKME: ROTA SİHİRBAZI · 3D BİNİŞ KARTI · ALTIN PUSULA) -->
+  <section class="bolum bolum-beyaz" id="ftSeyahatStudyosu">
+    <div class="container">
+      <div class="bolum-baslik mb-4">
+        <span class="ust-baslik">✦ Etkileşimli Dijital Seyahat Stüdyosu</span>
+        <h2 class="bolum-ana-baslik">Kendi Rotanı Kur, 3D Biniş Kartını Tasarla &amp; Pusulayı Çevir</h2>
+        <p class="giris-metni">
+          Hayalinizdeki çoklu başkent rotasını anında fiyatlandırın, kişisel 3D holografik biniş kartınızı PNG olarak indirin veya Altın Pusula ile sürpriz kuponunuzu keşfedin.
+        </p>
+      </div>
+
+      <!-- 3 EŞİT GENİŞLİKLİ STÜDYO SEKMESİ -->
+      <div class="ft-studyo-sekmeler" role="tablist" aria-label="İnteraktif Seyahat Stüdyosu Modları">
+        <button type="button" class="ft-studyo-sekme aktif" data-studyo="rota" role="tab" aria-selected="true">
+          <span class="ft-studyo-ikon">🧭</span>
+          <span>Rüya Rota &amp; Bütçe Sihirbazı</span>
+        </button>
+        <button type="button" class="ft-studyo-sekme" data-studyo="binis" role="tab" aria-selected="false">
+          <span class="ft-studyo-ikon">🎫</span>
+          <span>3D Holografik Biniş Kartı (+PNG)</span>
+        </button>
+        <button type="button" class="ft-studyo-sekme" data-studyo="pusula" role="tab" aria-selected="false">
+          <span class="ft-studyo-ikon">🎯</span>
+          <span>Altın Pusula “Beni Şaşırt”</span>
+        </button>
+      </div>
+
+      <!-- SEKME 1: RÜYA ROTA & BÜTÇE SİHİRBAZI -->
+      <div class="ft-studyo-panel" id="ftTabRota">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-7">
+            <div class="ft-studyo-kart h-100">
+              <div class="mb-4">
+                <span class="ft-studyo-adim-etiket">1. ADIM · ÇOKLU BAŞKENT SEÇİMİ</span>
+                <div class="ft-wiz-sehir-izgara" id="ftWizSehirler">
+                  <button type="button" class="ft-wiz-sehir aktif" data-kod="baku" data-ad="Bakü" data-usd="320" data-img="assets/img/ft-baku-ozel.jpg">
+                    <img src="assets/img/bayrak-azerbaycan.svg" alt="Bakü" class="bayrak-simge" decoding="async">
+                    <div><strong>Bakü</strong><span>Hazar · GYD</span></div>
+                  </button>
+                  <button type="button" class="ft-wiz-sehir aktif" data-kod="dubai" data-ad="Dubai" data-usd="450" data-img="assets/img/ft-dubai-ozel.jpg">
+                    <img src="assets/img/bayrak-bae.svg" alt="Dubai" class="bayrak-simge" decoding="async">
+                    <div><strong>Dubai</strong><span>Körfez · DXB</span></div>
+                  </button>
+                  <button type="button" class="ft-wiz-sehir" data-kod="riyad" data-ad="Riyad" data-usd="290" data-img="assets/img/ft-riyad-ozel.jpg">
+                    <img src="assets/img/bayrak-suudi.svg" alt="Riyad" class="bayrak-simge" decoding="async">
+                    <div><strong>Riyad</strong><span>Krallık · RUH</span></div>
+                  </button>
+                  <button type="button" class="ft-wiz-sehir" data-kod="kahire" data-ad="Kahire" data-usd="370" data-img="assets/img/ft-kahire-ozel.jpg">
+                    <img src="assets/img/bayrak-misir.svg" alt="Kahire" class="bayrak-simge" decoding="async">
+                    <div><strong>Kahire</strong><span>Nil · CAI</span></div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <span class="ft-studyo-adim-etiket">2. ADIM · ULAŞIM &amp; KONFOR SEVİYESİ</span>
+                <div class="ft-wiz-konfor-izgara" id="ftWizKonforlar">
+                  <button type="button" class="ft-wiz-konfor aktif" data-carpan="1.0" data-ad="Özel Uçak + 5★ Otel">
+                    <span class="fs-4">✈️</span>
+                    <strong>Özel Uçak + 5★</strong>
+                    <small>A320neo · Gurme</small>
+                  </button>
+                  <button type="button" class="ft-wiz-konfor" data-carpan="0.78" data-ad="2+1 VIP Karayolu">
+                    <span class="fs-4">🚌</span>
+                    <strong>2+1 VIP Filo</strong>
+                    <small>Travego · 4K Ekran</small>
+                  </button>
+                  <button type="button" class="ft-wiz-konfor" data-carpan="1.38" data-ad="First Class + Çöl Safari">
+                    <span class="fs-4">👑</span>
+                    <strong>First Class + Safari</strong>
+                    <small>CIP + 4x4 VIP</small>
+                  </button>
+                </div>
+              </div>
+
+              <div class="row g-3 mt-auto">
+                <div class="col-sm-6">
+                  <div class="ft-wiz-surgu-kutu">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <label class="small fw-bold text-primary m-0" for="ftWizYolcu">3. Yolcu Sayısı</label>
+                      <span class="badge bg-primary" id="ftWizYolcuDeger">2 Yolcu</span>
+                    </div>
+                    <input type="range" class="form-range" id="ftWizYolcu" min="1" max="8" value="2">
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="ft-wiz-surgu-kutu">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <label class="small fw-bold text-primary m-0" for="ftWizGun">4. Seyahat Süresi</label>
+                      <span class="badge bg-primary" id="ftWizGunDeger">4 Gün / 3 Gece</span>
+                    </div>
+                    <input type="range" class="form-range" id="ftWizGun" min="2" max="10" value="4">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="ft-studyo-ozet-kart h-100">
+              <div>
+                <span class="ft-telemetri-kod">CANLI KİŞİSEL PAKET ÖZETİ</span>
+                <h3 class="h4 text-white fw-bold mt-1 mb-2" id="ftWizBaslik">Bakü &amp; Dubai Özel Rotası</h3>
+                <p class="small text-white-50 mb-3" id="ftWizAltBilgi">Özel Uçak + 5★ Otel · 2 Yolcu · 4 Gün / 3 Gece · 7/24 CIP Lounge Dahil</p>
+              </div>
+
+              <div class="ft-wiz-fiyat-panel">
+                <div>
+                  <span class="small text-white-50 d-block">Tahmini Toplam Paket</span>
+                  <strong class="ft-wiz-toplam" id="ftWizToplamFiyat">$1.540</strong>
+                </div>
+                <div class="text-end">
+                  <span class="small text-white-50 d-block">Kişi Başı Ortalama</span>
+                  <strong class="text-warning fs-5" id="ftWizKisiBasi">$770</strong>
+                </div>
+              </div>
+
+              <div class="ft-telemetri-metrikler my-3">
+                <div class="ft-tel-kutu">
+                  <span>KAZANILACAK MİL</span>
+                  <strong id="ftWizMil">+4.620 Ferhat Miles</strong>
+                </div>
+                <div class="ft-tel-kutu">
+                  <span>GÜVENCE &amp; İPTAL</span>
+                  <strong>50.000€ + Esnek İptal</strong>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 mt-auto">
+                <button type="button" class="ozel-buton ozel-buton-altin flex-grow-1" id="ftWizSepeteEkleBtn">🛒 Paketi Sepete Ekle</button>
+                <a href="bilet-detay.html?tur=dubai" class="ft-tel-sube-btn" id="ftWizBiletLink">Bilete Aktar &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEKME 2: 3D HOLOGRAFİK KİŞİSEL BİNİŞ KARTI STÜDYOSU (+PNG İNDİR) -->
+      <div class="ft-studyo-panel d-none" id="ftTabBinis">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-5">
+            <div class="ft-studyo-kart h-100">
+              <span class="ft-studyo-adim-etiket">KİŞİSEL BİNİŞ KARTINIZI CANLI DÜZENLEYİN</span>
+              <div class="row g-3 mt-1">
+                <div class="col-12">
+                  <label class="arama-etiket" for="ftBpAd">Yolcu Adı Soyadı</label>
+                  <input type="text" class="form-control text-uppercase fw-bold" id="ftBpAd" value="HÜSEYİN ORHAN KIRTAY" maxlength="28">
+                </div>
+                <div class="col-6">
+                  <label class="arama-etiket" for="ftBpKalkis">Kalkış</label>
+                  <select class="form-select" id="ftBpKalkis">
+                    <option value="GYD|BAKÜ" selected>GYD · Bakü</option>
+                    <option value="DXB|DUBAİ">DXB · Dubai</option>
+                    <option value="RUH|RİYAD">RUH · Riyad</option>
+                    <option value="CAI|KAHİRE">CAI · Kahire</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="arama-etiket" for="ftBpVaris">Varış</label>
+                  <select class="form-select" id="ftBpVaris">
+                    <option value="DXB|DUBAİ" selected>DXB · Dubai</option>
+                    <option value="GYD|BAKÜ">GYD · Bakü</option>
+                    <option value="RUH|RİYAD">RUH · Riyad</option>
+                    <option value="CAI|KAHİRE">CAI · Kahire</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="arama-etiket" for="ftBpSinif">Kabin Sınıfı</label>
+                  <select class="form-select" id="ftBpSinif">
+                    <option value="FIRST CLASS VIP">First Class VIP</option>
+                    <option value="BUSINESS SUITE" selected>Business Suite</option>
+                    <option value="2+1 TRAVEGO VIP">2+1 Travego VIP</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="arama-etiket" for="ftBpKoltuk">Koltuk</label>
+                  <select class="form-select" id="ftBpKoltuk">
+                    <option value="1A">1A · First Cam</option>
+                    <option value="4A" selected>4A · Business Cam</option>
+                    <option value="2D">2D · VIP Koridor</option>
+                    <option value="6A">6A · Panoramik</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 mt-4 pt-2">
+                <button type="button" class="btn btn-outline-primary flex-grow-1 fw-bold" id="ftBpCevirBtn">🔄 Kartı Çevir (QR Arka Yüz)</button>
+                <button type="button" class="ozel-buton ozel-buton-altin flex-grow-1" id="ftBpIndirBtn">⬇️ PNG Olarak İndir</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="ft-bp-sahne h-100">
+              <div class="ft-bp-perspektif" id="ftBpPerspektif">
+                <div class="ft-bp-kart-3d" id="ftBpKart3d">
+                  <!-- ÖN YÜZ -->
+                  <div class="ft-bp-yuz ft-bp-on">
+                    <div class="ft-bp-parlama" aria-hidden="true"></div>
+                    <div class="ft-bp-ana">
+                      <div class="d-flex justify-content-between align-items-center mb-3">
+                        <img src="assets/img/logo-ft.svg" alt="Ferhat Turizm" style="height:26px;width:auto;" decoding="async">
+                        <span class="ft-bp-sinif-rozet" id="ftBpSinifGoster">BUSINESS SUITE</span>
+                      </div>
+                      <div class="ft-bp-rota-satir">
+                        <div>
+                          <strong class="ft-bp-iata" id="ftBpKalkisKod">GYD</strong>
+                          <span class="ft-bp-sehir" id="ftBpKalkisAd">BAKÜ</span>
+                        </div>
+                        <div class="ft-bp-ucus-cizgi">
+                          <span>FT-101</span>
+                          <div class="ft-bp-hat"><i>✈</i></div>
+                          <span>DİREKT VIP</span>
+                        </div>
+                        <div class="text-end">
+                          <strong class="ft-bp-iata" id="ftBpVarisKod">DXB</strong>
+                          <span class="ft-bp-sehir" id="ftBpVarisAd">DUBAİ</span>
+                        </div>
+                      </div>
+                      <div class="ft-bp-bilgi-izgara">
+                        <div><span>YOLCU</span><strong id="ftBpAdGoster">HÜSEYİN ORHAN KIRTAY</strong></div>
+                        <div><span>KOLTUK</span><strong class="text-warning" id="ftBpKoltukGoster">4A</strong></div>
+                        <div><span>KAPI</span><strong>B12 · CIP</strong></div>
+                        <div><span>TARİH</span><strong>25 KAS 2026</strong></div>
+                      </div>
+                    </div>
+                    <div class="ft-bp-kopan">
+                      <span class="ft-bp-kopan-etiket">BOARDING PASS</span>
+                      <div class="ft-bp-barkod" aria-hidden="true"></div>
+                      <span class="ft-bp-pnr-kucuk">FT2026VIP</span>
+                    </div>
+                  </div>
+
+                  <!-- ARKA YÜZ (QR & CIP LOUNGE) -->
+                  <div class="ft-bp-yuz ft-bp-arka">
+                    <div class="d-flex justify-content-between align-items-center w-100 mb-3">
+                      <div>
+                        <span class="ft-telemetri-kod m-0">DİJİTAL BİNİŞ &amp; CIP LOUNGE KARTI</span>
+                        <h4 class="h5 text-white fw-bold m-0" id="ftBpArkaAd">HÜSEYİN ORHAN KIRTAY</h4>
+                      </div>
+                      <span class="badge bg-warning text-dark">✓ ONAYLI QR</span>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 w-100">
+                      <svg class="ft-bp-qr-svg" viewBox="0 0 100 100" width="96" height="96" aria-label="Dijital Biniş QR Kodu">
+                        <rect width="100" height="100" rx="8" fill="#ffffff"/>
+                        <rect x="8" y="8" width="26" height="26" rx="3" fill="#0b2238"/><rect x="13" y="13" width="16" height="16" fill="#ffffff"/><rect x="17" y="17" width="8" height="8" fill="#0b2238"/>
+                        <rect x="66" y="8" width="26" height="26" rx="3" fill="#0b2238"/><rect x="71" y="13" width="16" height="16" fill="#ffffff"/><rect x="75" y="17" width="8" height="8" fill="#0b2238"/>
+                        <rect x="8" y="66" width="26" height="26" rx="3" fill="#0b2238"/><rect x="13" y="71" width="16" height="16" fill="#ffffff"/><rect x="17" y="75" width="8" height="8" fill="#0b2238"/>
+                        <rect x="42" y="12" width="6" height="6" fill="#0b2238"/><rect x="52" y="12" width="6" height="14" fill="#0b2238"/><rect x="42" y="26" width="14" height="6" fill="#d4af37"/>
+                        <rect x="12" y="42" width="14" height="6" fill="#0b2238"/><rect x="34" y="42" width="16" height="16" rx="3" fill="#d4af37"/><rect x="56" y="42" width="10" height="6" fill="#0b2238"/><rect x="72" y="42" width="20" height="6" fill="#0b2238"/>
+                        <rect x="42" y="66" width="12" height="12" fill="#0b2238"/><rect x="60" y="66" width="8" height="24" fill="#0b2238"/><rect x="74" y="56" width="18" height="8" fill="#0b2238"/><rect x="74" y="72" width="18" height="18" rx="2" fill="#0b2238"/><rect x="79" y="77" width="8" height="8" fill="#fde68a"/>
+                      </svg>
+                      <div class="flex-grow-1 small text-white-50">
+                        <div class="mb-1"><strong class="text-warning">✦ 7/24 CIP Lounge:</strong> Ücretsiz gurme büfe &amp; hızlı pasaport geçişi.</div>
+                        <div class="mb-1"><strong class="text-warning">✦ Bagaj Hakkı:</strong> 30 kg uçak altı + 8 kg kabin bagajı dahil.</div>
+                        <div><strong class="text-warning">✦ Güvenlik:</strong> IATA · TÜRSAB A-14820 · 3D Doğrulamalı PNR.</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="small text-white-50 mt-3">İpucu: Kartın üzerinde fareyi gezdirerek 3D holografik altın yansımayı izleyin veya tıklayarak çevirin.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEKME 3: ALTIN PUSULA "BENİ ŞAŞIRT" DESTİNASYON ÇARKI -->
+      <div class="ft-studyo-panel d-none" id="ftTabPusula">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-6">
+            <div class="ft-pusula-sahne h-100">
+              <div class="ft-pusula-cerceve">
+                <span class="ft-pusula-yon yon-kuzey"><strong>N</strong> · BAKÜ</span>
+                <span class="ft-pusula-yon yon-dogu"><strong>E</strong> · DUBAİ</span>
+                <span class="ft-pusula-yon yon-guney"><strong>S</strong> · RİYAD</span>
+                <span class="ft-pusula-yon yon-bati"><strong>W</strong> · KAHİRE</span>
+
+                <svg class="ft-pusula-svg" viewBox="0 0 240 240" width="220" height="220" aria-hidden="true">
+                  <circle cx="120" cy="120" r="106" fill="rgba(6, 21, 36, 0.85)" stroke="rgba(212, 175, 55, 0.5)" stroke-width="2"/>
+                  <circle cx="120" cy="120" r="84" fill="none" stroke="rgba(212, 175, 55, 0.22)" stroke-dasharray="4 7"/>
+                  <g id="ftPusulaIgne" class="ft-pusula-igne">
+                    <polygon points="120,24 134,120 120,108 106,120" fill="#fde68a"/>
+                    <polygon points="120,216 134,120 120,132 106,120" fill="#475569"/>
+                    <circle cx="120" cy="120" r="11" fill="#d4af37" stroke="#061524" stroke-width="3"/>
+                  </g>
+                </svg>
+              </div>
+              <button type="button" class="ozel-buton ozel-buton-altin mt-4" id="ftPusulaCevirBtn">🧭 Şanslı Rotamı Çevir &amp; %10 Kupon Kazan!</button>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="ft-studyo-kart h-100 d-flex flex-column justify-content-between" id="ftPusulaSonuc">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="badge bg-warning text-dark" id="ftPusulaRozet">✨ ŞANSLI ROTA ÖNERİSİ</span>
+                  <strong class="text-primary fs-5" id="ftPusulaFiyat" data-usd="520">$520</strong>
+                </div>
+                <img src="assets/img/ft-dubai-ozel.jpg" alt="Seçilen Destinasyon" id="ftPusulaImg" class="w-100 rounded-4 mb-3" style="aspect-ratio:16/9;object-fit:cover;" loading="lazy" decoding="async">
+                <h3 class="h4 fw-bold text-primary mb-2" id="ftPusulaBaslik">Dubai Lüks Safarisi &amp; Körfez Rüyası</h3>
+                <p class="small text-muted mb-3" id="ftPusulaMetin">
+                  1. Gün: Burj Khalifa &amp; Dubai Marina VIP tekne · 2. Gün: 4x4 Altın Çöl Safarisi &amp; yıldız altında akşam yemeği · 3. Gün: Palm Jumeirah &amp; Sheikh Zayed CIP transfer.
+                </p>
+              </div>
+              <div class="p-3 rounded-4 d-flex flex-wrap justify-content-between align-items-center gap-2" style="background:#0b2238;border:1px solid rgba(212,175,55,0.45);">
+                <div>
+                  <span class="small text-white-50 d-block">Pusulaya Özel Anlık %10 Kupon</span>
+                  <strong class="text-warning fs-5" style="letter-spacing:1.5px;">PUSULA10</strong>
+                </div>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-sm btn-outline-light" id="ftPusulaKopyalaBtn">📋 Kopyala</button>
+                  <a href="sepet.html?kupon=PUSULA10" class="ozel-buton ozel-buton-altin btn-sm" id="ftPusulaSepetLink">Sepette Uygula &rarr;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- KEŞİF & KURUMSAL AYRICALIKLAR VİTRİNİ -->
   <section class="bolum bolum-beyaz">
     <div class="container">

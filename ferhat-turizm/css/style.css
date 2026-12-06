@@ -8586,6 +8586,449 @@ body.sinema-acik .ft-seyahat-kiti {
   animation: ftSplitFlapDon 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* ==========================================================================
+   FAZ 5: 3 SEKMELİ İNTERAKTİF SEYAHAT STÜDYOSU
+   (Rüya Rota Sihirbazı · 3D Holografik Biniş Kartı + PNG · Altın Pusula)
+   ========================================================================== */
+
+.ft-studyo-sekmeler {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 920px;
+  margin: 0 auto 2rem;
+}
+
+.ft-studyo-sekme {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1.5px solid #e2dccd;
+  background: #f8f7f4;
+  color: #0b2238;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ft-studyo-sekme:hover {
+  border-color: #d4af37;
+  transform: translateY(-2px);
+}
+
+.ft-studyo-sekme.aktif {
+  background: linear-gradient(135deg, #0b2238 0%, #143657 100%);
+  border-color: #d4af37;
+  color: #fde68a;
+  box-shadow: 0 12px 28px rgba(11, 34, 56, 0.22);
+}
+
+.ft-studyo-kart {
+  background: #f8f7f4;
+  border: 1px solid #e5dfd1;
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ft-studyo-ozet-kart {
+  background: linear-gradient(155deg, #0b2238 0%, #07192b 100%);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  border-radius: 20px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 18px 42px rgba(6, 21, 36, 0.26);
+}
+
+.ft-studyo-adim-etiket {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #8f6b0c;
+  margin-bottom: 10px;
+}
+
+.ft-wiz-sehir-izgara {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.ft-wiz-sehir {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 13px;
+  border: 1.5px solid #dfd8c8;
+  background: #ffffff;
+  color: #0b2238;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.ft-wiz-sehir strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.ft-wiz-sehir span {
+  display: block;
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.ft-wiz-sehir.aktif {
+  border-color: #d4af37;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(255, 255, 255, 1));
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.22);
+}
+
+.ft-wiz-konfor-izgara {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.ft-wiz-konfor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 13px 10px;
+  border-radius: 14px;
+  border: 1.5px solid #dfd8c8;
+  background: #ffffff;
+  color: #0b2238;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.ft-wiz-konfor strong {
+  font-size: 0.84rem;
+}
+
+.ft-wiz-konfor small {
+  font-size: 0.7rem;
+  color: #64748b;
+}
+
+.ft-wiz-konfor.aktif {
+  background: #0b2238;
+  border-color: #d4af37;
+  color: #ffffff;
+}
+
+.ft-wiz-konfor.aktif small {
+  color: #fde68a;
+}
+
+.ft-wiz-surgu-kutu {
+  background: #ffffff;
+  border: 1px solid #e5dfd1;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.ft-wiz-fiyat-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+}
+
+.ft-wiz-toplam {
+  font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+  font-weight: 900;
+  color: #fde68a;
+  line-height: 1.1;
+}
+
+/* 3D Holografik Kişisel Biniş Kartı Stüdyosu */
+.ft-bp-sahne {
+  background: radial-gradient(circle at 50% 30%, #143657 0%, #07192b 100%);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 20px;
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ft-bp-perspektif {
+  width: min(560px, 100%);
+  perspective: 1200px;
+  cursor: pointer;
+}
+
+.ft-bp-kart-3d {
+  position: relative;
+  width: 100%;
+  min-height: 256px;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ft-bp-kart-3d.ters {
+  transform: rotateY(180deg);
+}
+
+.ft-bp-yuz {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 18px;
+  border: 1.5px solid rgba(212, 175, 55, 0.62);
+  background: linear-gradient(135deg, #0d2a45 0%, #061524 58%, #16334d 100%);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
+  color: #ffffff;
+  overflow: hidden;
+  text-align: left;
+}
+
+.ft-bp-on {
+  display: grid;
+  grid-template-columns: 1fr 124px;
+}
+
+.ft-bp-arka {
+  transform: rotateY(180deg);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ft-bp-parlama {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(280px circle at var(--bpx, 50%) var(--bpy, 50%), rgba(253, 230, 138, 0.24), transparent 65%);
+}
+
+.ft-bp-ana {
+  padding: 20px 22px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ft-bp-sinif-rozet {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d4af37, #fde68a);
+  color: #061524;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+}
+
+.ft-bp-rota-satir {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.ft-bp-iata {
+  display: block;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 900;
+  color: #fde68a;
+  line-height: 1;
+}
+
+.ft-bp-sehir {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 1.2px;
+  color: rgba(255, 255, 255, 0.68);
+  margin-top: 3px;
+}
+
+.ft-bp-ucus-cizgi {
+  text-align: center;
+  font-size: 0.66rem;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ft-bp-hat {
+  position: relative;
+  height: 1px;
+  border-top: 1.5px dashed rgba(212, 175, 55, 0.55);
+  margin: 7px 0;
+}
+
+.ft-bp-hat i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -52%);
+  background: #081c30;
+  padding: 0 6px;
+  color: #fde68a;
+  font-style: normal;
+  font-size: 0.9rem;
+}
+
+.ft-bp-bilgi-izgara {
+  display: grid;
+  grid-template-columns: 1.6fr 0.7fr 0.9fr 1fr;
+  gap: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 10px;
+}
+
+.ft-bp-bilgi-izgara span {
+  display: block;
+  font-size: 0.58rem;
+  letter-spacing: 0.8px;
+  color: rgba(255, 255, 255, 0.54);
+}
+
+.ft-bp-bilgi-izgara strong {
+  display: block;
+  font-size: 0.78rem;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ft-bp-kopan {
+  border-left: 2px dashed rgba(212, 175, 55, 0.45);
+  background: rgba(212, 175, 55, 0.08);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.ft-bp-kopan-etiket {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: #fde68a;
+}
+
+.ft-bp-barkod {
+  width: 78px;
+  height: 112px;
+  border-radius: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    #ffffff 0 3px,
+    transparent 3px 5px,
+    #fde68a 5px 7px,
+    transparent 7px 10px,
+    #ffffff 10px 14px,
+    transparent 14px 16px
+  );
+  opacity: 0.9;
+}
+
+.ft-bp-pnr-kucuk {
+  font-family: ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+/* Altın Pusula "Beni Şaşırt" Sahnesi */
+.ft-pusula-sahne {
+  background: radial-gradient(circle at 50% 42%, #133556 0%, #07192b 100%);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 20px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ft-pusula-cerceve {
+  position: relative;
+  width: 284px;
+  height: 284px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ft-pusula-yon {
+  position: absolute;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(6, 21, 36, 0.86);
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.ft-pusula-yon strong { color: #fde68a; }
+.yon-kuzey { top: 0; left: 50%; transform: translateX(-50%); }
+.yon-guney { bottom: 0; left: 50%; transform: translateX(-50%); }
+.yon-dogu { right: -10px; top: 50%; transform: translateY(-50%); }
+.yon-bati { left: -12px; top: 50%; transform: translateY(-50%); }
+
+.ft-pusula-igne {
+  transform-origin: 120px 120px;
+  transition: transform 2.6s cubic-bezier(0.12, 0.86, 0.22, 1);
+}
+
+@media (max-width: 991.98px) {
+  .ft-studyo-sekmeler {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ft-wiz-sehir-izgara,
+  .ft-wiz-konfor-izgara {
+    grid-template-columns: 1fr;
+  }
+  .ft-bp-on {
+    grid-template-columns: 1fr;
+  }
+  .ft-bp-kopan {
+    display: none;
+  }
+  .ft-bp-bilgi-izgara {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ft-pusula-cerceve {
+    transform: scale(0.88);
+  }
+}
+
+
 
 
 

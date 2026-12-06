@@ -3718,4 +3718,288 @@ document.addEventListener("DOMContentLoaded", function () {
 
     sfCiz(false);
   }
+
+  // =========================================================================
+  // 37. 3 SEKMELİ İNTERAKTİF SEYAHAT STÜDYOSU (ROTA · 3D BİNİŞ +PNG · PUSULA)
+  // =========================================================================
+  const studyoBolum = document.getElementById("ftSeyahatStudyosu");
+  if (studyoBolum) {
+    // Sekme Geçişleri
+    const stSekmeler = studyoBolum.querySelectorAll(".ft-studyo-sekme");
+    const stPaneller = {
+      rota: document.getElementById("ftTabRota"),
+      binis: document.getElementById("ftTabBinis"),
+      pusula: document.getElementById("ftTabPusula")
+    };
+    stSekmeler.forEach(function (s) {
+      s.addEventListener("click", function () {
+        const hedef = this.getAttribute("data-studyo");
+        stSekmeler.forEach(function (x) {
+          const aktifMi = x === s;
+          x.classList.toggle("aktif", aktifMi);
+          x.setAttribute("aria-selected", aktifMi ? "true" : "false");
+        });
+        Object.keys(stPaneller).forEach(function (k) {
+          if (stPaneller[k]) stPaneller[k].classList.toggle("d-none", k !== hedef);
+        });
+      });
+    });
+
+    // 37A. Rüya Rota & Bütçe Sihirbazı
+    const wizSehirBtnler = studyoBolum.querySelectorAll(".ft-wiz-sehir");
+    const wizKonforBtnler = studyoBolum.querySelectorAll(".ft-wiz-konfor");
+    const wizYolcuEl = document.getElementById("ftWizYolcu");
+    const wizGunEl = document.getElementById("ftWizGun");
+    let wizKonforCarpan = 1.0;
+    let wizKonforAd = "Özel Uçak + 5★ Otel";
+    let wizSonVeri = { id: "wiz-baku-dubai", baslik: "Bakü & Dubai Özel Rotası", bolge: "Çoklu Başkent", img: "assets/img/ft-dubai-ozel.jpg", fiyatUsd: 1540, sure: "4 Gün / 3 Gece" };
+
+    function wizHesapla() {
+      const secili = Array.from(wizSehirBtnler).filter(function (b) { return b.classList.contains("aktif"); });
+      const aktifler = secili.length ? secili : [wizSehirBtnler[1]];
+      if (!secili.length && wizSehirBtnler[1]) wizSehirBtnler[1].classList.add("aktif");
+
+      const yolcu = parseInt(wizYolcuEl ? wizYolcuEl.value : "2", 10);
+      const gun = parseInt(wizGunEl ? wizGunEl.value : "4", 10);
+      const bazKisiUsd = aktifler.reduce(function (t, b) { return t + parseInt(b.getAttribute("data-usd") || "350", 10); }, 0);
+      const gunCarpan = 1 + (gun - 3) * 0.14;
+      const cokluIndirim = aktifler.length >= 2 ? 0.90 : 1.0;
+      const kisiBasiUsd = Math.round(bazKisiUsd * wizKonforCarpan * gunCarpan * cokluIndirim);
+      const toplamUsd = kisiBasiUsd * yolcu;
+      const adlar = aktifler.map(function (b) { return b.getAttribute("data-ad"); });
+      const ilkKod = aktifler[0].getAttribute("data-kod") || "dubai";
+      const ilkImg = aktifler[0].getAttribute("data-img") || "assets/img/ft-dubai-ozel.jpg";
+
+      const elYolcuD = document.getElementById("ftWizYolcuDeger");
+      const elGunD = document.getElementById("ftWizGunDeger");
+      const elBaslik = document.getElementById("ftWizBaslik");
+      const elAlt = document.getElementById("ftWizAltBilgi");
+      const elToplam = document.getElementById("ftWizToplamFiyat");
+      const elKisi = document.getElementById("ftWizKisiBasi");
+      const elMil = document.getElementById("ftWizMil");
+      const elBilet = document.getElementById("ftWizBiletLink");
+
+      if (elYolcuD) elYolcuD.textContent = yolcu + " Yolcu";
+      if (elGunD) elGunD.textContent = gun + " Gün / " + (gun - 1) + " Gece";
+      if (elBaslik) elBaslik.textContent = adlar.join(" & ") + " Özel Rotası";
+      if (elAlt) elAlt.textContent = wizKonforAd + " · " + yolcu + " Yolcu · " + gun + " Gün · 7/24 CIP Lounge";
+      if (elToplam) elToplam.textContent = paraBicimle(toplamUsd, false);
+      if (elKisi) elKisi.textContent = paraBicimle(kisiBasiUsd, false);
+      if (elMil) elMil.textContent = "+" + (toplamUsd * 3).toLocaleString("tr-TR") + " Ferhat Miles";
+      if (elBilet) elBilet.href = "bilet-detay.html?tur=" + ilkKod;
+
+      wizSonVeri = {
+        id: "wiz-" + adlar.join("-").toLowerCase() + "-" + gun + "g-" + yolcu + "y",
+        baslik: adlar.join(" & ") + " Özel Paketi (" + yolcu + " Kişi)",
+        bolge: wizKonforAd,
+        img: ilkImg,
+        fiyatUsd: toplamUsd,
+        sure: gun + " Gün / " + (gun - 1) + " Gece"
+      };
+    }
+
+    wizSehirBtnler.forEach(function (b) {
+      b.addEventListener("click", function () {
+        this.classList.toggle("aktif");
+        wizHesapla();
+      });
+    });
+    wizKonforBtnler.forEach(function (b) {
+      b.addEventListener("click", function () {
+        wizKonforBtnler.forEach(function (x) { x.classList.remove("aktif"); });
+        this.classList.add("aktif");
+        wizKonforCarpan = parseFloat(this.getAttribute("data-carpan") || "1");
+        wizKonforAd = this.getAttribute("data-ad") || "Özel Uçak";
+        wizHesapla();
+      });
+    });
+    if (wizYolcuEl) wizYolcuEl.addEventListener("input", wizHesapla);
+    if (wizGunEl) wizGunEl.addEventListener("input", wizHesapla);
+    window.addEventListener("ft:kurDegisti", wizHesapla);
+    wizHesapla();
+
+    const wizSepetBtn = document.getElementById("ftWizSepeteEkleBtn");
+    if (wizSepetBtn) {
+      wizSepetBtn.addEventListener("click", function () {
+        dinamikSepeteEkle(wizSonVeri, this);
+      });
+    }
+
+    // 37B. 3D Holografik Kişisel Biniş Kartı + Gerçek Canvas PNG İndirme
+    const bpAd = document.getElementById("ftBpAd");
+    const bpKalkis = document.getElementById("ftBpKalkis");
+    const bpVaris = document.getElementById("ftBpVaris");
+    const bpSinif = document.getElementById("ftBpSinif");
+    const bpKoltuk = document.getElementById("ftBpKoltuk");
+    const bpKart = document.getElementById("ftBpKart3d");
+    const bpPersp = document.getElementById("ftBpPerspektif");
+
+    function bpGuncelle() {
+      const ad = (bpAd && bpAd.value.trim() ? bpAd.value.trim().toUpperCase() : "VIP MİSAFİR");
+      const kParca = (bpKalkis ? bpKalkis.value : "GYD|BAKÜ").split("|");
+      const vParca = (bpVaris ? bpVaris.value : "DXB|DUBAİ").split("|");
+      const sinif = bpSinif ? bpSinif.value : "BUSINESS SUITE";
+      const koltuk = bpKoltuk ? bpKoltuk.value : "4A";
+
+      const setT = function (id, val) { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setT("ftBpAdGoster", ad);
+      setT("ftBpArkaAd", ad);
+      setT("ftBpKalkisKod", kParca[0]);
+      setT("ftBpKalkisAd", kParca[1]);
+      setT("ftBpVarisKod", vParca[0]);
+      setT("ftBpVarisAd", vParca[1]);
+      setT("ftBpSinifGoster", sinif);
+      setT("ftBpKoltukGoster", koltuk);
+    }
+
+    [bpAd, bpKalkis, bpVaris, bpSinif, bpKoltuk].forEach(function (el) {
+      if (el) el.addEventListener("input", bpGuncelle);
+      if (el) el.addEventListener("change", bpGuncelle);
+    });
+    bpGuncelle();
+
+    const bpCevirBtn = document.getElementById("ftBpCevirBtn");
+    if (bpCevirBtn && bpKart) {
+      bpCevirBtn.addEventListener("click", function () { bpKart.classList.toggle("ters"); });
+    }
+    if (bpPersp && bpKart) {
+      bpPersp.addEventListener("click", function () { bpKart.classList.toggle("ters"); });
+      bpPersp.addEventListener("mousemove", function (e) {
+        if (bpKart.classList.contains("ters") || document.body.classList.contains("ft-sakin-mod")) return;
+        const r = bpPersp.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        bpKart.style.setProperty("--bpx", (px * 100).toFixed(1) + "%");
+        bpKart.style.setProperty("--bpy", (py * 100).toFixed(1) + "%");
+        bpKart.style.transform = "rotateX(" + ((0.5 - py) * 10).toFixed(1) + "deg) rotateY(" + ((px - 0.5) * 12).toFixed(1) + "deg)";
+      }, { passive: true });
+      bpPersp.addEventListener("mouseleave", function () {
+        if (!bpKart.classList.contains("ters")) bpKart.style.transform = "";
+      }, { passive: true });
+    }
+
+    const bpIndirBtn = document.getElementById("ftBpIndirBtn");
+    if (bpIndirBtn) {
+      bpIndirBtn.addEventListener("click", function (ev) {
+        const c = document.createElement("canvas");
+        c.width = 1080;
+        c.height = 480;
+        const g = c.getContext("2d");
+        if (!g) return;
+        const grad = g.createLinearGradient(0, 0, 1080, 480);
+        grad.addColorStop(0, "#0b2238");
+        grad.addColorStop(0.6, "#061524");
+        grad.addColorStop(1, "#16334d");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 1080, 480);
+        g.strokeStyle = "#d4af37";
+        g.lineWidth = 6;
+        g.strokeRect(18, 18, 1044, 444);
+
+        const kParca = (bpKalkis ? bpKalkis.value : "GYD|BAKÜ").split("|");
+        const vParca = (bpVaris ? bpVaris.value : "DXB|DUBAİ").split("|");
+        const ad = (bpAd && bpAd.value.trim() ? bpAd.value.trim().toUpperCase() : "VIP MİSAFİR");
+        const sinif = bpSinif ? bpSinif.value : "BUSINESS SUITE";
+        const koltuk = bpKoltuk ? bpKoltuk.value : "4A";
+
+        g.fillStyle = "#fde68a";
+        g.font = "bold 28px Segoe UI, sans-serif";
+        g.fillText("FERHAT TURİZM  ·  VIP BOARDING PASS", 56, 78);
+        g.fillStyle = "#d4af37";
+        g.fillRect(790, 46, 230, 42);
+        g.fillStyle = "#061524";
+        g.font = "bold 20px Segoe UI, sans-serif";
+        g.fillText(sinif, 812, 74);
+
+        g.fillStyle = "#fde68a";
+        g.font = "900 84px Segoe UI, sans-serif";
+        g.fillText(kParca[0], 56, 220);
+        g.fillText(vParca[0], 540, 220);
+        g.fillStyle = "rgba(255,255,255,0.72)";
+        g.font = "bold 22px Segoe UI, sans-serif";
+        g.fillText(kParca[1], 60, 256);
+        g.fillText(vParca[1], 544, 256);
+        g.fillText("────  ✈  FT-101  ────", 275, 208);
+
+        g.fillStyle = "rgba(255,255,255,0.55)";
+        g.font = "bold 16px Segoe UI, sans-serif";
+        g.fillText("YOLCU", 56, 336);
+        g.fillText("KOLTUK", 450, 336);
+        g.fillText("KAPI / CIP", 610, 336);
+        g.fillText("TARİH", 820, 336);
+
+        g.fillStyle = "#ffffff";
+        g.font = "bold 26px Segoe UI, sans-serif";
+        g.fillText(ad, 56, 374);
+        g.fillStyle = "#fde68a";
+        g.fillText(koltuk, 450, 374);
+        g.fillStyle = "#ffffff";
+        g.fillText("B12 · LOUNGE", 610, 374);
+        g.fillText("25 KAS 2026", 820, 374);
+
+        g.fillStyle = "rgba(255,255,255,0.45)";
+        g.font = "16px monospace";
+        g.fillText("PNR: FT2026VIP  |  IATA · TÜRSAB A-14820  |  30 KG BAGAJ + GURME İKRAM DAHİL", 56, 434);
+
+        const link = document.createElement("a");
+        link.download = "ferhat-turizm-binis-karti-" + kParca[0] + "-" + vParca[0] + ".png";
+        link.href = c.toDataURL("image/png");
+        link.click();
+        altinKivilcimSac(ev.clientX, ev.clientY);
+        miniToastGoster("⬇️ 3D Biniş Kartınız PNG olarak indirildi!");
+      });
+    }
+
+    // 37C. Altın Pusula "Beni Şaşırt" Destinasyon Çarkı
+    const pusulaBtn = document.getElementById("ftPusulaCevirBtn");
+    const pusulaIgne = document.getElementById("ftPusulaIgne");
+    const pusulaVeriler = [
+      { aci: 0, kod: "baku", rozet: "🧭 KUZEY · BAKÜ (GYD)", baslik: "Bakü Ateşgah & Hazar Rüyası", usd: 380, img: "assets/img/ft-baku-ozel.jpg", metin: "1. Gün: İçerişehir & Kız Kalesi VIP rehberlik · 2. Gün: Haydar Aliyev Merkezi & Hazar Bulvarı akşam yemeği · 3. Gün: Ateşgah & Alev Kuleleri panoramik şehir turu." },
+      { aci: 90, kod: "dubai", rozet: "🧭 DOĞU · DUBAİ (DXB)", baslik: "Dubai Lüks Safarisi & Körfez Rüyası", usd: 520, img: "assets/img/ft-dubai-ozel.jpg", metin: "1. Gün: Burj Khalifa & Dubai Marina VIP yat · 2. Gün: 4x4 Altın Çöl Safarisi & yıldız altında gurme akşamı · 3. Gün: Palm Jumeirah & Terminal 3 CIP dönüş." },
+      { aci: 180, kod: "riyad", rozet: "🧭 GÜNEY · RİYAD (RUH)", baslik: "Riyad Diriyah & Krallık Kültür Turu", usd: 310, img: "assets/img/ft-riyad-ozel.jpg", metin: "1. Gün: UNESCO Tarihi Diriyah & Masmak Kalesi · 2. Gün: Kingdom Tower Sky Bridge & Al Olaya VIP gastronomi · 3. Gün: 2+1 Mercedes Travego özel çöl panoraması." },
+      { aci: 270, kod: "kahire", rozet: "🧭 BATI · KAHİRE (CAI)", baslik: "Kahire Piramitler & Nil Medeniyet Turu", usd: 440, img: "assets/img/ft-kahire-ozel.jpg", metin: "1. Gün: Gize Piramitleri & Sfenks arkeolog eşliğinde · 2. Gün: Büyük Mısır Müzesi & gün batımı Nil tekne gezisi · 3. Gün: Han el-Halili & Kahire VIP şube uğurlama." }
+    ];
+    let pusulaToplamAci = 90;
+    let pusulaSonIdx = 1;
+
+    if (pusulaBtn && pusulaIgne) {
+      pusulaBtn.addEventListener("click", function (ev) {
+        pusulaBtn.disabled = true;
+        let yeniIdx = Math.floor(Math.random() * pusulaVeriler.length);
+        if (yeniIdx === pusulaSonIdx) yeniIdx = (yeniIdx + 1) % pusulaVeriler.length;
+        pusulaSonIdx = yeniIdx;
+        const hedef = pusulaVeriler[yeniIdx];
+        const tur = 1080 + ((hedef.aci - (pusulaToplamAci % 360) + 360) % 360);
+        pusulaToplamAci += tur;
+        pusulaIgne.style.transform = "rotate(" + pusulaToplamAci + "deg)";
+
+        setTimeout(function () {
+          const elR = document.getElementById("ftPusulaRozet");
+          const elF = document.getElementById("ftPusulaFiyat");
+          const elI = document.getElementById("ftPusulaImg");
+          const elB = document.getElementById("ftPusulaBaslik");
+          const elM = document.getElementById("ftPusulaMetin");
+          if (elR) elR.textContent = hedef.rozet;
+          if (elF) { elF.setAttribute("data-usd", String(hedef.usd)); elF.textContent = paraBicimle(hedef.usd, false); }
+          if (elI) elI.src = hedef.img;
+          if (elB) elB.textContent = hedef.baslik;
+          if (elM) elM.textContent = hedef.metin;
+          pusulaBtn.disabled = false;
+          altinKivilcimSac(ev.clientX || window.innerWidth / 2, ev.clientY || window.innerHeight / 2);
+          miniToastGoster("🧭 Pusula seçti: " + hedef.baslik + " · PUSULA10 (%10) kuponunuz aktif!");
+        }, 2650);
+      });
+    }
+
+    const pusulaKopya = document.getElementById("ftPusulaKopyalaBtn");
+    if (pusulaKopya) {
+      pusulaKopya.addEventListener("click", function (ev) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText("PUSULA10").catch(function () {});
+        }
+        altinKivilcimSac(ev.clientX, ev.clientY);
+        miniToastGoster("📋 PUSULA10 (%10 indirim) kodu kopyalandı!");
+      });
+    }
+  }
 });
