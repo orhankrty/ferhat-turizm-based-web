@@ -409,6 +409,18 @@ document.addEventListener("DOMContentLoaded", function () {
     for (let i = 0; i < parcalar.length; i++) {
       const p = parcalar[i];
       if (Math.abs(p.length - kelime.length) > 1 || p.length < 3) continue;
+      // Bitişik harf devrilmesi (Damerau-Levenshtein: örn. "dubia" -> "dubai")
+      if (p.length === kelime.length) {
+        let farklar = [];
+        for (let k = 0; k < p.length; k++) {
+          if (p[k] !== kelime[k]) farklar.push(k);
+        }
+        if (farklar.length === 1) return true;
+        if (farklar.length === 2 && farklar[1] === farklar[0] + 1 &&
+            p[farklar[0]] === kelime[farklar[1]] && p[farklar[1]] === kelime[farklar[0]]) {
+          return true;
+        }
+      }
       let hata = 0;
       let a = 0;
       let b = 0;
@@ -430,9 +442,16 @@ document.addEventListener("DOMContentLoaded", function () {
   function ftVurgula(metin, sorgu) {
     const q = (sorgu || "").trim();
     if (!q || q.length < 2) return metin;
-    const safe = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const trDesen = ftMetinNorm(q)
+      .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+      .replace(/i/g, "[iİıI]")
+      .replace(/u/g, "[uüUÜ]")
+      .replace(/o/g, "[oöOÖ]")
+      .replace(/s/g, "[sşSŞ]")
+      .replace(/g/g, "[gğGĞ]")
+      .replace(/c/g, "[cçCÇ]");
     try {
-      return metin.replace(new RegExp("(" + safe + ")", "gi"), "<mark class=\"ft-arama-mark\">$1</mark>");
+      return metin.replace(new RegExp("(" + trDesen + ")", "gi"), "<mark class=\"ft-arama-mark\">$1</mark>");
     } catch (e) {
       return metin;
     }

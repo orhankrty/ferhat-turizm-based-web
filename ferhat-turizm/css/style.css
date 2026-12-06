@@ -9292,20 +9292,21 @@ p, .giris-metni, .vitrin-altmetin, .sayfa-vitrin-aciklama, .tur-aciklama, .ayric
   text-wrap: pretty;
 }
 
-/* Ölçülü 72px Modern Navbar (Kaydırınca 64px · 38px Eşit Kontroller) */
+/* Ölçülü 70px Modern Navbar (Kaydırınca 62px · 38px Eşit Kontroller) */
 .site-ustbilgi {
-  min-height: 72px;
+  min-height: 70px !important;
+  padding: 0 !important;
 }
 
 .site-ustbilgi .navigasyon-kapsayici {
-  min-height: 72px;
-  padding-top: 0.45rem !important;
-  padding-bottom: 0.45rem !important;
+  min-height: 70px !important;
+  padding-top: 0.35rem !important;
+  padding-bottom: 0.35rem !important;
 }
 
 .site-ustbilgi.kaydirildi,
 .site-ustbilgi.kaydirildi .navigasyon-kapsayici {
-  min-height: 64px;
+  min-height: 62px !important;
 }
 
 .marka-vektor-logo {

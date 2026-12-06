@@ -54,7 +54,8 @@
     yemek: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
     radar: '<path d="M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>',
     kur: '<circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-2a2 2 0 0 1-1.8-1"/><path d="M12 6v2m0 8v2"/>',
-    hiz: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'
+    hiz: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    okCapraz: '<line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>'
   };
 
   function ftIkon(ad, boyut) {
@@ -84,7 +85,7 @@
     "⚖": "terazi", "🌐": "kure", "📶": "wifi", "👑": "tac", "💺": "koltuk",
     "⚠️": "uyari", "⚠": "uyari", "✅": "tik", "👤": "kullanici", "🍽️": "yemek",
     "🍽": "yemek", "📡": "radar", "💱": "kur", "⚡": "hiz", "🔥": "hiz",
-    "🌴": "pusula", "👋": "parilti", "🌙": "bulut"
+    "🌴": "pusula", "👋": "parilti", "🌙": "bulut", "↗️": "okCapraz", "↗": "okCapraz"
   };
 
   const EMOJI_KEYS = Object.keys(EMOJI_ESLE).sort(function (a, b) { return b.length - a.length; });
