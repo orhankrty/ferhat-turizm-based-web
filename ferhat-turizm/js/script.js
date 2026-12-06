@@ -2056,7 +2056,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // =========================================================================
-  // 30. LÜKS HAVACILIK PRELOADER (2.25 SN · YÖRÜNGEDE UÇAN JET & ÇİFT PERDE)
+  // 30. LÜKS HAVACILIK PRELOADER (2.25 SN ANASAYFA · 1.80 SN DİĞER 20 SAYFA)
   // =========================================================================
   const ftPreloader = document.getElementById("ftPreloader");
   if (ftPreloader) {
@@ -2066,7 +2066,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const yuzdeEl = document.getElementById("ftPreloaderYuzde");
     const duraklar = Array.from(ftPreloader.querySelectorAll(".ft-pr-durak"));
     const cevre = 590.6;
-    const sureMs = 2250;
+    const sureMs = Math.max(800, parseInt(ftPreloader.getAttribute("data-preloader-sure") || "1800", 10));
     const basla = performance.now();
     let kapandi = false;
 
@@ -2075,6 +2075,7 @@ document.addEventListener("DOMContentLoaded", function () {
       kapandi = true;
       ftPreloader.classList.add("kapaniyor");
       document.body.classList.remove("preloader-aktif");
+      document.body.classList.add("preloader-tamam");
       setTimeout(function () {
         ftPreloader.classList.add("bitti");
       }, 760);
@@ -2099,13 +2100,13 @@ document.addEventListener("DOMContentLoaded", function () {
       if (ham < 1) {
         requestAnimationFrame(preloaderAdim);
       } else {
-        setTimeout(preloaderKapat, 140);
+        setTimeout(preloaderKapat, 120);
       }
     }
 
     requestAnimationFrame(preloaderAdim);
-    // Güvenlik ağı: hiçbir durumda 3.8 saniyeden uzun takılı kalmaz
-    setTimeout(preloaderKapat, 3800);
+    // Güvenlik ağı: hiçbir durumda takılı kalmaz
+    setTimeout(preloaderKapat, sureMs + 1600);
   }
 
   // =========================================================================
