@@ -925,17 +925,29 @@ document.addEventListener("DOMContentLoaded", function () {
     function sepetiHesapla() {
       const biletTutar = yolcuSayisi * birimBilet;
       const vergiTutar = yolcuSayisi * birimVergi;
+      let dinamikTutar = 0;
+      try {
+        const dynListe = JSON.parse(localStorage.getItem("ft_dinamik_sepet") || "[]");
+        dynListe.forEach(function (item) {
+          dinamikTutar += (Number(item.fiyatUsd) || 0) * (Number(item.adet) || 1);
+        });
+      } catch (e) {}
+
       let ekstraTutar = 0;
       if (ekstraSigorta && ekstraSigorta.checked) ekstraTutar += yolcuSayisi * 15;
       if (ekstraTransfer && ekstraTransfer.checked) ekstraTutar += 35;
 
-      const araToplam = biletTutar + vergiTutar + ekstraTutar;
+      const araToplam = biletTutar + vergiTutar + ekstraTutar + dinamikTutar;
       let indirim = 0;
       if (aktifKupon === "FERHAT2026") indirim = Math.round(araToplam * 0.15);
       else if (aktifKupon === "ORTADOGU15") indirim = 15;
+      else if (aktifKupon === "PUSULA10" || aktifKupon === "HOSGELDIN10") indirim = Math.round(araToplam * 0.10);
       else if (aktifKupon === "ANKET5") indirim = Math.round(araToplam * 0.05);
 
       const toplam = Math.max(0, araToplam - indirim);
+      const fmt = typeof window.ftParaBicimle === "function"
+        ? window.ftParaBicimle
+        : function (v, dec) { return "$" + (dec ? Number(v).toFixed(2) : Math.round(v)); };
 
       if (adetGoster) adetGoster.textContent = yolcuSayisi;
       const elBilet = document.getElementById("ozetBiletTutar");
@@ -946,13 +958,13 @@ document.addEventListener("DOMContentLoaded", function () {
       const elButonTutar = document.getElementById("odemeButonTutar");
       const elKalemFiyat = document.getElementById("sepetKalemFiyat");
 
-      if (elBilet) elBilet.textContent = "$" + biletTutar;
-      if (elVergi) elVergi.textContent = "$" + vergiTutar;
-      if (elEkstra) elEkstra.textContent = "$" + ekstraTutar;
-      if (elIndirim) elIndirim.textContent = "-$" + indirim;
-      if (elToplam) elToplam.textContent = "$" + toplam;
-      if (elButonTutar) elButonTutar.textContent = "$" + toplam;
-      if (elKalemFiyat) elKalemFiyat.textContent = "$" + (biletTutar + vergiTutar);
+      if (elBilet) elBilet.textContent = fmt(biletTutar + dinamikTutar);
+      if (elVergi) elVergi.textContent = fmt(vergiTutar);
+      if (elEkstra) elEkstra.textContent = fmt(ekstraTutar);
+      if (elIndirim) elIndirim.textContent = "-" + fmt(indirim);
+      if (elToplam) elToplam.textContent = fmt(toplam);
+      if (elButonTutar) elButonTutar.textContent = fmt(toplam);
+      if (elKalemFiyat) elKalemFiyat.textContent = fmt(biletTutar + vergiTutar);
 
       // Taksit tablosunu güncelle
       const taksitGovde = document.getElementById("taksitTabloGovde");
@@ -966,15 +978,18 @@ document.addEventListener("DOMContentLoaded", function () {
         ];
         taksitGovde.innerHTML = oranlar.map(function (t, i) {
           const vadeToplam = Math.round(toplam * (1 + t.vade));
-          const aylik = (vadeToplam / t.ay).toFixed(2);
+          const aylik = vadeToplam / t.ay;
           return `<tr>
             <td><label class="d-flex align-items-center gap-2 m-0 cursor-pointer"><input type="radio" name="taksitSecim" ${i === 0 ? "checked" : ""}> <strong>${t.ad}</strong></label></td>
-            <td>$${aylik} / ay</td>
-            <td class="text-end fw-bold text-primary">$${vadeToplam}</td>
+            <td>${fmt(aylik, true)} / ay</td>
+            <td class="text-end fw-bold text-primary">${fmt(vadeToplam)}</td>
           </tr>`;
         }).join("");
       }
     }
+    window.ftSepetYenidenHesapla = sepetiHesapla;
+    window.addEventListener("ft:kurDegisti", sepetiHesapla);
+    window.addEventListener("ft:sepetDegisti", sepetiHesapla);
 
     if (btnAzalt) btnAzalt.addEventListener("click", function () { if (yolcuSayisi > 1) { yolcuSayisi--; sepetiHesapla(); } });
     if (btnArtir) btnArtir.addEventListener("click", function () { if (yolcuSayisi < 9) { yolcuSayisi++; sepetiHesapla(); } });
@@ -984,7 +999,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (kuponBtn && kuponGirdi) {
       kuponBtn.addEventListener("click", function () {
         const kod = kuponGirdi.value.trim().toUpperCase();
-        if (kod === "FERHAT2026" || kod === "ORTADOGU15" || kod === "ANKET5") {
+        if (kod === "FERHAT2026" || kod === "ORTADOGU15" || kod === "ANKET5" || kod === "PUSULA10" || kod === "HOSGELDIN10") {
           aktifKupon = kod;
           if (kuponMesaj) {
             kuponMesaj.className = "small text-success d-block mt-1 fw-bold";
@@ -994,7 +1009,7 @@ document.addEventListener("DOMContentLoaded", function () {
           aktifKupon = "";
           if (kuponMesaj) {
             kuponMesaj.className = "small text-danger d-block mt-1";
-            kuponMesaj.textContent = "Geçersiz kod. Deneyebileceğiniz kodlar: FERHAT2026, ORTADOGU15, ANKET5";
+            kuponMesaj.textContent = "Geçersiz kod. Deneyebileceğiniz kodlar: FERHAT2026, ORTADOGU15, PUSULA10, HOSGELDIN10, ANKET5";
           }
         }
         sepetiHesapla();
@@ -2965,4 +2980,561 @@ document.addEventListener("DOMContentLoaded", function () {
       }, 9500);
     }
   }
+
+  // =========================================================================
+  // 35. GLOBAL 6 PARA BİRİMİ DÖNÜŞTÜRÜCÜ, FAVORİLER ÇEKMECESİ, 3'LÜ KARŞILAŞTIRMA
+  //     VE DİNAMİK LOCALSTORAGE SEPET SENKRONİZASYONU (19 ANA SAYFADA)
+  // =========================================================================
+  const KURLAR = {
+    USD: { kod: "USD", simge: "$", oran: 1, once: true },
+    TRY: { kod: "TRY", simge: "₺", oran: 38.5, once: true },
+    EUR: { kod: "EUR", simge: "€", oran: 0.92, once: true },
+    AZN: { kod: "AZN", simge: "₼", oran: 1.70, once: true },
+    AED: { kod: "AED", simge: "AED", oran: 3.67, once: false },
+    SAR: { kod: "SAR", simge: "SAR", oran: 3.75, once: false }
+  };
+
+  let aktifKurKod = "USD";
+  try {
+    const kayitliKur = localStorage.getItem("ft_aktif_kur");
+    if (kayitliKur && KURLAR[kayitliKur]) aktifKurKod = kayitliKur;
+  } catch (e) {}
+
+  function paraBicimle(usdDeger, ondalikli) {
+    const kur = KURLAR[aktifKurKod] || KURLAR.USD;
+    const tutar = (Number(usdDeger) || 0) * kur.oran;
+    const sayiMetin = ondalikli
+      ? tutar.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      : Math.round(tutar).toLocaleString("tr-TR");
+    return kur.once ? (kur.simge + sayiMetin) : (sayiMetin + " " + kur.simge);
+  }
+  window.ftParaBicimle = paraBicimle;
+  window.ftAktifKurAl = function () { return KURLAR[aktifKurKod] || KURLAR.USD; };
+
+  function tumFiyatlariGuncelle() {
+    document.querySelectorAll(".tur-fiyat-deger, .sigorta-fiyat, [data-usd]").forEach(function (el) {
+      let baz = el.getAttribute("data-usd");
+      if (!baz) {
+        const m = el.textContent.replace(",", ".").match(/(\d+(?:\.\d+)?)/);
+        if (m) {
+          baz = m[1];
+          el.setAttribute("data-usd", baz);
+        }
+      }
+      if (baz) el.textContent = paraBicimle(parseFloat(baz), false);
+    });
+
+    const turFiyatGoster = document.getElementById("turFiyatGosterge");
+    const turSurgu = document.getElementById("turFiyatSurgu");
+    if (turFiyatGoster && turSurgu) {
+      turFiyatGoster.textContent = paraBicimle(parseFloat(turSurgu.value || "800"), false);
+    }
+
+    document.querySelectorAll(".nav-kur-aktif").forEach(function (el) {
+      el.textContent = (KURLAR[aktifKurKod] || KURLAR.USD).simge;
+    });
+    document.querySelectorAll(".nav-kur-secenek").forEach(function (b) {
+      b.classList.toggle("aktif", b.getAttribute("data-kur") === aktifKurKod);
+    });
+
+    window.dispatchEvent(new CustomEvent("ft:kurDegisti", { detail: aktifKurKod }));
+  }
+  window.ftTumFiyatlariGuncelle = tumFiyatlariGuncelle;
+
+  function miniToastGoster(mesaj) {
+    let t = document.getElementById("ftGlobalToast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "ftGlobalToast";
+      t.style.cssText = "position:fixed;top:98px;right:20px;z-index:2120;background:rgba(11,34,56,0.96);color:#fff;border:1px solid rgba(212,175,55,0.55);border-radius:12px;padding:10px 16px;font-size:0.84rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,0.35);transition:opacity 0.25s ease,transform 0.25s ease;opacity:0;transform:translateY(-8px);pointer-events:none;";
+      document.body.appendChild(t);
+    }
+    t.textContent = mesaj;
+    t.style.opacity = "1";
+    t.style.transform = "translateY(0)";
+    clearTimeout(t._zaman);
+    t._zaman = setTimeout(function () {
+      t.style.opacity = "0";
+      t.style.transform = "translateY(-8px)";
+    }, 2600);
+  }
+  window.ftMiniToast = miniToastGoster;
+
+  // 35A. 19 Ana Sayfanın Navbar Dil Menüsüne 6 Canlı Para Birimi Seçicisi Enjekte Et
+  document.querySelectorAll(".nav-dil-tetikleyici").forEach(function (tetik) {
+    if (!tetik.querySelector(".nav-kur-aktif")) {
+      const ayir = document.createElement("span");
+      ayir.className = "nav-kur-ayirici";
+      ayir.textContent = "·";
+      const kurEl = document.createElement("span");
+      kurEl.className = "nav-kur-aktif";
+      kurEl.textContent = (KURLAR[aktifKurKod] || KURLAR.USD).simge;
+      tetik.appendChild(ayir);
+      tetik.appendChild(kurEl);
+    }
+  });
+
+  document.querySelectorAll(".nav-dil-menu").forEach(function (menu) {
+    if (!menu.querySelector(".nav-kur-bolum")) {
+      const li = document.createElement("li");
+      li.className = "nav-kur-bolum";
+      li.innerHTML =
+        '<div class="nav-kur-baslik">💱 Para Birimi (Canlı Kur)</div>' +
+        '<div class="nav-kur-izgara">' +
+          Object.keys(KURLAR).map(function (k) {
+            const c = KURLAR[k];
+            return '<button type="button" class="nav-kur-secenek' + (k === aktifKurKod ? ' aktif' : '') + '" data-kur="' + k + '"><span>' + c.simge + '</span>' + k + '</button>';
+          }).join("") +
+        '</div>';
+      menu.appendChild(li);
+
+      li.querySelectorAll(".nav-kur-secenek").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          aktifKurKod = this.getAttribute("data-kur") || "USD";
+          try { localStorage.setItem("ft_aktif_kur", aktifKurKod); } catch (err) {}
+          tumFiyatlariGuncelle();
+          miniToastGoster("💱 Tüm fiyatlar " + aktifKurKod + " (" + KURLAR[aktifKurKod].simge + ") cinsinden güncellendi");
+        });
+      });
+    }
+  });
+
+  // 35B. Dinamik Favoriler, Karşılaştırma, Son Gezilenler ve Sepet Veri Yardımcıları
+  function lsOku(anahtar, varsayilan) {
+    try {
+      const v = localStorage.getItem(anahtar);
+      return v ? JSON.parse(v) : varsayilan;
+    } catch (e) {
+      return varsayilan;
+    }
+  }
+  function lsYaz(anahtar, deger) {
+    try { localStorage.setItem(anahtar, JSON.stringify(deger)); } catch (e) {}
+  }
+
+  let favoriler = lsOku("ft_favori_turlar", []);
+  let kiyasListesi = lsOku("ft_kiyas_turlar", []);
+  let dinamikSepet = lsOku("ft_dinamik_sepet", []);
+
+  // Son gezilen sayfaları kaydet (max 6)
+  (function gecmisKaydet() {
+    const dosya = (window.location.pathname.split("/").pop() || "index.html");
+    if (dosya === "giris.html" || dosya === "kayit.html") return;
+    const baslik = (document.title || dosya).split("—")[0].split("|")[0].trim();
+    let gecmis = lsOku("ft_son_gezilenler", []);
+    gecmis = gecmis.filter(function (g) { return g.url !== dosya; });
+    gecmis.unshift({ url: dosya, ad: baslik });
+    lsYaz("ft_son_gezilenler", gecmis.slice(0, 6));
+  })();
+
+  function navbarSepetSayaciGuncelle() {
+    dinamikSepet = lsOku("ft_dinamik_sepet", []);
+    const ekstraAdet = dinamikSepet.reduce(function (t, item) { return t + (Number(item.adet) || 1); }, 0);
+    const toplamAdet = 1 + ekstraAdet;
+    document.querySelectorAll(".navigasyon-sepet-link .badge").forEach(function (b) {
+      b.textContent = String(toplamAdet);
+    });
+  }
+
+  function dinamikSepeteEkle(urun, kaynakEl) {
+    dinamikSepet = lsOku("ft_dinamik_sepet", []);
+    const mevcut = dinamikSepet.find(function (u) { return u.id === urun.id; });
+    if (mevcut) {
+      mevcut.adet = (Number(mevcut.adet) || 1) + 1;
+    } else {
+      dinamikSepet.push({
+        id: urun.id,
+        baslik: urun.baslik,
+        bolge: urun.bolge || "Ferhat Turizm",
+        img: urun.img || "assets/img/ft-dubai-ozel.jpg",
+        fiyatUsd: Number(urun.fiyatUsd) || 350,
+        sure: urun.sure || "Özel Paket",
+        adet: 1
+      });
+    }
+    lsYaz("ft_dinamik_sepet", dinamikSepet);
+    navbarSepetSayaciGuncelle();
+    if (typeof window.ftSepeteUcur === "function") window.ftSepeteUcur(kaynakEl, "✈");
+    miniToastGoster("🛒 “" + urun.baslik + "” sepete eklendi!");
+    window.dispatchEvent(new CustomEvent("ft:sepetDegisti"));
+  }
+  window.ftDinamikSepeteEkle = dinamikSepeteEkle;
+
+  // sepet.html dinamik kalemlerini çiz
+  const sepetDinamikAlan = document.getElementById("sepetDinamikKalemler");
+  function sepetDinamikCiz() {
+    if (!sepetDinamikAlan) return;
+    dinamikSepet = lsOku("ft_dinamik_sepet", []);
+    if (!dinamikSepet.length) {
+      sepetDinamikAlan.innerHTML = "";
+      return;
+    }
+    sepetDinamikAlan.innerHTML = dinamikSepet.map(function (u, idx) {
+      const satirUsd = (Number(u.fiyatUsd) || 0) * (Number(u.adet) || 1);
+      return '<div class="sepet-dinamik-kalem">' +
+        '<div class="sepet-dinamik-sol">' +
+          '<img src="' + u.img + '" alt="' + u.baslik + '" decoding="async">' +
+          '<div>' +
+            '<span class="badge bg-warning text-dark mb-1">🌟 Eklenen Paket</span>' +
+            '<h4 class="h6 fw-bold text-primary m-0">' + u.baslik + '</h4>' +
+            '<small class="text-muted">' + u.bolge + ' · ' + u.sure + '</small>' +
+          '</div>' +
+        '</div>' +
+        '<div class="d-flex align-items-center gap-3">' +
+          '<div class="sepet-adet-kontrol">' +
+            '<button type="button" class="ft-dyn-azalt" data-idx="' + idx + '">&minus;</button>' +
+            '<span>' + u.adet + '</span>' +
+            '<button type="button" class="ft-dyn-artir" data-idx="' + idx + '">+</button>' +
+          '</div>' +
+          '<strong class="text-primary">' + paraBicimle(satirUsd, false) + '</strong>' +
+          '<button type="button" class="btn btn-sm btn-outline-danger ft-dyn-sil" data-idx="' + idx + '" title="Sepetten Çıkar">&times;</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    sepetDinamikAlan.querySelectorAll(".ft-dyn-artir").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const i = parseInt(this.getAttribute("data-idx") || "0", 10);
+        if (dinamikSepet[i]) { dinamikSepet[i].adet++; lsYaz("ft_dinamik_sepet", dinamikSepet); sepetDinamikCiz(); navbarSepetSayaciGuncelle(); window.dispatchEvent(new CustomEvent("ft:sepetDegisti")); }
+      });
+    });
+    sepetDinamikAlan.querySelectorAll(".ft-dyn-azalt").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const i = parseInt(this.getAttribute("data-idx") || "0", 10);
+        if (dinamikSepet[i] && dinamikSepet[i].adet > 1) { dinamikSepet[i].adet--; lsYaz("ft_dinamik_sepet", dinamikSepet); sepetDinamikCiz(); navbarSepetSayaciGuncelle(); window.dispatchEvent(new CustomEvent("ft:sepetDegisti")); }
+      });
+    });
+    sepetDinamikAlan.querySelectorAll(".ft-dyn-sil").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const i = parseInt(this.getAttribute("data-idx") || "0", 10);
+        dinamikSepet.splice(i, 1);
+        lsYaz("ft_dinamik_sepet", dinamikSepet);
+        sepetDinamikCiz();
+        navbarSepetSayaciGuncelle();
+        window.dispatchEvent(new CustomEvent("ft:sepetDegisti"));
+      });
+    });
+  }
+  window.addEventListener("ft:kurDegisti", sepetDinamikCiz);
+  window.addEventListener("ft:sepetDegisti", sepetDinamikCiz);
+  sepetDinamikCiz();
+  navbarSepetSayaciGuncelle();
+
+  // 35C. turlar.html Şehir Filtre Sayacı Otomatik Senkronizasyonu
+  if (sehirKutulari && sehirKutulari.length && turKartlari && turKartlari.length) {
+    sehirKutulari.forEach(function (chk) {
+      const val = (chk.value || "").toLowerCase();
+      let say = 0;
+      turKartlari.forEach(function (k) {
+        if ((k.getAttribute("data-sehir") || "").toLowerCase().includes(val)) say++;
+      });
+      const li = chk.closest("li");
+      const rozet = li ? li.querySelector(".filtre-sayac-rozet") : null;
+      if (rozet) rozet.textContent = String(say);
+    });
+  }
+
+  // 35D. Tüm Tur Kartlarına Favori (♥), Karşılaştır (⚖) ve Hızlı Sepet (+🛒) Ekle
+  function turKartVeriCikar(kart, idx) {
+    const baslik = kart.querySelector(".tur-baslik") ? kart.querySelector(".tur-baslik").textContent.trim() : ("Seçkin Tur #" + (idx + 1));
+    const bolge = kart.querySelector(".tur-bolge") ? kart.querySelector(".tur-bolge").textContent.trim().replace(/\s+/g, " ") : "Ortadoğu";
+    const imgEl = kart.querySelector(".tur-gorsel");
+    const img = imgEl ? imgEl.getAttribute("src") : "assets/img/ft-dubai-ozel.jpg";
+    const fiyatEl = kart.querySelector(".tur-fiyat-deger");
+    const fiyatHam = kart.getAttribute("data-fiyat") || (fiyatEl ? fiyatEl.textContent.replace(/[^\d]/g, "") : "380");
+    const ozellikler = Array.from(kart.querySelectorAll(".tur-ozellik-oge")).map(function (o) { return o.textContent.trim(); });
+    const linkEl = kart.querySelector(".tur-alt-satir a");
+    const aciklamaEl = kart.querySelector(".tur-aciklama");
+    return {
+      id: "tur-" + baslik.toLowerCase().replace(/[^a-z0-9ğüşıöç]+/gi, "-").slice(0, 32),
+      baslik: baslik,
+      bolge: bolge,
+      img: img,
+      fiyatUsd: parseInt(fiyatHam, 10) || 380,
+      sure: ozellikler[0] || "4 Gün / 3 Gece",
+      ulasim: ozellikler[1] || "✈️ Özel Uçak",
+      puan: ozellikler[2] || "⭐ 4.9 Puan",
+      href: linkEl ? linkEl.getAttribute("href") : "bilet-detay.html",
+      aciklama: aciklamaEl ? aciklamaEl.textContent.trim() : ""
+    };
+  }
+
+  function kartDurumlariniYansit() {
+    document.querySelectorAll(".tur-mini-ikon-btn[data-tip='favori']").forEach(function (btn) {
+      const id = btn.getAttribute("data-tur-id");
+      const varMi = favoriler.some(function (f) { return f.id === id; });
+      btn.classList.toggle("favori-aktif", varMi);
+      btn.textContent = varMi ? "♥" : "♡";
+    });
+    document.querySelectorAll(".tur-mini-ikon-btn[data-tip='kiyas']").forEach(function (btn) {
+      const id = btn.getAttribute("data-tur-id");
+      const varMi = kiyasListesi.some(function (k) { return k.id === id; });
+      btn.classList.toggle("kiyas-aktif", varMi);
+    });
+    const favSayac = document.getElementById("ftKitFavSayac");
+    const kiyasSayac = document.getElementById("ftKitKiyasSayac");
+    if (favSayac) favSayac.textContent = String(favoriler.length);
+    if (kiyasSayac) kiyasSayac.textContent = kiyasListesi.length + "/3";
+  }
+
+  document.querySelectorAll(".tur-karti").forEach(function (kart, idx) {
+    const veri = turKartVeriCikar(kart, idx);
+    const gorselKap = kart.querySelector(".tur-gorsel-kapsayici");
+    if (gorselKap && !gorselKap.querySelector(".tur-kart-mini-aksiyon")) {
+      const bar = document.createElement("div");
+      bar.className = "tur-kart-mini-aksiyon";
+      bar.innerHTML =
+        '<button type="button" class="tur-mini-ikon-btn" data-tip="favori" data-tur-id="' + veri.id + '" title="Favorilere Ekle / Çıkar" aria-label="Favorilere Ekle">♡</button>' +
+        '<button type="button" class="tur-mini-ikon-btn" data-tip="kiyas" data-tur-id="' + veri.id + '" title="Turları Karşılaştır (En fazla 3)" aria-label="Karşılaştırmaya Ekle">⚖</button>';
+      gorselKap.appendChild(bar);
+
+      bar.querySelector("[data-tip='favori']").addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const i = favoriler.findIndex(function (f) { return f.id === veri.id; });
+        if (i >= 0) {
+          favoriler.splice(i, 1);
+          miniToastGoster("♡ Favorilerden çıkarıldı: " + veri.baslik);
+        } else {
+          favoriler.push(veri);
+          altinKivilcimSac(e.clientX, e.clientY);
+          miniToastGoster("♥ Favorilere eklendi: " + veri.baslik);
+        }
+        lsYaz("ft_favori_turlar", favoriler);
+        kartDurumlariniYansit();
+        favoriCekmeceCiz();
+      });
+
+      bar.querySelector("[data-tip='kiyas']").addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const i = kiyasListesi.findIndex(function (k) { return k.id === veri.id; });
+        if (i >= 0) {
+          kiyasListesi.splice(i, 1);
+          miniToastGoster("⚖ Karşılaştırmadan çıkarıldı");
+        } else {
+          if (kiyasListesi.length >= 3) {
+            miniToastGoster("⚠️ En fazla 3 turu aynı anda karşılaştırabilirsiniz.");
+            return;
+          }
+          kiyasListesi.push(veri);
+          altinKivilcimSac(e.clientX, e.clientY);
+          miniToastGoster("⚖ Karşılaştırmaya eklendi (" + kiyasListesi.length + "/3)");
+        }
+        lsYaz("ft_kiyas_turlar", kiyasListesi);
+        kartDurumlariniYansit();
+        kiyasModalCiz();
+      });
+    }
+
+    const altSatir = kart.querySelector(".tur-alt-satir");
+    const anaLink = altSatir ? altSatir.querySelector("a") : null;
+    if (altSatir && anaLink && !altSatir.querySelector(".tur-hizli-sepet-btn")) {
+      const grup = document.createElement("div");
+      grup.className = "tur-aksiyon-grup";
+      const sepetBtn = document.createElement("button");
+      sepetBtn.type = "button";
+      sepetBtn.className = "tur-hizli-sepet-btn";
+      sepetBtn.title = "Hızlı Sepete Ekle";
+      sepetBtn.setAttribute("aria-label", veri.baslik + " sepete ekle");
+      sepetBtn.textContent = "+🛒";
+      sepetBtn.addEventListener("click", function () {
+        dinamikSepeteEkle(veri, this);
+      });
+      altSatir.replaceChild(grup, anaLink);
+      grup.appendChild(sepetBtn);
+      grup.appendChild(anaLink);
+    }
+  });
+
+  // 35E. Yüzen Seyahat Kiti Hapı, Favoriler Çekmecesi & 3'lü Karşılaştırma Modalı (19 Ana Sayfa)
+  let favoriCekmeceCiz = function () {};
+  let kiyasModalCiz = function () {};
+
+  if (ustBilgi) {
+    // 1. Sol Alt Yüzen Seyahat Kiti
+    const kit = document.createElement("div");
+    kit.className = "ft-seyahat-kiti";
+    kit.setAttribute("aria-label", "Hızlı Seyahat Araçları");
+    const sakinBaslangic = document.body.classList.contains("ft-sakin-mod");
+    kit.innerHTML =
+      '<button type="button" class="ft-kit-btn" id="ftKitFavBtn" title="Favorilerim & Son Gezilenler"><span>♥</span><span class="ft-kit-etiket">Favori</span><span class="ft-kit-sayac" id="ftKitFavSayac">0</span></button>' +
+      '<button type="button" class="ft-kit-btn" id="ftKitKiyasBtn" title="Yan Yana 3\'lü Tur Karşılaştırma"><span>⚖</span><span class="ft-kit-etiket">Kıyasla</span><span class="ft-kit-sayac" id="ftKitKiyasSayac">0/3</span></button>' +
+      '<button type="button" class="ft-kit-btn" id="ftKitKomutBtn" title="Hızlı Komut Paleti (Ctrl+K)"><span>⌘</span><span class="ft-kit-etiket">Ctrl+K</span></button>' +
+      '<button type="button" class="ft-kit-btn' + (sakinBaslangic ? '' : ' aktif') + '" id="ftKitEfektBtn" title="Kinetik Efekt Modunu Değiştir"><span>✨</span><span class="ft-kit-etiket">' + (sakinBaslangic ? 'Sakin' : 'Canlı') + '</span></button>';
+    document.body.appendChild(kit);
+
+    // 2. Favoriler & Son Gezilenler Slide-Over Çekmecesi
+    const cekmece = document.createElement("div");
+    cekmece.id = "ftFavoriCekmece";
+    cekmece.className = "ft-cekmece-katman";
+    cekmece.setAttribute("role", "dialog");
+    cekmece.setAttribute("aria-modal", "true");
+    cekmece.setAttribute("aria-label", "Favorilerim ve Son Gezilenler");
+    cekmece.innerHTML =
+      '<div class="ft-cekmece-panel">' +
+        '<div class="ft-cekmece-ust">' +
+          '<div><span class="small text-warning fw-bold d-block">FERHAT TURİZM</span><h3 class="h5 text-white fw-bold m-0">♥ Favorilerim &amp; Geçmiş</h3></div>' +
+          '<button type="button" class="ft-komut-kapat" id="ftCekmeceKapat">Kapat &times;</button>' +
+        '</div>' +
+        '<div class="ft-cekmece-govde" id="ftCekmeceGovde"></div>' +
+      '</div>';
+    document.body.appendChild(cekmece);
+
+    favoriCekmeceCiz = function () {
+      const govde = document.getElementById("ftCekmeceGovde");
+      if (!govde) return;
+      const gecmis = lsOku("ft_son_gezilenler", []);
+      let html = '<div class="mb-4"><h4 class="small text-uppercase fw-bold text-warning mb-3" style="letter-spacing:1px;">Kaydettiğiniz Turlar (' + favoriler.length + ')</h4>';
+      if (!favoriler.length) {
+        html += '<div class="p-3 rounded-3 text-center small text-white-50" style="background:rgba(255,255,255,0.04);border:1px dashed rgba(212,175,55,0.28);">Henüz favori tur eklemediniz. Herhangi bir tur kartındaki <strong>♡</strong> simgesine dokunarak kaydedebilirsiniz.</div>';
+      } else {
+        html += favoriler.map(function (f, i) {
+          return '<div class="ft-favori-satir">' +
+            '<img src="' + f.img + '" alt="' + f.baslik + '" decoding="async">' +
+            '<div class="flex-grow-1 min-w-0">' +
+              '<div class="fw-bold small text-white text-truncate">' + f.baslik + '</div>' +
+              '<div class="text-white-50" style="font-size:0.74rem;">' + f.bolge + ' · <strong class="text-warning">' + paraBicimle(f.fiyatUsd, false) + '</strong></div>' +
+              '<div class="d-flex gap-2 mt-2">' +
+                '<a href="' + f.href + '" class="btn btn-sm btn-warning text-dark fw-bold py-0 px-2" style="font-size:0.72rem;height:26px;">İncele</a>' +
+                '<button type="button" class="btn btn-sm btn-outline-light py-0 px-2 ft-fav-sepet" data-i="' + i + '" style="font-size:0.72rem;height:26px;">+ Sepet</button>' +
+                '<button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 ft-fav-sil" data-i="' + i + '" style="font-size:0.72rem;height:26px;">&times;</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+      }
+      html += '</div>';
+
+      html += '<div><h4 class="small text-uppercase fw-bold text-warning mb-3" style="letter-spacing:1px;">🕒 Son Gezdiğiniz Sayfalar</h4><div class="d-flex flex-wrap gap-2">';
+      html += gecmis.map(function (g) {
+        return '<a href="' + g.url + '" class="ft-gecmis-cip">↗ ' + g.ad + '</a>';
+      }).join("");
+      html += '</div></div>';
+      govde.innerHTML = html;
+
+      govde.querySelectorAll(".ft-fav-sil").forEach(function (b) {
+        b.addEventListener("click", function () {
+          favoriler.splice(parseInt(this.getAttribute("data-i") || "0", 10), 1);
+          lsYaz("ft_favori_turlar", favoriler);
+          kartDurumlariniYansit();
+          favoriCekmeceCiz();
+        });
+      });
+      govde.querySelectorAll(".ft-fav-sepet").forEach(function (b) {
+        b.addEventListener("click", function () {
+          const item = favoriler[parseInt(this.getAttribute("data-i") || "0", 10)];
+          if (item) dinamikSepeteEkle(item, this);
+        });
+      });
+    };
+
+    // 3. 3'lü Yan Yana Simetrik Karşılaştırma Modalı
+    const kiyasModal = document.createElement("div");
+    kiyasModal.id = "ftKiyaslaModal";
+    kiyasModal.className = "ft-kiyas-katman";
+    kiyasModal.setAttribute("role", "dialog");
+    kiyasModal.setAttribute("aria-modal", "true");
+    kiyasModal.setAttribute("aria-label", "Yan Yana Tur Karşılaştırma");
+    kiyasModal.innerHTML =
+      '<div class="ft-kiyas-pencere">' +
+        '<div class="ft-kiyas-ust">' +
+          '<div><span class="small text-warning fw-bold d-block">AKILLI KARAR DESTEĞİ</span><h3 class="h5 text-white fw-bold m-0">⚖ Yan Yana Tur Karşılaştırma</h3></div>' +
+          '<div class="d-flex align-items-center gap-2">' +
+            '<button type="button" class="btn btn-sm btn-outline-light" id="ftKiyasTemizle">Listeyi Temizle</button>' +
+            '<button type="button" class="ft-komut-kapat" id="ftKiyasKapat">Kapat &times;</button>' +
+          '</div>' +
+        '</div>' +
+        '<div id="ftKiyasGovde"></div>' +
+      '</div>';
+    document.body.appendChild(kiyasModal);
+
+    kiyasModalCiz = function () {
+      const govde = document.getElementById("ftKiyasGovde");
+      if (!govde) return;
+      if (!kiyasListesi.length) {
+        govde.innerHTML = '<div class="p-5 text-center"><div class="fs-1 mb-2">⚖️</div><h4 class="h5 fw-bold text-primary">Karşılaştırma Listeniz Henüz Boş</h4><p class="small text-muted mb-3">Anasayfa veya Turlar sayfasındaki kartların sağ üstündeki <strong>⚖</strong> ikonuna tıklayarak en fazla 3 turu yan yana fiyat, süre ve ulaşım açısından kıyaslayabilirsiniz.</p><a href="turlar.html" class="ozel-buton ozel-buton-altin btn-sm">Turlara Göz At &rarr;</a></div>';
+        return;
+      }
+      govde.innerHTML = '<div class="ft-kiyas-izgara">' + kiyasListesi.map(function (k, idx) {
+        return '<div class="ft-kiyas-sutun">' +
+          '<img src="' + k.img + '" alt="' + k.baslik + '" decoding="async">' +
+          '<div class="ft-kiyas-govde">' +
+            '<div class="d-flex justify-content-between align-items-start gap-2"><h4 class="h6 fw-bold text-primary m-0">' + k.baslik + '</h4><button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 ft-kiyas-cikar" data-i="' + idx + '" style="height:26px;">&times;</button></div>' +
+            '<div class="ft-kiyas-satir"><span class="text-muted">Bölge</span><strong>' + k.bolge + '</strong></div>' +
+            '<div class="ft-kiyas-satir"><span class="text-muted">Süre</span><strong>' + k.sure + '</strong></div>' +
+            '<div class="ft-kiyas-satir"><span class="text-muted">Ulaşım</span><strong>' + k.ulasim + '</strong></div>' +
+            '<div class="ft-kiyas-satir"><span class="text-muted">Puan</span><strong>' + k.puan + '</strong></div>' +
+            '<div class="ft-kiyas-satir border-0"><span class="text-muted">Kişi Başı</span><strong class="fs-5 text-primary">' + paraBicimle(k.fiyatUsd, false) + '</strong></div>' +
+            '<div class="d-flex gap-2 mt-auto pt-2">' +
+              '<button type="button" class="btn btn-sm btn-outline-primary flex-grow-1 ft-kiyas-sepet" data-i="' + idx + '">+ Sepet</button>' +
+              '<a href="' + k.href + '" class="ozel-buton ozel-buton-altin btn-sm flex-grow-1">Bilet Al</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join("") + '</div>';
+
+      govde.querySelectorAll(".ft-kiyas-cikar").forEach(function (b) {
+        b.addEventListener("click", function () {
+          kiyasListesi.splice(parseInt(this.getAttribute("data-i") || "0", 10), 1);
+          lsYaz("ft_kiyas_turlar", kiyasListesi);
+          kartDurumlariniYansit();
+          kiyasModalCiz();
+        });
+      });
+      govde.querySelectorAll(".ft-kiyas-sepet").forEach(function (b) {
+        b.addEventListener("click", function () {
+          const item = kiyasListesi[parseInt(this.getAttribute("data-i") || "0", 10)];
+          if (item) dinamikSepeteEkle(item, this);
+        });
+      });
+    };
+
+    document.getElementById("ftKitFavBtn").addEventListener("click", function () {
+      favoriCekmeceCiz();
+      cekmece.classList.add("acik");
+    });
+    document.getElementById("ftCekmeceKapat").addEventListener("click", function () {
+      cekmece.classList.remove("acik");
+    });
+    cekmece.addEventListener("click", function (e) { if (e.target === cekmece) cekmece.classList.remove("acik"); });
+
+    document.getElementById("ftKitKiyasBtn").addEventListener("click", function () {
+      kiyasModalCiz();
+      kiyasModal.classList.add("acik");
+    });
+    document.getElementById("ftKiyasKapat").addEventListener("click", function () {
+      kiyasModal.classList.remove("acik");
+    });
+    document.getElementById("ftKiyasTemizle").addEventListener("click", function () {
+      kiyasListesi = [];
+      lsYaz("ft_kiyas_turlar", kiyasListesi);
+      kartDurumlariniYansit();
+      kiyasModalCiz();
+    });
+    kiyasModal.addEventListener("click", function (e) { if (e.target === kiyasModal) kiyasModal.classList.remove("acik"); });
+
+    document.getElementById("ftKitKomutBtn").addEventListener("click", function () {
+      if (typeof window.ftKomutPaletAc === "function") window.ftKomutPaletAc();
+    });
+
+    document.getElementById("ftKitEfektBtn").addEventListener("click", function () {
+      const sakinOldu = document.body.classList.toggle("ft-sakin-mod");
+      this.classList.toggle("aktif", !sakinOldu);
+      const etiket = this.querySelector(".ft-kit-etiket");
+      if (etiket) etiket.textContent = sakinOldu ? "Sakin" : "Canlı";
+      try { localStorage.setItem("ft_sakin_mod", sakinOldu ? "1" : "0"); } catch (e) {}
+      miniToastGoster(sakinOldu ? "🌙 Sakin görsel mod etkinleştirildi" : "✨ Tam canlı kinetik efektler açıldı");
+    });
+
+    window.addEventListener("ft:kurDegisti", function () {
+      favoriCekmeceCiz();
+      kiyasModalCiz();
+    });
+  }
+
+  kartDurumlariniYansit();
+  tumFiyatlariGuncelle();
 });
