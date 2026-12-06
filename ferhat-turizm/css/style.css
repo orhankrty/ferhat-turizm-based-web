@@ -6799,6 +6799,152 @@ body.preloader-aktif {
   }
 }
 
+/* ==========================================================================
+   HERO ETKİLEŞİMLİ ALTIN YILDIZ TOZU TUVALİ, UFUKTA UÇAN JET & KAYAN ŞERİT
+   ========================================================================== */
+.vitrin {
+  position: relative;
+  overflow: hidden;
+}
+
+.vitrin-yildiz-tuval {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.92;
+}
+
+.vitrin-ucan-ucak {
+  position: absolute;
+  top: 20%;
+  left: -140px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 0 10px rgba(253, 230, 138, 0.72));
+  will-change: transform, opacity;
+}
+
+.vitrin-ucak-iz {
+  width: 110px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(253, 230, 138, 0.18) 40%, rgba(253, 230, 138, 0.78) 100%);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ftUfukUcus {
+    0%   { transform: translate3d(0, 26px, 0) rotate(-6deg); opacity: 0; }
+    10%  { opacity: 0.72; }
+    85%  { opacity: 0.65; }
+    100% { transform: translate3d(calc(100vw + 280px), -86px, 0) rotate(-6deg); opacity: 0; }
+  }
+  .vitrin-ucan-ucak {
+    animation: ftUfukUcus 20s linear infinite;
+  }
+}
+
+/* Yumuşak Kayan Prestij Uçuş & Filo Şeridi (Marquee) */
+.ft-kayan-serit {
+  position: relative;
+  margin-top: 2.25rem;
+  background: linear-gradient(90deg, #071728 0%, #0d2742 50%, #071728 100%);
+  border-top: 1px solid rgba(212, 175, 55, 0.32);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.32);
+  padding: 0.72rem 3.4rem 0.72rem 0;
+  overflow: hidden;
+  contain: layout style;
+}
+
+.ft-kayan-maske {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.ft-kayan-iz {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ftMarqueeAkis {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+  }
+  .ft-kayan-iz {
+    animation: ftMarqueeAkis 36s linear infinite;
+  }
+}
+
+.ft-kayan-serit:hover .ft-kayan-iz,
+.ft-kayan-serit:focus-within .ft-kayan-iz,
+.ft-kayan-serit.duraklatildi .ft-kayan-iz {
+  animation-play-state: paused;
+}
+
+.ft-kayan-grup {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  padding-right: 2.4rem;
+}
+
+.ft-kayan-oge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  letter-spacing: 0.25px;
+}
+
+.ft-kayan-oge strong {
+  color: #fde68a;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.ft-kayan-yildiz {
+  font-style: normal;
+  color: #d4af37;
+  font-size: 0.75rem;
+}
+
+.ft-kayan-durdur-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(5, 18, 34, 0.88);
+  color: #fde68a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ft-kayan-durdur-btn:hover {
+  background: #d4af37;
+  color: #061524;
+  border-color: #fde68a;
+}
+
 /* Yatay Telefon (Landscape Mobile · max-height: 520px) Sinema Modalı Sığdırma */
 @media (max-height: 520px) and (orientation: landscape) {
   .tanitim-sinema-katman {

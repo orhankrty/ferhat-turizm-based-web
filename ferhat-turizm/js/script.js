@@ -2107,4 +2107,128 @@ document.addEventListener("DOMContentLoaded", function () {
     // Güvenlik ağı: hiçbir durumda 3.8 saniyeden uzun takılı kalmaz
     setTimeout(preloaderKapat, 3800);
   }
+
+  // =========================================================================
+  // 31. HERO ETKİLEŞİMLİ ALTIN YILDIZ TOZU TUVALİ & KAYAN ŞERİT KONTROLÜ
+  // =========================================================================
+  const heroCanvas = document.getElementById("ftHeroCanvas");
+  const azaltilmisHareket = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (heroCanvas && !azaltilmisHareket) {
+    const ctx = heroCanvas.getContext("2d");
+    const heroBolum = document.getElementById("anaVitrin") || heroCanvas.parentElement;
+    if (ctx && heroBolum) {
+      let w = 0;
+      let h = 0;
+      let gorunur = true;
+      let fareX = -9999;
+      let fareY = -9999;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const adet = window.innerWidth < 768 ? 20 : 40;
+      const taneler = [];
+
+      function tuvalBoyutla() {
+        const r = heroBolum.getBoundingClientRect();
+        w = Math.max(300, Math.round(r.width));
+        h = Math.max(300, Math.round(r.height));
+        heroCanvas.width = Math.round(w * dpr);
+        heroCanvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      tuvalBoyutla();
+      for (let i = 0; i < adet; i++) {
+        taneler.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.28 + 0.08,
+          vy: -(0.12 + Math.random() * 0.24),
+          r: 1.1 + Math.random() * 2.1,
+          a: 0.22 + Math.random() * 0.45,
+          faz: Math.random() * Math.PI * 2
+        });
+      }
+
+      window.addEventListener("resize", tuvalBoyutla, { passive: true });
+      heroBolum.addEventListener("mousemove", function (e) {
+        const rect = heroBolum.getBoundingClientRect();
+        fareX = e.clientX - rect.left;
+        fareY = e.clientY - rect.top;
+      }, { passive: true });
+      heroBolum.addEventListener("mouseleave", function () {
+        fareX = -9999;
+        fareY = -9999;
+      }, { passive: true });
+
+      if ("IntersectionObserver" in window) {
+        const heroGoz = new IntersectionObserver(function (entries) {
+          gorunur = entries[0] && entries[0].isIntersecting;
+        }, { threshold: 0.02 });
+        heroGoz.observe(heroBolum);
+      }
+
+      let tSay = 0;
+      function yildizCiz() {
+        requestAnimationFrame(yildizCiz);
+        if (!gorunur || document.body.classList.contains("sinema-acik")) return;
+        tSay += 0.018;
+        ctx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < taneler.length; i++) {
+          const p = taneler[i];
+          const dx = p.x - fareX;
+          const dy = p.y - fareY;
+          const dist2 = dx * dx + dy * dy;
+          if (dist2 < 16900 && dist2 > 1) {
+            const dist = Math.sqrt(dist2);
+            const itme = (130 - dist) / 130;
+            p.x += (dx / dist) * itme * 1.45;
+            p.y += (dy / dist) * itme * 1.45;
+          }
+
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -12) { p.y = h + 12; p.x = Math.random() * w; }
+          if (p.x > w + 12) p.x = -12;
+          if (p.x < -12) p.x = w + 12;
+
+          // Yakın yıldızlar arası çok ince altın takımyıldız çizgisi
+          for (let j = i + 1; j < taneler.length; j++) {
+            const q = taneler[j];
+            const ddx = p.x - q.x;
+            const ddy = p.y - q.y;
+            const d2 = ddx * ddx + ddy * ddy;
+            if (d2 < 12500) {
+              const alpha = (1 - d2 / 12500) * 0.14;
+              ctx.strokeStyle = "rgba(253, 230, 138, " + alpha.toFixed(3) + ")";
+              ctx.lineWidth = 0.7;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.stroke();
+            }
+          }
+
+          const parilti = p.a * (0.65 + 0.35 * Math.sin(tSay + p.faz));
+          ctx.fillStyle = "rgba(253, 230, 138, " + parilti.toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(yildizCiz);
+    }
+  }
+
+  // Kayan Prestij Şeridi Erişilebilir Duraklat / Oynat Butonu (WCAG 2.2.2)
+  const kayanSerit = document.getElementById("ftKayanSerit");
+  const kayanDurdurBtn = document.getElementById("ftKayanDurdurBtn");
+  if (kayanSerit && kayanDurdurBtn) {
+    const ikonDur = '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+    const ikonOynat = '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+    kayanDurdurBtn.addEventListener("click", function () {
+      const durdu = kayanSerit.classList.toggle("duraklatildi");
+      this.innerHTML = durdu ? ikonOynat : ikonDur;
+      this.setAttribute("aria-label", durdu ? "Kayan şeridi oynat" : "Kayan şeridi duraklat");
+    });
+  }
 });
