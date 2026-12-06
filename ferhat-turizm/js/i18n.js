@@ -1,0 +1,280 @@
+// Ferhat Turizm — Gerçek Çalışan 4 Dilli (TR / EN / AZ / AR + RTL) Çeviri Motoru
+// Tüm 21 HTML sayfasında anlık DOM çevirisi, Arapça RTL düzeni ve localStorage kalıcılığı sağlar.
+
+(function () {
+  "use strict";
+
+  const SOZLUK = {
+    // --- NAVBAR & MEGA MENÜ ---
+    "Anasayfa": { en: "Home", az: "Ana Səhifə", ar: "الرئيسية" },
+    "Seferler & Keşif": { en: "Flights & Explore", az: "Səfərlər və Kəşf", ar: "الرحلات والاستكشاف" },
+    "Kurumsal & Destek": { en: "Corporate & Support", az: "Korporativ və Dəstək", ar: "الشركة والدعم" },
+    "Ulaşım & Rezervasyon": { en: "Transport & Booking", az: "Nəqliyyat və Rezervasiya", ar: "النقل والحجز" },
+    "Keşif & Güvence": { en: "Explore & Protection", az: "Kəşf və Təminat", ar: "الاستكشاف والحماية" },
+    "Kurumsal & Ekip": { en: "Corporate & Crew", az: "Korporativ və Komanda", ar: "الشركة والطاقم" },
+    "Destek & Yasal": { en: "Support & Legal", az: "Dəstək və Hüquqi", ar: "الدعم والقانوني" },
+    "Bilet Al & Rezervasyon": { en: "Book Tickets", az: "Bilet Al və Rezervasiya", ar: "حجز التذاكر" },
+    "4 başkent arası tarifeli seferler": { en: "Scheduled routes across 4 capitals", az: "4 paytaxt arası cədvəlli səfərlər", ar: "رحلات مجدولة بين 4 عواصم" },
+    "Turlar & Kategoriler": { en: "Tours & Categories", az: "Turlar və Kateqoriyalar", ar: "الجولات والفئات" },
+    "Kültür, ekspres ve VIP turlar": { en: "Culture, express & VIP tours", az: "Mədəniyyət, ekspres və VIP turlar", ar: "جولات ثقافية وسريعة وفاخرة" },
+    "Hava & Kara Filomuz": { en: "Air & Ground Fleet", az: "Hava və Quru Donanmamız", ar: "أسطولنا الجوي والبري" },
+    "3 modern uçak ve 80 VIP araç": { en: "3 modern jets & 80 VIP coaches", az: "3 müasir təyyarə və 80 VIP nəqliyyat", ar: "3 طائرات حديثة و80 مركبة فاخرة" },
+    "Canlı Radar & Hatlar": { en: "Live Radar & Routes", az: "Canlı Radar və Xətlər", ar: "الرادار المباشر والمسارات" },
+    "Anlık telemetri ve sefer saatleri": { en: "Live telemetry & timetables", az: "Anlıq telemetriya və səfər saatları", ar: "التتبع المباشر ومواعيد الرحلات" },
+    "Şehir Tanıtım Rehberi": { en: "City Travel Guide", az: "Şəhər Tanıtım Bələdçisi", ar: "دليل المدن السياحي" },
+    "Bakü, Dubai, Riyad ve Kahire": { en: "Baku, Dubai, Riyadh & Cairo", az: "Bakı, Dubay, Riyad və Qahirə", ar: "باكو ودبي والرياض والقاهرة" },
+    "Şube Tanıtımı & VIP": { en: "Branches & VIP Lounges", az: "Filiallar və VIP Salonlar", ar: "الفروع وصالات كبار الشخصيات" },
+    "Temsilcilikler ve bekleme salonları": { en: "Offices & CIP waiting lounges", az: "Nümayəndəliklər və gözləmə salonları", ar: "المكاتب وصالات الانتظار الفاخرة" },
+    "Seyahat Blogu": { en: "Travel Blog", az: "Səyahət Bloqu", ar: "مدونة السفر" },
+    "Rota notları, gastronomi ve vize": { en: "Route notes, dining & visas", az: "Marşrut qeydləri, mətbəx və viza", ar: "مسارات ومطاعم ونصائح التأشيرات" },
+    "Seyahat Sigortası": { en: "Travel Insurance", az: "Səyahət Sığortası", ar: "تأمين السفر" },
+    "50.000€ teminat ve prim hesapla": { en: "€50,000 cover & calculator", az: "50.000€ təminat və hesablayıcı", ar: "تغطية 50,000 يورو وحاسبة القسط" },
+    "Hakkımızda": { en: "About Us", az: "Haqqımızda", ar: "من نحن" },
+    "Vizyon, misyon ve tarihimiz": { en: "Vision, mission & heritage", az: "Vizyon, missiya və tariximiz", ar: "الرؤية والرسالة وتاريخنا" },
+    "Personel & Kabin Hizmetleri": { en: "Crew & Cabin Services", az: "Heyət və Kabin Xidmətləri", ar: "الطاقم وخدمات المقصورة" },
+    "Kaptanlar, ekip ve gurme ikram": { en: "Captains, crew & gourmet dining", az: "Kapitanlar, heyət və gurme ikram", ar: "الطيارون والضيافة الفاخرة" },
+    "Referanslar & Ortaklar": { en: "References & Partners", az: "Referanslar və Tərəfdaşlar", ar: "الشركاء والاعتمادات" },
+    "Kurumsal iş birlikleri ve ödüller": { en: "Corporate partners & awards", az: "Korporativ əməkdaşlıq və mükafatlar", ar: "الشراكات المؤسسية والجوائز" },
+    "Kariyer & İş Başvurusu": { en: "Careers & Jobs", az: "Karyera və İş Müraciəti", ar: "الوظائف والتقديم" },
+    "Açık pozisyonlar ve online CV": { en: "Open roles & online CV", az: "Açıq vakansiyalar və onlayn CV", ar: "الوظائف الشاغرة والسيرة الذاتية" },
+    "İletişim & Çağrı Merkezi": { en: "Contact & 24/7 Desk", az: "Əlaqə və Çağrı Mərkəzi", ar: "التواصل ومركز الاتصال" },
+    "7/24 destek ve sosyal medya": { en: "24/7 support & social channels", az: "7/24 dəstək və sosial media", ar: "دعم على مدار الساعة والتواصل" },
+    "Memnuniyet Anketi": { en: "Satisfaction Survey", az: "Məmnuniyyət Sorğusu", ar: "استبيان الرضا" },
+    "Deneyiminizi puanlayın, %5 kazanın": { en: "Rate your trip, earn 5% off", az: "Təcrübənizi qiymətləndirin, 5% qazanın", ar: "قيّم رحلتك واحصل على خصم 5%" },
+    "Sıkça Sorulan Sorular": { en: "Frequently Asked Questions", az: "Tez-tez Verilən Suallar", ar: "الأسئلة الشائعة" },
+    "Bagaj hakları, kurallar ve vize": { en: "Baggage, policies & visas", az: "Baqaj haqqı, qaydalar və viza", ar: "الأمتعة والسياسات والتأشيرات" },
+    "KVKK & Gizlilik": { en: "Privacy & Data Policy", az: "Məxfilik və Məlumat Siyasəti", ar: "الخصوصية وحماية البيانات" },
+    "Aydınlatma, çerezler ve haklarınız": { en: "Notices, cookies & your rights", az: "Məlumatlandırma, kukilər və hüquqlar", ar: "الإفصاح وملفات الارتباط وحقوقك" },
+    "Hızlı ara...": { en: "Quick search...", az: "Sürətli axtar...", ar: "بحث سريع..." },
+    "Sepet": { en: "Cart", az: "Səbət", ar: "السلة" },
+    "Kayıt Ol": { en: "Sign Up", az: "Qeydiyyat", ar: "إنشاء حساب" },
+    "Giriş Yap": { en: "Sign In", az: "Daxil Ol", ar: "تسجيل الدخول" },
+    "Profilim": { en: "My Profile", az: "Profilim", ar: "ملفي الشخصي" },
+    "Biletlerim": { en: "My Tickets", az: "Biletlərim", ar: "تذاكري" },
+    "Favorilerim": { en: "My Favorites", az: "Sevimlilərim", ar: "المفضلة" },
+    "Çıkış Yap": { en: "Sign Out", az: "Çıxış", ar: "تسجيل الخروج" },
+    "Para Birimi (Canlı Kur)": { en: "Currency (Live Rate)", az: "Valyuta (Canlı Məzənnə)", ar: "العملة (سعر مباشر)" },
+
+    // --- ANASAYFA HERO & ÇOK-MODLU ARAMA ---
+    "Ortadoğu'nun En Prestijli Karşılıklı Tur Markası": { en: "The Middle East's Premier Two-Way Travel Brand", az: "Yaxın Şərqin Ən Prestijli Qarşılıqlı Tur Brendi", ar: "العلامة الأرقى للرحلات المتبادلة في الشرق الأوسط" },
+    "Bakü, Dubai, Riyad ve Kahire Arasında Seçkin Seyahat": { en: "Distinguished Travel Across Baku, Dubai, Riyadh & Cairo", az: "Bakı, Dubay, Riyad və Qahirə Arasında Seçkin Səyahət", ar: "سفر فاخر بين باكو ودبي والرياض والقاهرة" },
+    "3 modern yolcu uçağımız ve 80 araçlık lüks karayolu filomuz ile Ortadoğu metropolleri arasında kesintisiz, konforlu ve çift yönlü tur deneyimi sizi bekliyor.": {
+      en: "Seamless, comfortable two-way journeys across Middle East capitals with our 3 private aircraft and 80 luxury VIP coaches.",
+      az: "3 müasir sərnişin təyyarəmiz və 80 nəqliyyatlıq lüks quru donanmamızla Yaxın Şərq paytaxtları arasında fasiləsiz və komfortlu səyahət sizi gözləyir.",
+      ar: "رحلات متبادلة مريحة وسلسة بين عواصم الشرق الأوسط عبر 3 طائرات حديثة وأسطول بري فاخر من 80 مركبة."
+    },
+    "Bakü Şubesi": { en: "Baku Branch", az: "Bakı Filialı", ar: "فرع باكو" },
+    "Dubai Şubesi": { en: "Dubai Branch", az: "Dubay Filialı", ar: "فرع دبي" },
+    "Riyad Şubesi": { en: "Riyadh Branch", az: "Riyad Filialı", ar: "فرع الرياض" },
+    "Kahire Şubesi": { en: "Cairo Branch", az: "Qahirə Filialı", ar: "فرع القاهرة" },
+    "Hemen Sefer & Bilet Ara": { en: "Search Flights & Tickets", az: "Səfər və Bilet Axtar", ar: "ابحث عن الرحلات والتذاكر" },
+    "Popüler Turları Keşfet": { en: "Explore Popular Tours", az: "Populyar Turları Kəşf Et", ar: "استكشف الجولات المميزة" },
+    "Özel Kampanyalar & Fırsatlar": { en: "Special Offers & Deals", az: "Xüsusi Kampaniyalar və Fürsətlər", ar: "العروض والخصومات الخاصة" },
+    "Tanıtım Filmini İzle (03:00)": { en: "Watch Brand Film (03:00)", az: "Tanıtım Filminə Bax (03:00)", ar: "شاهد الفيلم التعريفي (03:00)" },
+    "Tüm Seferler": { en: "All Routes", az: "Bütün Səfərlər", ar: "جميع الرحلات" },
+    "Hava Yolu (3 Uçak)": { en: "Airlines (3 Jets)", az: "Hava Yolu (3 Təyyarə)", ar: "الطيران (3 طائرات)" },
+    "Kara Filosu (80 Araç)": { en: "Coach Fleet (80 VIP)", az: "Quru Donanması (80 VIP)", ar: "الأسطول البري (80 مركبة)" },
+    "Karşılıklı Tur": { en: "Round-Trip Tour", az: "Qarşılıqlı Tur", ar: "جولة متبادلة" },
+    "PNR & Check-In": { en: "PNR & Check-In", az: "PNR və Check-In", ar: "رمز الحجز وإنهاء الإجراءات" },
+    "Uçuş Durumu": { en: "Flight Status", az: "Uçuş Statusu", ar: "حالة الرحلة" },
+    "Kalkış Şubesi": { en: "Departure Hub", az: "Çıxış Filialı", ar: "مدينة المغادرة" },
+    "Varış Şubesi": { en: "Arrival Hub", az: "Gəliş Filialı", ar: "مدينة الوصول" },
+    "Gidiş Tarihi": { en: "Departure Date", az: "Gediş Tarixi", ar: "تاريخ المغادرة" },
+    "Dönüş Tarihi": { en: "Return Date", az: "Qayıdış Tarixi", ar: "تاريخ العودة" },
+    "Ulaşım Türü": { en: "Transport Type", az: "Nəqliyyat Növü", ar: "نوع النقل" },
+    "Yolcu Sayısı": { en: "Passengers", az: "Sərnişin Sayı", ar: "عدد المسافرين" },
+    "Sefer Ara": { en: "Search", az: "Səfər Axtar", ar: "بحث" },
+    "Check-In Sorgula": { en: "Check-In Now", az: "Check-In Yoxla", ar: "استعلام وإنهاء الإجراءات" },
+    "Canlı Durumu Göster": { en: "Track Flight", az: "Canlı Statusa Bax", ar: "عرض الحالة المباشرة" },
+
+    // --- ANASAYFA BÖLÜMLER ---
+    "Karşılıklı Sefer Ağımız": { en: "Two-Way Route Network", az: "Qarşılıqlı Səfər Şəbəkəmiz", ar: "شبكة الرحلات المتبادلة" },
+    "Öne Çıkan Ortadoğu Turlarımız": { en: "Featured Middle East Tours", az: "Seçilmiş Yaxın Şərq Turlarımız", ar: "أبرز جولات الشرق الأوسط" },
+    "Kişi Başı": { en: "Per Person", az: "Nəfər Başı", ar: "للشخص الواحد" },
+    "İncele & Bilet Al": { en: "View & Book", az: "Bax və Bilet Al", ar: "التفاصيل والحجز" },
+    "Tüm Turları ve Karşılıklı Seferleri Keşfet": { en: "Explore All Tours & Routes", az: "Bütün Turları və Səfərləri Kəşf Et", ar: "استكشف جميع الجولات والرحلات" },
+    "4 Başkent Arasında Canlı Uçuş Sahnesi": { en: "Live 4-Capital Flight Stage", az: "4 Paytaxt Arasında Canlı Uçuş Səhnəsi", ar: "مسرح الرحلات المباشر بين 4 عواصم" },
+    "Anlık Kalkış & Karşılıklı Sefer Ekranı": { en: "Live Departures & Schedules Board", az: "Anlıq Uçuş və Qarşılıqlı Səfər Lövhəsi", ar: "لوحة المغادرة والرحلات المباشرة" },
+    "Kendi Rotanı Kur, 3D Biniş Kartını Tasarla & Pusulayı Çevir": { en: "Build Your Route, Design 3D Boarding Pass & Spin Compass", az: "Öz Marşrutunu Qur, 3D Minik Kartı Hazırla və Kompası Fırlat", ar: "صمم مسارك وبطاقة الصعود ثلاثية الأبعاد وأدر البوصلة" },
+    "Rüya Rota & Bütçe Sihirbazı": { en: "Dream Route & Budget Wizard", az: "Xəyal Marşrutu və Büdcə Sehrkarı", ar: "معالج المسار والميزانية" },
+    "3D Holografik Biniş Kartı (+PNG)": { en: "3D Holographic Boarding Pass (+PNG)", az: "3D Holoqrafik Minik Kartı (+PNG)", ar: "بطاقة صعود ثلاثية الأبعاد (+PNG)" },
+    "Altın Pusula “Beni Şaşırt”": { en: "Golden Compass “Surprise Me”", az: "Qızıl Kompas “Məni Təəccübləndir”", ar: "البوصلة الذهبية «فاجئني»" },
+    "Paketi Sepete Ekle": { en: "Add Package to Cart", az: "Paketi Səbətə Əlavə Et", ar: "أضف الباقة للسلة" },
+    "Bilete Aktar": { en: "Go to Tickets", az: "Biletə Keç", ar: "انتقل للحجز" },
+    "Gökyüzü Business & 2+1 Kara Filosu Kabinlerini Canlı Kıyaslayın": { en: "Compare Air Business & 2+1 Coach VIP Cabins Live", az: "Hava Business və 2+1 Quru VIP Kabinlərini Canlı Müqayisə Edin", ar: "قارن مباشرة بين مقصورة الطائرة والحافلة الفاخرة 2+1" },
+    "Ferhat Turizm Keşif & Güvence Ekosistemi": { en: "Explore & Protection Ecosystem", az: "Ferhat Turizm Kəşf və Təminat Ekosistemi", ar: "منظومة الاستكشاف والحماية الشاملة" },
+    "Rakamlarla Ferhat Turizm Gücü": { en: "Ferhat Turizm by the Numbers", az: "Rəqəmlərlə Ferhat Turizm Gücü", ar: "قوة فرحات للسياحة بالأرقام" },
+    "Yolcu Uçağı": { en: "Passenger Aircraft", az: "Sərnişin Təyyarəsi", ar: "طائرات ركاب" },
+    "Lüks Kara Aracı": { en: "Luxury VIP Coaches", az: "Lüks Quru Nəqliyyatı", ar: "مركبات برية فاخرة" },
+    "Başkent Şubesi": { en: "Capital Branches", az: "Paytaxt Filialı", ar: "فروع العواصم" },
+    "Mutlu Gezgin": { en: "Happy Travelers", az: "Məmnun Səyahətçi", ar: "مسافر سعيد" },
+    "Filomuzun Detaylarını İnceleyin": { en: "Explore Our Full Fleet", az: "Donanmamızın Detallarına Baxın", ar: "استعرض تفاصيل أسطولنا" },
+    "4 Başkent Hava Durumu, Anlık Vize & Bagaj Asistanı": { en: "4-Capital Weather, Instant Visa & Baggage Assistant", az: "4 Paytaxt Hava Proqnozu, Anlıq Viza və Baqaj Köməkçisi", ar: "الطقس والتأشيرات وحاسبة الأمتعة للعواصم الأربع" },
+    "4 Başkent Hava & İklim": { en: "4-Capital Weather", az: "4 Paytaxt Hava və İqlim", ar: "طقس العواصم الأربع" },
+    "Anlık Vize Denetleyici": { en: "Instant Visa Checker", az: "Anlıq Viza Yoxlayıcı", ar: "فاحص التأشيرات الفوري" },
+    "Bagaj & Kabin Hesaplayıcı": { en: "Baggage Calculator", az: "Baqaj Hesablayıcı", ar: "حاسبة الأمتعة" },
+    "Ortadoğu'da Ferhat Turizm Ayrıcalığı": { en: "The Ferhat Turizm Distinction", az: "Yaxın Şərqdə Ferhat Turizm Üstünlüyü", ar: "تميّز فرحات للسياحة في الشرق الأوسط" },
+    "Yolcularımız Bizim İçin Ne Diyor?": { en: "What Our Travelers Say", az: "Sərnişinlərimiz Nə Deyir?", ar: "ماذا يقول مسافرونا عنا؟" },
+
+    // --- BİLET ALMA MOTORU, SEPET, ÜYELİK & PROFİL ---
+    "Bilet İnceleme & Rezervasyon Motoru": { en: "Ticket Search & Booking Engine", az: "Bilet Axtarışı və Rezervasiya Mühərriki", ar: "محرك البحث وحجز التذاكر" },
+    "Bilet & Koltuk Seçimi": { en: "Ticket & Seat Selection", az: "Bilet və Oturacaq Seçimi", ar: "اختيار التذكرة والمقعد" },
+    "Kabin Koltuk Seçimi": { en: "Cabin Seat Selection", az: "Kabin Oturacaq Seçimi", ar: "اختيار مقعد المقصورة" },
+    "Fiyat ve Rezervasyon Özeti": { en: "Fare & Booking Summary", az: "Qiymət və Rezervasiya Xülasəsi", ar: "ملخص السعر والحجز" },
+    "Sepete Ekle & Ödemeye Geç": { en: "Add to Cart & Checkout", az: "Səbətə At və Ödənişə Keç", ar: "أضف للسلة وتابع الدفع" },
+    "Üye Giriş Portalı": { en: "Member Sign-In Portal", az: "Üzv Giriş Portalı", ar: "بوابة تسجيل دخول الأعضاء" },
+    "Yeni Üyelik Oluşturun": { en: "Create Your Member Account", az: "Yeni Üzvlük Yaradın", ar: "إنشاء حساب عضو جديد" },
+    "Kullanıcı Paneli & Biletlerim": { en: "Member Dashboard & Tickets", az: "İstifadəçi Paneli və Biletlərim", ar: "لوحة المسافر وتذاكري" },
+    "Sepet & Ödeme": { en: "Cart & Checkout", az: "Səbət və Ödəniş", ar: "السلة والدفع الآمن" },
+    "Sepetinizdeki Rezervasyonlar": { en: "Your Cart Reservations", az: "Səbətinizdəki Rezervasiyalar", ar: "حجوزاتك في السلة" },
+    "Güvenli Ödeme Yöntemi Seçiniz": { en: "Select Secure Payment Method", az: "Təhlükəsiz Ödəniş Üsulunu Seçin", ar: "اختر وسيلة الدفع الآمنة" },
+
+    // --- FOOTER & ORTAK ---
+    "Keşfet & Seferler": { en: "Explore & Routes", az: "Kəşf Et və Səfərlər", ar: "الاستكشاف والرحلات" },
+    "Ortadoğu Temsilciliklerimiz & Şubeler": { en: "Regional Offices & Branches", az: "Regional Nümayəndəliklər və Filiallar", ar: "مكاتبنا وفروعنا الإقليمية" },
+    "Tüm Turlar": { en: "All Tours", az: "Bütün Turlar", ar: "جميع الجولات" },
+    "Bilet Satın Al": { en: "Buy Tickets", az: "Bilet Al", ar: "شراء التذاكر" },
+    "Şehir Rehberi": { en: "City Guide", az: "Şəhər Bələdçisi", ar: "دليل المدن" },
+    "Şube Tanıtımı": { en: "Branch Lounges", az: "Filiallar", ar: "الفروع والصالات" },
+    "Personel & Kabin": { en: "Crew & Cabin", az: "Heyət və Kabin", ar: "الطاقم والمقصورة" },
+    "Referanslarımız": { en: "References", az: "Referanslarımız", ar: "شركاؤنا" },
+    "Kariyer & Başvuru": { en: "Careers", az: "Karyera", ar: "الوظائف" },
+    "İletişim": { en: "Contact", az: "Əlaqə", ar: "اتصل بنا" },
+    "Çerez Politikası": { en: "Cookie Policy", az: "Kuki Siyasəti", ar: "سياسة ملفات الارتباط" },
+    "Başa Dön": { en: "Back to Top", az: "Yuxarı Qayıt", ar: "العودة للأعلى" },
+    "Şube Canlı Konumları": { en: "Live Branch Locations", az: "Filialların Canlı Ünvanları", ar: "مواقع الفروع المباشرة" },
+    "Favori": { en: "Saved", az: "Sevimli", ar: "المفضلة" },
+    "Kıyasla": { en: "Compare", az: "Müqayisə", ar: "مقارنة" },
+    "Canlı": { en: "Motion", az: "Canlı", ar: "حيوي" },
+    "Sakin": { en: "Calm", az: "Sakit", ar: "هادئ" },
+    "Bakü": { en: "Baku", az: "Bakı", ar: "باكو" },
+    "Dubai": { en: "Dubai", az: "Dubay", ar: "دبي" },
+    "Riyad": { en: "Riyadh", az: "Riyad", ar: "الرياض" },
+    "Kahire": { en: "Cairo", az: "Qahirə", ar: "القاهرة" }
+  };
+
+  // Arama/normalizasyon anahtarlı hızlı harita
+  const HARITA = {};
+  Object.keys(SOZLUK).forEach(function (tr) {
+    HARITA[tr.replace(/\s+/g, " ").trim()] = SOZLUK[tr];
+  });
+
+  let aktifDil = "tr";
+  try {
+    const kayit = localStorage.getItem("ferhat_turizm_secili_dil");
+    if (kayit) {
+      let kod = kayit;
+      if (kayit.trim().startsWith("{")) {
+        const obj = JSON.parse(kayit);
+        kod = obj && obj.kod ? String(obj.kod) : "tr";
+      }
+      kod = kod.toLowerCase();
+      if (kod === "tr" || kod === "en" || kod === "az" || kod === "ar") {
+        aktifDil = kod;
+      }
+    }
+  } catch (e) {}
+
+  function metinCevir(hamTr, hedefDil) {
+    const dil = hedefDil || aktifDil;
+    if (dil === "tr" || !hamTr) return hamTr;
+    const temiz = hamTr.replace(/\s+/g, " ").trim();
+    if (!temiz) return hamTr;
+
+    // 1. Tam eşleşme
+    if (HARITA[temiz] && HARITA[temiz][dil]) {
+      return hamTr.replace(temiz, HARITA[temiz][dil]);
+    }
+
+    // 2. Sonunda ok veya işaret varsa ayrıştırıp eşle (örn. "Tüm Turları Keşfet →")
+    const m = temiz.match(/^(.+?)(\s*[→←↑↗▾✓&]+)$/);
+    if (m) {
+      const govde = m[1].trim();
+      const son = m[2];
+      if (HARITA[govde] && HARITA[govde][dil]) {
+        return hamTr.replace(temiz, HARITA[govde][dil] + son);
+      }
+    }
+
+    return hamTr;
+  }
+
+  const ATLA = { SCRIPT: 1, STYLE: 1, SVG: 1, CODE: 1, PRE: 1, TEXTAREA: 1 };
+
+  function domCevir(dil) {
+    aktifDil = (dil === "en" || dil === "az" || dil === "ar") ? dil : "tr";
+    document.documentElement.setAttribute("lang", aktifDil);
+    document.documentElement.setAttribute("dir", aktifDil === "ar" ? "rtl" : "ltr");
+
+    if (!document.body || !document.createTreeWalker) return;
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      const p = node.parentElement;
+      if (!p || ATLA[p.tagName]) continue;
+      if (p.closest && p.closest("script, style, svg, .nav-dil-secenek, .nav-kur-secenek, .ft-ulke-kod-rozet")) continue;
+
+      if (node._ftOrigTr === undefined) {
+        const v = node.nodeValue || "";
+        const temiz = v.replace(/\s+/g, " ").trim();
+        if (!temiz) continue;
+        // Sadece sözlükte karşılığı olan veya sonu okla bitenleri kaydet
+        const okM = temiz.match(/^(.+?)(\s*[→←↑↗▾✓]+)$/);
+        const aday = okM ? okM[1].trim() : temiz;
+        if (HARITA[temiz] || HARITA[aday]) {
+          node._ftOrigTr = v;
+        }
+      }
+
+      if (node._ftOrigTr !== undefined) {
+        node.nodeValue = aktifDil === "tr" ? node._ftOrigTr : metinCevir(node._ftOrigTr, aktifDil);
+      }
+    }
+
+    // Placeholder çevirileri
+    document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach(function (inp) {
+      if (inp._ftOrigPh === undefined) {
+        const ph = (inp.getAttribute("placeholder") || "").trim();
+        if (HARITA[ph]) inp._ftOrigPh = ph;
+      }
+      if (inp._ftOrigPh !== undefined) {
+        inp.setAttribute("placeholder", aktifDil === "tr" ? inp._ftOrigPh : metinCevir(inp._ftOrigPh, aktifDil));
+      }
+    });
+
+    // Canlı Destek açılış mesajını aktif dile uyarla
+    const ilkBotMesaj = document.querySelector("#cdMesajlar .cd-bot");
+    if (ilkBotMesaj && !ilkBotMesaj.getAttribute("data-ozel")) {
+      const selamlar = {
+        tr: 'Merhaba! <strong>Ferhat Turizm 7/24 Canlı Destek</strong> masasına hoş geldiniz. Bakü, Dubai, Riyad ve Kahire seferlerimiz hakkında size nasıl yardımcı olabilirim?',
+        en: 'Welcome to <strong>Ferhat Turizm 24/7 Live Concierge</strong>! How may I assist you with flights, tours, visas, or VIP services across Baku, Dubai, Riyadh & Cairo?',
+        az: 'Xoş gəlmisiniz! <strong>Ferhat Turizm 7/24 Canlı Dəstək</strong> xidmətindəyik. Bakı, Dubay, Riyad və Qahirə səfərlərimiz barədə sizə necə kömək edə bilərəm?',
+        ar: 'مرحباً بكم في <strong>خدمة عملاء فرحات للسياحة 24/7</strong>! كيف يمكننا مساعدتكم في رحلات باكو ودبي والرياض والقاهرة؟'
+      };
+      const saatSpan = ilkBotMesaj.querySelector(".cd-mesaj-saat");
+      const saatHtml = saatSpan ? saatSpan.outerHTML : "";
+      ilkBotMesaj.innerHTML = (selamlar[aktifDil] || selamlar.tr) + saatHtml;
+    }
+
+    window.dispatchEvent(new CustomEvent("ft:dilDegisti", { detail: aktifDil }));
+  }
+
+  window.ftDilUygula = domCevir;
+  window.ftCevir = metinCevir;
+  window.ftAktifDil = function () { return aktifDil; };
+
+  function baslat() {
+    if (aktifDil !== "tr") {
+      // script.js dinamik öğeleri (seyahat kiti, concierge vb.) oluşturduktan sonra da uygula
+      setTimeout(function () { domCevir(aktifDil); }, 40);
+      setTimeout(function () { domCevir(aktifDil); }, 280);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", baslat);
+  } else {
+    baslat();
+  }
+})();

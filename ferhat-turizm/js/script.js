@@ -860,17 +860,21 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // 12. Frontend Dil Seçici Etkileşimi ve Hafıza (localStorage)
+  // 12. Gerçek Çalışan 4 Dilli (TR / EN / AZ / AR + RTL) Seçici & Hafıza
   const dilSecenekleri = document.querySelectorAll(".nav-dil-secenek");
   const dilAktifBayraklar = document.querySelectorAll(".nav-dil-aktif-bayrak");
   const dilAktifKodlar = document.querySelectorAll(".nav-dil-aktif-kod");
 
   function dilDegistir(dilKod, dilBayrak, dilAd, bildirimGoster) {
-    dilAktifBayraklar.forEach(function (el) { el.textContent = dilBayrak; });
-    dilAktifKodlar.forEach(function (el) { el.textContent = dilKod; });
+    const k = String(dilKod || "TR").toLowerCase();
+    const kodBuyuk = k.toUpperCase();
+    dilAktifBayraklar.forEach(function (el) {
+      if (typeof window.ftIkon === "function") el.innerHTML = window.ftIkon("kure", 14);
+    });
+    dilAktifKodlar.forEach(function (el) { el.textContent = kodBuyuk; });
 
     dilSecenekleri.forEach(function (btn) {
-      if ((btn.getAttribute("data-kod") || "").toUpperCase() === dilKod.toUpperCase()) {
+      if ((btn.getAttribute("data-kod") || "").toUpperCase() === kodBuyuk) {
         btn.classList.add("aktif");
       } else {
         btn.classList.remove("aktif");
@@ -879,18 +883,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
     try {
       localStorage.setItem("ferhat_turizm_secili_dil", JSON.stringify({
-        kod: dilKod,
+        kod: kodBuyuk,
         bayrak: dilBayrak,
         ad: dilAd
       }));
     } catch (e) {}
 
+    if (typeof window.ftDilUygula === "function") {
+      window.ftDilUygula(k);
+    }
+
     if (bildirimGoster) {
-      dilBildirimiGoster(dilBayrak, dilAd);
+      dilBildirimiGoster(k, dilAd);
     }
   }
 
-  function dilBildirimiGoster(bayrak, ad) {
+  function dilBildirimiGoster(kod, ad) {
+    const mesajlar = {
+      tr: "Dil güncellendi: " + ad,
+      en: "Language updated: " + ad,
+      az: "Dil yeniləndi: " + ad,
+      ar: "تم تحديث اللغة: " + ad
+    };
+    if (typeof window.ftMiniToast === "function") {
+      window.ftMiniToast(mesajlar[kod] || mesajlar.tr);
+      return;
+    }
     let bildirim = document.getElementById("navDilBildirim");
     if (!bildirim) {
       bildirim = document.createElement("div");
@@ -898,7 +916,7 @@ document.addEventListener("DOMContentLoaded", function () {
       bildirim.className = "nav-dil-bildirim";
       document.body.appendChild(bildirim);
     }
-    bildirim.innerHTML = `<span>${bayrak}</span> Dil seçimi güncellendi: <strong>${ad}</strong> <small style="color:var(--vurgu-renk);">(Frontend)</small>`;
+    bildirim.textContent = mesajlar[kod] || mesajlar.tr;
     bildirim.classList.add("gorunur");
 
     clearTimeout(window.__dilBildirimZamanlayici);
