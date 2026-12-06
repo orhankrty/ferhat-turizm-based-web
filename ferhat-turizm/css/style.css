@@ -9639,6 +9639,92 @@ p, .giris-metni, .vitrin-altmetin, .sayfa-vitrin-aciklama, .tur-aciklama, .ayric
   }
 }
 
+/* ==========================================================================
+   FAZ 2: TEK TİP İNCE ÇİZGİLİ MONOKROM VEKTÖR İKON SİSTEMİ (.ft-svg-ikon)
+   ========================================================================== */
+
+.ft-ikon-sarici {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: -0.18em;
+  line-height: 1;
+  color: inherit;
+}
+
+.ft-svg-ikon {
+  display: inline-block;
+  flex-shrink: 0;
+  stroke: currentColor;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.nav-acilir-simge .ft-svg-ikon {
+  width: 17px;
+  height: 17px;
+  color: #fde68a;
+}
+
+.ayricalik-simge .ft-svg-ikon {
+  width: 24px;
+  height: 24px;
+  color: #0b2238;
+}
+
+.ft-hava-kart .fs-1 .ft-svg-ikon {
+  width: 30px;
+  height: 30px;
+  color: #b48a1e;
+}
+
+.ft-wiz-konfor .fs-4 .ft-svg-ikon {
+  width: 22px;
+  height: 22px;
+  color: #b48a1e;
+}
+
+.ft-wiz-konfor.aktif .fs-4 .ft-svg-ikon {
+  color: #fde68a;
+}
+
+.nav-arama-simge .ft-svg-ikon {
+  width: 14px;
+  height: 14px;
+  color: rgba(253, 230, 138, 0.85);
+}
+
+.ft-dil-kure-ikon {
+  display: inline-flex;
+  align-items: center;
+  color: #fde68a;
+}
+
+.ft-ulke-kod-rozet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  color: #8f6b0c;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  vertical-align: 0.05em;
+  margin-inline-end: 3px;
+}
+
+.site-ustbilgi .ft-ulke-kod-rozet,
+.bolum-koyu .ft-ulke-kod-rozet,
+.nav-acilir-menu .ft-ulke-kod-rozet {
+  background: rgba(212, 175, 55, 0.18);
+  color: #fde68a;
+}
+
+
 
 
 
