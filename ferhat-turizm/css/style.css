@@ -8293,6 +8293,300 @@ body.sinema-acik .ft-seyahat-kiti {
   flex-shrink: 0;
 }
 
+/* ==========================================================================
+   FAZ 4: ÇOK-MODLU ARAMA (YÖN SWAP ⇄, PNR CHECK-İN, UÇUŞ DURUMU) &
+   HAVALİMANI MEKANİK SPLİT-FLAP (SOLARİ) KALKIŞ PANOSU
+   ========================================================================== */
+
+.arama-izgara-swapli {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr 0.9fr 1fr 0.85fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.arama-swap-hucre {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+
+.ft-yon-swap-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  background: rgba(212, 175, 55, 0.14);
+  color: #0b2238;
+  font-size: 1.15rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+}
+
+.ft-yon-swap-btn:hover {
+  background: linear-gradient(135deg, #d4af37, #b48a1e);
+  color: #061524;
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.35);
+}
+
+.ft-yon-swap-btn.dondu {
+  transform: rotate(180deg);
+}
+
+.ft-pnr-izgara {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.ft-durum-izgara {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.ft-ornek-cipler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ft-ornek-cip {
+  border: 1px solid rgba(11, 34, 56, 0.18);
+  background: #f8f7f4;
+  color: #0b2238;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.ft-ornek-cip:hover {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: #d4af37;
+}
+
+.ft-arama-sonuc-kart {
+  background: linear-gradient(135deg, #0b2238 0%, #102e4c 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  padding: 18px 20px;
+  box-shadow: 0 14px 32px rgba(6, 21, 36, 0.22);
+}
+
+.ft-durum-iz {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  margin: 14px 0 8px;
+}
+
+.ft-durum-dolgu {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d4af37, #fde68a);
+  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ft-durum-ucak-nokta {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fde68a;
+  color: #061524;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  box-shadow: 0 0 16px rgba(253, 230, 138, 0.9);
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 1199.98px) {
+  .arama-izgara-swapli {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .arama-swap-hucre {
+    grid-column: 1 / -1;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .arama-izgara-swapli,
+  .ft-pnr-izgara,
+  .ft-durum-izgara {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mekanik Split-Flap (Solari) Havalimanı Kalkış Panosu */
+.ft-splitflap-kapsayici {
+  background: linear-gradient(165deg, rgba(6, 18, 32, 0.96), rgba(10, 29, 49, 0.94));
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  border-radius: 22px;
+  padding: 22px 24px;
+  box-shadow: 0 22px 52px rgba(2, 10, 20, 0.45);
+}
+
+.ft-splitflap-ust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.ft-splitflap-filtreler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ft-sf-btn,
+.ft-sf-yenile {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.ft-sf-btn:hover,
+.ft-sf-yenile:hover {
+  border-color: rgba(212, 175, 55, 0.55);
+  color: #fde68a;
+}
+
+.ft-sf-btn.aktif {
+  background: linear-gradient(135deg, #d4af37, #b48a1e);
+  border-color: #fde68a;
+  color: #061524;
+}
+
+.ft-splitflap-tablo-sarici {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ft-splitflap-baslik-satir,
+.ft-sf-satir {
+  display: grid;
+  grid-template-columns: 96px minmax(200px, 1.5fr) 92px 104px minmax(150px, 1.15fr) 136px;
+  gap: 10px;
+  align-items: center;
+  min-width: 740px;
+}
+
+.ft-splitflap-baslik-satir {
+  padding: 0 12px 10px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: rgba(253, 230, 138, 0.75);
+}
+
+.ft-sf-satir {
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  text-decoration: none;
+  color: #ffffff;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ft-sf-satir:hover {
+  background: rgba(212, 175, 55, 0.11);
+  border-color: rgba(212, 175, 55, 0.42);
+  transform: translate3d(3px, 0, 0);
+}
+
+.ft-sf-plaka {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #132539 0%, #0a1826 49%, #06101b 50%, #0d2033 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 3px 8px rgba(0, 0, 0, 0.35);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  position: relative;
+  transform-origin: center;
+}
+
+.ft-sf-plaka::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.52);
+  pointer-events: none;
+}
+
+.ft-sf-plaka.kod {
+  color: #fde68a;
+  justify-content: center;
+}
+
+.ft-sf-plaka.durum-binis {
+  color: #fde68a;
+  border-color: rgba(212, 175, 55, 0.55);
+  justify-content: center;
+}
+
+.ft-sf-plaka.durum-zamaninda {
+  color: #86efac;
+  border-color: rgba(134, 239, 172, 0.32);
+  justify-content: center;
+}
+
+.ft-sf-plaka.durum-vip {
+  color: #f8fafc;
+  border-color: rgba(253, 230, 138, 0.4);
+  justify-content: center;
+}
+
+@keyframes ftSplitFlapDon {
+  0% { transform: perspective(420px) rotateX(-78deg); opacity: 0.35; }
+  60% { transform: perspective(420px) rotateX(12deg); opacity: 1; }
+  100% { transform: perspective(420px) rotateX(0deg); opacity: 1; }
+}
+
+.ft-sf-flip {
+  animation: ftSplitFlapDon 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+
 
 
 

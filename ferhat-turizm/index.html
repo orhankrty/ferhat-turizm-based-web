@@ -234,21 +234,24 @@
     </div>
   </section>
 
-  <!-- DİNAMİK ARAMA VE FİLTRELEME BÖLÜMÜ -->
+  <!-- DİNAMİK ÇOK-MODLU ARAMA, PNR CHECK-İN & CANLI UÇUŞ DURUMU MERKEZİ -->
   <div class="container arama-kutusu-kapsayici" id="aramaBolumu">
     <div class="arama-kutusu">
       <div class="arama-sekmeleri">
-        <button class="arama-sekme-buton aktif" type="button" data-hedef="hepsi">✈️ & 🚌 Tüm Seferler</button>
+        <button class="arama-sekme-buton aktif" type="button" data-hedef="hepsi">✈️ &amp; 🚌 Tüm Seferler</button>
         <button class="arama-sekme-buton" type="button" data-hedef="ucus">✈️ Hava Yolu (3 Uçak)</button>
         <button class="arama-sekme-buton" type="button" data-hedef="karayolu">🚌 Kara Filosu (80 Araç)</button>
-        <button class="arama-sekme-buton" type="button" data-hedef="paket">🌴 Karşılıklı Tur Paketi</button>
+        <button class="arama-sekme-buton" type="button" data-hedef="paket">🌴 Karşılıklı Tur</button>
+        <button class="arama-sekme-buton" type="button" data-hedef="pnr">🎫 PNR &amp; Check-In</button>
+        <button class="arama-sekme-buton" type="button" data-hedef="durum">🛫 Uçuş Durumu</button>
       </div>
 
-      <form action="turlar.html" method="get">
-        <div class="arama-izgara">
+      <!-- MOD 1: SEFER & TUR ARAMA (YÖN DEĞİŞTİR ⇄ BUTONLU) -->
+      <form action="turlar.html" method="get" id="ftSeferAramaForm">
+        <div class="arama-izgara arama-izgara-swapli">
           <div class="arama-alani">
-            <label class="arama-etiket">Kalkış Şubesi</label>
-            <select class="arama-secim" name="kalkis" required>
+            <label class="arama-etiket" for="ftKalkisSec">Kalkış Şubesi</label>
+            <select class="arama-secim" id="ftKalkisSec" name="kalkis" required>
               <option value="baku">Bakü (GYD) - Haydar Aliyev</option>
               <option value="dubai">Dubai (DXB) - Sheikh Zayed</option>
               <option value="riyad">Riyad (RUH) - Kral Halid</option>
@@ -256,9 +259,13 @@
             </select>
           </div>
 
+          <div class="arama-swap-hucre">
+            <button type="button" class="ft-yon-swap-btn" id="ftYonDegistirBtn" title="Kalkış ve Varış Yönünü Değiştir" aria-label="Kalkış ve Varış Şubelerini Yer Değiştir">⇄</button>
+          </div>
+
           <div class="arama-alani">
-            <label class="arama-etiket">Varış Şubesi</label>
-            <select class="arama-secim" name="varis" required>
+            <label class="arama-etiket" for="ftVarisSec">Varış Şubesi</label>
+            <select class="arama-secim" id="ftVarisSec" name="varis" required>
               <option value="dubai" selected>Dubai (DXB) - Sheikh Zayed</option>
               <option value="baku">Bakü (GYD) - Haydar Aliyev</option>
               <option value="riyad">Riyad (RUH) - Kral Halid</option>
@@ -267,14 +274,14 @@
           </div>
 
           <div class="arama-alani">
-            <label class="arama-etiket">Gidiş Tarihi</label>
-            <input type="date" class="arama-girdi" name="tarih" value="2026-11-25" required>
+            <label class="arama-etiket" for="ftTarihSec">Gidiş Tarihi</label>
+            <input type="date" class="arama-girdi" id="ftTarihSec" name="tarih" value="2026-11-25" required>
           </div>
 
           <div class="arama-alani">
-            <label class="arama-etiket">Ulaşım Türü</label>
-            <select class="arama-secim" name="ulasim">
-              <option value="tumu">Tümü (Uçak & Otobüs)</option>
+            <label class="arama-etiket" for="ftUlasimSec">Ulaşım Türü</label>
+            <select class="arama-secim" id="ftUlasimSec" name="ulasim">
+              <option value="tumu">Tümü (Uçak &amp; Otobüs)</option>
               <option value="ucak">Özel Uçak Seferi (3 Uçak)</option>
               <option value="otobus">Lüks Otobüs Seferi (80 Araç)</option>
               <option value="vip">VIP Transfer + Tur</option>
@@ -282,8 +289,8 @@
           </div>
 
           <div class="arama-alani">
-            <label class="arama-etiket">Yolcu Sayısı</label>
-            <select class="arama-secim" name="yolcu">
+            <label class="arama-etiket" for="ftYolcuSec">Yolcu Sayısı</label>
+            <select class="arama-secim" id="ftYolcuSec" name="yolcu">
               <option value="1">1 Yolcu (Yetişkin)</option>
               <option value="2">2 Yolcu (Yetişkin)</option>
               <option value="3">3 Yolcu</option>
@@ -299,6 +306,56 @@
           </div>
         </div>
       </form>
+
+      <!-- MOD 2: PNR SORGULA & ONLİNE CHECK-İN -->
+      <div id="ftPnrPanel" class="ft-arama-alt-panel d-none">
+        <form id="ftPnrForm" class="ft-pnr-izgara">
+          <div class="arama-alani">
+            <label class="arama-etiket" for="ftPnrKodGirdi">PNR / Rezervasyon Kodu</label>
+            <input type="text" class="arama-girdi text-uppercase fw-bold" id="ftPnrKodGirdi" placeholder="Örn: FT2026BK" value="FT2026BK" maxlength="12" required>
+          </div>
+          <div class="arama-alani">
+            <label class="arama-etiket" for="ftPnrSoyadGirdi">Yolcu Soyadı</label>
+            <input type="text" class="arama-girdi" id="ftPnrSoyadGirdi" placeholder="Örn: KIRTAY" value="KIRTAY" required>
+          </div>
+          <div class="arama-alani">
+            <button type="submit" class="arama-gonder-buton">
+              <span>Check-In Sorgula</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </form>
+        <div class="ft-ornek-cipler mt-2">
+          <span class="small text-muted fw-semibold">Hızlı Test PNR:</span>
+          <button type="button" class="ft-ornek-cip" data-pnr="FT2026BK" data-soyad="KIRTAY">FT2026BK (Bakü→Dubai)</button>
+          <button type="button" class="ft-ornek-cip" data-pnr="FT2026DX" data-soyad="YILMAZ">FT2026DX (Dubai→Riyad)</button>
+          <button type="button" class="ft-ornek-cip" data-pnr="FT2026RH" data-soyad="RESULZADE">FT2026RH (Riyad→Kahire)</button>
+        </div>
+        <div id="ftPnrSonuc" class="ft-arama-sonuc-kart d-none mt-3" aria-live="polite"></div>
+      </div>
+
+      <!-- MOD 3: CANLI UÇUŞ & SEFER DURUMU -->
+      <div id="ftDurumPanel" class="ft-arama-alt-panel d-none">
+        <form id="ftDurumForm" class="ft-durum-izgara">
+          <div class="arama-alani">
+            <label class="arama-etiket" for="ftDurumSeferSec">Aktif Sefer Seçiniz</label>
+            <select class="arama-secim" id="ftDurumSeferSec">
+              <option value="FT-101">FT-101 · Bakü (GYD) → Dubai (DXB) · Airbus A320neo “Gökbörü”</option>
+              <option value="FT-204">FT-204 · Dubai (DXB) → Riyad (RUH) · Embraer E195-E2 “Körfez Yıldızı”</option>
+              <option value="FT-308">FT-308 · Riyad (RUH) → Kahire (CAI) · Boeing 737-800 “Nil Şahini”</option>
+              <option value="FT-412">FT-412 · Kahire (CAI) → Bakü (GYD) · Airbus A320neo “Gökbörü”</option>
+              <option value="FT-801">FT-801 · Riyad → Dubai 2+1 VIP Konvoy · Mercedes Travego</option>
+            </select>
+          </div>
+          <div class="arama-alani">
+            <button type="submit" class="arama-gonder-buton">
+              <span>Canlı Durumu Göster</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </form>
+        <div id="ftDurumSonuc" class="ft-arama-sonuc-kart d-none mt-3" aria-live="polite"></div>
+      </div>
     </div>
   </div>
 
@@ -638,6 +695,38 @@
               <a href="sube-tanitim.html#baku" class="ft-tel-sube-btn" id="ftTelSubeLink">Şube Detayı</a>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- HAVALİMANI MEKANİK SPLİT-FLAP (SOLARİ) CANLI KALKIŞ & VARIŞ PANOSU -->
+      <div class="ft-splitflap-kapsayici mt-5" id="ftSplitFlapPano">
+        <div class="ft-splitflap-ust">
+          <div class="d-flex align-items-center gap-3 flex-wrap">
+            <span class="ft-gok-canli-etiket">
+              <span class="ft-gok-nokta" aria-hidden="true"></span>
+              HAVALİMANI &amp; TERMİNAL MEKANİK PANOSU
+            </span>
+            <h3 class="h5 text-white fw-bold m-0">Anlık Kalkış &amp; Karşılıklı Sefer Ekranı</h3>
+          </div>
+          <div class="ft-splitflap-filtreler" role="tablist" aria-label="Pano Sefer Filtresi">
+            <button type="button" class="ft-sf-btn aktif" data-sf-filtre="hepsi">Tümü (6)</button>
+            <button type="button" class="ft-sf-btn" data-sf-filtre="hava">✈️ Hava Yolu</button>
+            <button type="button" class="ft-sf-btn" data-sf-filtre="kara">🚌 2+1 Karayolu</button>
+            <button type="button" class="ft-sf-btn" data-sf-filtre="vip">✨ VIP Özel</button>
+            <button type="button" class="ft-sf-yenile" id="ftSfYenileBtn" title="Mekanik Panoyu Çevir & Yenile">↻ Yenile</button>
+          </div>
+        </div>
+
+        <div class="ft-splitflap-tablo-sarici">
+          <div class="ft-splitflap-baslik-satir" aria-hidden="true">
+            <span>SEFER</span>
+            <span>GÜZERGAH</span>
+            <span>KALKIŞ</span>
+            <span>KAPI / PERON</span>
+            <span>FİLO</span>
+            <span>DURUM</span>
+          </div>
+          <div class="ft-splitflap-govde" id="ftSplitFlapGovde"></div>
         </div>
       </div>
     </div>

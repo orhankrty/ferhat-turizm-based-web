@@ -2,14 +2,141 @@
 // Samsun Üniversitesi İleri CSS Dersi Uygulaması
 
 document.addEventListener("DOMContentLoaded", function () {
-  // 1. Arama Formu Sekme Değişimi (Anasayfa)
+  // 1. Çok-Modlu Arama Formu Sekme Değişimi, Yön Swap, PNR Check-In & Uçuş Durumu (Anasayfa)
   const sekmeButonlari = document.querySelectorAll(".arama-sekme-buton");
+  const seferAramaForm = document.getElementById("ftSeferAramaForm");
+  const pnrPanel = document.getElementById("ftPnrPanel");
+  const durumPanel = document.getElementById("ftDurumPanel");
+  const ulasimSec = document.getElementById("ftUlasimSec");
+
   sekmeButonlari.forEach(function (buton) {
     buton.addEventListener("click", function () {
       sekmeButonlari.forEach(function (b) { b.classList.remove("aktif"); });
       this.classList.add("aktif");
+      const hedef = this.getAttribute("data-hedef") || "hepsi";
+
+      if (seferAramaForm && pnrPanel && durumPanel) {
+        const pnrMi = hedef === "pnr";
+        const durumMu = hedef === "durum";
+        seferAramaForm.classList.toggle("d-none", pnrMi || durumMu);
+        pnrPanel.classList.toggle("d-none", !pnrMi);
+        durumPanel.classList.toggle("d-none", !durumMu);
+
+        if (!pnrMi && !durumMu && ulasimSec) {
+          if (hedef === "ucus") ulasimSec.value = "ucak";
+          else if (hedef === "karayolu") ulasimSec.value = "otobus";
+          else if (hedef === "paket") ulasimSec.value = "vip";
+          else ulasimSec.value = "tumu";
+        }
+      }
     });
   });
+
+  // Kalkış <-> Varış 180° Dönen Tek Tıkla Değiştir Butonu
+  const swapBtn = document.getElementById("ftYonDegistirBtn");
+  const kalkisSec = document.getElementById("ftKalkisSec");
+  const varisSec = document.getElementById("ftVarisSec");
+  if (swapBtn && kalkisSec && varisSec) {
+    swapBtn.addEventListener("click", function () {
+      const tmp = kalkisSec.value;
+      kalkisSec.value = varisSec.value;
+      varisSec.value = tmp;
+      this.classList.toggle("dondu");
+    });
+  }
+
+  // Çalışan PNR & Online Check-In Motoru
+  const pnrForm = document.getElementById("ftPnrForm");
+  const pnrSonuc = document.getElementById("ftPnrSonuc");
+  const pnrVeri = {
+    FT2026BK: { kod: "FT2026BK", yolcu: "HÜSEYİN ORHAN KIRTAY", sefer: "FT-101", rota: "Bakü (GYD) → Dubai (DXB)", tarih: "25 Kasım 2026 · 09:40", koltuk: "4A Business", kapi: "B12 · CIP Lounge", ucak: "Airbus A320neo “Gökbörü”", bagaj: "30 kg + 8 kg Kabin" },
+    FT2026DX: { kod: "FT2026DX", yolcu: "MEHMET YILMAZ", sefer: "FT-204", rota: "Dubai (DXB) → Riyad (RUH)", tarih: "25 Kasım 2026 · 13:15", koltuk: "2D First Class", kapi: "T3-A08 VIP", ucak: "Embraer E195-E2 “Körfez Yıldızı”", bagaj: "40 kg + CIP Transfer" },
+    FT2026RH: { kod: "FT2026RH", yolcu: "ALİHAN RESULZADE", sefer: "FT-308", rota: "Riyad (RUH) → Kahire (CAI)", tarih: "25 Kasım 2026 · 16:50", koltuk: "6A Cam Kenarı", kapi: "K1 · Kapı 05", ucak: "Boeing 737-800 “Nil Şahini”", bagaj: "30 kg + Gurme Menü" }
+  };
+
+  document.querySelectorAll(".ft-ornek-cip").forEach(function (cip) {
+    cip.addEventListener("click", function () {
+      const k = document.getElementById("ftPnrKodGirdi");
+      const s = document.getElementById("ftPnrSoyadGirdi");
+      if (k) k.value = this.getAttribute("data-pnr") || "";
+      if (s) s.value = this.getAttribute("data-soyad") || "";
+      if (pnrForm) pnrForm.dispatchEvent(new Event("submit"));
+    });
+  });
+
+  if (pnrForm && pnrSonuc) {
+    pnrForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const kod = (document.getElementById("ftPnrKodGirdi").value || "").trim().toUpperCase();
+      const soyad = (document.getElementById("ftPnrSoyadGirdi").value || "").trim().toUpperCase();
+      const kayit = pnrVeri[kod] || {
+        kod: kod || "FT2026VIP",
+        yolcu: (soyad || "DEĞERLİ MİSAFİRİMİZ") + " · VIP YOLCU",
+        sefer: "FT-302",
+        rota: "Bakü (GYD) → Dubai (DXB)",
+        tarih: "25 Kasım 2026 · 10:30",
+        koltuk: "5A Avantaj Plus",
+        kapi: "A04 · VIP Terminal",
+        ucak: "Airbus A320neo “Gökbörü”",
+        bagaj: "30 kg + 8 kg Kabin"
+      };
+      pnrSonuc.classList.remove("d-none");
+      pnrSonuc.innerHTML =
+        '<div class="d-flex flex-wrap justify-content-between align-items-center gap-3">' +
+          '<div>' +
+            '<div class="d-flex flex-wrap align-items-center gap-2 mb-1">' +
+              '<span class="badge bg-warning text-dark">PNR: ' + kayit.kod + '</span>' +
+              '<span class="badge bg-light text-dark">' + kayit.sefer + '</span>' +
+              '<span class="small text-warning fw-bold">' + kayit.ucak + '</span>' +
+            '</div>' +
+            '<h4 class="h6 text-white fw-bold mb-1">' + kayit.rota + ' · ' + kayit.tarih + '</h4>' +
+            '<div class="small text-white-50">Yolcu: <strong class="text-white">' + kayit.yolcu + '</strong> · Koltuk: <strong class="text-warning">' + kayit.koltuk + '</strong> · Kapı: <strong class="text-white">' + kayit.kapi + '</strong> · ' + kayit.bagaj + '</div>' +
+          '</div>' +
+          '<button type="button" class="ozel-buton ozel-buton-altin btn-sm" id="ftCheckInOnayBtn">✅ Online Check-In Tamamla</button>' +
+        '</div>';
+
+      const onayBtn = document.getElementById("ftCheckInOnayBtn");
+      if (onayBtn) {
+        onayBtn.addEventListener("click", function (ev) {
+          this.textContent = "✓ Check-In Onaylandı · QR Hazır";
+          this.disabled = true;
+          if (typeof window.ftAltinKivilcimSac === "function") window.ftAltinKivilcimSac(ev.clientX, ev.clientY);
+          if (typeof window.ftMiniToast === "function") window.ftMiniToast("🎫 " + kayit.kod + " için Online Check-In tamamlandı! Dijital biniş kartınız hazır.");
+        });
+      }
+    });
+  }
+
+  // Canlı Uçuş & Sefer Durumu Sorgulayıcı
+  const durumForm = document.getElementById("ftDurumForm");
+  const durumSonuc = document.getElementById("ftDurumSonuc");
+  const durumVeri = {
+    "FT-101": { rota: "Bakü (GYD) → Dubai (DXB)", kalkis: "09:40", varis: "12:35", kapi: "GYD T1 · B12", arac: "Airbus A320neo “Gökbörü”", durum: "Havada · Zamanında", yuzde: 68, bilgi: "36.000 ft · 845 km/s · Hazar–Körfez Koridoru", simge: "✈" },
+    "FT-204": { rota: "Dubai (DXB) → Riyad (RUH)", kalkis: "13:15", varis: "14:00", kapi: "DXB T3 · A08", arac: "Embraer E195-E2 “Körfez Yıldızı”", durum: "Biniş Başladı", yuzde: 14, bilgi: "Son Çağrı · CIP Lounge Öncelikli Biniş", simge: "✈" },
+    "FT-308": { rota: "Riyad (RUH) → Kahire (CAI)", kalkis: "16:50", varis: "18:30", kapi: "RUH T2 · K05", arac: "Boeing 737-800 “Nil Şahini”", durum: "Havada · Zamanında", yuzde: 52, bilgi: "38.000 ft · 860 km/s · Kızıldeniz Geçişi", simge: "✈" },
+    "FT-412": { rota: "Kahire (CAI) → Bakü (GYD)", kalkis: "20:10", varis: "00:30", kapi: "CAI T3 · C04", arac: "Airbus A320neo “Gökbörü”", durum: "Check-In Açık", yuzde: 8, bilgi: "VIP Terminal Hazır · %100 Zamanında Planlı", simge: "✈" },
+    "FT-801": { rota: "Riyad → Dubai 2+1 VIP Konvoy", kalkis: "08:00", varis: "17:45", kapi: "Al Olaya Peron 1", arac: "Mercedes Travego 2+1 VIP", durum: "Yolda · Konvoy", yuzde: 74, bilgi: "Uydu Wi-Fi Aktif · Al Batha Sınır Geçişi Tamam", simge: "🚌" }
+  };
+
+  if (durumForm && durumSonuc) {
+    durumForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const kod = document.getElementById("ftDurumSeferSec").value;
+      const v = durumVeri[kod] || durumVeri["FT-101"];
+      durumSonuc.classList.remove("d-none");
+      durumSonuc.innerHTML =
+        '<div class="d-flex flex-wrap justify-content-between align-items-center gap-2">' +
+          '<div><span class="badge bg-warning text-dark me-2">' + kod + '</span><strong class="text-white">' + v.rota + '</strong></div>' +
+          '<span class="badge bg-success-subtle text-success border border-success-subtle">' + v.durum + ' · %' + v.yuzde + '</span>' +
+        '</div>' +
+        '<div class="ft-durum-iz"><div class="ft-durum-dolgu" style="width:' + v.yuzde + '%"></div><span class="ft-durum-ucak-nokta" style="left:' + v.yuzde + '%">' + v.simge + '</span></div>' +
+        '<div class="d-flex flex-wrap justify-content-between small text-white-50 gap-2">' +
+          '<span>Kalkış: <strong class="text-white">' + v.kalkis + '</strong> (' + v.kapi + ')</span>' +
+          '<span class="text-warning fw-semibold">' + v.arac + ' · ' + v.bilgi + '</span>' +
+          '<span>Varış: <strong class="text-white">' + v.varis + '</strong></span>' +
+        '</div>';
+    });
+  }
 
   // 2. Seyahat Türü Sekmeleri (Bilet Detay Sayfası)
   const seferTipSekmeleri = document.querySelectorAll(".sefer-tip-sekme");
@@ -3537,4 +3664,58 @@ document.addEventListener("DOMContentLoaded", function () {
 
   kartDurumlariniYansit();
   tumFiyatlariGuncelle();
+
+  // =========================================================================
+  // 36. HAVALİMANI MEKANİK SPLİT-FLAP (SOLARİ) CANLI KALKIŞ PANOSU (INDEX.HTML)
+  // =========================================================================
+  const sfGovde = document.getElementById("ftSplitFlapGovde");
+  if (sfGovde) {
+    const sfVeriler = [
+      { kod: "FT-101", rota: "BAKÜ (GYD) → DUBAİ (DXB)", saat: "09:40", kapi: "T1 · B12", filo: "A320neo GÖKBÖRÜ", durum: "BİNİŞTE", tip: "hava", sinif: "durum-binis", link: "bilet-detay.html?tur=dubai" },
+      { kod: "FT-204", rota: "DUBAİ (DXB) → RİYAD (RUH)", saat: "13:15", kapi: "T3 · A08", filo: "E195-E2 KÖRFEZ", durum: "ZAMANINDA", tip: "hava", sinif: "durum-zamaninda", link: "bilet-detay.html?tur=riyad" },
+      { kod: "FT-308", rota: "RİYAD (RUH) → KAHİRE (CAI)", saat: "16:50", kapi: "T2 · K05", filo: "B737 NİL ŞAHİNİ", durum: "ZAMANINDA", tip: "hava", sinif: "durum-zamaninda", link: "bilet-detay.html?tur=kahire" },
+      { kod: "FT-412", rota: "KAHİRE (CAI) → BAKÜ (GYD)", saat: "20:10", kapi: "T3 · C04", filo: "A320neo GÖKBÖRÜ", durum: "CHECK-IN", tip: "vip", sinif: "durum-vip", link: "bilet-detay.html?tur=baku" },
+      { kod: "FT-801", rota: "RİYAD → DUBAİ VIP KONVOY", saat: "08:00", kapi: "PERON 01", filo: "2+1 TRAVEGO VIP", durum: "YOLDA", tip: "kara", sinif: "durum-zamaninda", link: "bilet-detay.html?tur=dubai" },
+      { kod: "FT-905", rota: "BAKÜ → DUBAİ CHARTER VIP", saat: "22:30", kapi: "CIP LOUNGE", filo: "ÖZEL JET SERVİSİ", durum: "VIP HAZIR", tip: "vip", sinif: "durum-binis", link: "bilet-detay.html?tur=dubai" }
+    ];
+
+    let aktifSfFiltre = "hepsi";
+
+    function sfCiz(animasyonlu) {
+      const liste = sfVeriler.filter(function (s) {
+        return aktifSfFiltre === "hepsi" || s.tip === aktifSfFiltre;
+      });
+      sfGovde.innerHTML = liste.map(function (s, idx) {
+        const gecikme = animasyonlu ? (' style="animation-delay:' + (idx * 55) + 'ms"') : "";
+        const flp = animasyonlu ? " ft-sf-flip" : "";
+        return '<a href="' + s.link + '" class="ft-sf-satir">' +
+          '<span class="ft-sf-plaka kod' + flp + '"' + gecikme + '>' + s.kod + '</span>' +
+          '<span class="ft-sf-plaka' + flp + '"' + gecikme + '>' + s.rota + '</span>' +
+          '<span class="ft-sf-plaka kod' + flp + '"' + gecikme + '>' + s.saat + '</span>' +
+          '<span class="ft-sf-plaka' + flp + '"' + gecikme + '>' + s.kapi + '</span>' +
+          '<span class="ft-sf-plaka' + flp + '"' + gecikme + '>' + s.filo + '</span>' +
+          '<span class="ft-sf-plaka ' + s.sinif + flp + '"' + gecikme + '>' + s.durum + '</span>' +
+        '</a>';
+      }).join("");
+    }
+
+    document.querySelectorAll(".ft-sf-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".ft-sf-btn").forEach(function (b) { b.classList.remove("aktif"); });
+        this.classList.add("aktif");
+        aktifSfFiltre = this.getAttribute("data-sf-filtre") || "hepsi";
+        sfCiz(true);
+      });
+    });
+
+    const sfYenileBtn = document.getElementById("ftSfYenileBtn");
+    if (sfYenileBtn) {
+      sfYenileBtn.addEventListener("click", function () {
+        sfCiz(true);
+        miniToastGoster("✈️ Mekanik kalkış panosu anlık verilerle yenilendi");
+      });
+    }
+
+    sfCiz(false);
+  }
 });
