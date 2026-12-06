@@ -8,25 +8,108 @@
 :root {
   --ana-renk: #0b2238;
   --ana-renk-koyu: #061524;
+  --ana-renk-orta: #153554;
   --vurgu-renk: #d4af37;
-  --vurgu-renk-hover: #b8860b;
+  --vurgu-renk-hover: #b08819;
   --vurgu-altin-acik: #fde68a;
-  --acik-arkaplan: #f8fafc;
+  --vurgu-altin-metin: #8c6a10;
+  --acik-arkaplan: #f8f7f4;
+  --krem-arkaplan: #f2eee6;
   --koyu-arkaplan: #071728;
   --kart-arkaplan: #ffffff;
-  --yazi-ana: #1e293b;
-  --yazi-soluk: #64748b;
+  --yazi-ana: #1a2533;
+  --yazi-soluk: #596778;
   --yazi-acik: #ffffff;
-  --kenarlik-renk: #e2e8f0;
-  --golge-hafif: 0 2px 10px rgba(0, 0, 0, 0.04);
-  --golge-orta: 0 8px 24px rgba(11, 34, 56, 0.08);
-  --golge-derin: 0 16px 36px rgba(7, 21, 36, 0.14);
-  --kavis-kucuk: 8px;
+  --kenarlik-renk: #e5e2da;
+  --golge-hafif: 0 2px 10px rgba(7, 21, 36, 0.04);
+  --golge-orta: 0 10px 28px rgba(7, 21, 36, 0.07);
+  --golge-derin: 0 18px 40px rgba(7, 21, 36, 0.13);
+  --kavis-kucuk: 10px;
   --kavis-orta: 14px;
   --kavis-buyuk: 20px;
-  --gecis-hizi: 0.22s ease-in-out;
+  --gecis-hizi: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   --standart-form-yukseklik: 48px;
   --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+
+  /* Bootstrap 5 Tek Kurumsal Palet Eşlemesi (21 Sayfadaki 453 Mavi/Sarı Çatışmasını Kaldırır) */
+  --bs-primary: #0b2238;
+  --bs-primary-rgb: 11, 34, 56;
+  --bs-primary-text-emphasis: #061524;
+  --bs-primary-bg-subtle: rgba(11, 34, 56, 0.08);
+  --bs-primary-border-subtle: rgba(11, 34, 56, 0.2);
+  --bs-warning: #d4af37;
+  --bs-warning-rgb: 212, 175, 55;
+  --bs-warning-text-emphasis: #7a5b0c;
+  --bs-warning-bg-subtle: rgba(212, 175, 55, 0.14);
+  --bs-warning-border-subtle: rgba(212, 175, 55, 0.36);
+  --bs-info: #1b4965;
+  --bs-info-rgb: 27, 73, 101;
+  --bs-link-color: #0b2238;
+  --bs-link-color-rgb: 11, 34, 56;
+  --bs-link-hover-color: #8c6a10;
+  --bs-link-hover-color-rgb: 140, 106, 16;
+  --bs-border-color: #e5e2da;
+}
+
+/* Kurumsal Bootstrap Bileşen Birleştirmesi (Tek Lacivert & Şampanya Altın Dili) */
+.text-primary {
+  color: var(--ana-renk) !important;
+}
+
+.bg-primary {
+  background-color: var(--ana-renk) !important;
+}
+
+.border-primary {
+  border-color: var(--ana-renk) !important;
+}
+
+.btn-primary {
+  --bs-btn-bg: #0b2238;
+  --bs-btn-border-color: #0b2238;
+  --bs-btn-hover-bg: #153554;
+  --bs-btn-hover-border-color: #d4af37;
+  --bs-btn-active-bg: #061524;
+  --bs-btn-active-border-color: #d4af37;
+  background-color: #0b2238;
+  border-color: #0b2238;
+  color: #ffffff;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #0b2238;
+  --bs-btn-border-color: rgba(11, 34, 56, 0.32);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #0b2238;
+  --bs-btn-hover-border-color: #0b2238;
+  --bs-btn-active-bg: #061524;
+  color: #0b2238;
+  border-color: rgba(11, 34, 56, 0.32);
+}
+
+.bg-warning {
+  background-color: var(--vurgu-renk) !important;
+}
+
+.text-warning {
+  color: var(--vurgu-altin-metin) !important;
+}
+
+.bolum-koyu .text-warning,
+.site-altbilgi .text-warning,
+.kampanya-bilet-kupon .text-warning,
+.sayfa-vitrini .text-warning,
+.vitrin .text-warning {
+  color: var(--vurgu-altin-acik) !important;
+}
+
+.bg-info {
+  background-color: #1b4965 !important;
+  color: #ffffff !important;
+}
+
+.bolum-krem {
+  background-color: var(--krem-arkaplan);
 }
 
 *, *::before, *::after {
@@ -6110,11 +6193,14 @@ body.sinema-acik .canli-destek-durum-nokta {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  html {
     scroll-behavior: auto !important;
+  }
+  .canli-destek-durum-nokta,
+  .ft-kayan-iz,
+  .vitrin-ucan-ucak,
+  .ft-orb {
+    animation: none !important;
   }
 }
 
