@@ -3140,6 +3140,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function tumFiyatlariGuncelle() {
     document.querySelectorAll(".tur-fiyat-deger, .sigorta-fiyat, [data-usd]").forEach(function (el) {
+      if (el.children.length > 0) return;
       let baz = el.getAttribute("data-usd");
       if (!baz) {
         const m = el.textContent.replace(",", ".").match(/(\d+(?:\.\d+)?)/);
@@ -3761,7 +3762,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       const yolcu = parseInt(wizYolcuEl ? wizYolcuEl.value : "2", 10);
       const gun = parseInt(wizGunEl ? wizGunEl.value : "4", 10);
-      const bazKisiUsd = aktifler.reduce(function (t, b) { return t + parseInt(b.getAttribute("data-usd") || "350", 10); }, 0);
+      const bazKisiUsd = aktifler.reduce(function (t, b) { return t + parseInt(b.getAttribute("data-baz-usd") || "350", 10); }, 0);
       const gunCarpan = 1 + (gun - 3) * 0.14;
       const cokluIndirim = aktifler.length >= 2 ? 0.90 : 1.0;
       const kisiBasiUsd = Math.round(bazKisiUsd * wizKonforCarpan * gunCarpan * cokluIndirim);
