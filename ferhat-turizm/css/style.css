@@ -9267,6 +9267,379 @@ body.sinema-acik .ft-seyahat-kiti {
   background: linear-gradient(90deg, #ef4444, #f97316);
 }
 
+/* ==========================================================================
+   SOFT MODERN ÖLÇEK, GÖRSEL HUZUR & SOL-SAĞ KENAR AYNA SİMETRİSİ SİSTEMİ
+   (Tüm 21 Sayfa Geneli · Ölçülü Tipografi · Hairline Kartlar · 44px Kenarlar)
+   ========================================================================== */
+
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1220px;
+  }
+}
+
+body {
+  font-size: 0.94rem;
+  line-height: 1.58;
+  text-align: start;
+}
+
+h1, h2, h3, .vitrin-baslik, .sayfa-vitrin-baslik, .bolum-ana-baslik {
+  text-wrap: balance;
+}
+
+p, .giris-metni, .vitrin-altmetin, .sayfa-vitrin-aciklama, .tur-aciklama, .ayricalik-metin {
+  text-wrap: pretty;
+}
+
+/* Ölçülü 72px Modern Navbar (Kaydırınca 64px · 38px Eşit Kontroller) */
+.site-ustbilgi {
+  min-height: 72px;
+}
+
+.site-ustbilgi .navigasyon-kapsayici {
+  min-height: 72px;
+  padding-top: 0.45rem !important;
+  padding-bottom: 0.45rem !important;
+}
+
+.site-ustbilgi.kaydirildi,
+.site-ustbilgi.kaydirildi .navigasyon-kapsayici {
+  min-height: 64px;
+}
+
+.marka-vektor-logo {
+  height: 38px !important;
+}
+
+.navigasyon-merkez-grup {
+  padding: 3px 5px;
+}
+
+.navigasyon-merkez-grup .navigasyon-link {
+  min-block-size: 36px;
+  padding: 0.4rem 0.92rem !important;
+  font-size: 0.855rem;
+}
+
+.navigasyon-sag-grup .nav-arama-kutusu,
+.navigasyon-sag-grup .nav-dil-tetikleyici,
+.navigasyon-sag-grup .navigasyon-sepet-link,
+.navigasyon-sag-grup .navigasyon-link-kayit,
+.navigasyon-sag-grup .navigasyon-buton,
+.navigasyon-sag-grup .nav-uye-tetikleyici {
+  height: 38px !important;
+  min-block-size: 38px;
+  font-size: 0.82rem;
+}
+
+/* Dengeli Hero Ölçekleri (İçerik İlk Ekranda Ferahça Görünür) */
+.vitrin {
+  min-height: 540px !important;
+  padding: 4.5rem 0 6.2rem !important;
+}
+
+.vitrin-etiket {
+  font-size: 0.76rem;
+  padding: 0.36rem 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.vitrin-baslik {
+  font-size: clamp(1.75rem, 1.15rem + 2.1vw, 2.55rem) !important;
+  line-height: 1.18 !important;
+  margin-bottom: 0.85rem;
+  max-width: 24ch;
+  margin-inline: auto;
+}
+
+.vitrin-altmetin {
+  font-size: clamp(0.92rem, 0.86rem + 0.25vw, 1.04rem) !important;
+  max-width: 60ch;
+  margin-bottom: 1.5rem;
+}
+
+.vitrin-sube-link {
+  padding: 0.42rem 0.92rem;
+  font-size: 0.82rem;
+}
+
+.sayfa-vitrini {
+  height: 330px !important;
+  min-height: 330px !important;
+  padding: 2.5rem 0 !important;
+}
+
+.sayfa-vitrin-baslik {
+  font-size: clamp(1.5rem, 1.05rem + 1.6vw, 2.1rem) !important;
+  margin-bottom: 0.5rem;
+}
+
+.sayfa-vitrin-aciklama {
+  font-size: clamp(0.88rem, 0.84rem + 0.2vw, 0.98rem) !important;
+  max-width: 58ch;
+  margin-inline: auto;
+}
+
+@media (max-width: 991.98px) {
+  .vitrin {
+    min-height: 460px !important;
+    padding: 3.5rem 0 4.5rem !important;
+  }
+  .sayfa-vitrini {
+    height: 280px !important;
+    min-height: 280px !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .sayfa-vitrini {
+    height: auto !important;
+    min-height: 235px !important;
+    padding: 2.2rem 0 !important;
+  }
+}
+
+/* Ölçülü Bölüm Boşlukları & Başlık Hiyerarşisi */
+.bolum {
+  padding: 4rem 0;
+}
+
+@media (max-width: 767.98px) {
+  .bolum {
+    padding: 2.85rem 0;
+  }
+}
+
+.bolum-baslik {
+  margin-bottom: 2.35rem;
+}
+
+.bolum-ana-baslik {
+  font-size: clamp(1.38rem, 1.02rem + 1.35vw, 1.92rem) !important;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+}
+
+.giris-metni {
+  font-size: 0.93rem !important;
+  max-width: 60ch;
+}
+
+.ust-baslik {
+  font-size: 0.72rem;
+  padding: 0.3rem 0.85rem;
+  letter-spacing: 0.85px;
+}
+
+/* Soft Modern Kartlar, Hairline Kenarlıklar & Rafine Butonlar */
+.tur-karti,
+.filo-karti,
+.ayricalik-karti,
+.yorum-karti,
+.kesif-vitrin-kart,
+.kurumsal-vitrin-kart,
+.blog-karti,
+.sigorta-paket-kart,
+.ft-studyo-kart,
+.ft-hava-kart,
+.sepet-tablosu-karti,
+.profil-icerik-karti,
+.yolcu-form-karti,
+.bilet-ozet-karti {
+  border: 1px solid rgba(11, 34, 56, 0.085) !important;
+  box-shadow: 0 8px 26px rgba(11, 34, 56, 0.05) !important;
+  border-radius: 16px;
+}
+
+.arama-kutusu {
+  padding: 1.35rem 1.5rem;
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(11, 34, 56, 0.11);
+}
+
+.arama-kutusu-kapsayici {
+  margin-top: -3.2rem;
+}
+
+.ozel-buton {
+  min-block-size: 42px;
+  padding: 0.56rem 1.25rem;
+  font-size: 0.86rem;
+  border-radius: 11px;
+}
+
+.ozel-buton.btn-sm {
+  min-block-size: 36px;
+  padding: 0.4rem 0.95rem;
+  font-size: 0.8rem;
+}
+
+/* Soft Kinetik Huzur (Daha İnce İmleç Halkası & Yumuşak Küreler) */
+.ft-imlec-halka {
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  margin-top: -13px;
+  border: 1.2px solid rgba(212, 175, 55, 0.36);
+}
+
+.ft-orb {
+  opacity: 0.55;
+}
+
+/* ==========================================================================
+   SOL-SAĞ KENAR AYNA SİMETRİSİ (20px ↔ 20px · 44×44px KATLANIR ARAÇLAR)
+   Sol Alt: 44×44px Kapalı Cam Kapsül (İçeriği Asla Örtmez, Hover/Tıkta Açılır)
+   Sağ Alt: 44×44px Concierge & 44×44px Başa Dön (Etiket Yalnızca Hover'da)
+   ========================================================================== */
+
+.ft-seyahat-kiti {
+  left: 20px;
+  bottom: 20px;
+  padding: 3px;
+  gap: 0;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(8, 25, 43, 0.88);
+  border: 1px solid rgba(212, 175, 55, 0.36);
+  box-shadow: 0 10px 26px rgba(4, 14, 26, 0.3);
+}
+
+.ft-kit-tetik {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #fde68a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+.ft-kit-tetik:hover {
+  background: rgba(212, 175, 55, 0.16);
+}
+
+.ft-seyahat-kiti.acik .ft-kit-tetik,
+.ft-seyahat-kiti:hover .ft-kit-tetik {
+  transform: rotate(45deg);
+}
+
+.ft-kit-mikro-nokta {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fde68a;
+  box-shadow: 0 0 8px rgba(253, 230, 138, 0.9);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.ft-kit-mikro-nokta.var {
+  opacity: 1;
+}
+
+.ft-kit-cekmece {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding-inline-end: 0;
+  transition: max-width 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, padding-inline-end 0.28s ease;
+}
+
+.ft-seyahat-kiti.acik .ft-kit-cekmece,
+.ft-seyahat-kiti:hover .ft-kit-cekmece,
+.ft-seyahat-kiti:focus-within .ft-kit-cekmece {
+  max-width: 380px;
+  opacity: 1;
+  padding-inline-end: 4px;
+}
+
+.ft-seyahat-kiti .ft-kit-btn {
+  height: 34px;
+  padding: 0 10px;
+  font-size: 0.75rem;
+}
+
+/* Sağ Alt Ayna Simetri: 44×44px Concierge & 44×44px Başa Dön */
+.canli-destek-kapsayici {
+  right: 20px !important;
+  bottom: 20px !important;
+}
+
+.canli-destek-fab {
+  width: 44px !important;
+  height: 44px !important;
+  box-shadow: 0 10px 26px rgba(4, 14, 26, 0.32) !important;
+}
+
+.canli-destek-fab svg {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+.canli-destek-etiket {
+  opacity: 0 !important;
+  pointer-events: none;
+  transform: translateX(8px);
+  transition: opacity 0.22s ease, transform 0.22s ease !important;
+  font-size: 0.74rem !important;
+  padding: 5px 11px !important;
+}
+
+.canli-destek-kapsayici:hover .canli-destek-etiket {
+  opacity: 1 !important;
+  transform: translateX(0);
+}
+
+.basa-don-butonu {
+  right: 20px !important;
+  bottom: 74px !important;
+  width: 44px !important;
+  height: 44px !important;
+  box-shadow: 0 10px 24px rgba(4, 14, 26, 0.25) !important;
+}
+
+.basa-don-butonu svg {
+  width: 17px !important;
+  height: 17px !important;
+}
+
+@media (max-width: 767.98px) {
+  .ft-seyahat-kiti {
+    left: 14px;
+    bottom: 14px;
+    height: 42px;
+  }
+  .canli-destek-kapsayici {
+    right: 14px !important;
+    bottom: 14px !important;
+  }
+  .basa-don-butonu {
+    right: 14px !important;
+    bottom: 66px !important;
+    width: 42px !important;
+    height: 42px !important;
+  }
+  .canli-destek-fab {
+    width: 42px !important;
+    height: 42px !important;
+  }
+}
+
+
 
 
 

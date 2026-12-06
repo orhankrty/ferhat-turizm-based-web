@@ -3056,57 +3056,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // 34E. Zarif Kapatılabilir Canlı Yolcu Hareketlilik Bildirimi (Sosyal Kanıt · Ana Sayfalarda)
-  if (ustBilgi) {
-    let susturuldu = false;
-    try { susturuldu = sessionStorage.getItem("ft_canli_bildirim_kapali") === "1"; } catch (e) {}
-    if (!susturuldu) {
-      const canliOlaylar = [
-        { ikon: "✈️", metin: "<strong>Bakü'den</strong> 2 yolcu Dubai Lüks Safarisi için koltuk ayırttı.", zaman: "Az önce · Airbus A320neo" },
-        { ikon: "🚌", metin: "<strong>Riyad'dan</strong> bir aile 2+1 VIP Karayolu konvoyuna katıldı.", zaman: "2 dk önce · Mercedes Travego" },
-        { ikon: "🏛️", metin: "<strong>Kahire Nil &amp; Piramitler</strong> turunda son 4 Business koltuk.", zaman: "4 dk önce · Canlı Kontenjan" },
-        { ikon: "🛡️", metin: "<strong>Dubai'den</strong> 1 yolcu 50.000€ Prestij Sigorta paketi ekledi.", zaman: "6 dk önce · Tam Güvence" }
-      ];
-      const bildirimEl = document.createElement("aside");
-      bildirimEl.className = "ft-canli-bildirim";
-      bildirimEl.setAttribute("aria-live", "polite");
-      bildirimEl.innerHTML =
-        '<span class="ft-canli-bildirim-ikon" id="ftCbIkon">✈️</span>' +
-        '<div class="ft-canli-bildirim-metin"><span id="ftCbMetin"></span><span class="ft-canli-bildirim-zaman" id="ftCbZaman"></span></div>' +
-        '<button type="button" class="ft-canli-bildirim-kapat" id="ftCbKapat" aria-label="Canlı bildirimleri kapat">&times;</button>';
-      document.body.appendChild(bildirimEl);
-
-      let cbIdx = Math.floor(Math.random() * canliOlaylar.length);
-      let cbAktif = true;
-      const cbKapat = document.getElementById("ftCbKapat");
-      if (cbKapat) {
-        cbKapat.addEventListener("click", function () {
-          cbAktif = false;
-          bildirimEl.classList.remove("gorunur");
-          try { sessionStorage.setItem("ft_canli_bildirim_kapali", "1"); } catch (e) {}
-        });
-      }
-
-      function canliBildirimGoster() {
-        if (!cbAktif || document.body.classList.contains("sinema-acik") || document.body.classList.contains("preloader-aktif") || document.body.classList.contains("ft-sakin-mod")) return;
-        const o = canliOlaylar[cbIdx % canliOlaylar.length];
-        cbIdx++;
-        const iEl = document.getElementById("ftCbIkon");
-        const mEl = document.getElementById("ftCbMetin");
-        const zEl = document.getElementById("ftCbZaman");
-        if (iEl) iEl.textContent = o.ikon;
-        if (mEl) mEl.innerHTML = o.metin;
-        if (zEl) zEl.textContent = o.zaman;
-        bildirimEl.classList.add("gorunur");
-        setTimeout(function () { bildirimEl.classList.remove("gorunur"); }, 4800);
-      }
-
-      setTimeout(function () {
-        canliBildirimGoster();
-        setInterval(canliBildirimGoster, 26000);
-      }, 9500);
-    }
-  }
+  // 34E. Soft Huzur Kuralı: Rahatsız eden otomatik sosyal kanıt pop-up bildirimleri kaldırıldı.
 
   // =========================================================================
   // 35. GLOBAL 6 PARA BİRİMİ DÖNÜŞTÜRÜCÜ, FAVORİLER ÇEKMECESİ, 3'LÜ KARŞILAŞTIRMA
@@ -3403,8 +3353,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     const favSayac = document.getElementById("ftKitFavSayac");
     const kiyasSayac = document.getElementById("ftKitKiyasSayac");
+    const mikroNokta = document.getElementById("ftKitMikroNokta");
     if (favSayac) favSayac.textContent = String(favoriler.length);
     if (kiyasSayac) kiyasSayac.textContent = kiyasListesi.length + "/3";
+    if (mikroNokta) mikroNokta.classList.toggle("var", favoriler.length > 0 || kiyasListesi.length > 0);
   }
 
   document.querySelectorAll(".tur-karti").forEach(function (kart, idx) {
@@ -3482,17 +3434,30 @@ document.addEventListener("DOMContentLoaded", function () {
   let kiyasModalCiz = function () {};
 
   if (ustBilgi) {
-    // 1. Sol Alt Yüzen Seyahat Kiti
+    // 1. Sol Alt 44×44px Katlanır Cam Seyahat Araçları Kapsülü (Sağ Alt Concierge ile Tam Ayna Simetri)
     const kit = document.createElement("div");
     kit.className = "ft-seyahat-kiti";
+    kit.id = "ftSeyahatKiti";
     kit.setAttribute("aria-label", "Hızlı Seyahat Araçları");
     const sakinBaslangic = document.body.classList.contains("ft-sakin-mod");
     kit.innerHTML =
-      '<button type="button" class="ft-kit-btn" id="ftKitFavBtn" title="Favorilerim & Son Gezilenler"><span>♥</span><span class="ft-kit-etiket">Favori</span><span class="ft-kit-sayac" id="ftKitFavSayac">0</span></button>' +
-      '<button type="button" class="ft-kit-btn" id="ftKitKiyasBtn" title="Yan Yana 3\'lü Tur Karşılaştırma"><span>⚖</span><span class="ft-kit-etiket">Kıyasla</span><span class="ft-kit-sayac" id="ftKitKiyasSayac">0/3</span></button>' +
-      '<button type="button" class="ft-kit-btn" id="ftKitKomutBtn" title="Hızlı Komut Paleti (Ctrl+K)"><span>⌘</span><span class="ft-kit-etiket">Ctrl+K</span></button>' +
-      '<button type="button" class="ft-kit-btn' + (sakinBaslangic ? '' : ' aktif') + '" id="ftKitEfektBtn" title="Kinetik Efekt Modunu Değiştir"><span>✨</span><span class="ft-kit-etiket">' + (sakinBaslangic ? 'Sakin' : 'Canlı') + '</span></button>';
+      '<button type="button" class="ft-kit-tetik" id="ftKitTetikBtn" title="Hızlı Seyahat Araçları" aria-label="Hızlı Seyahat Araçlarını Aç/Kapat">' +
+        '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
+        '<span class="ft-kit-mikro-nokta" id="ftKitMikroNokta"></span>' +
+      '</button>' +
+      '<div class="ft-kit-cekmece">' +
+        '<button type="button" class="ft-kit-btn" id="ftKitFavBtn" title="Favorilerim & Son Gezilenler"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="ft-kit-etiket">Favori</span><span class="ft-kit-sayac" id="ftKitFavSayac">0</span></button>' +
+        '<button type="button" class="ft-kit-btn" id="ftKitKiyasBtn" title="Yan Yana 3\'lü Tur Karşılaştırma"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M4 8l4 8H0l4-8zm16 0l4 8h-8l4-8zM4 8h16"/></svg><span class="ft-kit-etiket">Kıyasla</span><span class="ft-kit-sayac" id="ftKitKiyasSayac">0/3</span></button>' +
+        '<button type="button" class="ft-kit-btn" id="ftKitKomutBtn" title="Hızlı Komut Paleti (Ctrl+K)"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="ft-kit-etiket">Ctrl+K</span></button>' +
+        '<button type="button" class="ft-kit-btn' + (sakinBaslangic ? '' : ' aktif') + '" id="ftKitEfektBtn" title="Kinetik Efekt Modunu Değiştir"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5"/></svg><span class="ft-kit-etiket">' + (sakinBaslangic ? 'Sakin' : 'Canlı') + '</span></button>' +
+      '</div>';
     document.body.appendChild(kit);
+    const kitTetikBtn = document.getElementById("ftKitTetikBtn");
+    if (kitTetikBtn) {
+      kitTetikBtn.addEventListener("click", function () {
+        kit.classList.toggle("acik");
+      });
+    }
 
     // 2. Favoriler & Son Gezilenler Slide-Over Çekmecesi
     const cekmece = document.createElement("div");
