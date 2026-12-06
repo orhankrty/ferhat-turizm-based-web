@@ -9996,6 +9996,115 @@ html[dir="rtl"] .tur-kart-mini-aksiyon {
   }
 }
 
+/* ==========================================================================
+   FAZ 6: KAPSAMLI BİLET MOTORU (7 GÜNLÜK TAKVİM · YOLCU KIRILIMI · 2+1 OTOBÜS)
+   ========================================================================== */
+
+.ft-yolcu-kirilim-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+
+.ft-yk-grup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ft-takvim-serit {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.ft-takvim-gun {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 9px 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(11, 34, 56, 0.12);
+  background: #f8f7f4;
+  color: #0b2238;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.ft-takvim-gun span {
+  font-size: 0.7rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.ft-takvim-gun strong {
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.ft-takvim-gun em {
+  font-style: normal;
+  font-size: 0.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.22);
+  color: #8f6b0c;
+}
+
+.ft-takvim-gun:hover {
+  border-color: #d4af37;
+  transform: translateY(-2px);
+}
+
+.ft-takvim-gun.aktif {
+  background: linear-gradient(135deg, #0b2238, #143657);
+  border-color: #d4af37;
+  color: #ffffff;
+}
+
+.ft-takvim-gun.aktif span {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.ft-takvim-gun.aktif strong {
+  color: #fde68a;
+}
+
+/* 2+1 VIP Otobüs Koltuk Haritası Modu (B sütunu gizlenir, tekli sol koltuk vurgulanır) */
+.koltuk-kabin.otobus-2-1 .koltuk-sirasi .koltuk-ogesi:nth-child(2) {
+  display: none;
+}
+
+.koltuk-kabin.otobus-2-1 .koltuk-sirasi .koltuk-ogesi:nth-child(1) {
+  border-color: rgba(212, 175, 55, 0.65);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.28);
+}
+
+.ft-ornek-cip.aktif {
+  background: #0b2238;
+  border-color: #d4af37;
+  color: #fde68a;
+}
+
+@media (max-width: 991.98px) {
+  .ft-takvim-serit {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ft-takvim-serit {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
 
 
 

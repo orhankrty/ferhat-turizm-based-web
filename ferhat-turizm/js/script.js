@@ -1324,14 +1324,59 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
 
-    // 3D Secure Ödeme Onay Simülasyonu
+    // 3D Secure Ödeme Onay Simülasyonu & Gerçek Profil Rezervasyon Kaydı
     const odemeForm = document.getElementById("sepetOdemeForm");
     if (odemeForm) {
       odemeForm.addEventListener("submit", function (e) {
         e.preventDefault();
+        const yeniPnr = "FT-2026-" + Math.floor(1000 + Math.random() * 9000);
         const modalEl = document.getElementById("odeme3DSModal");
         const pnrEl = document.getElementById("olusanPnrKodu");
-        if (pnrEl) pnrEl.textContent = "FT-2026-" + Math.floor(1000 + Math.random() * 9000);
+        if (pnrEl) pnrEl.textContent = yeniPnr;
+
+        // Gerçek bilet/paketleri Profil -> Biletlerim listesine kaydet ve Ferhat Miles ekle
+        if (window.ftAuth && typeof window.ftAuth.rezervasyonEkle === "function") {
+          const dyn = lsOku("ft_dinamik_sepet", []);
+          const uye = window.ftAuth.aktifUyeAl();
+          const yolcuAd = uye ? uye.adSoyad : "Değerli Misafirimiz";
+          if (dyn.length > 0) {
+            dyn.forEach(function (item) {
+              const parca = (item.baslik || "Bakü → Dubai").split("→");
+              window.ftAuth.rezervasyonEkle({
+                pnr: yeniPnr,
+                sefer: item.seferKod || "FT-VIP",
+                kalkis: (parca[0] || item.baslik).trim(),
+                varis: (parca[1] || item.bolge || "VIP Rota").trim(),
+                tarih: item.sure || "25 Kasım 2026",
+                arac: item.bolge || "Ferhat Turizm Filosu",
+                koltuk: item.koltuk || "VIP Seçili",
+                yolcu: yolcuAd,
+                tutarUsd: (Number(item.fiyatUsd) || 195) * (Number(item.adet) || 1),
+                durum: "Onaylandı",
+                aktif: true
+              });
+            });
+            lsYaz("ft_dinamik_sepet", []);
+            if (typeof navbarSepetSayaciGuncelle === "function") navbarSepetSayaciGuncelle();
+            window.dispatchEvent(new CustomEvent("ft:sepetDegisti"));
+          } else {
+            window.ftAuth.rezervasyonEkle({
+              pnr: yeniPnr,
+              sefer: "FT-302",
+              kalkis: "Bakü (GYD)",
+              varis: "Dubai (DXB)",
+              tarih: "25 Kasım 2026 · 10:30",
+              arac: "Airbus A320neo “Gökbörü”",
+              koltuk: "4A Business",
+              yolcu: yolcuAd,
+              tutarUsd: yolcuSayisi * (birimBilet + birimVergi),
+              durum: "Onaylandı",
+              aktif: true
+            });
+          }
+          navbarAuthSenkronize();
+        }
+
         if (modalEl && window.bootstrap) {
           new window.bootstrap.Modal(modalEl).show();
         }
@@ -4875,5 +4920,258 @@ document.addEventListener("DOMContentLoaded", function () {
     const hashTab = (window.location.hash || "").replace("#", "");
     if (tabPaneller[hashTab]) profilSekmeAc(hashTab);
     profilCiz();
+  }
+
+  // =========================================================================
+  // 40. KAPSAMLI BİLET ALMA MOTORU (7 GÜNLÜK TAKVİM · YOLCU KIRILIMI · 2+1 OTOBÜS
+  //     · KAYITLI YOLCU DOLDURMA · MİL İNDİRİMİ · GERÇEK SEPET AKTARIMI)
+  // =========================================================================
+  const biletForm = document.getElementById("biletRezervasyonForm");
+  if (biletForm) {
+    const SEHIR_META = {
+      baku: { ad: "Bakü (GYD)", terminal: "Haydar Aliyev Havalimanı", bayrak: "assets/img/bayrak-azerbaycan.svg" },
+      dubai: { ad: "Dubai (DXB)", terminal: "Dubai Uluslararası Terminal 3 VIP", bayrak: "assets/img/bayrak-bae.svg" },
+      riyad: { ad: "Riyad (RUH)", terminal: "Kral Halid Terminali & Al Olaya", bayrak: "assets/img/bayrak-suudi.svg" },
+      kahire: { ad: "Kahire (CAI)", terminal: "Kahire Uluslararası Terminal 3", bayrak: "assets/img/bayrak-misir.svg" }
+    };
+
+    const ykSayi = { yetiskin: 1, cocuk: 0, bebek: 0 };
+    let aktifBiletMod = "ucak";
+    let gidisDonusMu = false;
+    let aktifTarihEtiket = "25 Kasım 2026";
+    let sonToplamUsd = 195;
+
+    const aramaYon = document.getElementById("aramaYon");
+    const aramaKalkis = document.getElementById("aramaKalkis");
+    const aramaVaris = document.getElementById("aramaVaris");
+    const donusKutu = document.getElementById("biletDonusTarihKutu");
+    const gidisTarihInp = document.getElementById("biletGidisTarih");
+    const biletSwapBtn = document.getElementById("biletYonSwap");
+    const koltukKabinEl = document.getElementById("biletKoltukKabin");
+    const kabinBaslikEl = document.getElementById("biletKabinBaslik");
+    const milKullanChk = document.getElementById("biletMilKullanChk");
+    const fiyatKilitleChk = document.getElementById("biletFiyatKilitleChk");
+
+    function rotaBasliginiGuncelle() {
+      const k = SEHIR_META[aramaKalkis ? aramaKalkis.value : "baku"] || SEHIR_META.baku;
+      const v = SEHIR_META[aramaVaris ? aramaVaris.value : "dubai"] || SEHIR_META.dubai;
+      const setT = function (id, txt) { const e = document.getElementById(id); if (e) e.textContent = txt; };
+      setT("aktifKalkisSehirAd", k.ad);
+      setT("aktifKalkisTerminal", k.terminal);
+      setT("aktifVarisSehirAd", v.ad);
+      setT("aktifVarisTerminal", v.terminal);
+      setT("aktifTarihGosterge", aktifTarihEtiket + (gidisDonusMu ? " (Gidiş-Dönüş)" : ""));
+      setT("biletGunBaslik", aktifTarihEtiket + " Günlük Tarifeli Sefer Saatleri");
+      const kb = document.getElementById("aktifKalkisBayrak");
+      const vb = document.getElementById("aktifVarisBayrak");
+      if (kb) kb.src = k.bayrak;
+      if (vb) vb.src = v.bayrak;
+
+      if (aktifBiletMod === "otobus") {
+        setT("aktifAracGosterge", "Mercedes-Benz Travego 2+1 VIP · 80 Araçlık Kara Filosu");
+        setT("aktifSureGosterge", "9 Saat 45 Dakika (2+1 VIP Konvoy)");
+        setT("aktifIkramGosterge", "35 kg Bagaj + 4K Ekran & Uydu Wi-Fi Dahil");
+        if (koltukKabinEl) koltukKabinEl.classList.add("otobus-2-1");
+        if (kabinBaslikEl) kabinBaslikEl.textContent = "Kaptan / Ön Kapı · 2+1 VIP Otobüs Düzeni";
+      } else if (aktifBiletMod === "kombine") {
+        setT("aktifAracGosterge", "Airbus A320neo + VIP Şehir Transfer & 5★ Tur");
+        setT("aktifSureGosterge", "3 Saat 15 Dakika + VIP Transfer");
+        setT("aktifIkramGosterge", "40 kg Bagaj + CIP Lounge + Gurme Menü Dahil");
+        if (koltukKabinEl) koltukKabinEl.classList.remove("otobus-2-1");
+        if (kabinBaslikEl) kabinBaslikEl.textContent = "Kokpit / Ön Taraf · 2+2 Kombine VIP Kabin";
+      } else {
+        setT("aktifAracGosterge", "Airbus A320neo “Gökbörü” · Ferhat Turizm Özel Filosu");
+        setT("aktifSureGosterge", "3 Saat 15 Dakika (Direkt)");
+        setT("aktifIkramGosterge", "30 kg Bagaj + Sıcak Gurme İkram Dahil");
+        if (koltukKabinEl) koltukKabinEl.classList.remove("otobus-2-1");
+        if (kabinBaslikEl) kabinBaslikEl.textContent = "Kokpit / Ön Taraf · 2+2 Hava Kabini";
+      }
+    }
+
+    function biletGelismisHesapla() {
+      let ekstralar = 0;
+      ekstraKutulari.forEach(function (chk) {
+        if (chk.checked) ekstralar += parseInt(chk.getAttribute("data-ucret") || "0", 10);
+      });
+      if (fiyatKilitleChk && fiyatKilitleChk.checked) ekstralar += 9;
+
+      const birim = seciliBazFiyat + tarifeFarki + (aktifBiletMod === "kombine" ? 90 : (aktifBiletMod === "otobus" ? -25 : 0));
+      const guvenliBirim = Math.max(65, birim);
+      const yolcuCarpan = ykSayi.yetiskin + (ykSayi.cocuk * 0.75) + (ykSayi.bebek * 0.2);
+      const koltukAdet = Math.max(1, secilenKoltuklar.length);
+      const efektifCarpan = Math.max(yolcuCarpan, koltukAdet);
+      const yonCarpan = gidisDonusMu ? 1.85 : 1;
+      const milIndirim = (milKullanChk && milKullanChk.checked) ? 25 : 0;
+
+      const toplam = Math.max(0, Math.round((efektifCarpan * guvenliBirim * yonCarpan) + harcBedeli + ekstralar - kuponIndirimi - milIndirim));
+      sonToplamUsd = toplam;
+
+      if (ozetBazFiyatEl) ozetBazFiyatEl.textContent = paraBicimle(guvenliBirim, false);
+      if (ozetEkstraFiyatEl) ozetEkstraFiyatEl.textContent = paraBicimle(ekstralar, false);
+      if (toplamTutarEl) toplamTutarEl.textContent = paraBicimle(toplam, false);
+
+      // Koltuk hover ipuçlarını ekle
+      document.querySelectorAll(".koltuk-ogesi").forEach(function (k) {
+        if (!k.getAttribute("title")) {
+          const no = k.getAttribute("data-koltuk-no") || "";
+          const vipMi = no.startsWith("1") || no.startsWith("2");
+          const camMi = no.endsWith("A") || no.endsWith("D");
+          k.setAttribute("title", no + " · " + (camMi ? "Cam Kenarı" : "Koridor") + (vipMi ? " · VIP (+$25)" : " · Standart"));
+        }
+      });
+    }
+
+    // Yön, Kalkış/Varış, Swap ve Seyahat Türü Dinleyicileri
+    if (aramaYon) {
+      aramaYon.addEventListener("change", function () {
+        gidisDonusMu = this.value === "gidis-donus";
+        if (donusKutu) donusKutu.classList.toggle("d-none", !gidisDonusMu);
+        rotaBasliginiGuncelle();
+        biletGelismisHesapla();
+      });
+    }
+    [aramaKalkis, aramaVaris].forEach(function (s) {
+      if (s) s.addEventListener("change", function () { rotaBasliginiGuncelle(); biletGelismisHesapla(); });
+    });
+    if (biletSwapBtn && aramaKalkis && aramaVaris) {
+      biletSwapBtn.addEventListener("click", function () {
+        const t = aramaKalkis.value;
+        aramaKalkis.value = aramaVaris.value;
+        aramaVaris.value = t;
+        this.classList.toggle("dondu");
+        rotaBasliginiGuncelle();
+      });
+    }
+
+    seferTipSekmeleri.forEach(function (s) {
+      s.addEventListener("click", function () {
+        aktifBiletMod = this.getAttribute("data-tip") || "ucak";
+        rotaBasliginiGuncelle();
+        biletGelismisHesapla();
+      });
+    });
+
+    // Yolcu Kırılımı Steppers (Yetişkin / Çocuk / Bebek)
+    document.querySelectorAll("[data-yk]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const tur = this.getAttribute("data-yk");
+        const delta = parseInt(this.getAttribute("data-d") || "0", 10);
+        const min = tur === "yetiskin" ? 1 : 0;
+        const max = tur === "yetiskin" ? 6 : (tur === "cocuk" ? 4 : 2);
+        ykSayi[tur] = Math.min(max, Math.max(min, ykSayi[tur] + delta));
+        const yEl = document.getElementById("ykYetiskin");
+        const cEl = document.getElementById("ykCocuk");
+        const bEl = document.getElementById("ykBebek");
+        const oEl = document.getElementById("ykToplamOzet");
+        if (yEl) yEl.textContent = String(ykSayi.yetiskin);
+        if (cEl) cEl.textContent = String(ykSayi.cocuk);
+        if (bEl) bEl.textContent = String(ykSayi.bebek);
+        const parcalar = [ykSayi.yetiskin + " Yetişkin"];
+        if (ykSayi.cocuk > 0) parcalar.push(ykSayi.cocuk + " Çocuk");
+        if (ykSayi.bebek > 0) parcalar.push(ykSayi.bebek + " Bebek");
+        if (oEl) oEl.textContent = parcalar.join(", ");
+        biletGelismisHesapla();
+      });
+    });
+
+    // 7 Günlük Esnek Fiyat Takvimi
+    document.querySelectorAll(".ft-takvim-gun").forEach(function (gunBtn) {
+      gunBtn.addEventListener("click", function () {
+        document.querySelectorAll(".ft-takvim-gun").forEach(function (g) { g.classList.remove("aktif"); });
+        this.classList.add("aktif");
+        aktifTarihEtiket = this.getAttribute("data-etiket") || "25 Kasım 2026";
+        if (gidisTarihInp) gidisTarihInp.value = this.getAttribute("data-tarih") || "2026-11-25";
+        seciliBazFiyat = parseInt(this.getAttribute("data-baz") || "120", 10);
+        rotaBasliginiGuncelle();
+        biletGelismisHesapla();
+      });
+    });
+
+    // Sefer Sıralama (Önerilen · En Ucuz · En Erken)
+    const seferIzgara = document.querySelector(".sefer-secenek-izgara");
+    document.querySelectorAll("[data-sefer-sirala]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll("[data-sefer-sirala]").forEach(function (b) { b.classList.remove("aktif"); });
+        this.classList.add("aktif");
+        if (!seferIzgara) return;
+        const mod = this.getAttribute("data-sefer-sirala");
+        const kartlar = Array.from(seferIzgara.querySelectorAll(".sefer-secenek-karti"));
+        kartlar.sort(function (a, b) {
+          if (mod === "ucuz") return (parseInt(a.getAttribute("data-fiyat"), 10) || 0) - (parseInt(b.getAttribute("data-fiyat"), 10) || 0);
+          if (mod === "erken") return (a.getAttribute("data-kalkis") || "").localeCompare(b.getAttribute("data-kalkis") || "");
+          return (a.getAttribute("data-sefer-kod") === "FT-302" ? -1 : 1);
+        });
+        kartlar.forEach(function (k) { seferIzgara.appendChild(k); });
+      });
+    });
+
+    // Eski hesaplayıcı çağrılarını yeni gelişmiş motora bağla
+    [milKullanChk, fiyatKilitleChk].forEach(function (c) {
+      if (c) c.addEventListener("change", biletGelismisHesapla);
+    });
+    seferSecenekKartlari.forEach(function (k) { k.addEventListener("click", function () { setTimeout(biletGelismisHesapla, 10); }); });
+    tarifeKartlari.forEach(function (k) { k.addEventListener("click", function () { setTimeout(biletGelismisHesapla, 10); }); });
+    koltuklar.forEach(function (k) { k.addEventListener("click", function () { setTimeout(biletGelismisHesapla, 10); }); });
+    ekstraKutulari.forEach(function (k) { k.addEventListener("change", function () { setTimeout(biletGelismisHesapla, 10); }); });
+    window.addEventListener("ft:kurDegisti", biletGelismisHesapla);
+
+    // Profilden Kayıtlı Yolcu Tek Tıkla Doldurma Çipleri
+    const ciplerAlan = document.getElementById("biletKayitliYolcuCipler");
+    if (ciplerAlan) {
+      const adaylar = [];
+      const uye = aktifUyeAl();
+      if (uye) {
+        adaylar.push({ ad: uye.adSoyad, pasaport: uye.pasaport, tel: uye.telefon, eposta: uye.eposta, uyruk: "tr", etiket: uye.adSoyad.split(" ")[0] + " (Üye)" });
+      }
+      kayitliYolculariGetir().forEach(function (y) {
+        adaylar.push({ ad: y.ad, pasaport: y.pasaport, uyruk: y.uyruk || "tr", dogum: y.dogum, etiket: y.ad });
+      });
+      ciplerAlan.innerHTML = adaylar.map(function (a, i) {
+        return '<button type="button" class="ft-ornek-cip" data-yk-doldur="' + i + '">' + a.etiket + '</button>';
+      }).join("");
+      ciplerAlan.querySelectorAll("[data-yk-doldur]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          const a = adaylar[parseInt(this.getAttribute("data-yk-doldur"), 10)];
+          if (!a) return;
+          const setF = function (name, val) { const inp = biletForm.querySelector('[name="' + name + '"]'); if (inp && val) inp.value = val; };
+          setF("yolcu_ad", a.ad);
+          setF("kimlik_no", a.pasaport);
+          setF("telefon", a.tel);
+          setF("eposta", a.eposta);
+          setF("uyruk", a.uyruk);
+          setF("dogum_tarihi", a.dogum);
+          miniToastGoster("Yolcu bilgileri otomatik dolduruldu: " + a.ad);
+        });
+      });
+    }
+
+    // Form Gönderimi -> Gerçek Bileti Dinamik Sepete Yazıp Sepet.html'e Geç!
+    biletForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const k = SEHIR_META[aramaKalkis ? aramaKalkis.value : "baku"] || SEHIR_META.baku;
+      const v = SEHIR_META[aramaVaris ? aramaVaris.value : "dubai"] || SEHIR_META.dubai;
+      const seferKod = aktifSeferKoduEl ? aktifSeferKoduEl.textContent.trim() : "FT-302";
+      const kalkisSaat = aktifKalkisSaatiEl ? aktifKalkisSaatiEl.textContent.trim() : "10:30";
+      const koltukStr = secilenKoltuklar.length ? secilenKoltuklar.join(", ") : "4A";
+      const aracEtiket = aktifBiletMod === "otobus" ? "2+1 Mercedes Travego VIP" : "Airbus A320neo “Gökbörü”";
+
+      dinamikSepeteEkle({
+        id: "bilet-" + seferKod + "-" + k.ad.slice(0, 3) + "-" + v.ad.slice(0, 3) + "-" + koltukStr,
+        baslik: k.ad + " → " + v.ad + " (" + seferKod + ")",
+        bolge: aracEtiket,
+        img: aktifBiletMod === "otobus" ? "assets/img/ft-kabin-kara.jpg" : "assets/img/ft-kabin-hava.jpg",
+        fiyatUsd: sonToplamUsd,
+        sure: aktifTarihEtiket + " · " + kalkisSaat + " · Koltuk: " + koltukStr,
+        seferKod: seferKod,
+        koltuk: koltukStr
+      }, biletForm.querySelector('button[type="submit"]'));
+
+      setTimeout(function () {
+        window.location.href = "sepet.html";
+      }, 420);
+    });
+
+    rotaBasliginiGuncelle();
+    biletGelismisHesapla();
   }
 });
