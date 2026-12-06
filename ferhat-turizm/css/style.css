@@ -9724,6 +9724,98 @@ p, .giris-metni, .vitrin-altmetin, .sayfa-vitrin-aciklama, .tur-aciklama, .ayric
   color: #fde68a;
 }
 
+/* ==========================================================================
+   FAZ 3: AKILLI SİTE İÇİ ARAMA PANELİ (KATEGORİLİ, VURGULU, HIZLI ÇİPLİ)
+   ========================================================================== */
+
+.nav-arama-sonuc-paneli {
+  width: min(390px, 88vw) !important;
+  max-height: 430px;
+  overflow-y: auto;
+  padding: 8px !important;
+}
+
+.nav-arama-kat-etiket {
+  font-size: 0.64rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: rgba(253, 230, 138, 0.72);
+  padding: 8px 10px 4px;
+}
+
+.nav-arama-oge-ikon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(212, 175, 55, 0.12);
+  color: #fde68a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nav-arama-oge-metin {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nav-arama-oge-metin strong {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-arama-oge-metin small {
+  font-size: 0.69rem;
+  color: rgba(255, 255, 255, 0.56);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-arama-sonuc-oge.klavye-aktif {
+  background: rgba(212, 175, 55, 0.18) !important;
+  border-color: rgba(212, 175, 55, 0.42);
+}
+
+.ft-arama-mark {
+  background: rgba(212, 175, 55, 0.34);
+  color: #fde68a;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.nav-arama-cip-satir {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 8px 8px;
+}
+
+.nav-arama-cip {
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fde68a;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.nav-arama-cip:hover {
+  background: #d4af37;
+  color: #061524;
+}
+
+
 
 
 

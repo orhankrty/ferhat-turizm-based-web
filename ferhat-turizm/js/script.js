@@ -385,106 +385,270 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // 8. Minimal Navbar Site İçi Hızlı Arama Etkileşimi
+  // 8. TAM OPTİMİZE BİRLEŞİK AKILLI SİTE İÇİ ARAMA MOTORU (Navbar + Ctrl+K Senkron)
   const navAramaKutulari = document.querySelectorAll(".nav-arama-kutusu");
 
+  function ftMetinNorm(s) {
+    return String(s || "")
+      .toLocaleLowerCase("tr-TR")
+      .replace(/[ıİ]/g, "i")
+      .replace(/[şŞ]/g, "s")
+      .replace(/[ğĞ]/g, "g")
+      .replace(/[üÜ]/g, "u")
+      .replace(/[öÖ]/g, "o")
+      .replace(/[çÇ]/g, "c")
+      .replace(/[-_·]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function ftYakinMi(kelime, hedef) {
+    if (!kelime || kelime.length < 3) return false;
+    if (hedef.includes(kelime)) return true;
+    const parcalar = hedef.split(" ");
+    for (let i = 0; i < parcalar.length; i++) {
+      const p = parcalar[i];
+      if (Math.abs(p.length - kelime.length) > 1 || p.length < 3) continue;
+      let hata = 0;
+      let a = 0;
+      let b = 0;
+      while (a < kelime.length && b < p.length) {
+        if (kelime[a] === p[b]) { a++; b++; }
+        else {
+          hata++;
+          if (hata > 1) break;
+          if (kelime.length > p.length) a++;
+          else if (p.length > kelime.length) b++;
+          else { a++; b++; }
+        }
+      }
+      if (hata + (kelime.length - a) + (p.length - b) <= 1) return true;
+    }
+    return false;
+  }
+
+  function ftVurgula(metin, sorgu) {
+    const q = (sorgu || "").trim();
+    if (!q || q.length < 2) return metin;
+    const safe = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    try {
+      return metin.replace(new RegExp("(" + safe + ")", "gi"), "<mark class=\"ft-arama-mark\">$1</mark>");
+    } catch (e) {
+      return metin;
+    }
+  }
+
   const siteAramaIndeksi = [
-    { baslik: "Bakü Seferleri & Başkent Şubesi", url: "sube-tanitim.html#baku", etiket: "Şube", simge: "🇦🇿", anahtarlar: "baku azerbaycan nizami sehir rota ucus sube" },
-    { baslik: "Dubai VIP Seferleri & T3 Masası", url: "sube-tanitim.html#dubai", etiket: "Şube", simge: "🇦🇪", anahtarlar: "dubai bae körfez dxb kule sheikh zayed sube" },
-    { baslik: "Riyad Karayolu & Hava Üssü", url: "sube-tanitim.html#riyad", etiket: "Şube", simge: "🇸🇦", anahtarlar: "riyad riyadh suudi arabistan kral fahd sube" },
-    { baslik: "Kahire Seferleri & Nil Masası", url: "sube-tanitim.html#kahire", etiket: "Şube", simge: "🇪🇬", anahtarlar: "kahire cairo misir nil tahrir sube" },
-    { baslik: "Şehirler Rehberi (Bakü, Dubai, Riyad, Kahire)", url: "sehirler.html", etiket: "Rehber", simge: "🏙️", anahtarlar: "sehir sehirler tanitim rehber gezi iklim yemek gastronomi vize" },
-    { baslik: "Şube Tanıtımı & VIP Salonlar", url: "sube-tanitim.html", etiket: "Şubeler", simge: "🏢", anahtarlar: "sube tanitim lounge ofis mudur adres telefon harita" },
-    { baslik: "Seyahat Blogu & Makaleler", url: "blog.html", etiket: "Blog", simge: "📰", anahtarlar: "blog yazi makale haber rehber ipucu deneyim" },
-    { baslik: "Bilet Al & Rezervasyon Motoru", url: "bilet-detay.html", etiket: "Bilet", simge: "✈️", anahtarlar: "bilet al rezervasyon koltuk secimi tarife ucus sefer kupon promosyon" },
-    { baslik: "Turlar & Seyahat Kategorileri", url: "turlar.html", etiket: "Turlar", simge: "🌟", anahtarlar: "tur gezi kultur ekspres kombine paket rota kategori" },
-    { baslik: "Filomuz (3 Uçak & 80 VIP Araç)", url: "filomuz.html", etiket: "Filo", simge: "🚌", anahtarlar: "filo ucak travego otobus mercedes tourismo vip a320neo" },
-    { baslik: "Personel Kadrosu & Kabin Hizmetleri", url: "ekibimiz-kabin.html", etiket: "Ekip", simge: "👨‍✈️", anahtarlar: "personel ekip kabin hostes pilot kaptan ikram yemek menu konfor" },
-    { baslik: "Seyahat Sigortası & Prim Hesapla", url: "seyahat-sigortasi.html", etiket: "Sigorta", simge: "🛡️", anahtarlar: "sigorta seyahat guvence saglik bagaj iptal police teminat" },
-    { baslik: "Kariyer & İş Başvurusu", url: "kariyer.html", etiket: "Kariyer", simge: "💼", anahtarlar: "kariyer is basvuru ilan cv pilot hostes sofor insan kaynaklari" },
-    { baslik: "Kurumsal Referanslar & İş Ortakları", url: "referanslar.html", etiket: "Referans", simge: "🏆", anahtarlar: "referans ortak kurumsal odul belge tursab iata vaka" },
-    { baslik: "Müşteri Memnuniyeti & NPS Anketi", url: "anket.html", etiket: "Anket", simge: "📊", anahtarlar: "anket memnuniyet degerlendirme puan yorum nps geri bildirim" },
-    { baslik: "KVKK, Gizlilik & Çerez Politikası", url: "kvkk.html", etiket: "Yasal", simge: "📜", anahtarlar: "kvkk gizlilik cerez cookie kisisel veri kanun haklar basvuru" },
-    { baslik: "Canlı Filo Radarı & Tarifeli Hatlar", url: "subeler-rotalar.html", etiket: "Radar", simge: "🗺️", anahtarlar: "radar rota harita hat sefer saatleri telemetri" },
-    { baslik: "Hakkımızda & Kurumsal Vizyon", url: "hakkimizda.html", etiket: "Kurumsal", simge: "🏛️", anahtarlar: "hakkimizda tarihce vizyon misyon degerler kalite" },
-    { baslik: "Sıkça Sorulan Sorular & Bagaj", url: "sss.html", etiket: "Yardım", simge: "❓", anahtarlar: "sss soru cevap bagaj vize iptal kurallar yardim checkin" },
-    { baslik: "İletişim Masası & Sosyal Medya", url: "iletisim.html", etiket: "İletişim", simge: "📞", anahtarlar: "iletisim destek telefon form eposta cagri merkez sosyal medya instagram whatsapp" },
-    { baslik: "Rezervasyon Sepeti & 3D Kartlı Ödeme", url: "sepet.html", etiket: "Ödeme", simge: "🛒", anahtarlar: "sepet odeme kredi karti taksit kupon havale ssl 3d secure satin al" },
-    { baslik: "Kullanıcı Paneli & Miller", url: "profil.html", etiket: "Profil", simge: "👤", anahtarlar: "giris profil uyelik miller ferhat miles hesabim gecmis" }
+    // 1. Seferler & Turlar
+    { kat: "Seferler & Turlar", baslik: "Bilet Al & Kabin Koltuk Seçimi", alt: "7 günlük takvim, 2+2 uçak / 2+1 otobüs haritası", url: "bilet-detay.html", etiket: "Bilet", ikon: "bilet", anahtarlar: "bilet al rezervasyon koltuk secimi tarife ucus sefer ucak otobus takvim gidis donus" },
+    { kat: "Seferler & Turlar", baslik: "Tüm Turlar & Ortadoğu Paketleri", alt: "Bakü, Dubai, Riyad ve Kahire gidiş-dönüş turları", url: "turlar.html", etiket: "Turlar", ikon: "yildiz", anahtarlar: "tur gezi kultur ekspres kombine paket rota kategori fiyat" },
+    { kat: "Seferler & Turlar", baslik: "Bakü Ateşgah & Hazar Rüyası", alt: "4 Gün / 3 Gece · Özel Uçak + 5★ Otel", url: "bilet-detay.html?tur=baku", etiket: "$380", fiyatUsd: 380, ikon: "ucak", anahtarlar: "baku azerbaycan hazar atesgah icerisehir gyd ucak turu" },
+    { kat: "Seferler & Turlar", baslik: "Dubai Lüks Safarisi & Metropol Turu", alt: "5 Gün / 4 Gece · Uçak + 4x4 Çöl Safari", url: "bilet-detay.html?tur=dubai", etiket: "$520", fiyatUsd: 520, ikon: "ucak", anahtarlar: "dubai bae burj khalifa col safari dxb korfez lux tur" },
+    { kat: "Seferler & Turlar", baslik: "Riyad Diriyah & Krallık Kültür Turu", alt: "3 Gün / 2 Gece · 2+1 VIP Mercedes Travego", url: "bilet-detay.html?tur=riyad", etiket: "$310", fiyatUsd: 310, ikon: "otobus", anahtarlar: "riyad suudi arabistan diriyah ruh otobus kara filosu" },
+    { kat: "Seferler & Turlar", baslik: "Kahire Piramitler & Nil Seyahati", alt: "4 Gün / 3 Gece · Gize, Sfenks & Nil Teknesi", url: "bilet-detay.html?tur=kahire", etiket: "$440", fiyatUsd: 440, ikon: "kurumsal", anahtarlar: "kahire misir piramit nil cai gize medeniyet ucak turu" },
+    { kat: "Seferler & Turlar", baslik: "FT-101 · Bakü (GYD) → Dubai (DXB)", alt: "Airbus A320neo “Gökbörü” · 07:45 / 09:40 Direkt", url: "bilet-detay.html?hat=baku-dubai", etiket: "FT-101", ikon: "kalkis", anahtarlar: "ft101 ft 101 baku dubai gyd dxb gokboru a320neo sabah ucusu" },
+    { kat: "Seferler & Turlar", baslik: "FT-204 · Dubai (DXB) → Riyad (RUH)", alt: "Embraer E195-E2 “Körfez Yıldızı” · 13:15 Direkt", url: "bilet-detay.html?tur=riyad", etiket: "FT-204", ikon: "kalkis", anahtarlar: "ft204 ft 204 dubai riyad dxb ruh embraer korfez yildizi" },
+    { kat: "Seferler & Turlar", baslik: "FT-308 · Riyad (RUH) → Kahire (CAI)", alt: "Boeing 737-800 “Nil Şahini” · 16:50 Direkt", url: "bilet-detay.html?tur=kahire", etiket: "FT-308", ikon: "kalkis", anahtarlar: "ft308 ft 308 riyad kahire ruh cai boeing nil sahini" },
+    { kat: "Seferler & Turlar", baslik: "FT-412 · Kahire (CAI) → Bakü (GYD)", alt: "Airbus A320neo “Gökbörü” · 20:10 Direkt", url: "bilet-detay.html?tur=baku", etiket: "FT-412", ikon: "kalkis", anahtarlar: "ft412 ft 412 kahire baku cai gyd aksam seferi" },
+    { kat: "Seferler & Turlar", baslik: "FT-801 · Riyad ↔ Dubai 2+1 VIP Konvoy", alt: "80 Araçlık Mercedes Travego · 4K & Uydu Wi-Fi", url: "bilet-detay.html?tur=dubai", etiket: "FT-801", ikon: "otobus", anahtarlar: "ft801 ft 801 riyad dubai otobus karayolu konvoy 2+1 travego" },
+
+    // 2. Hızlı Araçlar & Kuponlar
+    { kat: "Hızlı Araçlar & Kuponlar", baslik: "PNR Sorgulama & Online Check-In", alt: "Örnek kodlar: FT2026BK · FT2026DX · FT2026RH", url: "index.html#aramaBolumu", etiket: "Check-In", ikon: "bilet", anahtarlar: "pnr check in checkin biniş kartı qr sorgula ft2026bk ft2026dx ft2026rh" },
+    { kat: "Hızlı Araçlar & Kuponlar", baslik: "Canlı Uçuş & Sefer Durumu Takibi", alt: "Anlık irtifa, kapı ve mekanik Split-Flap kalkış panosu", url: "index.html#ftSplitFlapPano", etiket: "Canlı", ikon: "radar", anahtarlar: "ucus durumu split flap kalkis panosu rotar kapi terminal canli takip" },
+    { kat: "Hızlı Araçlar & Kuponlar", baslik: "Rüya Rota & Anlık Bütçe Sihirbazı", alt: "Çoklu başkent seç, yolcu & gün belirle, anında fiyatla", url: "index.html#ftSeyahatStudyosu", etiket: "Stüdyo", ikon: "pusula", anahtarlar: "rota sihirbazi butce planlayici paket olustur fiyat hesapla" },
+    { kat: "Hızlı Araçlar & Kuponlar", baslik: "3D Holografik Biniş Kartı (+PNG İndir)", alt: "Kişisel biniş kartı tasarla ve yüksek çözünürlüklü indir", url: "index.html#ftSeyahatStudyosu", etiket: "3D Kart", ikon: "indir", anahtarlar: "3d binis karti boarding pass png indir qr kart tasarla" },
+    { kat: "Hızlı Araçlar & Kuponlar", baslik: "Anlık Vize, Hava Durumu & Bagaj Asistanı", alt: "Pasaportuna göre vize, 4 başkent iklimi ve bagaj hesabı", url: "index.html#ftSeyahatAsistani", etiket: "Asistan", ikon: "vize", anahtarlar: "vize pasaport e-vize kapida vize hava durumu iklim bagaj kg ucreti" },
+    { kat: "Hızlı Araçlar & Kuponlar", baslik: "FERHAT2026 — %15 Online İndirim Kuponu", alt: "Sepette tek tıkla %15 indirim uygula", url: "sepet.html?kupon=FERHAT2026", etiket: "-%15", ikon: "hediye", anahtarlar: "kupon indirim promosyon ferhat2026 kampanya firsat kod" },
+    { kat: "Hızlı Araçlar & Kuponlar", baslik: "PUSULA10 & HOSGELDIN10 — %10 İndirim", alt: "Altın Pusula ve VIP Club özel indirim kodları", url: "sepet.html?kupon=PUSULA10", etiket: "-%10", ikon: "hediye", anahtarlar: "pusula10 hosgeldin10 ortadogu15 anket5 mil25 kupon indirim" },
+    { kat: "Hızlı Araçlar & Kuponlar", baslik: "Hava Business vs. 2+1 Kara Kabin Kıyaslama", alt: "Sürüklenebilir Before/After VIP kabin perdesi", url: "index.html#ftKabinVeKesif", etiket: "Kıyasla", ikon: "terazi", anahtarlar: "kabin kiyaslama before after business travego karsilastir" },
+
+    // 3. Şubeler & Başkentler
+    { kat: "Şubeler & Başkentler", baslik: "Bakü Başkent Şubesi & GYD Masası", alt: "Nizami Küçesi No: 44 · +994 12 490 8820", url: "sube-tanitim.html#baku", etiket: "Bakü", ikon: "konum", anahtarlar: "baku azerbaycan nizami gyd sube ofis telefon harita" },
+    { kat: "Şubeler & Başkentler", baslik: "Dubai VIP Şubesi & Terminal 3 Masası", alt: "Sheikh Zayed Rd. Tower 3 · 7/24 Açık", url: "sube-tanitim.html#dubai", etiket: "Dubai", ikon: "konum", anahtarlar: "dubai bae dxb sheikh zayed terminal 3 vip lounge sube" },
+    { kat: "Şubeler & Başkentler", baslik: "Riyad Şubesi & 80 Araçlık Filo Üssü", alt: "King Fahd Rd. Al Olaya · +966 11 280 5510", url: "sube-tanitim.html#riyad", etiket: "Riyad", ikon: "konum", anahtarlar: "riyad suudi arabistan ruh kral fahd olaya sube" },
+    { kat: "Şubeler & Başkentler", baslik: "Kahire Şubesi & Nil Kültür Masası", alt: "Tahrir Meydanı Nil Kulesi · +20 2 2578 4400", url: "sube-tanitim.html#kahire", etiket: "Kahire", ikon: "konum", anahtarlar: "kahire misir cai tahrir nil sube" },
+    { kat: "Şubeler & Başkentler", baslik: "4 Başkent Şehir Tanıtım Rehberi", alt: "İkonik duraklar, gastronomi, iklim ve karşılaştırma", url: "sehirler.html", etiket: "Rehber", ikon: "sehir", anahtarlar: "sehirler rehberi gezi duraklari yemek gastronomi kultur" },
+
+    // 4. Sayfalar & Kurumsal
+    { kat: "Sayfalar & Kurumsal", baslik: "Rezervasyon Sepeti & 3D Kartlı Ödeme", alt: "Canlı taksit, IBAN/EFT, Ferhat Miles ve 256-Bit SSL", url: "sepet.html", etiket: "Ödeme", ikon: "sepet", anahtarlar: "sepet odeme kredi karti taksit havale ssl 3d secure satin al" },
+    { kat: "Sayfalar & Kurumsal", baslik: "Kullanıcı Profilim, Biletlerim & Ferhat Miles", alt: "Aktif PNR biletler, kayıtlı yolcular ve mil ödülleri", url: "profil.html", etiket: "Profil", ikon: "kullanici", anahtarlar: "profil hesabim biletlerim miller ferhat miles uyelik qr" },
+    { kat: "Sayfalar & Kurumsal", baslik: "Üye Girişi & Yeni Kayıt Portalı", alt: "Giriş yapın veya +2.500 Hoş Geldin Mili ile üye olun", url: "giris.html", etiket: "Üyelik", ikon: "kilit", anahtarlar: "giris yap kayit ol uye ol sifre sifirla oturum ac" },
+    { kat: "Sayfalar & Kurumsal", baslik: "Hava & Kara Filomuz (3 Uçak · 80 VIP Araç)", alt: "A320neo, Boeing 737-800, Embraer E195-E2 & Travego", url: "filomuz.html", etiket: "Filo", ikon: "ucak", anahtarlar: "filomuz ucak otobus sprinter safari arac teknik ozellik" },
+    { kat: "Sayfalar & Kurumsal", baslik: "Canlı Filo Radarı & Karşılıklı Sefer Hatları", alt: "4 başkent haritalı şube konumları ve tarife çizelgesi", url: "subeler-rotalar.html", etiket: "Radar", ikon: "harita", anahtarlar: "radar hatlar rota harita sefer saatleri" },
+    { kat: "Sayfalar & Kurumsal", baslik: "Personel Kadrosu & VIP Kabin Hizmetleri", alt: "Kaptan pilotlar, 4 dil bilen ekip ve sıcak gurme menü", url: "ekibimiz-kabin.html", etiket: "Kabin", ikon: "ekip", anahtarlar: "personel ekip kabin pilot hostes ikram gurme yemek" },
+    { kat: "Sayfalar & Kurumsal", baslik: "Seyahat Sigortası & Canlı Prim Hesaplayıcı", alt: "50.000€ tıbbi güvence, bagaj kayıp ve iptal koruması", url: "seyahat-sigortasi.html", etiket: "Sigorta", ikon: "kalkan", anahtarlar: "sigorta teminat saglik bagaj kayip iptal police prim" },
+    { kat: "Sayfalar & Kurumsal", baslik: "Seyahat Blogu & Editör Günlükleri", alt: "48 saatlik şehir rotaları, vize ve gastronomi yazıları", url: "blog.html", etiket: "Blog", ikon: "blog", anahtarlar: "blog makale yazi haber ipucu rehber" },
+    { kat: "Sayfalar & Kurumsal", baslik: "Sıkça Sorulan Sorular (SSS) & Kurallar", alt: "Bagaj hakkı, vize, iptal, helal ikram ve refakat", url: "sss.html", etiket: "Yardım", ikon: "soru", anahtarlar: "sss soru cevap bagaj iptal degisim iade kurallar yardim" },
+    { kat: "Sayfalar & Kurumsal", baslik: "Müşteri Memnuniyeti Anketi (%5 Ödül)", alt: "Deneyiminizi puanlayın, ANKET5 kuponunu hemen alın", url: "anket.html", etiket: "Anket", ikon: "anket", anahtarlar: "anket memnuniyet puan yorum nps degerlendirme" },
+    { kat: "Sayfalar & Kurumsal", baslik: "Hakkımızda & Kurumsal Vizyonumuz", alt: "Ortadoğu taşımacılık standartları ve tarihçemiz", url: "hakkimizda.html", etiket: "Kurumsal", ikon: "kurumsal", anahtarlar: "hakkimizda vizyon misyon tarihce kalite" },
+    { kat: "Sayfalar & Kurumsal", baslik: "Kurumsal Referanslar & Yetki Belgeleri", alt: "TÜRSAB A-14820, IATA, ICAO, ISO 9001 & iş ortakları", url: "referanslar.html", etiket: "Referans", ikon: "odul", anahtarlar: "referans ortak tursab iata iso odul kurumsal" },
+    { kat: "Sayfalar & Kurumsal", baslik: "Kariyer & Online İş Başvurusu", alt: "Pilot, kabin memuru, şoför ve operasyon ilanları", url: "kariyer.html", etiket: "Kariyer", ikon: "kariyer", anahtarlar: "kariyer is basvuru ilan cv insan kaynaklari" },
+    { kat: "Sayfalar & Kurumsal", baslik: "İletişim & 7/24 Çağrı Merkezi", alt: "+971 4 800 3374 · info@ferhatturizm.com", url: "iletisim.html", etiket: "İletişim", ikon: "telefon", anahtarlar: "iletisim telefon eposta adres cagri merkezi whatsapp" },
+    { kat: "Sayfalar & Kurumsal", baslik: "KVKK, Gizlilik & Çerez Tercih Portalı", alt: "6698 sayılı kanun aydınlatma ve canlı çerez yönetimi", url: "kvkk.html", etiket: "Yasal", ikon: "belge", anahtarlar: "kvkk gizlilik cerez cookie veri guvenlik yasal" }
   ];
+
+  function ftAkilliAra(hamSorgu) {
+    const qNorm = ftMetinNorm(hamSorgu);
+    if (!qNorm) return siteAramaIndeksi.slice(0, 8);
+    const kelimeler = qNorm.split(" ").filter(Boolean);
+    const puanli = [];
+
+    siteAramaIndeksi.forEach(function (oge) {
+      const bNorm = ftMetinNorm(oge.baslik);
+      const aNorm = ftMetinNorm(oge.alt || "");
+      const eNorm = ftMetinNorm(oge.etiket || "");
+      const kNorm = ftMetinNorm(oge.anahtarlar || "");
+      const tumu = bNorm + " " + aNorm + " " + eNorm + " " + kNorm;
+
+      let skor = 0;
+      let hepsiEsles = true;
+      for (let i = 0; i < kelimeler.length; i++) {
+        const w = kelimeler[i];
+        if (bNorm.startsWith(w)) skor += 40;
+        else if (bNorm.includes(w)) skor += 28;
+        else if (eNorm.includes(w)) skor += 24;
+        else if (kNorm.includes(w)) skor += 18;
+        else if (aNorm.includes(w)) skor += 12;
+        else if (ftYakinMi(w, tumu)) skor += 9;
+        else { hepsiEsles = false; break; }
+      }
+      if (hepsiEsles && skor > 0) {
+        if (bNorm.includes(qNorm)) skor += 25;
+        puanli.push({ oge: oge, skor: skor });
+      }
+    });
+
+    puanli.sort(function (x, y) { return y.skor - x.skor; });
+    return puanli.map(function (p) { return p.oge; });
+  }
+
+  function ftSonAramaEkle(sorgu) {
+    const temiz = (sorgu || "").trim();
+    if (temiz.length < 2) return;
+    try {
+      let liste = JSON.parse(localStorage.getItem("ft_son_aramalar") || "[]");
+      liste = liste.filter(function (x) { return x.toLowerCase() !== temiz.toLowerCase(); });
+      liste.unshift(temiz);
+      localStorage.setItem("ft_son_aramalar", JSON.stringify(liste.slice(0, 5)));
+    } catch (e) {}
+  }
+
+  window.FT_ARAMA_INDEKS = siteAramaIndeksi;
+  window.ftAkilliAra = ftAkilliAra;
+  window.ftVurgula = ftVurgula;
 
   navAramaKutulari.forEach(function (kutu) {
     const girdi = kutu.querySelector(".nav-arama-girdi");
     const temizle = kutu.querySelector(".nav-arama-temizle");
     const panel = kutu.querySelector(".nav-arama-sonuc-paneli");
-
     if (!girdi || !panel) return;
+
+    let aktifIdx = -1;
 
     function panelKapat() {
       panel.style.display = "none";
       panel.innerHTML = "";
+      aktifIdx = -1;
+    }
+
+    function hizliOnerilerGoster() {
+      let gecmis = [];
+      try { gecmis = JSON.parse(localStorage.getItem("ft_son_aramalar") || "[]"); } catch (e) {}
+      const populer = ["Dubai", "FT-101", "Vize", "FERHAT2026", "Check-In", "Filomuz"];
+      let html = "";
+      if (gecmis.length) {
+        html += '<div class="nav-arama-sonuc-baslik">Son Aramalarınız</div><div class="nav-arama-cip-satir">' +
+          gecmis.map(function (g) { return '<button type="button" class="nav-arama-cip" data-q="' + g + '">' + g + '</button>'; }).join("") +
+          '</div>';
+      }
+      html += '<div class="nav-arama-sonuc-baslik">Hızlı Erişim</div><div class="nav-arama-cip-satir">' +
+        populer.map(function (p) { return '<button type="button" class="nav-arama-cip" data-q="' + p + '">' + p + '</button>'; }).join("") +
+        '</div>';
+      panel.innerHTML = html;
+      panel.querySelectorAll(".nav-arama-cip").forEach(function (c) {
+        c.addEventListener("click", function () {
+          girdi.value = this.getAttribute("data-q") || "";
+          sonuclariGoster(girdi.value);
+          girdi.focus();
+        });
+      });
+      panel.style.display = "block";
     }
 
     function sonuclariGoster(sorgu) {
-      const q = sorgu.trim().toLowerCase();
+      const q = sorgu.trim();
+      aktifIdx = -1;
       if (!q) {
-        panelKapat();
         kutu.classList.remove("dolu");
         if (temizle) temizle.style.display = "none";
+        hizliOnerilerGoster();
         return;
       }
 
       kutu.classList.add("dolu");
       if (temizle) temizle.style.display = "inline-flex";
 
-      const eslesenler = siteAramaIndeksi.filter(function (oge) {
-        return oge.baslik.toLowerCase().indexOf(q) !== -1 ||
-               oge.etiket.toLowerCase().indexOf(q) !== -1 ||
-               oge.anahtarlar.toLowerCase().indexOf(q) !== -1;
-      });
-
+      const eslesenler = ftAkilliAra(q);
       panel.innerHTML = "";
 
       if (eslesenler.length === 0) {
-        const bosP = document.createElement("p");
-        bosP.className = "nav-arama-bos-mesaj";
-        bosP.textContent = "Eşleşen sonuç bulunamadı: \"" + sorgu + "\"";
-        panel.appendChild(bosP);
+        panel.innerHTML = '<p class="nav-arama-bos-mesaj">Eşleşen sonuç bulunamadı: "' + q + '"<br><small style="opacity:.7">İpucu: Bakü, Dubai, FT-101, Vize veya FERHAT2026 yazabilirsiniz.</small></p>';
       } else {
-        const baslikDiv = document.createElement("div");
-        baslikDiv.className = "nav-arama-sonuc-baslik";
-        baslikDiv.textContent = "Önerilen Sonuçlar (" + eslesenler.length + ")";
-        panel.appendChild(baslikDiv);
+        const gruplar = {};
+        eslesenler.slice(0, 7).forEach(function (item) {
+          if (!gruplar[item.kat]) gruplar[item.kat] = [];
+          gruplar[item.kat].push(item);
+        });
 
-        eslesenler.slice(0, 5).forEach(function (item) {
-          const a = document.createElement("a");
-          a.href = item.url;
-          a.className = "nav-arama-sonuc-oge";
-          a.innerHTML = "<span class=\"nav-arama-sonuc-sol\"><span>" + item.simge + "</span><span>" + item.baslik + "</span></span><span class=\"nav-arama-sonuc-etiket\">" + item.etiket + "</span>";
-          panel.appendChild(a);
+        let html = '<div class="nav-arama-sonuc-baslik">Akıllı Sonuçlar (' + eslesenler.length + ')</div>';
+        Object.keys(gruplar).forEach(function (kat) {
+          html += '<div class="nav-arama-kat-etiket">' + kat + '</div>';
+          gruplar[kat].forEach(function (item) {
+            const ikonSvg = typeof window.ftIkon === "function" ? window.ftIkon(item.ikon, 15) : "";
+            const etiket = item.fiyatUsd && typeof window.ftParaBicimle === "function"
+              ? window.ftParaBicimle(item.fiyatUsd, false)
+              : item.etiket;
+            html += '<a href="' + item.url + '" class="nav-arama-sonuc-oge">' +
+              '<span class="nav-arama-sonuc-sol">' +
+                '<span class="nav-arama-oge-ikon">' + ikonSvg + '</span>' +
+                '<span class="nav-arama-oge-metin"><strong>' + ftVurgula(item.baslik, q) + '</strong><small>' + item.alt + '</small></span>' +
+              '</span>' +
+              '<span class="nav-arama-sonuc-etiket">' + etiket + '</span>' +
+            '</a>';
+          });
+        });
+        panel.innerHTML = html;
+        panel.querySelectorAll(".nav-arama-sonuc-oge").forEach(function (link) {
+          link.addEventListener("click", function () { ftSonAramaEkle(q); });
         });
       }
 
       panel.style.display = "block";
     }
 
-    girdi.addEventListener("input", function () {
-      sonuclariGoster(this.value);
-    });
-
-    girdi.addEventListener("focus", function () {
-      if (this.value.trim().length > 0) {
-        sonuclariGoster(this.value);
-      }
-    });
+    girdi.addEventListener("input", function () { sonuclariGoster(this.value); });
+    girdi.addEventListener("focus", function () { sonuclariGoster(this.value); });
 
     girdi.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") {
+      const ogeler = Array.from(panel.querySelectorAll(".nav-arama-sonuc-oge"));
+      if (e.key === "ArrowDown" && ogeler.length) {
         e.preventDefault();
-        const ilkSonuc = panel.querySelector(".nav-arama-sonuc-oge");
-        if (ilkSonuc) {
-          window.location.href = ilkSonuc.href;
+        aktifIdx = (aktifIdx + 1) % ogeler.length;
+        ogeler.forEach(function (o, i) { o.classList.toggle("klavye-aktif", i === aktifIdx); });
+        ogeler[aktifIdx].scrollIntoView({ block: "nearest" });
+      } else if (e.key === "ArrowUp" && ogeler.length) {
+        e.preventDefault();
+        aktifIdx = (aktifIdx - 1 + ogeler.length) % ogeler.length;
+        ogeler.forEach(function (o, i) { o.classList.toggle("klavye-aktif", i === aktifIdx); });
+        ogeler[aktifIdx].scrollIntoView({ block: "nearest" });
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const hedef = ogeler[aktifIdx] || ogeler[0];
+        if (hedef) {
+          ftSonAramaEkle(this.value);
+          window.location.href = hedef.href;
         } else if (this.value.trim().length > 0) {
+          ftSonAramaEkle(this.value);
           window.location.href = "turlar.html";
         }
       } else if (e.key === "Escape") {
@@ -496,17 +660,15 @@ document.addEventListener("DOMContentLoaded", function () {
     if (temizle) {
       temizle.addEventListener("click", function () {
         girdi.value = "";
-        panelKapat();
         kutu.classList.remove("dolu");
         temizle.style.display = "none";
+        hizliOnerilerGoster();
         girdi.focus();
       });
     }
 
     document.addEventListener("click", function (e) {
-      if (!kutu.contains(e.target)) {
-        panelKapat();
-      }
+      if (!kutu.contains(e.target)) panelKapat();
     });
   });
 
@@ -2978,27 +3140,31 @@ document.addEventListener("DOMContentLoaded", function () {
   let komutEslesen = komutVeri.slice();
 
   function komutListele(q) {
-    const aranan = (q || "").trim().toLowerCase();
-    komutEslesen = komutVeri.filter(function (k) {
-      return !aranan || (k.ad + " " + k.alt + " " + k.etiket).toLowerCase().includes(aranan);
-    });
+    komutEslesen = ftAkilliAra(q).slice(0, 12);
     komutSecili = 0;
     if (!komutListe) return;
     if (komutEslesen.length === 0) {
-      komutListe.innerHTML = '<div class="text-center py-4 text-white-50 small">Eşleşen sonuç bulunamadı. Bakü, Dubai, PNR veya Sepet yazmayı deneyin.</div>';
+      komutListe.innerHTML = '<div class="text-center py-4 text-white-50 small">Eşleşen sonuç bulunamadı. Bakü, Dubai, FT-101, Vize veya FERHAT2026 yazmayı deneyin.</div>';
       return;
     }
     komutListe.innerHTML = komutEslesen.map(function (k, idx) {
+      const ikonSvg = typeof window.ftIkon === "function" ? window.ftIkon(k.ikon || "parilti", 16) : "";
+      const etiket = k.fiyatUsd && typeof window.ftParaBicimle === "function"
+        ? window.ftParaBicimle(k.fiyatUsd, false)
+        : k.etiket;
       return '<button type="button" class="ft-komut-oge' + (idx === 0 ? ' aktif' : '') + '" data-idx="' + idx + '">' +
-        '<span class="ft-komut-sol"><span class="ft-komut-ikon">' + k.ikon + '</span><span><span class="ft-komut-baslik">' + k.ad + '</span><span class="ft-komut-alt">' + k.alt + '</span></span></span>' +
-        '<span class="ft-komut-etiket">' + k.etiket + '</span>' +
+        '<span class="ft-komut-sol"><span class="ft-komut-ikon">' + ikonSvg + '</span><span><span class="ft-komut-baslik">' + ftVurgula(k.baslik, q) + '</span><span class="ft-komut-alt">' + (k.alt || "") + '</span></span></span>' +
+        '<span class="ft-komut-etiket">' + etiket + '</span>' +
       '</button>';
     }).join("");
 
     komutListe.querySelectorAll(".ft-komut-oge").forEach(function (btn) {
       btn.addEventListener("click", function () {
         const i = parseInt(this.getAttribute("data-idx") || "0", 10);
-        if (komutEslesen[i]) window.location.href = komutEslesen[i].url;
+        if (komutEslesen[i]) {
+          ftSonAramaEkle(q);
+          window.location.href = komutEslesen[i].url;
+        }
       });
     });
   }
