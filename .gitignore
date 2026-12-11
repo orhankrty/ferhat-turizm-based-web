@@ -6,5 +6,6 @@ remotion-tanitim/public/
 .DS_Store
 Thumbs.db
 
-# Tanitim videosu (boyut buyuk, dis klasorden junction ile baglanir)
+# Tanitim videosu proje disinda tutulur; dosyayi depoya eklemeyin.
+assets/video/
 ferhat-turizm/assets/video/
