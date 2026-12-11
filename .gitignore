@@ -5,3 +5,6 @@ remotion-tanitim/.remotion/
 remotion-tanitim/public/
 .DS_Store
 Thumbs.db
+
+# Tanitim videosu (boyut buyuk, dis klasorden junction ile baglanir)
+ferhat-turizm/assets/video/
