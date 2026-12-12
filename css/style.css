@@ -12437,3 +12437,94 @@ body.ft-sakin-mod .ft-kapanis-ucak {
     display: none;
   }
 }
+
+/* 12.4 Filomuz: uçak görseli yandan süzülerek girer, performans çubukları görününce dolar */
+.filo-karti.animasyon-hazir .filo-gorsel {
+  translate: -9% 0;
+  scale: 1.2;
+  transition: translate 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.15s, scale 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.15s, transform 0.6s ease;
+}
+
+body.preloader-tamam .filo-karti.animasyon-gorunur .filo-gorsel {
+  translate: 0 0;
+  scale: 1;
+}
+
+.filo-performans {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 20px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--acik-arkaplan);
+  border: 1px solid rgba(11, 34, 56, 0.06);
+}
+
+.filo-performans-satir {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 5px;
+  font-size: 0.78rem;
+  color: var(--yazi-soluk);
+}
+
+.filo-performans-satir strong {
+  color: var(--ana-renk);
+  font-weight: 800;
+}
+
+.filo-performans-cubuk {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(11, 34, 56, 0.08);
+  overflow: hidden;
+}
+
+.filo-performans-cubuk i {
+  display: block;
+  height: 100%;
+  width: var(--deger);
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--ana-renk-orta), var(--vurgu-renk));
+  transform-origin: left center;
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+}
+
+[dir="rtl"] .filo-performans-cubuk i {
+  transform-origin: right center;
+  background: linear-gradient(270deg, var(--ana-renk-orta), var(--vurgu-renk));
+}
+
+.filo-karti.animasyon-hazir .filo-performans-cubuk i,
+body:not(.preloader-tamam) .filo-karti .filo-performans-cubuk i {
+  transform: scaleX(0);
+}
+
+body.preloader-tamam .filo-karti.animasyon-gorunur .filo-performans-cubuk i {
+  transform: scaleX(1);
+}
+
+.filo-karti.animasyon-gorunur .filo-performans-satir:nth-child(2) .filo-performans-cubuk i { transition-delay: 0.6s; }
+.filo-karti.animasyon-gorunur .filo-performans-satir:nth-child(3) .filo-performans-cubuk i { transition-delay: 0.75s; }
+
+body.ft-sakin-mod .filo-karti .filo-gorsel {
+  translate: none;
+  scale: none;
+}
+
+body.ft-sakin-mod .filo-performans-cubuk i {
+  transform: none !important;
+  transition: none;
+}
+
+/* 12.5 Filo kartı: boşluğu açıklama değil özellik listesi doldurur; böylece ayraçlar,
+   performans kutuları ve butonlar üç kartta da aynı hizada durur */
+.filo-izgara .filo-aciklama {
+  flex: none;
+  min-height: 3lh;
+}
+
+.filo-izgara .filo-ozellik-liste {
+  flex: 1 1 auto;
+}

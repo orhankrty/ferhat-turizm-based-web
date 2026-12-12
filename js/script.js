@@ -1919,7 +1919,12 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!inp) return;
       const goster = inp.type === "password";
       inp.type = goster ? "text" : "password";
-      this.textContent = goster ? "🙈" : "👁️";
+      if (window.ftIkon) {
+        this.innerHTML = window.ftIkon(goster ? "gozKapali" : "goz", 18);
+      } else {
+        this.textContent = goster ? "🙈" : "👁️";
+      }
+      this.setAttribute("aria-label", goster ? "Şifreyi gizle" : "Şifreyi göster");
     });
   });
 

@@ -55,7 +55,20 @@
     radar: '<path d="M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>',
     kur: '<circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-2a2 2 0 0 1-1.8-1"/><path d="M12 6v2m0 8v2"/>',
     hiz: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
-    okCapraz: '<line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>'
+    okCapraz: '<line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>',
+    kahve: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>',
+    araba: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2.7-3.6A2 2 0 0 0 13.7 6H7.3a2 2 0 0 0-1.6.8L3 10.5 1.6 11A2 2 0 0 0 1 12.4V16c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/>',
+    sohbet: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    laptop: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>',
+    ekran: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    ampul: '<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/>',
+    saglik: '<path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/><path d="M12 10v5M9.5 12.5h5"/>',
+    tekne: '<path d="M2 21c1.3 0 1.3-1 2.7-1s1.3 1 2.6 1 1.4-1 2.7-1 1.3 1 2.7 1 1.3-1 2.6-1 1.4 1 2.7 1 1.3-1 2.7-1"/><path d="M4 17 3 14h18l-2 3"/><path d="M12 2v12"/><path d="M12 3l6 9h-6"/>',
+    kep: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
+    cerez: '<circle cx="12" cy="12" r="10"/><circle cx="8.5" cy="9" r="1"/><circle cx="15" cy="10" r="1"/><circle cx="10" cy="15" r="1"/><circle cx="15.5" cy="15" r="1"/>',
+    piramit: '<path d="M12 3 2 20h20L12 3z"/><path d="M12 3l3 17"/>',
+    hesap: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/>',
+    gozKapali: '<path d="M9.9 4.2A10.4 10.4 0 0 1 12 4c7 0 10 8 10 8a17.6 17.6 0 0 1-3.2 4.3"/><path d="M6.6 6.6A17.4 17.4 0 0 0 2 12s3 8 10 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><line x1="2" y1="2" x2="22" y2="22"/>'
   };
 
   function ftIkon(ad, boyut) {
@@ -85,7 +98,8 @@
     "⚖": "terazi", "🌐": "kure", "📶": "wifi", "👑": "tac", "💺": "koltuk",
     "⚠️": "uyari", "⚠": "uyari", "✅": "tik", "👤": "kullanici", "🍽️": "yemek",
     "🍽": "yemek", "📡": "radar", "💱": "kur", "⚡": "hiz", "🔥": "hiz",
-    "🌴": "pusula", "👋": "parilti", "🌙": "bulut", "↗️": "okCapraz", "↗": "okCapraz"
+    "🌴": "pusula", "👋": "parilti", "🌙": "bulut", "↗️": "okCapraz", "↗": "okCapraz",
+    "☕": "kahve", "🚙": "araba", "🚗": "araba", "🚘": "araba", "💬": "sohbet", "🗣️": "sohbet", "🗣": "sohbet", "💻": "laptop", "📺": "ekran", "💡": "ampul", "🩺": "saglik", "🏥": "saglik", "🏨": "sube", "⛵": "tekne", "🛰️": "radar", "🛰": "radar", "🌍": "kure", "🎓": "kep", "🪪": "vize", "🍪": "cerez", "🏰": "kurumsal", "🕌": "kurumsal", "🔺": "piramit", "🌉": "sehir", "🏜️": "hava", "🏜": "hava", "🧾": "belge", "🧮": "hesap", "🛋️": "koltuk", "🛋": "koltuk", "🥂": "yemek", "🙈": "gozKapali"
   };
 
   const EMOJI_KEYS = Object.keys(EMOJI_ESLE).sort(function (a, b) { return b.length - a.length; });
