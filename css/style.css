@@ -16973,3 +16973,192 @@ body.ft-sakin-mod .pf-btn { transition: none; }
   .ozel-buton { height: auto; min-height: 46px; }
   .ft-sf-btn, .ft-sf-yenile { min-height: 44px; min-width: 44px; }
 }
+
+/* ==========================================================================
+   21. FOOTER v4 — TAM GENİŞLİK, SİMETRİK & FERAH
+   Footer artık 1320px konteynere sıkışmaz; kenarlara simetrik yayılır.
+   ========================================================================== */
+.site-altbilgi > .container {
+  max-width: 2000px;
+  width: 100%;
+  padding-left: clamp(20px, 3.6vw, 80px);
+  padding-right: clamp(20px, 3.6vw, 80px);
+}
+
+.site-altbilgi .altbilgi-izgara {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr) minmax(0, 0.85fr) minmax(0, 2.1fr);
+  column-gap: clamp(24px, 3vw, 64px);
+  row-gap: 2.5rem;
+  margin: 0;
+  --bs-gutter-x: 0;
+  --bs-gutter-y: 0;
+}
+
+.site-altbilgi .altbilgi-izgara > [class*="col-"] {
+  width: auto;
+  max-width: none;
+  flex: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+/* Şube kartları: geniş ekranda 2×2 eşit, harita alt satırda tam genişlik */
+.site-altbilgi .altbilgi-sube-izgara {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.site-altbilgi .altbilgi-sube-kart {
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-altbilgi .altbilgi-harita-cerceve,
+.site-altbilgi .altbilgi-harita-iframe {
+  border-radius: 14px;
+}
+
+/* Bülten kaydı */
+.altbilgi-bulten {
+  margin: 1.5rem 0 1.25rem;
+  padding: 1rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.altbilgi-bulten-etiket {
+  display: block;
+  font-weight: 700;
+  color: #fff;
+  font-size: 0.98rem;
+  margin-bottom: 0.6rem;
+}
+
+.altbilgi-bulten-satir {
+  display: flex;
+  gap: 8px;
+}
+
+.altbilgi-bulten-satir input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.altbilgi-bulten-satir input::placeholder { color: rgba(226, 232, 240, 0.55); }
+
+.altbilgi-bulten-satir input:focus {
+  outline: none;
+  border-color: rgba(212, 175, 55, 0.7);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+}
+
+.altbilgi-bulten-satir input.is-invalid { border-color: #f87171; }
+
+.altbilgi-bulten-satir button {
+  flex: 0 0 auto;
+  height: 46px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f4d77a, #d4af37);
+  color: #0b2238;
+  font-weight: 800;
+  font-size: 0.92rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.altbilgi-bulten-satir button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+}
+
+.altbilgi-bulten-not {
+  display: block;
+  margin-top: 0.55rem;
+  font-size: 0.8rem;
+  color: rgba(226, 232, 240, 0.6);
+}
+
+.altbilgi-bulten.tamam .altbilgi-bulten-satir { display: none; }
+
+.altbilgi-bulten-basari {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  color: #bbf7d0;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.altbilgi-bulten.tamam .altbilgi-bulten-basari { display: flex; }
+
+/* Alt bant: telif solda, yasal bağlantılar sağda, aynı kenar çizgisinde */
+.site-altbilgi .altbilgi-alt-cizgi {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+@media (max-width: 1199.98px) {
+  .site-altbilgi .altbilgi-izgara {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .site-altbilgi .altbilgi-izgara > :nth-child(4) { grid-column: 1 / -1; }
+  .site-altbilgi .altbilgi-sube-izgara { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 991.98px) {
+  .site-altbilgi .altbilgi-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-altbilgi .altbilgi-izgara > :first-child { grid-column: 1 / -1; }
+  .site-altbilgi .altbilgi-sube-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767.98px) {
+  .site-altbilgi .altbilgi-izgara > .col-md-6:nth-child(2),
+  .site-altbilgi .altbilgi-izgara > .col-md-6:nth-child(3) { max-width: none; }
+}
+
+@media (max-width: 479.98px) {
+  .site-altbilgi .altbilgi-sube-izgara { grid-template-columns: 1fr; }
+  .altbilgi-bulten-satir { flex-direction: column; }
+  .altbilgi-bulten-satir button { width: 100%; }
+}
+
+body.ft-sakin-mod .altbilgi-bulten-satir button { transition: none; }
+
+/* 21.1 Footer ince ayarlar: rozetler tek satır, yüzen butonlar telif satırını örtmez */
+.site-altbilgi .altbilgi-guven {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0;
+}
+
+.site-altbilgi .altbilgi-guven li {
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 0.78rem;
+}
+
+.site-altbilgi {
+  padding-bottom: 5.5rem !important;
+}
+
+@media (max-width: 479.98px) {
+  .site-altbilgi .altbilgi-sube-kart { min-height: 0; }
+}
