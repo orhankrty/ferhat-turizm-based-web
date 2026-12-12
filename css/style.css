@@ -16944,3 +16944,32 @@ body.ft-sakin-mod .pf-btn { transition: none; }
   padding-left: 2.25rem;
   padding-right: 0.75rem;
 }
+
+/* 20. Mobil dokunma hedefleri: tüm küçük butonlar en az 44px (WCAG 2.5.5) */
+@media (max-width: 767.98px) {
+  .btn-sm,
+  .ozel-buton,
+  .bd-cip,
+  .bd-mobil-detay,
+  .ft-rota-sekme,
+  .ft-kayan-durdur-btn,
+  .pf-kapi-demo {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ft-kayan-durdur-btn { min-width: 44px; }
+}
+
+/* 20.1 Buton simetri sisteminin küçük boyu mobilde 44px'e çıkar (38px → 44px) */
+@media (max-width: 767.98px) {
+  .btn-sm,
+  .ozel-buton.btn-sm,
+  .input-group-sm .btn {
+    height: 44px !important;
+    min-height: 44px !important;
+  }
+  .ozel-buton { height: auto; min-height: 46px; }
+  .ft-sf-btn, .ft-sf-yenile { min-height: 44px; min-width: 44px; }
+}
