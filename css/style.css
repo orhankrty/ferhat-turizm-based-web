@@ -17202,17 +17202,19 @@ body.ft-sakin-mod .altbilgi-bulten-satir button { transition: none; }
 .bolum-koyu .bolum-baslik .giris-metni { color: rgba(226, 232, 240, 0.78); }
 
 /* 22.3 Bootstrap ile yazılmış bilgi kartları → soft kart */
-main .p-4.border.rounded,
-main .p-3.border.rounded,
-main .border.rounded.bg-light {
+main .p-4.border.rounded:not([class*="bg-"]),
+main .p-3.border.rounded:not([class*="bg-"]),
+main .border.rounded.bg-light,
+main .border.rounded.bg-white {
   border-radius: var(--ft-r-md) !important;
   border-color: var(--ft-kenar) !important;
   background: #fff !important;
   box-shadow: var(--ft-golge-soft);
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
-main .p-4.border.rounded:hover,
-main .border.rounded.bg-light:hover {
+main .p-4.border.rounded:not([class*="bg-"]):hover,
+main .border.rounded.bg-light:hover,
+main .border.rounded.bg-white:hover {
   transform: translateY(-3px);
   box-shadow: var(--ft-golge-hover);
   border-color: var(--ft-altin-kenar) !important;
@@ -17703,3 +17705,71 @@ main .badge.rounded-circle {
   .ft-sorgu-form { flex-direction: column; }
   .ft-sorgu-adimlar small { font-size: 0.72rem; }
 }
+
+/* 22.13 Şube vitrin kartları: şehir aksanı + canlı açık/kapalı rozeti (subeler-rotalar) */
+.sehir-dubai  { --sehir-renk: #b8861b; --sehir-renk-acik: rgba(184, 134, 27, 0.12); }
+.sehir-riyad  { --sehir-renk: #1d7a4c; --sehir-renk-acik: rgba(29, 122, 76, 0.1); }
+.sehir-kahire { --sehir-renk: #b4532a; --sehir-renk-acik: rgba(180, 83, 42, 0.1); }
+.sube-vitrin-karti[class*="sehir-"] {
+  border-radius: var(--ft-r-md) !important;
+  border: 1px solid var(--ft-kenar) !important;
+  box-shadow: var(--ft-golge-soft);
+  overflow: hidden;
+  position: relative;
+}
+.sube-vitrin-karti[class*="sehir-"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: var(--sehir-renk);
+  z-index: 2;
+}
+.sube-vitrin-karti[class*="sehir-"]:hover { box-shadow: var(--ft-golge-hover); }
+.sube-vitrin-karti[class*="sehir-"] .badge {
+  background: var(--sehir-renk-acik) !important;
+  color: var(--sehir-renk) !important;
+  border: 1px solid color-mix(in srgb, var(--sehir-renk) 30%, transparent);
+}
+.sube-canli-rozet {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  margin: 2px 0 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: #475569;
+}
+.sube-canli-rozet::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.sube-canli-rozet.acik { background: #ecfdf5; color: #15803d; }
+.sube-canli-rozet.acik::before { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.5); animation: ftNabiz 2s ease-out infinite; }
+.sube-canli-rozet.kapali { background: #fef2f2; color: #b42318; }
+@keyframes ftNabiz {
+  0% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.45); }
+  70% { box-shadow: 0 0 0 7px rgba(21, 128, 61, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); }
+}
+body.ft-sakin-mod .sube-canli-rozet.acik::before { animation: none; }
+.sube-cta {
+  min-height: 44px;
+  border-radius: 999px !important;
+  border: 1.5px solid var(--sehir-renk) !important;
+  color: var(--sehir-renk) !important;
+  background: #fff !important;
+  font-weight: 700 !important;
+}
+.sube-cta:hover { background: var(--sehir-renk) !important; color: #fff !important; }
+.sube-canli-rozet { border-radius: 12px; align-items: flex-start; line-height: 1.4; }
+.sube-canli-rozet::before { flex: 0 0 8px; margin-top: 0.38em; }

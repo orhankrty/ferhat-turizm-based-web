@@ -91,6 +91,8 @@
     "Karşılıklı Sefer Ağımız": { en: "Two-Way Route Network", az: "Qarşılıqlı Səfər Şəbəkəmiz", ar: "شبكة الرحلات المتبادلة" },
     "Öne Çıkan Ortadoğu Turlarımız": { en: "Featured Middle East Tours", az: "Seçilmiş Yaxın Şərq Turlarımız", ar: "أبرز جولات الشرق الأوسط" },
     "Kişi Başı": { en: "Per Person", az: "Nəfər Başı", ar: "للشخص الواحد" },
+    "7/24 açık": { en: "Open 24/7", az: "7/24 açıqdır", ar: "مفتوح 24/7" },
+    "açılış": { en: "opens", az: "açılış", ar: "يفتح" },
     "Başvurumu Sorgula": { en: "Track My Application", az: "Müraciətimi yoxla", ar: "تتبع طلبي" },
     "Başvuru sonrası verilen takip numarasıyla değerlendirme adımınızı anında görün.": { en: "Use the tracking number you received to see your evaluation stage instantly.", az: "Müraciətdən sonra verilən izləmə nömrəsi ilə qiymətləndirmə mərhələnizi dərhal görün.", ar: "استخدم رقم التتبع الذي حصلت عليه لمعرفة مرحلة تقييم طلبك فوراً." },
     "Sorgula": { en: "Check", az: "Yoxla", ar: "استعلام" },

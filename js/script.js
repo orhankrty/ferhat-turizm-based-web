@@ -4635,12 +4635,19 @@ document.addEventListener("DOMContentLoaded", function () {
           saat = +parcalar.find(function (p) { return p.type === "hour"; }).value;
           dakika = parcalar.find(function (p) { return p.type === "minute"; }).value;
         } catch (e) { return; }
-        const acik = saat >= ACILIS && saat < KAPANIS;
+        // data-sube-acilis="08:30" data-sube-kapanis="20:00" (yoksa 09:00–19:00); "24" → kesintisiz açık
+        const dk = function (m) { const p = String(m).split(":"); return (+p[0]) * 60 + (+(p[1] || 0)); };
+        const tamGun = el.dataset.subeAcilis === "24";
+        const acilisDk = tamGun ? 0 : dk(el.dataset.subeAcilis || ACILIS + ":00");
+        const kapanisDk = tamGun ? 1440 : dk(el.dataset.subeKapanis || KAPANIS + ":00");
+        const simdiDk = saat * 60 + (+dakika);
+        const acik = tamGun || (simdiDk >= acilisDk && simdiDk < kapanisDk);
         el.classList.toggle("acik", acik);
         el.classList.toggle("kapali", !acik);
         const c = function (m) { return typeof window.ftCevir === "function" ? window.ftCevir(m) : m; };
-        el.textContent = c(acik ? "Şu an açık" : "Şu an kapalı") + " · " + c("yerel") + " " + String(saat).padStart(2, "0") + ":" + dakika +
-          (acik ? "" : " · " + c("09:00'da açılır"));
+        const acilisMetni = el.dataset.subeAcilis || "09:00";
+        el.textContent = c(acik ? (tamGun ? "7/24 açık" : "Şu an açık") : "Şu an kapalı") + " · " + c("yerel") + " " + String(saat).padStart(2, "0") + ":" + dakika +
+          (acik ? "" : " · " + (acilisMetni === "09:00" ? c("09:00'da açılır") : c("açılış") + " " + acilisMetni));
       });
     };
     subeDurumGuncelle();
