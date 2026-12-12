@@ -5238,4 +5238,165 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }, { passive: true });
 
+
+  // =========================================================================
+  // 43. "KALKIŞ" SAYFA GEÇİŞ PERDESİ (İÇ BAĞLANTILARDA ALTIN PERDE + JET)
+  // Perde kapanır, jet dikiş boyunca geçer; yeni sayfanın preloader'ı kapalı
+  // perdeyle açıldığı için geçiş kesintisiz akar. Sakin Mod'da devre dışı.
+  // =========================================================================
+  const UCAK_YOLU = "M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z";
+  const kalkisPerde = document.createElement("div");
+  kalkisPerde.className = "ft-kalkis-perde";
+  kalkisPerde.setAttribute("aria-hidden", "true");
+  kalkisPerde.innerHTML =
+    '<div class="ft-kalkis-yarim ft-kalkis-ust"></div>' +
+    '<div class="ft-kalkis-yarim ft-kalkis-alt"></div>' +
+    '<div class="ft-kalkis-dikis"></div>' +
+    '<span class="ft-kalkis-jet"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="' + UCAK_YOLU + '" transform="rotate(90 12 12)"/></svg></span>';
+  document.body.appendChild(kalkisPerde);
+
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (document.body.classList.contains("ft-sakin-mod")) return;
+    const a = e.target.closest("a[href]");
+    if (!a || a.hasAttribute("download") || (a.target && a.target !== "_self")) return;
+    if (a.hasAttribute("data-bs-toggle") || a.getAttribute("role") === "button") return;
+    const ham = a.getAttribute("href");
+    if (!ham || ham.charAt(0) === "#" || /^(mailto|tel|javascript|sms):/i.test(ham)) return;
+    let hedef;
+    try { hedef = new URL(a.href, window.location.href); } catch (err) { return; }
+    if (hedef.origin !== window.location.origin) return;
+    if (hedef.pathname === window.location.pathname && hedef.search === window.location.search) return;
+    e.preventDefault();
+    kalkisPerde.classList.add("aktif");
+    window.setTimeout(function () { window.location.href = hedef.href; }, 560);
+  });
+  // Geri tuşuyla önbellekten dönüldüğünde perde açık kalmasın
+  window.addEventListener("pageshow", function () { kalkisPerde.classList.remove("aktif"); });
+
+  // =========================================================================
+  // 44. HAREKET KATMANI v2: UÇUŞ ROTASI AYIRICILARI, HERO BULUTLARI,
+  //     BAŞLIK ÇİZGİLERİ, KART PARILTISI & ALTBİLGİ JETİ
+  // =========================================================================
+
+  // 44A. Uçuş rotası ayırıcısı: kaydırdıkça altın rota çizilir, uçak rotada ilerler
+  const rotaAyiricilar = Array.from(document.querySelectorAll(".ft-rota-ayirici"));
+  rotaAyiricilar.forEach(function (el) {
+    const k = el.getAttribute("data-kalkis") || "GYD";
+    const v = el.getAttribute("data-varis") || "DXB";
+    const yol = "M60 104 C 330 4, 870 4, 1140 104";
+    el.setAttribute("role", "img");
+    el.setAttribute("aria-label", k + " – " + v + " uçuş rotası");
+    el.innerHTML =
+      '<svg viewBox="0 0 1200 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+      '<path class="ftr-iz" d="' + yol + '"/>' +
+      '<path class="ftr-cizgi" d="' + yol + '" pathLength="1000"/>' +
+      '<circle class="ftr-nokta" cx="60" cy="104" r="7"/><circle class="ftr-nokta ftr-nokta-varis" cx="1140" cy="104" r="7"/>' +
+      '<circle class="ftr-hale" cx="1140" cy="104" r="7"/>' +
+      '<text class="ftr-kod" x="60" y="134" text-anchor="middle">' + k + '</text>' +
+      '<text class="ftr-kod" x="1140" y="134" text-anchor="middle">' + v + '</text>' +
+      '<g class="ftr-ucak"><path d="' + UCAK_YOLU + '" transform="translate(-15 -15) scale(1.25)"/></g>' +
+      "</svg>";
+    el._yol = el.querySelector(".ftr-cizgi");
+    el._ucak = el.querySelector(".ftr-ucak");
+    el._uzunluk = el._yol.getTotalLength();
+  });
+
+  function rotaAyiriciCiz() {
+    const vh = window.innerHeight;
+    const sakin = document.body.classList.contains("ft-sakin-mod");
+    rotaAyiricilar.forEach(function (el) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > vh + 50) return;
+      // Ayırıcının merkezi ekranın %88'inden %30'una gelene kadar rota tamamlanır
+      const merkez = r.top + r.height / 2;
+      let p = sakin ? 1 : (vh * 0.88 - merkez) / (vh * 0.58);
+      p = Math.max(0, Math.min(1, p));
+      el._yol.style.strokeDashoffset = String(1000 * (1 - p));
+      const L = el._uzunluk;
+      const n1 = el._yol.getPointAtLength(L * Math.min(p, 0.995));
+      const n2 = el._yol.getPointAtLength(L * Math.min(p + 0.005, 1));
+      const aci = Math.atan2(n2.y - n1.y, n2.x - n1.x) * 180 / Math.PI + 90;
+      el._ucak.setAttribute("transform", "translate(" + n1.x.toFixed(1) + " " + n1.y.toFixed(1) + ") rotate(" + aci.toFixed(1) + ")");
+      el.classList.toggle("vardi", p >= 0.995);
+    });
+  }
+
+  // 44B. Hero bulut katmanları + kaydırma parallaxı (ana vitrin ve tüm iç sayfa vitrinleri)
+  const BULUT = '<svg viewBox="0 0 220 80"><path fill="currentColor" d="M30 70h150a30 30 0 0 0 2-60 42 42 0 0 0-78-6A32 32 0 0 0 52 30a22 22 0 0 0-22 40z"/></svg>';
+  const vitrinler = Array.from(document.querySelectorAll("#anaVitrin, .sayfa-vitrini"));
+  vitrinler.forEach(function (v) {
+    ["ft-bulut-1", "ft-bulut-2", "ft-bulut-3"].forEach(function (s) {
+      const b = document.createElement("span");
+      b.className = "ft-bulut " + s;
+      b.setAttribute("aria-hidden", "true");
+      b.innerHTML = BULUT;
+      v.appendChild(b);
+    });
+  });
+
+  let hareketKare = 0;
+  function hareketKatmaniCiz() {
+    hareketKare = 0;
+    const y = window.scrollY;
+    vitrinler.forEach(function (v) {
+      if (y < v.offsetTop + v.offsetHeight) v.style.setProperty("--vitrin-kaydir", (y - v.offsetTop).toFixed(1));
+    });
+    rotaAyiriciCiz();
+  }
+  window.addEventListener("scroll", function () {
+    if (!hareketKare) hareketKare = requestAnimationFrame(hareketKatmaniCiz);
+  }, { passive: true });
+  window.addEventListener("resize", hareketKatmaniCiz, { passive: true });
+  hareketKatmaniCiz();
+
+  // 44C. Bölüm başlıkları görünür olunca: rozet kayar, altın çizgi çizilir
+  // 44D. Ek kart/öğe tipleri için kademeli giriş (Bölüm 22 motorunu genişletir)
+  if ("IntersectionObserver" in window) {
+    const baslikGoz = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("baslik-gorunur"); baslikGoz.unobserve(en.target); }
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll(".bolum-baslik, .bolum-baslik-alani").forEach(function (b) {
+      b.classList.add("baslik-hazir");
+      baslikGoz.observe(b);
+    });
+
+    const ekGoz = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("animasyon-gorunur"); ekGoz.unobserve(en.target); }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+    const ekGruplar = [".ft-guven-serit > li", ".kayip-kisayollar > li", ".td-zaman-cizelgesi > li", ".td-ozet-serit > li",
+      ".sehir-bilgi-kutu", ".ft-nasil-adim", ".altbilgi-sube-kart", ".sss-akordeon .accordion-item"];
+    ekGruplar.forEach(function (sec) {
+      document.querySelectorAll(sec).forEach(function (el, i) {
+        if (el.classList.contains("animasyon-hazir")) return;
+        el.style.setProperty("--stagger-gecikme", ((i % 6) * 70) + "ms");
+        el.classList.add("animasyon-hazir");
+        ekGoz.observe(el);
+      });
+    });
+  }
+
+  // 44E. Kartlarda altın parıltı süpürmesi (hover'da çapraz ışık geçer)
+  document.querySelectorAll(".tur-karti, .filo-karti, .blog-karti, .personel-karti, .ilan-karti, .sigorta-paket-kart, .sehir-yer-karti, .kabin-hizmet-kart, .td-benzer-kart, .ayricalik-karti").forEach(function (k) {
+    if (getComputedStyle(k).position === "static") k.style.position = "relative";
+    const p = document.createElement("span");
+    p.className = "ft-parilti";
+    p.setAttribute("aria-hidden", "true");
+    k.appendChild(p);
+  });
+
+  // 44F. Altbilgi üst çizgisinde tur atan küçük jet
+  const altbilgi = document.querySelector(".site-altbilgi");
+  if (altbilgi) {
+    const aj = document.createElement("span");
+    aj.className = "ft-altbilgi-jet";
+    aj.setAttribute("aria-hidden", "true");
+    aj.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="' + UCAK_YOLU + '" transform="rotate(90 12 12)"/></svg>';
+    altbilgi.appendChild(aj);
+  }
+
 });

@@ -11653,3 +11653,340 @@ body.ft-sakin-mod .kayip-rota-ucak { animation: none; offset-distance: 100%; }
   h1, h2, h3 { break-after: avoid; }
   img { max-width: 100% !important; break-inside: avoid; }
 }
+
+/* ==========================================================================
+   11. HAREKET KATMANI v2 — "UÇAKLI, UÇANLI" AMA KURUMSAL DENGEDE
+   Politika: site her ortamda canlıdır; tek bilinçli kapatma "Sakin Mod"dur.
+   Sürekli ortam animasyonu ekran başına bir tane (hero jeti / rota sahnesi);
+   diğer hareketler kaydırma veya etkileşimle tetiklenir. Yalnızca
+   transform / opacity / stroke kullanılır (GPU dostu).
+   ========================================================================== */
+
+/* 11.1 "Kalkış" Sayfa Geçiş Perdesi (preloader perdesiyle aynı doku) */
+.ft-kalkis-perde {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.ft-kalkis-perde.aktif {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ft-kalkis-yarim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: radial-gradient(circle at 50% 50%, #0b2238 0%, #051222 65%, #030b16 100%);
+  transition: transform 0.46s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.ft-kalkis-ust { top: 0; transform: translate3d(0, -102%, 0); border-bottom: 1px solid rgba(212, 175, 55, 0.22); }
+.ft-kalkis-alt { bottom: 0; transform: translate3d(0, 102%, 0); border-top: 1px solid rgba(212, 175, 55, 0.22); }
+.ft-kalkis-perde.aktif .ft-kalkis-yarim { transform: translate3d(0, 0, 0); }
+
+.ft-kalkis-dikis {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  margin-top: -1px;
+  background: linear-gradient(90deg, transparent, rgba(253, 230, 138, 0.95) 50%, transparent);
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform 0.5s 0.22s var(--hareket-egri), opacity 0.2s 0.22s;
+}
+
+.ft-kalkis-perde.aktif .ft-kalkis-dikis { transform: scaleX(1); opacity: 1; }
+
+.ft-kalkis-jet {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  margin-top: -15px;
+  color: #fde68a;
+  filter: drop-shadow(0 0 14px rgba(253, 230, 138, 0.85));
+  transform: translate3d(-60px, 0, 0);
+}
+
+.ft-kalkis-perde.aktif .ft-kalkis-jet {
+  animation: ftKalkisJet 0.62s 0.16s cubic-bezier(0.55, 0, 0.25, 1) forwards;
+}
+
+@keyframes ftKalkisJet {
+  to { transform: translate3d(calc(100vw + 60px), -6px, 0); }
+}
+
+/* 11.2 Uçuş Rotası Bölüm Ayırıcısı */
+.ft-rota-ayirici {
+  display: block;
+  width: min(100%, 980px);
+  margin: var(--bosluk-7) auto 0;
+  color: var(--vurgu-renk);
+}
+
+.ft-rota-ayirici svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.ftr-iz {
+  fill: none;
+  stroke: rgba(11, 34, 56, 0.16);
+  stroke-width: 2;
+  stroke-dasharray: 3 9;
+  stroke-linecap: round;
+}
+
+.ftr-cizgi {
+  fill: none;
+  stroke: var(--vurgu-renk);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.45));
+}
+
+.ftr-nokta { fill: var(--kart-arkaplan); stroke: var(--vurgu-renk); stroke-width: 2.5; }
+.ft-rota-ayirici.vardi .ftr-nokta-varis { fill: var(--vurgu-renk); }
+
+.ftr-hale {
+  fill: none;
+  stroke: var(--vurgu-renk);
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ft-rota-ayirici.vardi .ftr-hale { animation: ftrHale 1.6s ease-out infinite; }
+
+@keyframes ftrHale {
+  0% { opacity: 0.8; transform: scale(1); }
+  100% { opacity: 0; transform: scale(3.2); }
+}
+
+.ftr-kod {
+  fill: var(--ana-renk);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.ftr-ucak { fill: var(--ana-renk); filter: drop-shadow(0 3px 6px rgba(11, 34, 56, 0.35)); }
+
+.bolum-koyu .ftr-iz { stroke: rgba(255, 255, 255, 0.2); }
+.bolum-koyu .ftr-nokta { fill: var(--ana-renk-koyu); }
+.bolum-koyu .ftr-kod { fill: #fde68a; }
+.bolum-koyu .ftr-ucak { fill: #fde68a; filter: drop-shadow(0 0 8px rgba(253, 230, 138, 0.6)); }
+
+/* 11.3 Hero: Ken Burns arka plan, süzülen bulutlar, başlık girişi */
+.sayfa-vitrini::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  border: 0;
+  transform-origin: 60% 40%;
+  animation: ftKenBurns 26s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes ftKenBurns {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.09) translate3d(-1.2%, -1%, 0); }
+}
+
+.ft-bulut {
+  position: absolute;
+  z-index: 1;
+  color: #fff;
+  pointer-events: none;
+  translate: 0 calc(var(--vitrin-kaydir, 0) * 0.25px);
+}
+
+.ft-bulut svg { display: block; width: 100%; height: auto; }
+.ft-bulut-1 { top: 14%; left: -12%; width: 240px; opacity: 0.1; animation: ftBulutSuz 58s linear infinite; }
+.ft-bulut-2 { top: 52%; left: -20%; width: 340px; opacity: 0.07; animation: ftBulutSuz 84s linear -30s infinite; }
+.ft-bulut-3 { top: 30%; left: -16%; width: 170px; opacity: 0.12; animation: ftBulutSuz 46s linear -12s infinite; }
+
+@keyframes ftBulutSuz {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(140vw, 0, 0); }
+}
+
+.sayfa-vitrini > .container,
+#anaVitrin > .container { translate: 0 calc(var(--vitrin-kaydir, 0) * -0.18px); }
+
+body.preloader-tamam .sayfa-vitrin-baslik { animation: ftBaslikYuksel 0.9s 0.25s var(--hareket-egri) both; }
+body.preloader-tamam .sayfa-vitrin-aciklama { animation: ftBaslikYuksel 0.9s 0.42s var(--hareket-egri) both; }
+body.preloader-tamam .sayfa-ekmek-kirintisi { animation: ftBaslikYuksel 0.9s 0.58s var(--hareket-egri) both; }
+
+.sayfa-vitrin-baslik::after {
+  content: "";
+  display: block;
+  width: 76px;
+  height: 3px;
+  margin: 0.7rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--vurgu-renk), #fde68a, var(--vurgu-renk), transparent);
+  transform: scaleX(0);
+}
+
+body.preloader-tamam .sayfa-vitrin-baslik::after { animation: ftCizgiCiz 0.8s 0.8s var(--hareket-egri) forwards; }
+
+@keyframes ftBaslikYuksel {
+  from { opacity: 0; transform: translate3d(0, 26px, 0); clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); clip-path: inset(0 0 -20% 0); }
+}
+
+@keyframes ftCizgiCiz { to { transform: scaleX(1); } }
+
+/* 11.4 Bölüm Başlıkları: rozet kayar, altın çizgi çizilir */
+.baslik-hazir .ust-baslik {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.94);
+  transition: opacity 0.6s var(--hareket-egri), transform 0.6s var(--hareket-egri);
+}
+
+.baslik-hazir .bolum-ana-baslik::after {
+  transform: scaleX(0);
+  transition: transform 0.9s 0.25s var(--hareket-egri);
+}
+
+.baslik-hazir.baslik-gorunur .ust-baslik { opacity: 1; transform: none; }
+.baslik-hazir.baslik-gorunur .bolum-ana-baslik::after { transform: scaleX(1); }
+
+/* 11.5 Kart Parıltısı & Altın Buton Işıltısı */
+.ft-parilti {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 246, 214, 0.38) 48%, rgba(253, 230, 138, 0.22) 52%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  opacity: 0;
+}
+
+:is(.tur-karti, .filo-karti, .blog-karti, .personel-karti, .ilan-karti, .sigorta-paket-kart, .sehir-yer-karti, .kabin-hizmet-kart, .td-benzer-kart, .ayricalik-karti):hover > .ft-parilti {
+  opacity: 1;
+  animation: ftParilti 0.95s var(--hareket-egri) forwards;
+}
+
+@keyframes ftParilti { to { background-position: -30% 0; } }
+
+.ozel-buton-altin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translate3d(-120%, 0, 0);
+  pointer-events: none;
+}
+
+.ozel-buton-altin:hover::before,
+.ozel-buton-altin:focus-visible::before {
+  transition: transform 0.7s var(--hareket-egri);
+  transform: translate3d(120%, 0, 0);
+}
+
+/* 11.6 Altbilgi Jeti: üst altın çizgide tur atar */
+.ft-altbilgi-jet {
+  position: absolute;
+  top: -9px;
+  left: 0;
+  z-index: 2;
+  color: #fde68a;
+  filter: drop-shadow(0 0 6px rgba(253, 230, 138, 0.8));
+  pointer-events: none;
+  animation: ftAltbilgiJet 24s linear infinite;
+}
+
+.ft-altbilgi-jet::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 90px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(253, 230, 138, 0.9));
+}
+
+@keyframes ftAltbilgiJet {
+  from { transform: translate3d(-120px, 0, 0); }
+  to { transform: translate3d(calc(100vw + 40px), 0, 0); }
+}
+
+/* 11.7 Mega Menü: öğeler sırayla belirir */
+.dropdown-menu.show .nav-acilir-item {
+  animation: ftMenuOge 0.42s var(--hareket-egri) both;
+}
+
+.dropdown-menu.show li:nth-child(2) .nav-acilir-item { animation-delay: 0.04s; }
+.dropdown-menu.show li:nth-child(3) .nav-acilir-item { animation-delay: 0.08s; }
+.dropdown-menu.show li:nth-child(4) .nav-acilir-item { animation-delay: 0.12s; }
+.dropdown-menu.show li:nth-child(5) .nav-acilir-item { animation-delay: 0.16s; }
+.dropdown-menu.show li:nth-child(6) .nav-acilir-item { animation-delay: 0.2s; }
+.dropdown-menu.show li:nth-child(7) .nav-acilir-item { animation-delay: 0.24s; }
+.dropdown-menu.show li:nth-child(n+8) .nav-acilir-item { animation-delay: 0.28s; }
+
+@keyframes ftMenuOge {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 11.8 Tur Detay: fiyat nabzı & program zaman çizelgesi girişi */
+.td-rezervasyon.td-fiyat-nabiz { animation: tdFiyatNabiz 0.6s var(--hareket-egri); }
+
+@keyframes tdFiyatNabiz {
+  40% { box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.35), var(--golge-derin); }
+}
+
+.td-zaman-cizelgesi.td-cizim-hazir::before {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.4s var(--hareket-egri);
+}
+
+.td-zaman-cizelgesi.td-cizim-hazir.td-cizildi::before { transform: scaleY(1); }
+
+.td-zaman-cizelgesi.td-cizim-hazir > li {
+  opacity: 0;
+  transform: translate3d(-18px, 0, 0);
+  transition: opacity 0.6s var(--hareket-egri), transform 0.6s var(--hareket-egri);
+  transition-delay: calc(var(--sira, 0) * 120ms);
+}
+
+.td-zaman-cizelgesi.td-cizim-hazir.td-cizildi > li { opacity: 1; transform: none; }
+
+/* 11.9 Sakin Mod: tüm v2 hareketleri durur, içerik son hâlinde görünür */
+body.ft-sakin-mod .ft-kalkis-perde,
+body.ft-sakin-mod .ft-bulut,
+body.ft-sakin-mod .ft-altbilgi-jet,
+body.ft-sakin-mod .ft-parilti { display: none; }
+
+body.ft-sakin-mod .sayfa-vitrini::before,
+body.ft-sakin-mod .sayfa-vitrin-baslik,
+body.ft-sakin-mod .sayfa-vitrin-aciklama,
+body.ft-sakin-mod .sayfa-ekmek-kirintisi,
+body.ft-sakin-mod .ftr-hale,
+body.ft-sakin-mod .dropdown-menu.show .nav-acilir-item { animation: none !important; }
+
+body.ft-sakin-mod .sayfa-vitrin-baslik::after,
+body.ft-sakin-mod .baslik-hazir .bolum-ana-baslik::after { transform: none; animation: none; }
+body.ft-sakin-mod .baslik-hazir .ust-baslik { opacity: 1; transform: none; }
+body.ft-sakin-mod .sayfa-vitrini > .container,
+body.ft-sakin-mod #anaVitrin > .container { translate: none; }
+body.ft-sakin-mod .td-zaman-cizelgesi.td-cizim-hazir::before,
+body.ft-sakin-mod .td-zaman-cizelgesi.td-cizim-hazir > li { transform: none; opacity: 1; transition: none; }
+
+@media print {
+  .ft-kalkis-perde, .ft-bulut, .ft-altbilgi-jet, .ft-parilti, .ft-rota-ayirici { display: none !important; }
+}

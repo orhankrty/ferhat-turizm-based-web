@@ -287,8 +287,18 @@ document.addEventListener("DOMContentLoaded", function () {
   // 5. SEKME İÇERİKLERİ
   // ---------------------------------------------------------------------------
   $("tdProgram").innerHTML = tur.program.map(function (g, i) {
-    return '<li class="td-gun"><span class="td-gun-no" aria-hidden="true">' + (i + 1) + '</span><div><h3>' + (i + 1) + ". Gün · " + kacis(g.baslik) + "</h3><p>" + kacis(g.metin) + "</p></div></li>";
+    return '<li class="td-gun" style="--sira:' + i + '"><span class="td-gun-no" aria-hidden="true">' + (i + 1) + '</span><div><h3>' + (i + 1) + ". Gün · " + kacis(g.baslik) + "</h3><p>" + kacis(g.metin) + "</p></div></li>";
   }).join("");
+  // Program çizelgesi görünür olunca dikey rota çizilir, günler sırayla belirir
+  (function () {
+    const cizelge = $("tdProgram");
+    if (!cizelge || !("IntersectionObserver" in window)) return;
+    cizelge.classList.add("td-cizim-hazir");
+    const goz = new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) { cizelge.classList.add("td-cizildi"); goz.disconnect(); }
+    }, { threshold: 0.15 });
+    goz.observe(cizelge);
+  })();
   $("tdDahil").innerHTML = tur.dahil.map(function (d) { return "<li>" + kacis(d) + "</li>"; }).join("");
   $("tdHaric").innerHTML = tur.haric.map(function (d) { return "<li>" + kacis(d) + "</li>"; }).join("");
 
@@ -399,6 +409,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const sigorta = sigortaEl.checked ? 18 * kisi : 0;
     const transfer = transferEl.checked ? 45 * Math.ceil(kisi / 3) : 0;
     const toplam = turTutar + odaTutar + sigorta + transfer;
+    const onceki = sonHesap ? sonHesap.toplam : toplam;
 
     const satirlar = [[yetiskin + " yetişkin × " + para(tur.fiyat), tur.fiyat * yetiskin]];
     if (cocuk) satirlar.push([cocuk + " çocuk (%50 indirimli)", tur.fiyat * COCUK_ORANI * cocuk]);
@@ -407,13 +418,29 @@ document.addEventListener("DOMContentLoaded", function () {
     if (transfer) satirlar.push(["VIP transfer", transfer]);
     $("tdDokum").innerHTML = satirlar.map(function (s) { return "<dt>" + s[0] + "</dt><dd>" + para(s[1]) + "</dd>"; }).join("");
 
-    $("tdToplam").textContent = para(toplam);
-    $("tdMobilToplam").textContent = para(toplam);
+    toplamiSay(onceki, toplam);
     $("tdBazFiyat").textContent = para(tur.fiyat);
     document.querySelectorAll(".td-rez-ekstra em[data-usd], .td-oda b[data-usd]").forEach(function (el) {
       el.textContent = para(parseFloat(el.getAttribute("data-usd")));
     });
     sonHesap = { yetiskin: yetiskin, cocuk: cocuk, oda: oda, toplam: toplam };
+  }
+
+  // Toplam fiyat değişince eski değerden yeniye sayarak akar; kart kısa bir altın vurgu alır
+  let sayimKare = 0;
+  function toplamiSay(eski, yeni) {
+    const yaz = function (d) { $("tdToplam").textContent = para(d); $("tdMobilToplam").textContent = para(d); };
+    cancelAnimationFrame(sayimKare);
+    if (eski === yeni || document.body.classList.contains("ft-sakin-mod")) { yaz(yeni); return; }
+    const kart = $("tdRezervasyon");
+    if (kart) { kart.classList.remove("td-fiyat-nabiz"); void kart.offsetWidth; kart.classList.add("td-fiyat-nabiz"); }
+    const bas = performance.now(), sure = 520;
+    (function adim(simdi) {
+      const o = Math.min(1, (simdi - bas) / sure);
+      const e = 1 - Math.pow(1 - o, 3);
+      yaz(o < 1 ? Math.round(eski + (yeni - eski) * e) : yeni);
+      if (o < 1) sayimKare = requestAnimationFrame(adim);
+    })(bas);
   }
 
   document.querySelectorAll(".td-sayac-btn").forEach(function (b) {
