@@ -197,8 +197,26 @@
     </div>
   </section>
 
+  <!-- FİLO ÖZETİ & HIZLI GEÇİŞ -->
+  <section class="ft-sayfa-ozet" aria-label="Filo özeti">
+    <div class="container">
+      <div class="ft-ozet-izgara">
+        <div class="ft-ozet-kart"><span class="ft-ozet-ikon" data-ft-ikon="ucak"></span><div><strong>3</strong><small>Özel Yolcu Uçağı</small></div></div>
+        <div class="ft-ozet-kart"><span class="ft-ozet-ikon" data-ft-ikon="otobus"></span><div><strong>80</strong><small>Lüks Kara Aracı</small></div></div>
+        <div class="ft-ozet-kart"><span class="ft-ozet-ikon" data-ft-ikon="saat"></span><div><strong>4,2 yıl</strong><small>Ortalama Filo Yaşı</small></div></div>
+        <div class="ft-ozet-kart"><span class="ft-ozet-ikon" data-ft-ikon="kalkan"></span><div><strong>%99,8</strong><small>Zamanında Kalkış</small></div></div>
+      </div>
+      <nav class="ft-hizli-gecis" aria-label="Sayfa içi hızlı geçiş">
+        <a href="#havaFilosu"><span data-ft-ikon="ucak" data-ft-boy="18"></span>Hava Filosu</a>
+        <a href="#karaFilosu"><span data-ft-ikon="otobus" data-ft-boy="18"></span>Kara Filosu</a>
+        <a href="#kabinKiyas"><span data-ft-ikon="koltuk" data-ft-boy="18"></span>Kabin Kıyaslama</a>
+        <a href="bilet-detay.html" class="ft-hizli-gecis-cta"><span data-ft-ikon="bilet" data-ft-boy="18"></span>Bilet Al</a>
+      </nav>
+    </div>
+  </section>
+
   <!-- HAVA FİLOSU BÖLÜMÜ (3 UÇAK) -->
-  <section class="bolum bolum-beyaz">
+  <section class="bolum bolum-beyaz" id="havaFilosu">
     <div class="container">
       <div class="bolum-baslik">
         <span class="ust-baslik">Gökyüzündeki Kanatlarımız</span>
@@ -242,7 +260,7 @@
           </div>
           <div class="filo-icerik">
             <span class="filo-tur-etiket">Hava Filosu &middot; Uçak 2</span>
-            <h3 class="filo-baslik">FT-Boeing 737-800 (Nil Şahini)</h3>
+            <h3 class="filo-baslik">FT-Boeing <span class="text-nowrap">737-800</span> (Nil Şahini)</h3>
             <p class="filo-aciklama">
               Kahire - Riyad ve Dubai arasındaki karşılıklı seferlerimizde güvenli, dakik ve yüksek bagaj hacimli seyahat çözümü.
             </p>
@@ -268,7 +286,7 @@
           </div>
           <div class="filo-icerik">
             <span class="filo-tur-etiket">Hava Filosu &middot; Uçak 3</span>
-            <h3 class="filo-baslik">FT-Embraer E195-E2 (Körfez Yıldızı)</h3>
+            <h3 class="filo-baslik">FT-Embraer <span class="text-nowrap">E195-E2</span> (Körfez Yıldızı)</h3>
             <p class="filo-aciklama">
               2+2 koltuk düzeni sayesinde orta koltuksuz, ferah ve hızlı bölgesel transfer uçağımız.
             </p>
@@ -292,7 +310,7 @@
   </section>
 
   <!-- KARA FİLOSU BÖLÜMÜ (80 ARAÇ) -->
-  <section class="bolum bolum-acik">
+  <section class="bolum bolum-acik" id="karaFilosu">
     <div class="container">
       <div class="bolum-baslik">
         <span class="ust-baslik">Yollardaki Gücümüz</span>
@@ -392,7 +410,7 @@
       </div>
 
       <!-- İNTERAKTİF HAVA vs. KARA VIP KABİN KIYASLAMA PERDESİ -->
-      <div class="mt-5">
+      <div class="mt-5" id="kabinKiyas">
         <div class="bolum-baslik mb-4">
           <span class="ust-baslik">✦ Etkileşimli Kıyaslama</span>
           <h3 class="h3 fw-bold text-primary mb-2">Hava Business &amp; 2+1 Kara Kabinini Canlı Karşılaştırın</h3>
