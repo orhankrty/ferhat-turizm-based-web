@@ -11575,3 +11575,88 @@ main:focus {
 .u-cam-altin { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(212, 175, 55, 0.4); }
 .u-lacivert-altin-kenar { background: var(--ana-renk); border: 1px solid rgba(212, 175, 55, 0.45); }
 .u-altin-rozet-zemin { background: rgba(212, 175, 55, 0.12); border: 1px solid rgba(212, 175, 55, 0.35); color: var(--ana-renk); }
+
+/* 10.15 Yazdırma Stili — Tur programı, bilet ve sepet özeti temiz çıktı verir */
+@media print {
+  @page { margin: 14mm; }
+
+  html, body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .site-ustbilgi,
+  .site-altbilgi,
+  .ft-preloader,
+  .icerige-atla,
+  .ft-seyahat-kiti,
+  .canli-destek-kapsayici,
+  .basa-don-butonu,
+  .td-mobil-cta,
+  .td-sekmeler,
+  .td-galeri,
+  .td-benzer-izgara,
+  .td-isik-kutusu,
+  .ft-kayan-serit,
+  .ft-guven-serit,
+  video,
+  iframe,
+  canvas,
+  form button,
+  .ozel-buton {
+    display: none !important;
+  }
+
+  .sayfa-vitrini,
+  .td-vitrin {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 0 8mm !important;
+    background: none !important;
+    color: #000 !important;
+  }
+
+  .sayfa-vitrini *,
+  .td-vitrin * {
+    color: #000 !important;
+    text-shadow: none !important;
+  }
+
+  .bolum,
+  .bolum-ince {
+    padding: 6mm 0 !important;
+    background: none !important;
+  }
+
+  /* Sekmelerde gizli paneller çıktıda alt alta görünür */
+  .td-panel[hidden] { display: block !important; }
+  .td-panel { break-inside: avoid-page; border: 0 !important; box-shadow: none !important; }
+
+  .td-rezervasyon {
+    position: static !important;
+    box-shadow: none !important;
+    border: 1px solid #999 !important;
+  }
+
+  .animasyon-hazir {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+
+  section { content-visibility: visible !important; }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #555;
+  }
+
+  h1, h2, h3 { break-after: avoid; }
+  img { max-width: 100% !important; break-inside: avoid; }
+}
