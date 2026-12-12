@@ -4873,6 +4873,55 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
+  // 41B. ŞEHİRLER v3: canlı yerel saat + yapışkan gezinti çubuğunda scroll-spy & ilerleme
+  const sehirSaatleri = document.querySelectorAll("[data-sehir-saat]");
+  if (sehirSaatleri.length) {
+    const saatYaz = function () {
+      sehirSaatleri.forEach(function (el) {
+        try {
+          el.textContent = new Intl.DateTimeFormat("tr-TR", { timeZone: el.dataset.sehirSaat, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date());
+        } catch (e) {}
+      });
+    };
+    saatYaz();
+    setInterval(saatYaz, 30000);
+  }
+
+  const sacLinkler = document.querySelectorAll(".sac-link[data-sac]");
+  if (sacLinkler.length) {
+    const sacBolumler = Array.from(sacLinkler).map(function (l) { return document.getElementById(l.dataset.sac); }).filter(Boolean);
+    const sacIlerleme = document.getElementById("sacIlerleme");
+    let sacKare = 0;
+    const sacGuncelle = function () {
+      sacKare = 0;
+      const esik = window.innerHeight * 0.35;
+      let aktif = null;
+      sacBolumler.forEach(function (b) { if (b.getBoundingClientRect().top <= esik) aktif = b.id; });
+      sacLinkler.forEach(function (l) {
+        const evet = l.dataset.sac === aktif;
+        l.classList.toggle("aktif", evet);
+        if (evet) l.setAttribute("aria-current", "location"); else l.removeAttribute("aria-current");
+      });
+      if (sacIlerleme && sacBolumler.length) {
+        const ilk = sacBolumler[0].getBoundingClientRect().top + window.scrollY - esik;
+        const son = sacBolumler[sacBolumler.length - 1].getBoundingClientRect().top + window.scrollY - esik;
+        const oran = Math.min(1, Math.max(0, (window.scrollY - ilk) / Math.max(1, son - ilk)));
+        sacIlerleme.style.width = (oran * 100).toFixed(1) + "%";
+      }
+      // Mobilde etkin hapı görünür alana kaydır
+      const aktifLink = document.querySelector(".sac-link.aktif");
+      const kap = aktifLink && aktifLink.parentElement;
+      if (kap && kap.scrollWidth > kap.clientWidth) {
+        const hedef = aktifLink.offsetLeft - (kap.clientWidth - aktifLink.offsetWidth) / 2;
+        if (Math.abs(kap.scrollLeft - hedef) > 8) kap.scrollTo({ left: hedef, behavior: "smooth" });
+      }
+    };
+    window.addEventListener("scroll", function () { if (!sacKare) sacKare = requestAnimationFrame(sacGuncelle); }, { passive: true });
+    window.addEventListener("resize", sacGuncelle, { passive: true });
+    sacGuncelle();
+  }
+
+
   // 42. Mobilde Yüzen Butonlar: aşağı kaydırırken içerikten çekilir, yukarı kaydırınca geri gelir
   const mobilSorgu = window.matchMedia("(max-width: 767.98px)");
   let sonKaydirma = window.scrollY;

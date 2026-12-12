@@ -194,60 +194,70 @@
     </div>
   </section>
 
-  <!-- HIZLI ŞEHİR ATLAMA ÇUBUĞU -->
-  <div class="sehir-atlama-cubugu">
-    <div class="container d-flex flex-wrap justify-content-center gap-2">
-      <a href="#baku" class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-2"><img src="assets/img/bayrak-azerbaycan.svg" alt="Bakü" class="sehir-mini-bayrak" decoding="async"> Bakü</a>
-      <a href="#dubai" class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-2"><img src="assets/img/bayrak-bae.svg" alt="Dubai" class="sehir-mini-bayrak" decoding="async"> Dubai</a>
-      <a href="#riyad" class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-2"><img src="assets/img/bayrak-suudi.svg" alt="Riyad" class="sehir-mini-bayrak" decoding="async"> Riyad</a>
-      <a href="#kahire" class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-2"><img src="assets/img/bayrak-misir.svg" alt="Kahire" class="sehir-mini-bayrak" decoding="async"> Kahire</a>
-      <a href="#karsilastirma" class="btn btn-sm btn-warning text-dark fw-bold">📊 Şehir Karşılaştırma Tablosu</a>
+  <!-- YAPIŞKAN ŞEHİR GEZİNTİ ÇUBUĞU (scroll-spy) -->
+  <nav class="sehir-atlama-cubugu" aria-label="Şehirler arası hızlı geçiş">
+    <div class="container">
+      <div class="sac-ic">
+        <a href="#baku" class="sac-link sehir-baku" data-sac="baku"><span class="sac-no">01</span><img src="assets/img/bayrak-azerbaycan.svg" alt="" class="sac-bayrak" decoding="async"><span class="sac-ad">Bakü</span></a>
+        <a href="#dubai" class="sac-link sehir-dubai" data-sac="dubai"><span class="sac-no">02</span><img src="assets/img/bayrak-bae.svg" alt="" class="sac-bayrak" decoding="async"><span class="sac-ad">Dubai</span></a>
+        <a href="#riyad" class="sac-link sehir-riyad" data-sac="riyad"><span class="sac-no">03</span><img src="assets/img/bayrak-suudi.svg" alt="" class="sac-bayrak" decoding="async"><span class="sac-ad">Riyad</span></a>
+        <a href="#kahire" class="sac-link sehir-kahire" data-sac="kahire"><span class="sac-no">04</span><img src="assets/img/bayrak-misir.svg" alt="" class="sac-bayrak" decoding="async"><span class="sac-ad">Kahire</span></a>
+        <a href="#karsilastirma" class="sac-link sac-kiyas" data-sac="karsilastirma"><span class="sac-ikon" aria-hidden="true">📊</span><span class="sac-ad">Karşılaştır</span></a>
+      </div>
+      <div class="sac-ilerleme" aria-hidden="true"><span id="sacIlerleme"></span></div>
     </div>
-  </div>
+  </nav>
 
   <!-- 1. BAKÜ (AZERBAYCAN) -->
-  <section class="bolum bolum-beyaz" id="baku">
+  <section class="bolum bolum-beyaz sehir-blok sehir-baku" id="baku" aria-labelledby="sehirBaslik-baku">
     <div class="container">
+      <header class="sehir-bant">
+        <span class="sehir-bant-no" aria-hidden="true">01</span>
+        <img src="assets/img/bayrak-azerbaycan.svg" alt="" class="sehir-bant-bayrak" decoding="async">
+        <div class="sehir-bant-ad">
+          <strong>Bakü</strong>
+          <span>Azerbaycan &middot; Hazar'ın İncisi · Kafkasya</span>
+        </div>
+        <ul class="sehir-bant-meta">
+          <li><span class="sbm-ikon" aria-hidden="true">🕒</span><span><small>Yerel Saat</small><b data-sehir-saat="Asia/Baku">--:--</b></span></li>
+          <li><span class="sbm-ikon" aria-hidden="true">🛫</span><span><small>Havalimanı</small><b>GYD</b></span></li>
+          <li><span class="sbm-ikon" aria-hidden="true">🌤️</span><span><small>Yıllık Ort.</small><b>15°C</b></span></li>
+        </ul>
+      </header>
       <div class="row g-4 align-items-center mb-4">
         <div class="col-lg-6">
-          <div class="d-flex align-items-center gap-2 mb-2">
-            <img src="assets/img/bayrak-azerbaycan.svg" alt="Azerbaycan" class="bayrak-simge" decoding="async">
-            <span class="ust-baslik m-0">Hazar'ın İncisi &middot; Kafkasya</span>
-          </div>
-          <h2 class="bolum-ana-baslik text-start mb-3">Bakü — Ateşler Ülkesinin Modern Başkenti</h2>
-          <p class="text-secondary">
+          <h2 class="bolum-ana-baslik text-start mb-3" id="sehirBaslik-baku">Bakü — Ateşler Ülkesinin Modern Başkenti</h2>
+          <p class="sehir-tanitim-metin">
             UNESCO Dünya Mirası listesindeki tarihi İçerişehir surları ile modern Alev Kuleleri'ni aynı ufukta buluşturan Bakü; sıcak misafirperverliği, rüzgarlı Hazar Bulvarı, sanat müzeleri ve eşsiz Kafkas gastronomisiyle yılın dört mevsimi büyüleyici bir destinasyondur.
           </p>
-          <div class="d-flex flex-wrap gap-2 mt-3">
-            <a href="turlar.html" class="ozel-buton ozel-buton-altin btn-sm">Bakü Turlarını İncele</a>
-            <a href="sube-tanitim.html#baku" class="ozel-buton ozel-buton-lacivert btn-sm">Bakü Şubemiz &rarr;</a>
-          </div>
         </div>
         <div class="col-lg-6">
-          <img src="assets/img/ft-baku-ozel.jpg" alt="Bakü Hazar Manzarası" class="rounded-4 shadow-lg w-100 sehir-vitrin-gorsel" decoding="async" loading="lazy">
+          <img src="assets/img/ft-baku-ozel.jpg" alt="Bakü Hazar Manzarası" class="w-100 sehir-vitrin-gorsel" decoding="async" loading="lazy">
         </div>
       </div>
 
+      <h3 class="sehir-alt-baslik"><span class="sab-ikon" aria-hidden="true">📍</span>Bir Bakışta</h3>
       <div class="sehir-bilgi-seridi">
-        <div class="sehir-bilgi-kutu"><small>Para Birimi</small><strong>Manat (AZN)</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Saat Dilimi</small><strong>UTC +4</strong></div>
-        <div class="sehir-bilgi-kutu"><small>En İyi Mevsim</small><strong>Nisan – Ekim</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Havalimanı</small><strong>Haydar Aliyev (GYD)</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Vize Durumu</small><strong>Vizesiz (90 gün)</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Dil</small><strong>Azerbaycan Türkçesi</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">💱</span><small>Para Birimi</small><strong>Manat (AZN)</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">⏱️</span><small>Saat Dilimi</small><strong>UTC +4</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">☀️</span><small>En İyi Mevsim</small><strong>Nisan – Ekim</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">🛫</span><small>Havalimanı</small><strong>Haydar Aliyev (GYD)</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">🛂</span><small>Vize Durumu</small><strong>Vizesiz (90 gün)</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">💬</span><small>Dil</small><strong>Azerbaycan Türkçesi</strong></div>
       </div>
 
-      <h3 class="sehir-pratik-baslik">Seyahat Öncesi Bilmeniz Gerekenler</h3>
+      <h3 class="sehir-alt-baslik"><span class="sab-ikon" aria-hidden="true">🧳</span>Seyahat Öncesi Bilmeniz Gerekenler</h3>
       <div class="sehir-bilgi-seridi sehir-bilgi-seridi-pratik">
-        <div class="sehir-bilgi-kutu"><small>Priz & Voltaj</small><strong>Tip C / F · 220V</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Acil Numara</small><strong>112</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Kıyafet</small><strong>Rahat; dini mekânda kapalı</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Bahşiş</small><strong>Restoranda %5–10</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Şehir İçi</small><strong>Metro & BakıKart</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Ferhat İpucu</small><strong>Hazar rüzgârına hırka alın</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">⚡</span><small>Priz & Voltaj</small><strong>Tip C / F · 220V</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">📞</span><small>Acil Numara</small><strong>112</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">🧳</span><small>Kıyafet</small><strong>Rahat; dini mekânda kapalı</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">💳</span><small>Bahşiş</small><strong>Restoranda %5–10</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">🚗</span><small>Şehir İçi</small><strong>Metro & BakıKart</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">✨</span><small>Ferhat İpucu</small><strong>Hazar rüzgârına hırka alın</strong></div>
       </div>
 
-      <div class="row g-4">
+      <h3 class="sehir-alt-baslik"><span class="sab-ikon" aria-hidden="true">✨</span>Mutlaka Görülmesi Gerekenler</h3>
+      <div class="row g-4 sehir-yer-izgara">
         <div class="col-md-4">
           <div class="sehir-yer-karti">
             <div>
@@ -279,53 +289,68 @@
           </div>
         </div>
       </div>
+      <div class="sehir-cta-serit">
+        <p class="sehir-cta-metin"><strong>Bakü</strong> seyahatinizi planlayın</p>
+        <div class="sehir-cta-eylem">
+          <a href="turlar.html?varis=baku" class="sehir-cta-btn">🌟 Bakü Turları</a>
+          <a href="sube-tanitim.html#baku" class="sehir-cta-btn">🏢 Bakü Şubesi</a>
+          <a href="bilet-detay.html?hat=dubai-baku" class="sehir-cta-btn sehir-cta-ana">✈️ Bakü Bileti Al</a>
+        </div>
+      </div>
       <div class="ft-rota-ayirici" data-kalkis="GYD" data-varis="DXB"></div>
     </div>
   </section>
 
   <!-- 2. DUBAİ (BAE) -->
-  <section class="bolum bolum-acik" id="dubai">
+  <section class="bolum bolum-acik sehir-blok sehir-dubai" id="dubai" aria-labelledby="sehirBaslik-dubai">
     <div class="container">
+      <header class="sehir-bant">
+        <span class="sehir-bant-no" aria-hidden="true">02</span>
+        <img src="assets/img/bayrak-bae.svg" alt="" class="sehir-bant-bayrak" decoding="async">
+        <div class="sehir-bant-ad">
+          <strong>Dubai</strong>
+          <span>Birleşik Arap Emirlikleri &middot; Geleceğin Metropolü · Körfez</span>
+        </div>
+        <ul class="sehir-bant-meta">
+          <li><span class="sbm-ikon" aria-hidden="true">🕒</span><span><small>Yerel Saat</small><b data-sehir-saat="Asia/Dubai">--:--</b></span></li>
+          <li><span class="sbm-ikon" aria-hidden="true">🛫</span><span><small>Havalimanı</small><b>DXB</b></span></li>
+          <li><span class="sbm-ikon" aria-hidden="true">🌤️</span><span><small>Yıllık Ort.</small><b>28°C</b></span></li>
+        </ul>
+      </header>
       <div class="row g-4 align-items-center mb-4">
         <div class="col-lg-6 order-lg-2">
-          <div class="d-flex align-items-center gap-2 mb-2">
-            <img src="assets/img/bayrak-bae.svg" alt="BAE" class="bayrak-simge" decoding="async">
-            <span class="ust-baslik m-0">Geleceğin Metropolü &middot; Körfez</span>
-          </div>
-          <h2 class="bolum-ana-baslik text-start mb-3">Dubai — Gökyüzü, Lüks ve Çölün Eşsiz Uyumu</h2>
-          <p class="text-secondary">
+          <h2 class="bolum-ana-baslik text-start mb-3" id="sehirBaslik-dubai">Dubai — Gökyüzü, Lüks ve Çölün Eşsiz Uyumu</h2>
+          <p class="sehir-tanitim-metin">
             Dünyanın en yüksek yapısı Burj Khalifa, yapay palmiye adaları, 4x4 çöl safarileri ve küresel alışveriş festivalleriyle Dubai; hem kurumsal iş seyahatlerinin hem de aile tatillerinin gözde merkezidir.
           </p>
-          <div class="d-flex flex-wrap gap-2 mt-3">
-            <a href="turlar.html" class="ozel-buton ozel-buton-altin btn-sm">Dubai Turlarını İncele</a>
-            <a href="sube-tanitim.html#dubai" class="ozel-buton ozel-buton-lacivert btn-sm">Dubai Şubemiz &rarr;</a>
-          </div>
         </div>
         <div class="col-lg-6 order-lg-1">
-          <img src="assets/img/ft-dubai-ozel.jpg" alt="Dubai Burj Khalifa ve Marina" class="rounded-4 shadow-lg w-100 sehir-vitrin-gorsel" decoding="async" loading="lazy">
+          <img src="assets/img/ft-dubai-ozel.jpg" alt="Dubai Burj Khalifa ve Marina" class="w-100 sehir-vitrin-gorsel" decoding="async" loading="lazy">
         </div>
       </div>
 
+      <h3 class="sehir-alt-baslik"><span class="sab-ikon" aria-hidden="true">📍</span>Bir Bakışta</h3>
       <div class="sehir-bilgi-seridi">
-        <div class="sehir-bilgi-kutu"><small>Para Birimi</small><strong>Dirhem (AED)</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Saat Dilimi</small><strong>UTC +4</strong></div>
-        <div class="sehir-bilgi-kutu"><small>En İyi Mevsim</small><strong>Kasım – Mart</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Havalimanı</small><strong>Dubai Int. (DXB)</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Vize Durumu</small><strong>48 Saat E-Vize</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Dil</small><strong>Arapça / İngilizce</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">💱</span><small>Para Birimi</small><strong>Dirhem (AED)</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">⏱️</span><small>Saat Dilimi</small><strong>UTC +4</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">☀️</span><small>En İyi Mevsim</small><strong>Kasım – Mart</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">🛫</span><small>Havalimanı</small><strong>Dubai Int. (DXB)</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">🛂</span><small>Vize Durumu</small><strong>48 Saat E-Vize</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">💬</span><small>Dil</small><strong>Arapça / İngilizce</strong></div>
       </div>
 
-      <h3 class="sehir-pratik-baslik">Seyahat Öncesi Bilmeniz Gerekenler</h3>
+      <h3 class="sehir-alt-baslik"><span class="sab-ikon" aria-hidden="true">🧳</span>Seyahat Öncesi Bilmeniz Gerekenler</h3>
       <div class="sehir-bilgi-seridi sehir-bilgi-seridi-pratik">
-        <div class="sehir-bilgi-kutu"><small>Priz & Voltaj</small><strong>Tip G · 230V (adaptör)</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Acil Numara</small><strong>999 polis · 998 ambulans</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Kıyafet</small><strong>Ölçülü; AVM'de omuz kapalı</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Bahşiş</small><strong>Restoranda %10</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Şehir İçi</small><strong>Metro & Nol Kart</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Ferhat İpucu</small><strong>Yazın 45°C · bol su için</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">⚡</span><small>Priz & Voltaj</small><strong>Tip G · 230V (adaptör)</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">📞</span><small>Acil Numara</small><strong>999 polis · 998 ambulans</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">🧳</span><small>Kıyafet</small><strong>Ölçülü; AVM'de omuz kapalı</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">💳</span><small>Bahşiş</small><strong>Restoranda %10</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">🚗</span><small>Şehir İçi</small><strong>Metro & Nol Kart</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">✨</span><small>Ferhat İpucu</small><strong>Yazın 45°C · bol su için</strong></div>
       </div>
 
-      <div class="row g-4">
+      <h3 class="sehir-alt-baslik"><span class="sab-ikon" aria-hidden="true">✨</span>Mutlaka Görülmesi Gerekenler</h3>
+      <div class="row g-4 sehir-yer-izgara">
         <div class="col-md-4">
           <div class="sehir-yer-karti">
             <div>
@@ -357,53 +382,68 @@
           </div>
         </div>
       </div>
+      <div class="sehir-cta-serit">
+        <p class="sehir-cta-metin"><strong>Dubai</strong> seyahatinizi planlayın</p>
+        <div class="sehir-cta-eylem">
+          <a href="turlar.html?varis=dubai" class="sehir-cta-btn">🌟 Dubai Turları</a>
+          <a href="sube-tanitim.html#dubai" class="sehir-cta-btn">🏢 Dubai Şubesi</a>
+          <a href="bilet-detay.html?hat=baku-dubai" class="sehir-cta-btn sehir-cta-ana">✈️ Dubai Bileti Al</a>
+        </div>
+      </div>
       <div class="ft-rota-ayirici" data-kalkis="DXB" data-varis="RUH"></div>
     </div>
   </section>
 
   <!-- 3. RİYAD (SUUDİ ARABİSTAN) -->
-  <section class="bolum bolum-beyaz" id="riyad">
+  <section class="bolum bolum-beyaz sehir-blok sehir-riyad" id="riyad" aria-labelledby="sehirBaslik-riyad">
     <div class="container">
+      <header class="sehir-bant">
+        <span class="sehir-bant-no" aria-hidden="true">03</span>
+        <img src="assets/img/bayrak-suudi.svg" alt="" class="sehir-bant-bayrak" decoding="async">
+        <div class="sehir-bant-ad">
+          <strong>Riyad</strong>
+          <span>Suudi Arabistan &middot; Krallığın Kalbi · Necd</span>
+        </div>
+        <ul class="sehir-bant-meta">
+          <li><span class="sbm-ikon" aria-hidden="true">🕒</span><span><small>Yerel Saat</small><b data-sehir-saat="Asia/Riyadh">--:--</b></span></li>
+          <li><span class="sbm-ikon" aria-hidden="true">🛫</span><span><small>Havalimanı</small><b>RUH</b></span></li>
+          <li><span class="sbm-ikon" aria-hidden="true">🌤️</span><span><small>Yıllık Ort.</small><b>26°C</b></span></li>
+        </ul>
+      </header>
       <div class="row g-4 align-items-center mb-4">
         <div class="col-lg-6">
-          <div class="d-flex align-items-center gap-2 mb-2">
-            <img src="assets/img/bayrak-suudi.svg" alt="Suudi Arabistan" class="bayrak-simge" decoding="async">
-            <span class="ust-baslik m-0">Arap Yarımadasının Kalbi &middot; Vizyon 2030</span>
-          </div>
-          <h2 class="bolum-ana-baslik text-start mb-3">Riyad — Köklü Miras ve Yükselen Ticaret Başkenti</h2>
-          <p class="text-secondary">
+          <h2 class="bolum-ana-baslik text-start mb-3" id="sehirBaslik-riyad">Riyad — Köklü Miras ve Yükselen Ticaret Başkenti</h2>
+          <p class="sehir-tanitim-metin">
             Tarihi kerpiç mimarisiyle büyüleyen UNESCO mirası Diriyah'tan, gökyüzünü yaran Kingdom Centre Köprüsü'ne kadar Riyad; gelenekle çağdaş yaşamın en güçlü buluşma noktası ve 80 araçlık kara filomuzun ana üssüdür.
           </p>
-          <div class="d-flex flex-wrap gap-2 mt-3">
-            <a href="turlar.html" class="ozel-buton ozel-buton-altin btn-sm">Riyad Turlarını İncele</a>
-            <a href="sube-tanitim.html#riyad" class="ozel-buton ozel-buton-lacivert btn-sm">Riyad Şubemiz &rarr;</a>
-          </div>
         </div>
         <div class="col-lg-6">
-          <img src="assets/img/ft-riyad-ozel.jpg" alt="Riyad Kingdom Centre ve Diriyah" class="rounded-4 shadow-lg w-100 sehir-vitrin-gorsel" decoding="async" loading="lazy">
+          <img src="assets/img/ft-riyad-ozel.jpg" alt="Riyad Kingdom Centre ve Diriyah" class="w-100 sehir-vitrin-gorsel" decoding="async" loading="lazy">
         </div>
       </div>
 
+      <h3 class="sehir-alt-baslik"><span class="sab-ikon" aria-hidden="true">📍</span>Bir Bakışta</h3>
       <div class="sehir-bilgi-seridi">
-        <div class="sehir-bilgi-kutu"><small>Para Birimi</small><strong>Riyal (SAR)</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Saat Dilimi</small><strong>UTC +3</strong></div>
-        <div class="sehir-bilgi-kutu"><small>En İyi Mevsim</small><strong>Ekim – Mart</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Havalimanı</small><strong>Kral Halid (RUH)</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Vize Durumu</small><strong>Anında E-Vize</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Dil</small><strong>Arapça / İngilizce</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">💱</span><small>Para Birimi</small><strong>Riyal (SAR)</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">⏱️</span><small>Saat Dilimi</small><strong>UTC +3</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">☀️</span><small>En İyi Mevsim</small><strong>Ekim – Mart</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">🛫</span><small>Havalimanı</small><strong>Kral Halid (RUH)</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">🛂</span><small>Vize Durumu</small><strong>Anında E-Vize</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">💬</span><small>Dil</small><strong>Arapça / İngilizce</strong></div>
       </div>
 
-      <h3 class="sehir-pratik-baslik">Seyahat Öncesi Bilmeniz Gerekenler</h3>
+      <h3 class="sehir-alt-baslik"><span class="sab-ikon" aria-hidden="true">🧳</span>Seyahat Öncesi Bilmeniz Gerekenler</h3>
       <div class="sehir-bilgi-seridi sehir-bilgi-seridi-pratik">
-        <div class="sehir-bilgi-kutu"><small>Priz & Voltaj</small><strong>Tip G · 220V (adaptör)</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Acil Numara</small><strong>911</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Kıyafet</small><strong>Omuz ve diz kapalı</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Bahşiş</small><strong>İsteğe bağlı %10</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Şehir İçi</small><strong>Riyad Metro & taksi</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Ferhat İpucu</small><strong>Cuma öğle kapanışlarına dikkat</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">⚡</span><small>Priz & Voltaj</small><strong>Tip G · 220V (adaptör)</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">📞</span><small>Acil Numara</small><strong>911</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">🧳</span><small>Kıyafet</small><strong>Omuz ve diz kapalı</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">💳</span><small>Bahşiş</small><strong>İsteğe bağlı %10</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">🚗</span><small>Şehir İçi</small><strong>Riyad Metro & taksi</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">✨</span><small>Ferhat İpucu</small><strong>Cuma öğle kapanışlarına dikkat</strong></div>
       </div>
 
-      <div class="row g-4">
+      <h3 class="sehir-alt-baslik"><span class="sab-ikon" aria-hidden="true">✨</span>Mutlaka Görülmesi Gerekenler</h3>
+      <div class="row g-4 sehir-yer-izgara">
         <div class="col-md-4">
           <div class="sehir-yer-karti">
             <div>
@@ -435,53 +475,68 @@
           </div>
         </div>
       </div>
+      <div class="sehir-cta-serit">
+        <p class="sehir-cta-metin"><strong>Riyad</strong> seyahatinizi planlayın</p>
+        <div class="sehir-cta-eylem">
+          <a href="turlar.html?varis=riyad" class="sehir-cta-btn">🌟 Riyad Turları</a>
+          <a href="sube-tanitim.html#riyad" class="sehir-cta-btn">🏢 Riyad Şubesi</a>
+          <a href="bilet-detay.html?hat=dubai-riyad" class="sehir-cta-btn sehir-cta-ana">✈️ Riyad Bileti Al</a>
+        </div>
+      </div>
       <div class="ft-rota-ayirici" data-kalkis="RUH" data-varis="CAI"></div>
     </div>
   </section>
 
   <!-- 4. KAHİRE (MISIR) -->
-  <section class="bolum bolum-acik" id="kahire">
+  <section class="bolum bolum-acik sehir-blok sehir-kahire" id="kahire" aria-labelledby="sehirBaslik-kahire">
     <div class="container">
+      <header class="sehir-bant">
+        <span class="sehir-bant-no" aria-hidden="true">04</span>
+        <img src="assets/img/bayrak-misir.svg" alt="" class="sehir-bant-bayrak" decoding="async">
+        <div class="sehir-bant-ad">
+          <strong>Kahire</strong>
+          <span>Mısır &middot; Medeniyetlerin Beşiği · Nil</span>
+        </div>
+        <ul class="sehir-bant-meta">
+          <li><span class="sbm-ikon" aria-hidden="true">🕒</span><span><small>Yerel Saat</small><b data-sehir-saat="Africa/Cairo">--:--</b></span></li>
+          <li><span class="sbm-ikon" aria-hidden="true">🛫</span><span><small>Havalimanı</small><b>CAI</b></span></li>
+          <li><span class="sbm-ikon" aria-hidden="true">🌤️</span><span><small>Yıllık Ort.</small><b>22°C</b></span></li>
+        </ul>
+      </header>
       <div class="row g-4 align-items-center mb-4">
         <div class="col-lg-6 order-lg-2">
-          <div class="d-flex align-items-center gap-2 mb-2">
-            <img src="assets/img/bayrak-misir.svg" alt="Mısır" class="bayrak-simge" decoding="async">
-            <span class="ust-baslik m-0">Medeniyetlerin Beşiği &middot; Nil Nehri</span>
-          </div>
-          <h2 class="bolum-ana-baslik text-start mb-3">Kahire — Piramitlerin Gölgesinde 5.000 Yıllık Destan</h2>
-          <p class="text-secondary">
+          <h2 class="bolum-ana-baslik text-start mb-3" id="sehirBaslik-kahire">Kahire — Piramitlerin Gölgesinde 5.000 Yıllık Destan</h2>
+          <p class="sehir-tanitim-metin">
             Antik dünyanın ayakta kalan tek harikası Gize Piramitleri, görkemli Büyük Mısır Müzesi, tarihi Han el-Halili çarşısı ve huzurlu Nil tekne gezileriyle Kahire; her gezginin hayatında en az bir kez yaşaması gereken büyülü bir kültür başkentidir.
           </p>
-          <div class="d-flex flex-wrap gap-2 mt-3">
-            <a href="turlar.html" class="ozel-buton ozel-buton-altin btn-sm">Kahire Turlarını İncele</a>
-            <a href="sube-tanitim.html#kahire" class="ozel-buton ozel-buton-lacivert btn-sm">Kahire Şubemiz &rarr;</a>
-          </div>
         </div>
         <div class="col-lg-6 order-lg-1">
-          <img src="assets/img/ft-kahire-ozel.jpg" alt="Kahire Piramitler ve Nil" class="rounded-4 shadow-lg w-100 sehir-vitrin-gorsel" decoding="async" loading="lazy">
+          <img src="assets/img/ft-kahire-ozel.jpg" alt="Kahire Piramitler ve Nil" class="w-100 sehir-vitrin-gorsel" decoding="async" loading="lazy">
         </div>
       </div>
 
+      <h3 class="sehir-alt-baslik"><span class="sab-ikon" aria-hidden="true">📍</span>Bir Bakışta</h3>
       <div class="sehir-bilgi-seridi">
-        <div class="sehir-bilgi-kutu"><small>Para Birimi</small><strong>Mısır Lirası (EGP)</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Saat Dilimi</small><strong>UTC +2 / +3</strong></div>
-        <div class="sehir-bilgi-kutu"><small>En İyi Mevsim</small><strong>Ekim – Nisan</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Havalimanı</small><strong>Kahire Int. (CAI)</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Vize Durumu</small><strong>Kapıda / E-Vize</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Dil</small><strong>Arapça / İngilizce</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">💱</span><small>Para Birimi</small><strong>Mısır Lirası (EGP)</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">⏱️</span><small>Saat Dilimi</small><strong>UTC +2 / +3</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">☀️</span><small>En İyi Mevsim</small><strong>Ekim – Nisan</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">🛫</span><small>Havalimanı</small><strong>Kahire Int. (CAI)</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">🛂</span><small>Vize Durumu</small><strong>Kapıda / E-Vize</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">💬</span><small>Dil</small><strong>Arapça / İngilizce</strong></div>
       </div>
 
-      <h3 class="sehir-pratik-baslik">Seyahat Öncesi Bilmeniz Gerekenler</h3>
+      <h3 class="sehir-alt-baslik"><span class="sab-ikon" aria-hidden="true">🧳</span>Seyahat Öncesi Bilmeniz Gerekenler</h3>
       <div class="sehir-bilgi-seridi sehir-bilgi-seridi-pratik">
-        <div class="sehir-bilgi-kutu"><small>Priz & Voltaj</small><strong>Tip C / F · 220V</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Acil Numara</small><strong>122 polis · 123 ambulans</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Kıyafet</small><strong>Ölçülü; camide örtünme</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Bahşiş</small><strong>Bakşiş kültürü yaygın</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Şehir İçi</small><strong>Metro & çağrılı taksi</strong></div>
-        <div class="sehir-bilgi-kutu"><small>Ferhat İpucu</small><strong>Yalnızca şişe su tüketin</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">⚡</span><small>Priz & Voltaj</small><strong>Tip C / F · 220V</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">📞</span><small>Acil Numara</small><strong>122 polis · 123 ambulans</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">🧳</span><small>Kıyafet</small><strong>Ölçülü; camide örtünme</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">💳</span><small>Bahşiş</small><strong>Bakşiş kültürü yaygın</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">🚗</span><small>Şehir İçi</small><strong>Metro & çağrılı taksi</strong></div>
+        <div class="sehir-bilgi-kutu"><span class="sbk-ikon" aria-hidden="true">✨</span><small>Ferhat İpucu</small><strong>Yalnızca şişe su tüketin</strong></div>
       </div>
 
-      <div class="row g-4">
+      <h3 class="sehir-alt-baslik"><span class="sab-ikon" aria-hidden="true">✨</span>Mutlaka Görülmesi Gerekenler</h3>
+      <div class="row g-4 sehir-yer-izgara">
         <div class="col-md-4">
           <div class="sehir-yer-karti">
             <div>
@@ -513,6 +568,14 @@
           </div>
         </div>
       </div>
+      <div class="sehir-cta-serit">
+        <p class="sehir-cta-metin"><strong>Kahire</strong> seyahatinizi planlayın</p>
+        <div class="sehir-cta-eylem">
+          <a href="turlar.html?varis=kahire" class="sehir-cta-btn">🌟 Kahire Turları</a>
+          <a href="sube-tanitim.html#kahire" class="sehir-cta-btn">🏢 Kahire Şubesi</a>
+          <a href="bilet-detay.html?hat=riyad-kahire" class="sehir-cta-btn sehir-cta-ana">✈️ Kahire Bileti Al</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -523,8 +586,8 @@
         <span class="ust-baslik">Hızlı Seyahat Planlama</span>
         <h2 class="bolum-ana-baslik">4 Başkent Karşılaştırmalı Seyahat Matrisi</h2>
       </div>
-      <div class="table-responsive bg-white rounded-3 border shadow-sm p-3">
-        <table class="table table-hover align-middle mb-0 small">
+      <div class="table-responsive sehir-kiyas-kutu">
+        <table class="table align-middle mb-0 sehir-kiyas-tablo">
           <thead class="table-light">
             <tr>
               <th>Şehir</th>
@@ -536,37 +599,37 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td><strong>🇦🇿 Bakü (Azerbaycan)</strong></td>
+            <tr class="sehir-baku">
+              <td><a href="#baku" class="skt-sehir"><img src="assets/img/bayrak-azerbaycan.svg" alt="" class="sac-bayrak" decoding="async"><span><strong>Bakü</strong><small>Azerbaycan</small></span></a></td>
               <td>3 – 4 Gün</td>
               <td><span class="badge bg-success">Vizesiz / Kimlikle</span></td>
               <td>✈️ 3 Uçaklık Hava Filosu</td>
               <td><strong class="text-primary">$380</strong></td>
-              <td class="text-end"><a href="bilet-detay.html?tur=baku" class="btn btn-sm btn-outline-primary">Bilet Al</a></td>
+              <td class="text-end"><a href="bilet-detay.html?tur=baku" class="skt-btn">Bilet Al →</a></td>
             </tr>
-            <tr>
-              <td><strong>🇦🇪 Dubai (BAE)</strong></td>
+            <tr class="sehir-dubai">
+              <td><a href="#dubai" class="skt-sehir"><img src="assets/img/bayrak-bae.svg" alt="" class="sac-bayrak" decoding="async"><span><strong>Dubai</strong><small>BAE</small></span></a></td>
               <td>4 – 5 Gün</td>
               <td><span class="badge bg-primary">48 Saat E-Vize</span></td>
               <td>✈️ Uçak + 🚌 2+1 Otobüs</td>
               <td><strong class="text-primary">$520</strong></td>
-              <td class="text-end"><a href="bilet-detay.html?tur=dubai" class="btn btn-sm btn-outline-primary">Bilet Al</a></td>
+              <td class="text-end"><a href="bilet-detay.html?tur=dubai" class="skt-btn">Bilet Al →</a></td>
             </tr>
-            <tr>
-              <td><strong>🇸🇦 Riyad (S. Arabistan)</strong></td>
+            <tr class="sehir-riyad">
+              <td><a href="#riyad" class="skt-sehir"><img src="assets/img/bayrak-suudi.svg" alt="" class="sac-bayrak" decoding="async"><span><strong>Riyad</strong><small>S. Arabistan</small></span></a></td>
               <td>3 – 4 Gün</td>
               <td><span class="badge bg-info text-dark">Anında E-Vize</span></td>
               <td>✈️ Uçak + 🚌 80 Araçlık Filo</td>
               <td><strong class="text-primary">$310</strong></td>
-              <td class="text-end"><a href="bilet-detay.html?tur=riyad" class="btn btn-sm btn-outline-primary">Bilet Al</a></td>
+              <td class="text-end"><a href="bilet-detay.html?tur=riyad" class="skt-btn">Bilet Al →</a></td>
             </tr>
-            <tr>
-              <td><strong>🇪🇬 Kahire (Mısır)</strong></td>
+            <tr class="sehir-kahire">
+              <td><a href="#kahire" class="skt-sehir"><img src="assets/img/bayrak-misir.svg" alt="" class="sac-bayrak" decoding="async"><span><strong>Kahire</strong><small>Mısır</small></span></a></td>
               <td>4 – 5 Gün</td>
               <td><span class="badge bg-warning text-dark">Kapıda / E-Vize</span></td>
               <td>✈️ Direkt Uçak Seferi</td>
               <td><strong class="text-primary">$440</strong></td>
-              <td class="text-end"><a href="bilet-detay.html?tur=kahire" class="btn btn-sm btn-outline-primary">Bilet Al</a></td>
+              <td class="text-end"><a href="bilet-detay.html?tur=kahire" class="skt-btn">Bilet Al →</a></td>
             </tr>
           </tbody>
         </table>
