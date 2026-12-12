@@ -6915,22 +6915,38 @@ body.preloader-aktif .ft-imlec-halka {
 }
 
 /* Kaydırmayla Uçan Altın Jet (Üst Altın İlerleme Çubuğu Ucunda) */
+/* Kaydırma çizgisi + uçak: uçak çizginin dikey merkezine oturur, burnu çizginin ucunu taşır.
+   Çizgi navbar'ın üst kenarından 7px içeride akar; 3px kalınlık, merkez = 8.5px. */
+.sayfa-ilerleme-cubugu {
+  top: 7px;
+  height: 3px;
+  border-radius: 0 999px 999px 0;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.15), #d4af37 40%, #fde68a);
+  box-shadow: 0 0 8px rgba(253, 230, 138, 0.55);
+}
+
 .ft-scroll-jet {
   position: fixed;
-  top: 1px;
+  top: 0;
   left: 0;
   z-index: 1205;
-  width: 24px;
-  height: 18px;
+  width: 26px;
+  height: 17px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   pointer-events: none;
   opacity: 0;
   color: #fde68a;
-  filter: drop-shadow(0 0 8px rgba(253, 230, 138, 0.95));
+  filter: drop-shadow(0 0 6px rgba(253, 230, 138, 0.9));
   will-change: transform, opacity;
   transition: opacity 0.25s ease;
+}
+
+.ft-scroll-jet svg {
+  display: block;
+  width: 17px;
+  height: 17px;
 }
 
 .ft-scroll-jet.gorunur {
@@ -11150,67 +11166,6 @@ body.ft-sakin-mod .kayip-rota-ucak { animation: none; offset-distance: 100%; }
    transform / opacity / stroke kullanılır (GPU dostu).
    ========================================================================== */
 
-/* 11.1 "Kalkış" Sayfa Geçiş Perdesi (preloader perdesiyle aynı doku) */
-.ft-kalkis-perde {
-  position: fixed;
-  inset: 0;
-  z-index: 2100;
-  pointer-events: none;
-  visibility: hidden;
-}
-
-.ft-kalkis-perde.aktif {
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.ft-kalkis-yarim {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 50.5%;
-  background: radial-gradient(circle at 50% 50%, #0b2238 0%, #051222 65%, #030b16 100%);
-  transition: transform 0.46s cubic-bezier(0.76, 0, 0.24, 1);
-  will-change: transform;
-}
-
-.ft-kalkis-ust { top: 0; transform: translate3d(0, -102%, 0); border-bottom: 1px solid rgba(212, 175, 55, 0.22); }
-.ft-kalkis-alt { bottom: 0; transform: translate3d(0, 102%, 0); border-top: 1px solid rgba(212, 175, 55, 0.22); }
-.ft-kalkis-perde.aktif .ft-kalkis-yarim { transform: translate3d(0, 0, 0); }
-
-.ft-kalkis-dikis {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  height: 2px;
-  margin-top: -1px;
-  background: linear-gradient(90deg, transparent, rgba(253, 230, 138, 0.95) 50%, transparent);
-  transform: scaleX(0);
-  opacity: 0;
-  transition: transform 0.5s 0.22s var(--hareket-egri), opacity 0.2s 0.22s;
-}
-
-.ft-kalkis-perde.aktif .ft-kalkis-dikis { transform: scaleX(1); opacity: 1; }
-
-.ft-kalkis-jet {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  margin-top: -15px;
-  color: #fde68a;
-  filter: drop-shadow(0 0 14px rgba(253, 230, 138, 0.85));
-  transform: translate3d(-60px, 0, 0);
-}
-
-.ft-kalkis-perde.aktif .ft-kalkis-jet {
-  animation: ftKalkisJet 0.62s 0.16s cubic-bezier(0.55, 0, 0.25, 1) forwards;
-}
-
-@keyframes ftKalkisJet {
-  to { transform: translate3d(calc(100vw + 60px), -6px, 0); }
-}
-
 /* 11.2 Uçuş Rotası Bölüm Ayırıcısı */
 .ft-rota-ayirici {
   display: block;
@@ -11455,7 +11410,6 @@ body.preloader-tamam .sayfa-vitrin-baslik::after { animation: ftCizgiCiz 0.8s 0.
 .td-zaman-cizelgesi.td-cizim-hazir.td-cizildi > li { opacity: 1; transform: none; }
 
 /* 11.9 Sakin Mod: tüm v2 hareketleri durur, içerik son hâlinde görünür */
-body.ft-sakin-mod .ft-kalkis-perde,
 body.ft-sakin-mod .ft-bulut,
 body.ft-sakin-mod .ft-altbilgi-jet,
 body.ft-sakin-mod .ft-parilti { display: none; }
@@ -11476,7 +11430,7 @@ body.ft-sakin-mod .td-zaman-cizelgesi.td-cizim-hazir::before,
 body.ft-sakin-mod .td-zaman-cizelgesi.td-cizim-hazir > li { transform: none; opacity: 1; transition: none; }
 
 @media print {
-  .ft-kalkis-perde, .ft-bulut, .ft-altbilgi-jet, .ft-parilti, .ft-rota-ayirici { display: none !important; }
+  .ft-bulut, .ft-altbilgi-jet, .ft-parilti, .ft-rota-ayirici { display: none !important; }
 }
 
 /* ==========================================================================

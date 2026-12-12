@@ -1541,7 +1541,9 @@ document.addEventListener("DOMContentLoaded", function () {
         const oran = Math.min(1, Math.max(0, y / cachedMaxScroll));
         sayfaBar.style.transform = "scaleX(" + oran.toFixed(4) + ")";
         if (scrollJet) {
-          const xPx = Math.max(0, Math.min(window.innerWidth - 22, oran * window.innerWidth - 12));
+          // Uçağın burnu (kutunun sağ kenarı) çizginin bittiği noktada durur
+          const gw = document.documentElement.clientWidth || window.innerWidth;
+          const xPx = Math.max(0, Math.min(gw - 26, oran * gw - 22));
           scrollJet.style.transform = "translate3d(" + xPx.toFixed(1) + "px, 0, 0)";
           scrollJet.classList.toggle("gorunur", oran > 0.015 && oran < 0.995);
         }
@@ -4793,39 +4795,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   // =========================================================================
-  // 43. "KALKIŞ" SAYFA GEÇİŞ PERDESİ (İÇ BAĞLANTILARDA ALTIN PERDE + JET)
-  // Perde kapanır, jet dikiş boyunca geçer; yeni sayfanın preloader'ı kapalı
-  // perdeyle açıldığı için geçiş kesintisiz akar. Sakin Mod'da devre dışı.
+  // 43. ORTAK UÇAK SİMGESİ (sayfa geçişleri perdesiz; yalnızca açılış preloader'ı)
   // =========================================================================
   const UCAK_YOLU = "M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z";
-  const kalkisPerde = document.createElement("div");
-  kalkisPerde.className = "ft-kalkis-perde";
-  kalkisPerde.setAttribute("aria-hidden", "true");
-  kalkisPerde.innerHTML =
-    '<div class="ft-kalkis-yarim ft-kalkis-ust"></div>' +
-    '<div class="ft-kalkis-yarim ft-kalkis-alt"></div>' +
-    '<div class="ft-kalkis-dikis"></div>' +
-    '<span class="ft-kalkis-jet"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="' + UCAK_YOLU + '" transform="rotate(90 12 12)"/></svg></span>';
-  document.body.appendChild(kalkisPerde);
-
-  document.addEventListener("click", function (e) {
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (document.body.classList.contains("ft-sakin-mod")) return;
-    const a = e.target.closest("a[href]");
-    if (!a || a.hasAttribute("download") || (a.target && a.target !== "_self")) return;
-    if (a.hasAttribute("data-bs-toggle") || a.getAttribute("role") === "button") return;
-    const ham = a.getAttribute("href");
-    if (!ham || ham.charAt(0) === "#" || /^(mailto|tel|javascript|sms):/i.test(ham)) return;
-    let hedef;
-    try { hedef = new URL(a.href, window.location.href); } catch (err) { return; }
-    if (hedef.origin !== window.location.origin) return;
-    if (hedef.pathname === window.location.pathname && hedef.search === window.location.search) return;
-    e.preventDefault();
-    kalkisPerde.classList.add("aktif");
-    window.setTimeout(function () { window.location.href = hedef.href; }, 560);
-  });
-  // Geri tuşuyla önbellekten dönüldüğünde perde açık kalmasın
-  window.addEventListener("pageshow", function () { kalkisPerde.classList.remove("aktif"); });
 
   // =========================================================================
   // 44. HAREKET KATMANI v2: UÇUŞ ROTASI AYIRICILARI, HERO BULUTLARI,
