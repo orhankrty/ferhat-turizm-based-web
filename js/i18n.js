@@ -91,6 +91,8 @@
     "Karşılıklı Sefer Ağımız": { en: "Two-Way Route Network", az: "Qarşılıqlı Səfər Şəbəkəmiz", ar: "شبكة الرحلات المتبادلة" },
     "Öne Çıkan Ortadoğu Turlarımız": { en: "Featured Middle East Tours", az: "Seçilmiş Yaxın Şərq Turlarımız", ar: "أبرز جولات الشرق الأوسط" },
     "Kişi Başı": { en: "Per Person", az: "Nəfər Başı", ar: "للشخص الواحد" },
+    "Tek Yön": { en: "One Way", az: "Bir istiqamət", ar: "ذهاب فقط" },
+    "Koltuk Seç": { en: "Choose Seat", az: "Oturacaq seç", ar: "اختر المقعد" },
     "İncele & Bilet Al": { en: "View & Book", az: "Bax və Bilet Al", ar: "التفاصيل والحجز" },
     "Tüm Turları ve Karşılıklı Seferleri Keşfet": { en: "Explore All Tours & Routes", az: "Bütün Turları və Səfərləri Kəşf Et", ar: "استكشف جميع الجولات والرحلات" },
     "4 Başkent Arasında Canlı Uçuş Sahnesi": { en: "Live 4-Capital Flight Stage", az: "4 Paytaxt Arasında Canlı Uçuş Səhnəsi", ar: "مسرح الرحلات المباشر بين 4 عواصم" },

@@ -11990,3 +11990,14 @@ body.ft-sakin-mod .td-zaman-cizelgesi.td-cizim-hazir > li { transform: none; opa
 @media print {
   .ft-kalkis-perde, .ft-bulut, .ft-altbilgi-jet, .ft-parilti, .ft-rota-ayirici { display: none !important; }
 }
+
+/* ==========================================================================
+   12. SAYFA GEÇİŞİ DÜZELTMELERİ (Sayfa sayfa simetri ve yerleşim kontrolü)
+   ========================================================================== */
+
+/* 12.1 Kurumsal vitrin kartı: ızgarada tek başınayken sütunu doldurur;
+   bir sütunda başka kartlarla alt alta yığıldığında kendi yüksekliğinde kalır
+   (iletişim sağ sütununda kartın sütunu taşırıp haritanın üstüne binmesini önler) */
+.kurumsal-vitrin-kart:not(:only-child) {
+  height: auto;
+}
