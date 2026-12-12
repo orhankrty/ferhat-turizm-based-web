@@ -4498,6 +4498,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   window.ftAuth = {
     aktifUyeAl: aktifUyeAl,
+    kayitliYolculariGetir: kayitliYolculariGetir,
     uyeGuncelle: uyeGuncelle,
     rezervasyonlariGetir: rezervasyonlariGetir,
     rezervasyonEkle: function (kayit) {
@@ -4954,7 +4955,8 @@ document.addEventListener("DOMContentLoaded", function () {
   //     · KAYITLI YOLCU DOLDURMA · MİL İNDİRİMİ · GERÇEK SEPET AKTARIMI)
   // =========================================================================
   const biletForm = document.getElementById("biletRezervasyonForm");
-  if (biletForm) {
+  // Yeni sihirbaz (js/bilet-detay.js) varsa eski motor devre dışı kalır
+  if (biletForm && !document.getElementById("bdKoltukHaritasi")) {
     const SEHIR_META = {
       baku: { ad: "Bakü (GYD)", terminal: "Haydar Aliyev Havalimanı", bayrak: "assets/img/bayrak-azerbaycan.svg" },
       dubai: { ad: "Dubai (DXB)", terminal: "Dubai Uluslararası Terminal 3 VIP", bayrak: "assets/img/bayrak-bae.svg" },
