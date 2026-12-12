@@ -16937,3 +16937,10 @@ body.ft-sakin-mod .pf-btn { transition: none; }
 @media (max-width: 991.98px) {
   .pf-govde { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* 19. RTL: select oku sola, metin sağa (tüm formlar) */
+[dir="rtl"] .form-select {
+  background-position: left 0.75rem center;
+  padding-left: 2.25rem;
+  padding-right: 0.75rem;
+}

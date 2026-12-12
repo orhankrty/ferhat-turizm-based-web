@@ -4621,12 +4621,14 @@ document.addEventListener("DOMContentLoaded", function () {
         const acik = saat >= ACILIS && saat < KAPANIS;
         el.classList.toggle("acik", acik);
         el.classList.toggle("kapali", !acik);
-        el.textContent = (acik ? "Şu an açık" : "Şu an kapalı") + " · yerel " + String(saat).padStart(2, "0") + ":" + dakika +
-          (acik ? "" : " · 09:00'da açılır");
+        const c = function (m) { return typeof window.ftCevir === "function" ? window.ftCevir(m) : m; };
+        el.textContent = c(acik ? "Şu an açık" : "Şu an kapalı") + " · " + c("yerel") + " " + String(saat).padStart(2, "0") + ":" + dakika +
+          (acik ? "" : " · " + c("09:00'da açılır"));
       });
     };
     subeDurumGuncelle();
     setInterval(subeDurumGuncelle, 60000);
+    window.addEventListener("ft:dilDegisti", subeDurumGuncelle);
   }
 
 

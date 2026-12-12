@@ -200,6 +200,15 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   window.ftProfilCiz = ciz;
 
+  function sonrakiMetin(mil, sev) {
+    const dil = typeof window.ftAktifDil === "function" ? window.ftAktifDil() : "tr";
+    if (sev.kod === "platinum") return { tr: "En üst seviyedesiniz", en: "You're at the top tier", az: "Ən yüksək səviyyədəsiniz", ar: "أنت في أعلى مستوى" }[dil] || "En üst seviyedesiniz";
+    const hedef = sev.kod === "gold" ? "Platinum" : "Gold";
+    const kalan = sayi(sev.hedef - (Number(mil) || 0));
+    const sablon = { tr: hedef + "'a {m} mil kaldı", en: "{m} miles to " + hedef, az: hedef + " səviyyəsinə {m} mil qaldı", ar: "{m} ميل للوصول إلى " + hedef }[dil] || hedef + "'a {m} mil kaldı";
+    return sablon.replace("{m}", kalan);
+  }
+
   function basligiCiz(uye, sev) {
     setT("profilAvatarHarf", A.basHarf(uye.adSoyad));
     setT("profilBaslikAd", uye.adSoyad);
@@ -209,7 +218,7 @@ document.addEventListener("DOMContentLoaded", function () {
     setT("profilUyelikTarih", uye.uyelikTarih || "Ocak 2024");
     setT("profilSeviyeRozet", t(sev.ad + " Gezgin"));
     setT("profilMilRozet", sayi(uye.mil));
-    setT("profilSeviyeSonraki", t(sev.sonraki));
+    setT("profilSeviyeSonraki", sonrakiMetin(uye.mil, sev));
     const rozet = $("profilSeviyeRozet");
     if (rozet) rozet.dataset.kademe = sev.kod;
     panel.dataset.kademe = sev.kod;
@@ -644,7 +653,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const iz = $("pfKartIzgara");
     if (iz) iz.innerHTML = (uye.kartlar || []).map(function (k, i) {
       return '<article class="pf-odeme-kart" data-marka="' + kacis(k.marka.toLowerCase()) + '">' +
-        '<div class="pf-ok-ust"><span>' + kacis(k.etiket || k.marka) + '</span>' + (k.varsayilan ? '<span class="pf-ok-varsayilan">' + t("Varsayılan") + '</span>' : '') + '</div>' +
+        '<div class="pf-ok-ust"><span>' + kacis(t(k.etiket || k.marka)) + '</span>' + (k.varsayilan ? '<span class="pf-ok-varsayilan">' + t("Varsayılan") + '</span>' : '') + '</div>' +
         '<div class="pf-ok-no">•••• •••• •••• ' + kacis(k.son4) + '</div>' +
         '<div class="pf-ok-alt"><div><small>' + t("Kart Sahibi") + '</small><strong>' + kacis(k.ad) + '</strong></div><div><small>SKT</small><strong>' + kacis(k.skt) + '</strong></div><b class="pf-ok-marka">' + kacis(k.marka) + '</b></div>' +
         '<div class="pf-ok-eylem">' + (k.varsayilan ? '' : '<button type="button" data-pf-kartvars="' + i + '">' + t("Varsayılan Yap") + '</button>') +
