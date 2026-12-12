@@ -2471,7 +2471,17 @@ document.addEventListener("DOMContentLoaded", function () {
   // 30. LÜKS HAVACILIK PRELOADER (2.25 SN ANASAYFA · 1.80 SN DİĞER 20 SAYFA)
   // =========================================================================
   const ftPreloader = document.getElementById("ftPreloader");
-  if (ftPreloader) {
+  // Oturumda bir kez oynar: sonraki sayfa geçişlerinde ziyaretçi beklemez.
+  const preloaderAtla = document.documentElement.classList.contains("preloader-atla") ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try { sessionStorage.setItem("ft_acilis_goruldu", "1"); } catch (e) {}
+  if (ftPreloader && preloaderAtla) {
+    document.body.classList.remove("preloader-aktif");
+    document.body.classList.add("preloader-tamam");
+    ftPreloader.classList.add("kapaniyor", "bitti");
+    ftPreloader.setAttribute("aria-hidden", "true");
+  }
+  if (ftPreloader && !preloaderAtla) {
     const halka = document.getElementById("ftPreloaderHalka");
     const jet = document.getElementById("ftPreloaderJet");
     const dolgu = document.getElementById("ftPreloaderDolgu");

@@ -9,3 +9,6 @@ Thumbs.db
 # Tanitim videosu proje disinda tutulur; dosyayi depoya eklemeyin.
 assets/video/
 ferhat-turizm/assets/video/
+
+# Playwright inceleme ciktilari
+.playwright-mcp/

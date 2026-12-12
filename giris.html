@@ -5,10 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Giriş Yap — Ferhat Turizm</title>
   <meta name="description" content="Ferhat Turizm üye girişi yaparak biletlerinizi yönetin, millerinizin durumunu takip edin ve hızlı rezervasyon yapın.">
+  <!-- FT-ORTAK-HEAD -->
+  <meta name="theme-color" content="#0b2238">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ferhat Turizm">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Giriş Yap — Ferhat Turizm">
+  <meta property="og:description" content="Ferhat Turizm üye girişi yaparak biletlerinizi yönetin, millerinizin durumunu takip edin ve hızlı rezervasyon yapın.">
+  <meta property="og:image" content="assets/img/vitrin-anasayfa.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("ft_acilis_goruldu"))document.documentElement.classList.add("preloader-atla");}catch(e){}</script>
   <link rel="stylesheet" href="css/bootstrap-5.3.8-dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="bolum-acik preloader-aktif">
+  <a class="icerige-atla" href="#icerik">İçeriğe atla</a>
   <!-- LÜKS HAVACILIK PRELOADER (1.80 SN · YÖRÜNGEDE SÜZÜLEN ALTIN JET & ÇİFT İPEK PERDE) -->
   <div class="ft-preloader" id="ftPreloader" data-preloader-sure="1800" role="status" aria-label="Ferhat Turizm — Ferhat Miles Üye Giriş Portalı">
     <div class="ft-preloader-perde ft-preloader-perde-ust" aria-hidden="true"></div>
@@ -54,7 +68,7 @@
 
 
   <!-- GİRİŞ KAPSAYICI -->
-  <div class="giris-kapsayici">
+  <main class="giris-kapsayici" id="icerik" tabindex="-1">
     <div class="giris-karti">
       <div class="giris-logo-alani">
         <a href="index.html" class="d-inline-block text-decoration-none mb-3">
@@ -108,7 +122,7 @@
         </div>
       </form>
     </div>
-  </div>
+  </main>
 
   <!-- ŞİFRE SIFIRLAMA MODALI -->
   <div class="modal fade" id="sifreSifirlaModal" tabindex="-1" aria-labelledby="sifreSifirlaBaslik" aria-hidden="true">
