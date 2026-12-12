@@ -5230,4 +5230,22 @@ document.addEventListener("DOMContentLoaded", function () {
     setInterval(subeDurumGuncelle, 60000);
   }
 
+
+  // 42. Mobilde Yüzen Butonlar: aşağı kaydırırken içerikten çekilir, yukarı kaydırınca geri gelir
+  const mobilSorgu = window.matchMedia("(max-width: 767.98px)");
+  let sonKaydirma = window.scrollY;
+  let yuzenKareIstegi = 0;
+  window.addEventListener("scroll", function () {
+    if (yuzenKareIstegi) return;
+    yuzenKareIstegi = requestAnimationFrame(function () {
+      yuzenKareIstegi = 0;
+      const y = window.scrollY;
+      const asagi = y > sonKaydirma + 4;
+      const yukari = y < sonKaydirma - 4;
+      if (!mobilSorgu.matches || y < 240 || yukari) document.body.classList.remove("ft-yuzen-cekil");
+      else if (asagi) document.body.classList.add("ft-yuzen-cekil");
+      sonKaydirma = y;
+    });
+  }, { passive: true });
+
 });

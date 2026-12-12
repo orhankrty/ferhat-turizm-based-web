@@ -11510,3 +11510,32 @@ main:focus {
 
 .sube-durum.acik { color: #1f7a4d; }
 .sube-durum.kapali { color: #a2413a; }
+
+/* 10.13 Mobil Yüzen Butonlar: Çakışmasız Dizilim & Kaydırırken Çekilme */
+@media (max-width: 767.98px) {
+  .basa-don-butonu {
+    bottom: calc(66px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .ft-seyahat-kiti,
+  .canli-destek-kapsayici,
+  .basa-don-butonu {
+    transition: translate var(--hareket-orta) var(--hareket-egri), opacity var(--hareket-orta) ease, visibility var(--hareket-orta);
+  }
+
+  body.ft-yuzen-cekil .ft-seyahat-kiti,
+  body.ft-yuzen-cekil .canli-destek-kapsayici,
+  body.ft-yuzen-cekil .basa-don-butonu {
+    translate: 0 calc(100% + 90px);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Açık bir panel varken butonlar yerinde kalır */
+  body.ft-yuzen-cekil .ft-seyahat-kiti.acik,
+  body.ft-yuzen-cekil .canli-destek-kapsayici:has(.acik, .aktif, [aria-expanded="true"]) {
+    translate: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
