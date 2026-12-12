@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", function () {
       kalkisGunleri: [1, 4], // Pazartesi, Perşembe
       gorseller: [
         { src: "assets/img/ft-baku-ozel.jpg", alt: "Akşam ışıklarında Bakü Bulvarı ve Alev Kuleleri" },
-        { src: "assets/img/baku.jpg", alt: "Bakü şehir silüeti" },
+        { src: "assets/img/ft-ucak-ozel.jpg", alt: "Ferhat Turizm A320neo “Gökbörü” uçağı" },
         { src: "assets/img/ft-sube-vip-lounge.jpg", alt: "Ferhat Turizm CIP bekleme salonu" },
         { src: "assets/img/ft-kabin-hava.jpg", alt: "A320neo business kabin" },
         { src: "assets/img/ft-vip-sprinter.jpg", alt: "VIP Sprinter şehir içi transfer aracı" }
@@ -68,8 +68,8 @@ document.addEventListener("DOMContentLoaded", function () {
       kalkisGunleri: [3, 6],
       gorseller: [
         { src: "assets/img/ft-col-safari.jpg", alt: "Ferhat Turizm 4x4 aracıyla çöl safarisi" },
-        { src: "assets/img/dubai.jpg", alt: "Dubai gökdelenleri ve Burj Khalifa" },
-        { src: "assets/img/ft-dubai-ozel.jpg", alt: "Dubai Marina akşam manzarası" },
+        { src: "assets/img/ft-dubai-ozel.jpg", alt: "Dubai silüeti önünde çöl kampı akşamı" },
+        { src: "assets/img/ft-sube-vip-lounge.jpg", alt: "Ferhat Turizm Dubai şubesi VIP salonu" },
         { src: "assets/img/ft-embraer-korfez.jpg", alt: "Embraer E195-E2 “Körfez Yıldızı” uçağı" },
         { src: "assets/img/ft-kabin-kara.jpg", alt: "2+1 VIP otobüs kabini" }
       ],
@@ -108,10 +108,10 @@ document.addEventListener("DOMContentLoaded", function () {
       kalkisGunleri: [2, 5],
       gorseller: [
         { src: "assets/img/ft-riyad-ozel.jpg", alt: "Riyad'da Kingdom Center kulesi" },
-        { src: "assets/img/riyad.jpg", alt: "Riyad şehir manzarası" },
-        { src: "assets/img/kara-filo.jpg", alt: "Ferhat Turizm kara filosu" },
+        { src: "assets/img/ft-otobus-ozel.jpg", alt: "Mercedes Travego 2+1 lüks otobüs" },
+        { src: "assets/img/ft-vip-sprinter.jpg", alt: "VIP Sprinter transfer aracı" },
         { src: "assets/img/ft-kabin-kara.jpg", alt: "2+1 VIP otobüs kabini" },
-        { src: "assets/img/ft-otobus-ozel.jpg", alt: "Mercedes Travego lüks otobüs" }
+        { src: "assets/img/ft-sube-vip-lounge.jpg", alt: "Ferhat Turizm VIP bekleme salonu" }
       ],
       program: [
         { baslik: "Varış & Kingdom Center", metin: "Kral Halid Havalimanı'nda karşılama, Olaya'daki otele transfer. Akşam Kingdom Center Sky Bridge'de şehir manzarası." },
@@ -146,9 +146,9 @@ document.addEventListener("DOMContentLoaded", function () {
       kalkisGunleri: [0, 3],
       gorseller: [
         { src: "assets/img/ft-kahire-ozel.jpg", alt: "Gize Piramitleri ve Sfenks" },
-        { src: "assets/img/kahire.jpg", alt: "Kahire şehir manzarası ve Nil" },
         { src: "assets/img/ft-boeing-nil-sahini.jpg", alt: "Boeing 737 “Nil Şahini” uçağı" },
-        { src: "assets/img/ortadogu-tur.jpg", alt: "Ortadoğu tur grubu" },
+        { src: "assets/img/ft-kabin-hava.jpg", alt: "Business kabin ikram servisi" },
+        { src: "assets/img/ft-sube-vip-lounge.jpg", alt: "Ferhat Turizm VIP bekleme salonu" },
         { src: "assets/img/ft-ekip-kabin.jpg", alt: "Ferhat Turizm kabin ekibi" }
       ],
       program: [
@@ -217,7 +217,8 @@ document.addEventListener("DOMContentLoaded", function () {
   // 4. VİTRİN, ÖZET ŞERİDİ & GALERİ
   // ---------------------------------------------------------------------------
   document.title = tur.ad + " — Tur Detayı | Ferhat Turizm";
-  kok.style.setProperty("--td-gorsel", "url('" + tur.gorseller[0].src + "')");
+  // Göreli yol CSS dosyasına göre çözülmesin diye mutlak adrese çevrilir
+  kok.style.setProperty("--td-gorsel", "url('" + new URL(tur.gorseller[0].src, document.baseURI).href + "')");
   $("tdBaslik").textContent = tur.ad;
   $("tdAltBaslik").textContent = tur.ozet;
   $("tdKirintiAd").textContent = tur.ad;
@@ -293,7 +294,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   $("tdOtel").innerHTML =
     '<div class="td-otel-kart">' +
-      '<img src="' + tur.gorseller[1].src + '" alt="' + kacis(tur.otel.ad) + '" loading="lazy" decoding="async">' +
+      '<img src="' + tur.gorseller[0].src + '" alt="' + kacis(tur.otel.ad) + '" loading="lazy" decoding="async">' +
       '<div class="td-otel-govde">' +
         '<div class="td-otel-yildiz" aria-label="' + tur.otel.yildiz + ' yıldızlı otel">' + "★".repeat(tur.otel.yildiz) + "</div>" +
         "<h3>" + kacis(tur.otel.ad) + "</h3>" +

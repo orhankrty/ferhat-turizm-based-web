@@ -10118,8 +10118,8 @@ main:focus {
 /* Vitrin: tur görseli CSS değişkeniyle gelir */
 .sayfa-vitrini.td-vitrin {
   height: auto !important;
-  min-height: 420px !important;
-  padding: var(--bosluk-7) 0 var(--bosluk-8) !important;
+  min-height: 400px !important;
+  padding: var(--bosluk-7) 0 !important;
   background-image:
     linear-gradient(180deg, rgba(6, 21, 36, 0.35) 0%, rgba(6, 21, 36, 0.55) 55%, rgba(6, 21, 36, 0.88) 100%),
     var(--td-gorsel, url('../assets/img/vitrin-turlar.jpg'));
@@ -10198,9 +10198,6 @@ main:focus {
   grid-template-columns: 2fr 1fr 1fr;
   grid-template-rows: 170px 170px;
   gap: var(--bosluk-2);
-  margin-top: calc(var(--bosluk-8) * -1);
-  position: relative;
-  z-index: 2;
 }
 
 .td-galeri-oge {
@@ -11200,7 +11197,6 @@ main:focus {
   .td-galeri {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 200px 110px 110px;
-    margin-top: calc(var(--bosluk-7) * -1);
   }
   .td-galeri-ana {
     grid-column: 1 / -1;
@@ -11225,8 +11221,8 @@ main:focus {
     grid-template-columns: 1fr;
   }
   .sayfa-vitrini.td-vitrin {
-    min-height: 380px !important;
-    padding: var(--bosluk-6) 0 var(--bosluk-8) !important;
+    min-height: 360px !important;
+    padding: var(--bosluk-6) 0 !important;
   }
 }
 
