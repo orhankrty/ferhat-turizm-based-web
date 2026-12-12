@@ -3275,6 +3275,8 @@ document.addEventListener("DOMContentLoaded", function () {
     komutKatman.classList.remove("acik");
   }
   window.ftKomutPaletAc = komutPaletAc;
+  // Sayfa içindeki her [data-komut-paleti] tetikleyicisi paleti açar (ör. 404 sayfası)
+  document.querySelectorAll("[data-komut-paleti]").forEach(function (b) { b.addEventListener("click", komutPaletAc); });
 
   if (komutKapatBtn) komutKapatBtn.addEventListener("click", komutPaletKapat);
   komutKatman.addEventListener("click", function (e) {

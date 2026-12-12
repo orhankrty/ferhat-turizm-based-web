@@ -11304,3 +11304,187 @@ main:focus {
 .altbilgi-saat {
   color: rgba(255, 255, 255, 0.6);
 }
+
+/* 10.10 404 — Rotadan Çıktınız */
+.kayip-rota {
+  position: relative;
+  overflow: hidden;
+  padding: var(--bosluk-9) 0 var(--bosluk-8);
+  text-align: center;
+  color: var(--yazi-acik);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.14), transparent 60%),
+    linear-gradient(180deg, var(--ana-renk-koyu), var(--ana-renk));
+}
+
+.kayip-rota-sahne {
+  position: relative;
+  width: min(640px, 100%);
+  height: 170px;
+  margin: 0 auto var(--bosluk-6);
+}
+
+.kayip-rota-iz {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.kayip-rota-planlanan {
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 2;
+  stroke-dasharray: 6 8;
+}
+
+.kayip-rota-sapma {
+  stroke: var(--vurgu-renk);
+  stroke-width: 2.5;
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: kayipRotaCiz 2.4s var(--hareket-egri) 0.3s forwards;
+}
+
+.kayip-rota-ucak {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--vurgu-renk);
+  filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.55));
+  offset-path: path("M20 140 C 180 30, 330 30, 420 70 C 480 95, 520 20, 600 30");
+  offset-rotate: auto 90deg;
+  offset-distance: 0%;
+  animation: kayipRotaUc 2.4s var(--hareket-egri) 0.3s forwards, kayipRotaSuzul 3s ease-in-out 2.8s infinite;
+}
+
+.kayip-rota-ucak svg {
+  display: block;
+  translate: -50% -50%;
+}
+
+.kayip-rota-nokta {
+  position: absolute;
+  padding: 2px 8px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 6px;
+  background: rgba(6, 21, 36, 0.8);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--vurgu-altin-acik);
+}
+
+.kayip-rota-nokta-a { left: 0; bottom: 0; }
+.kayip-rota-nokta-b { right: 0; top: 54px; }
+
+.kayip-rota-kod {
+  margin: 0 0 var(--bosluk-2);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--vurgu-renk);
+}
+
+.kayip-rota-baslik {
+  margin: 0 0 var(--bosluk-4);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  color: var(--yazi-acik);
+}
+
+.kayip-rota-metin {
+  max-width: 56ch;
+  margin: 0 auto var(--bosluk-6);
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.kayip-rota-aksiyon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--bosluk-3);
+}
+
+.ozel-buton-anahat-acik {
+  border: 1.6px solid rgba(255, 255, 255, 0.45);
+  background: transparent;
+  color: var(--yazi-acik);
+}
+
+.ozel-buton-anahat-acik:hover,
+.ozel-buton-anahat-acik:focus-visible {
+  border-color: var(--vurgu-renk);
+  color: var(--vurgu-renk);
+}
+
+.ozel-buton-anahat-acik kbd {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.72rem;
+}
+
+.kayip-kisayollar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--bosluk-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kayip-kisayollar a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-1);
+  height: 100%;
+  padding: var(--bosluk-5);
+  border: 1px solid var(--kenarlik-renk);
+  border-radius: var(--kavis-orta);
+  background: var(--kart-arkaplan);
+  box-shadow: var(--golge-hafif);
+  color: var(--yazi-ana);
+  text-decoration: none;
+  transition: transform var(--hareket-orta) var(--hareket-egri), box-shadow var(--hareket-orta) var(--hareket-egri), border-color var(--hareket-orta);
+}
+
+.kayip-kisayollar a:hover,
+.kayip-kisayollar a:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(212, 175, 55, 0.6);
+  box-shadow: var(--golge-orta);
+}
+
+.kayip-kisayollar strong::after {
+  content: " →";
+  color: var(--vurgu-renk);
+}
+
+.kayip-kisayollar span {
+  font-size: 0.88rem;
+  color: var(--yazi-soluk);
+}
+
+@keyframes kayipRotaCiz { to { stroke-dashoffset: 0; } }
+@keyframes kayipRotaUc { to { offset-distance: 100%; } }
+@keyframes kayipRotaSuzul { 50% { translate: 0 -6px; } }
+
+@media (max-width: 767.98px) {
+  .kayip-rota { padding: var(--bosluk-8) 0 var(--bosluk-7); }
+  .kayip-rota-sahne { height: 120px; }
+  .kayip-rota-ucak { display: none; }
+  .kayip-kisayollar { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .kayip-kisayollar { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kayip-rota-sapma { animation: none; stroke-dashoffset: 0; }
+  .kayip-rota-ucak { animation: none; offset-distance: 100%; }
+}
