@@ -49,9 +49,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const pnrForm = document.getElementById("ftPnrForm");
   const pnrSonuc = document.getElementById("ftPnrSonuc");
   const pnrVeri = {
-    FT2026BK: { kod: "FT2026BK", yolcu: "HÜSEYİN ORHAN KIRTAY", sefer: "FT-101", rota: "Bakü (GYD) → Dubai (DXB)", tarih: "25 Kasım 2026 · 09:40", koltuk: "4A Business", kapi: "B12 · CIP Lounge", ucak: "Airbus A320neo “Gökbörü”", bagaj: "30 kg + 8 kg Kabin" },
-    FT2026DX: { kod: "FT2026DX", yolcu: "MEHMET YILMAZ", sefer: "FT-204", rota: "Dubai (DXB) → Riyad (RUH)", tarih: "25 Kasım 2026 · 13:15", koltuk: "2D First Class", kapi: "T3-A08 VIP", ucak: "Embraer E195-E2 “Körfez Yıldızı”", bagaj: "40 kg + CIP Transfer" },
-    FT2026RH: { kod: "FT2026RH", yolcu: "ALİHAN RESULZADE", sefer: "FT-308", rota: "Riyad (RUH) → Kahire (CAI)", tarih: "25 Kasım 2026 · 16:50", koltuk: "6A Cam Kenarı", kapi: "K1 · Kapı 05", ucak: "Boeing 737-800 “Nil Şahini”", bagaj: "30 kg + Gurme Menü" }
+    FT2026BK: { kod: "FT2026BK", yolcu: "HÜSEYİN ORHAN KIRTAY", sefer: "FT-101", rota: "Bakü (GYD) → Dubai (DXB)", tarih: ileriTarihMetni(21, "09:40"), koltuk: "4A Business", kapi: "B12 · CIP Lounge", ucak: "Airbus A320neo “Gökbörü”", bagaj: "30 kg + 8 kg Kabin" },
+    FT2026DX: { kod: "FT2026DX", yolcu: "MEHMET YILMAZ", sefer: "FT-204", rota: "Dubai (DXB) → Riyad (RUH)", tarih: ileriTarihMetni(21, "13:15"), koltuk: "2D First Class", kapi: "T3-A08 VIP", ucak: "Embraer E195-E2 “Körfez Yıldızı”", bagaj: "40 kg + CIP Transfer" },
+    FT2026RH: { kod: "FT2026RH", yolcu: "ALİHAN RESULZADE", sefer: "FT-308", rota: "Riyad (RUH) → Kahire (CAI)", tarih: ileriTarihMetni(21, "16:50"), koltuk: "6A Cam Kenarı", kapi: "K1 · Kapı 05", ucak: "Boeing 737-800 “Nil Şahini”", bagaj: "30 kg + Gurme Menü" }
   };
 
   document.querySelectorAll(".ft-ornek-cip").forEach(function (cip) {
@@ -4340,6 +4340,23 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // Demo biletin tarihi her zaman ileride kalsın (bugün + 21 gün, Türkçe biçim)
+  // Sayfadaki [data-ileri-tarih="21"] alanları her zaman bugünden ileri bir tarih gösterir
+  function ileriTarihleriDoldur() {
+    const dil = typeof window.ftAktifDil === "function" ? window.ftAktifDil() : "tr";
+    const yerel = { tr: "tr-TR", en: "en-GB", az: "az-Latn-AZ", ar: "ar-EG" }[dil] || "tr-TR";
+    document.querySelectorAll("[data-ileri-tarih]").forEach(function (el) {
+      const gun = Number(el.getAttribute("data-ileri-tarih")) || 0;
+      const saat = el.getAttribute("data-saat");
+      const d = new Date(Date.now() + gun * 864e5);
+      let metin;
+      try { metin = d.toLocaleDateString(yerel, { day: "2-digit", month: "long", year: "numeric" }); }
+      catch (e) { metin = ileriTarihMetni(gun); }
+      el.textContent = metin + (saat ? ", " + saat : "");
+    });
+  }
+  ileriTarihleriDoldur();
+  window.addEventListener("ft:dilDegisti", ileriTarihleriDoldur);
+
   function ileriTarihMetni(gun, saat) {
     const d = new Date(Date.now() + gun * 864e5);
     const aylar = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
