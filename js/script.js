@@ -2819,7 +2819,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const inceFare = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   // A. Canlı Yükselen İstatistik Sayaçları (0 -> Hedef)
-  const sayaclar = document.querySelectorAll(".sayac-sayi");
+  const sayaclar = document.querySelectorAll(".sayac-sayi, [data-sayac]");
   if (sayaclar.length && "IntersectionObserver" in window && !azaltilmisHareket) {
     const sayacGoz = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {

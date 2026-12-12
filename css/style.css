@@ -12001,3 +12001,247 @@ body.ft-sakin-mod .td-zaman-cizelgesi.td-cizim-hazir > li { transform: none; opa
 .kurumsal-vitrin-kart:not(:only-child) {
   height: auto;
 }
+
+/* 12.2 Karşılıklı Tur Nasıl Çalışır? (index · 4 adım, rota hattıyla bağlı) */
+.ft-nasil-akis {
+  position: relative;
+}
+
+.ft-nasil-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.ft-nasil-adim {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: var(--kart-arkaplan);
+  border: 1px solid rgba(11, 34, 56, 0.08);
+  border-radius: var(--kavis-buyuk);
+  padding: 28px 24px 24px;
+  box-shadow: var(--golge-orta);
+  transition: transform var(--gecis-hizi), box-shadow var(--gecis-hizi), border-color var(--gecis-hizi);
+}
+
+.ft-nasil-adim:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212, 175, 55, 0.45);
+  box-shadow: var(--golge-derin);
+}
+
+.ft-nasil-no {
+  position: absolute;
+  top: 18px;
+  inset-inline-end: 22px;
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.4px rgba(212, 175, 55, 0.55);
+}
+
+.ft-nasil-simge {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+  color: var(--vurgu-renk);
+  background: radial-gradient(circle at 30% 25%, var(--ana-renk-orta), var(--ana-renk-koyu));
+  box-shadow: 0 0 0 6px var(--krem-arkaplan), 0 0 0 7px rgba(212, 175, 55, 0.5), 0 12px 24px rgba(7, 21, 36, 0.22);
+  margin-bottom: 20px;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ft-nasil-adim:hover .ft-nasil-simge {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.ft-nasil-adim h3 {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--ana-renk);
+  margin: 0 0 10px;
+}
+
+.ft-nasil-adim p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--yazi-soluk);
+  margin: 0 0 18px;
+  flex: 1;
+}
+
+.ft-nasil-etiket {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--vurgu-altin-metin);
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+/* Adımları birbirine bağlayan uçuş hattı: kartların üstünde, her kartın ortasında bir durak */
+.ft-nasil-hat {
+  position: relative;
+  height: 28px;
+  margin: 0 calc(12.5% - 9px) 22px; /* kart genişliğinin yarısı: (100% - 3 x 24px boşluk) / 8 */
+  pointer-events: none;
+}
+
+.ft-nasil-hat::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 2px dashed rgba(212, 175, 55, 0.6);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+
+.ft-nasil-akis:has(.ft-nasil-adim.animasyon-gorunur) .ft-nasil-hat::before,
+.ft-nasil-akis:not(:has(.animasyon-hazir)) .ft-nasil-hat::before {
+  transform: scaleX(1);
+}
+
+.ft-nasil-hat i {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--ana-renk);
+  border: 3px solid var(--vurgu-renk);
+  box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.16);
+}
+
+.ft-nasil-hat i:nth-child(1) { left: 0; }
+.ft-nasil-hat i:nth-child(2) { left: 33.333%; }
+.ft-nasil-hat i:nth-child(3) { left: 66.667%; }
+.ft-nasil-hat i:nth-child(4) { left: 100%; }
+
+.ft-nasil-pist {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ft-nasil-ray {
+  position: absolute;
+  inset: 0;
+  animation: ftNasilUcus 9s cubic-bezier(0.45, 0, 0.55, 1) 1.2s infinite;
+  transform: translateX(-100%);
+}
+
+.ft-nasil-ucak {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  color: var(--vurgu-renk);
+  font-size: 1.15rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.7));
+}
+
+@keyframes ftNasilUcus {
+  0% { transform: translateX(-100%); opacity: 0; }
+  8% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateX(0); opacity: 0; }
+}
+
+[dir="rtl"] .ft-nasil-hat::before {
+  transform-origin: right center;
+}
+
+[dir="rtl"] .ft-nasil-hat i {
+  margin: -7px -7px 0 0;
+}
+
+[dir="rtl"] .ft-nasil-hat i:nth-child(1) { left: auto; right: 0; }
+[dir="rtl"] .ft-nasil-hat i:nth-child(2) { left: auto; right: 33.333%; }
+[dir="rtl"] .ft-nasil-hat i:nth-child(3) { left: auto; right: 66.667%; }
+[dir="rtl"] .ft-nasil-hat i:nth-child(4) { left: auto; right: 100%; }
+
+[dir="rtl"] .ft-nasil-ray {
+  animation-name: ftNasilUcusRtl;
+}
+
+[dir="rtl"] .ft-nasil-ucak {
+  right: auto;
+  left: 0;
+  transform: translateY(-50%) rotate(-135deg);
+}
+
+@keyframes ftNasilUcusRtl {
+  0% { transform: translateX(100%); opacity: 0; }
+  8% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateX(0); opacity: 0; }
+}
+
+.ft-nasil-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 44px;
+}
+
+@media (max-width: 991.98px) {
+  .ft-nasil-liste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ft-nasil-hat {
+    display: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ft-nasil-liste {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ft-nasil-cta .ozel-buton {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+body.ft-sakin-mod .ft-nasil-ray {
+  animation: none;
+  opacity: 0;
+}
+
+body.ft-sakin-mod .ft-nasil-hat::before {
+  transform: scaleX(1);
+  transition: none;
+}
+
+@media print {
+  .ft-nasil-hat {
+    display: none;
+  }
+}
