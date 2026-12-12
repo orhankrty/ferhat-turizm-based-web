@@ -17220,11 +17220,11 @@ main .border.rounded.bg-light:hover {
 
 /* Emoji ikon yer tutucuları (.display-6 / .fs-1 içindeki SVG) → altın ikon karosu */
 main .display-6:has(> .ft-ikon-sarici),
-main .fs-1:has(> .ft-ikon-sarici) {
+main .fs-1:has(> .ft-ikon-sarici),
+main .fs-2:has(> .ft-ikon-sarici),
+main .fs-3:has(> .ft-ikon-sarici) {
   width: 60px;
   height: 60px;
-  margin-left: auto;
-  margin-right: auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -17234,9 +17234,16 @@ main .fs-1:has(> .ft-ikon-sarici) {
   color: #9a6e14 !important;
   font-size: 1rem !important;
 }
-main .text-start .display-6:has(> .ft-ikon-sarici) { margin-left: 0; }
+main .text-center .display-6:has(> .ft-ikon-sarici),
+main .text-center .fs-1:has(> .ft-ikon-sarici),
+main .text-center .fs-2:has(> .ft-ikon-sarici),
+main .text-center .fs-3:has(> .ft-ikon-sarici) { margin-left: auto; margin-right: auto; }
+main .fs-2:has(> .ft-ikon-sarici),
+main .fs-3:has(> .ft-ikon-sarici) { width: 52px; height: 52px; border-radius: 15px; margin-bottom: 14px !important; }
 main .display-6 > .ft-ikon-sarici .ft-svg-ikon,
-main .fs-1 > .ft-ikon-sarici .ft-svg-ikon {
+main .fs-1 > .ft-ikon-sarici .ft-svg-ikon,
+main .fs-2 > .ft-ikon-sarici .ft-svg-ikon,
+main .fs-3 > .ft-ikon-sarici .ft-svg-ikon {
   width: 28px !important;
   height: 28px !important;
 }
@@ -17513,4 +17520,37 @@ body.ft-sakin-mod .ft-hizli-gecis a { transition: none; }
     padding-bottom: calc(2rem + 36px) !important;
   }
   .ft-sayfa-ozet:has(+ .bolum-beyaz) { background: linear-gradient(to bottom, transparent 0, transparent 36px, #fff 36px); }
+}
+
+/* 22.8 Sekme hapları (Bootstrap pill + özel buton): segment kontrol görünümü */
+.nav-pills#kabinSekme {
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 6px;
+  gap: 6px !important;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--ft-kenar);
+  box-shadow: var(--ft-golge-soft);
+}
+.nav-pills [data-bs-toggle="pill"].ozel-buton {
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: #0b2238 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  height: 46px;
+  padding: 0 22px !important;
+}
+.nav-pills [data-bs-toggle="pill"].ozel-buton:hover { background: #f6f1e4 !important; }
+.nav-pills [data-bs-toggle="pill"].ozel-buton.active {
+  background: #0b2238 !important;
+  color: #fde68a !important;
+  box-shadow: 0 8px 18px -8px rgba(11, 34, 56, 0.5) !important;
+}
+@media (max-width: 575.98px) {
+  .nav-pills#kabinSekme { border-radius: 22px; flex-direction: column; width: 100%; }
+  .nav-pills#kabinSekme .nav-item, .nav-pills#kabinSekme .ozel-buton { width: 100%; white-space: normal; }
 }

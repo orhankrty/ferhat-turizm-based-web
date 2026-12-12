@@ -91,6 +91,8 @@
     "Karşılıklı Sefer Ağımız": { en: "Two-Way Route Network", az: "Qarşılıqlı Səfər Şəbəkəmiz", ar: "شبكة الرحلات المتبادلة" },
     "Öne Çıkan Ortadoğu Turlarımız": { en: "Featured Middle East Tours", az: "Seçilmiş Yaxın Şərq Turlarımız", ar: "أبرز جولات الشرق الأوسط" },
     "Kişi Başı": { en: "Per Person", az: "Nəfər Başı", ar: "للشخص الواحد" },
+    "Danışmana Yazın": { en: "Message an Advisor", az: "Məsləhətçiyə yazın", ar: "راسل مستشاراً" },
+    "Selim Aksoy": { en: "Selim Aksoy", az: "Selim Aksoy", ar: "سليم أكسوي" },
     "Özel Yolcu Uçağı": { en: "Private Passenger Aircraft", az: "Xüsusi sərnişin təyyarəsi", ar: "طائرات ركاب خاصة" },
     "4,2 yıl": { en: "4.2 yrs", az: "4,2 il", ar: "4.2 سنة" },
     "Ortalama Filo Yaşı": { en: "Average Fleet Age", az: "Donanmanın orta yaşı", ar: "متوسط عمر الأسطول" },
