@@ -12639,3 +12639,47 @@ body.ft-sakin-mod .filo-performans-cubuk i {
     grid-column: 1 / -1;
   }
 }
+
+/* 12.11 Telefon numaraları hiçbir genişlikte ikiye bölünmez; harita paneli ve şube telefon
+   listesi mobilde simetrik dizilir */
+a[href^="tel:"].btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+  .google-harita-sekme-grubu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .google-harita-sekme-grubu .google-harita-sekme {
+    width: 100%;
+    justify-content: center;
+    white-space: nowrap;
+    padding-inline: 8px;
+    gap: 6px;
+  }
+
+  .google-harita-bilgi-paneli > .d-flex {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .google-harita-bilgi-paneli > .d-flex > a {
+    flex: 1 1 140px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .list-group-item.d-flex:has(> a[href^="tel:"]) {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .list-group-item.d-flex > a[href^="tel:"] {
+    margin-inline-start: 36px;
+  }
+}
