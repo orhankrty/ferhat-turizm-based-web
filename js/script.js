@@ -558,146 +558,203 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // 11. Turlar Sayfası Dinamik ve Efektif Filtreleme Motoru
+  // 11. Turlar Sayfası Filtre Motoru v3: ulaşım, süre, şehir, bütçe, arama + aktif çipler & mobil çekmece
   const turIzgara = document.querySelector(".tur-izgara");
   const turKartlari = document.querySelectorAll(".tur-karti");
   const turAramaGirdi = document.getElementById("turAramaGirdi");
   const turFiyatSurgu = document.getElementById("turFiyatSurgu");
   const turFiyatGosterge = document.getElementById("turFiyatGosterge");
   const sehirKutulari = document.querySelectorAll(".tur-filtre-sehir");
-  const ulasimHaplari = document.querySelectorAll(".filtre-hap-buton");
+  const ulasimHaplari = document.querySelectorAll(".filtre-hap-buton[data-ulasim]");
+  const sureHaplari = document.querySelectorAll(".filtre-hap-buton[data-sure-filtre]");
   const turSayacBilgi = document.getElementById("turSayacBilgi");
   const turFiltreSifirla = document.getElementById("turFiltreSifirla");
 
   if (turKartlari.length && (turAramaGirdi || turFiyatSurgu || sehirKutulari.length || ulasimHaplari.length)) {
     let aktifUlasim = "hepsi";
+    let aktifSure = "hepsi";
+    const tCev = function (m) { return typeof window.ftCevir === "function" && typeof window.ftAktifDil === "function" && window.ftAktifDil() !== "tr" ? window.ftCevir(m, window.ftAktifDil()) : m; };
+    const cipKap = document.getElementById("turAktifCipler");
+    const filtreSayiEl = document.getElementById("turFiltreSayi");
+    const uygulaSayiEl = document.getElementById("turFiltreUygulaSayi");
+    const BUTCE_MAX = turFiyatSurgu ? parseInt(turFiyatSurgu.getAttribute("max") || "800", 10) : 800;
+
+    function hapAdi(liste, deger) {
+      let ad = "";
+      liste.forEach(function (h) { if ((h.getAttribute("data-ulasim") || h.getAttribute("data-sure-filtre")) === deger) ad = h.textContent.trim(); });
+      return ad;
+    }
+
+    function cipleriCiz() {
+      if (!cipKap) return 0;
+      const cipler = [];
+      if (aktifUlasim !== "hepsi") cipler.push({ tur: "ulasim", ad: hapAdi(ulasimHaplari, aktifUlasim) });
+      if (aktifSure !== "hepsi") cipler.push({ tur: "sure", ad: hapAdi(sureHaplari, aktifSure) });
+      const secili = [], tum = [];
+      sehirKutulari.forEach(function (chk) {
+        const ad = (chk.closest("label").querySelector("span") || chk.closest("label")).firstChild.textContent.trim();
+        tum.push(ad);
+        if (chk.checked) secili.push(ad);
+      });
+      if (secili.length !== tum.length) cipler.push({ tur: "sehir", ad: secili.length ? secili.join(", ") : tCev("Şehir seçilmedi") });
+      if (turFiyatSurgu && parseInt(turFiyatSurgu.value, 10) < BUTCE_MAX) cipler.push({ tur: "butce", ad: "≤ $" + turFiyatSurgu.value });
+      if (turAramaGirdi && turAramaGirdi.value.trim()) cipler.push({ tur: "arama", ad: "“" + turAramaGirdi.value.trim() + "”" });
+      cipKap.innerHTML = cipler.map(function (c) {
+        return '<button type="button" class="tsc-cip" data-cip="' + c.tur + '" aria-label="' + tCev("Filtreyi kaldır") + ': ' + c.ad.replace(/"/g, "&quot;") + '">' + c.ad + ' <span aria-hidden="true">×</span></button>';
+      }).join("");
+      return cipler.length;
+    }
 
     function turlariFiltrele() {
-      const aramaMetni = turAramaGirdi ? turAramaGirdi.value.trim().toLowerCase() : "";
+      const aramaMetni = turAramaGirdi ? turAramaGirdi.value.trim().toLocaleLowerCase("tr") : "";
       const maxFiyat = turFiyatSurgu ? parseInt(turFiyatSurgu.value, 10) : 1000;
-
-      // Seçili şehirler
       const seciliSehirler = [];
-      sehirKutulari.forEach(function (chk) {
-        if (chk.checked) seciliSehirler.push(chk.value.toLowerCase());
-      });
+      sehirKutulari.forEach(function (chk) { if (chk.checked) seciliSehirler.push(chk.value.toLowerCase()); });
 
       let gorunenAdet = 0;
-
       turKartlari.forEach(function (kart) {
         const sehir = (kart.getAttribute("data-sehir") || "").toLowerCase();
         const ulasim = (kart.getAttribute("data-ulasim") || "").toLowerCase();
         const fiyat = parseInt(kart.getAttribute("data-fiyat") || "0", 10);
-        const baslik = (kart.querySelector(".tur-baslik") ? kart.querySelector(".tur-baslik").textContent : "").toLowerCase();
-        const aciklama = (kart.querySelector(".tur-aciklama") ? kart.querySelector(".tur-aciklama").textContent : "").toLowerCase();
+        const sure = parseInt(kart.getAttribute("data-sure") || "0", 10);
+        const metin = ((kart.querySelector(".tur-baslik") || {}).textContent + " " + (kart.querySelector(".tur-aciklama") || {}).textContent + " " + sehir).toLocaleLowerCase("tr");
 
-        // 1. Şehir kontrolü: Seçili şehirlerden en az birisi kartın şehirlerinde geçiyor mu?
-        let sehirUygun = false;
-        if (seciliSehirler.length === 0) {
-          sehirUygun = false;
-        } else {
-          sehirUygun = seciliSehirler.some(function (s) {
-            return sehir.includes(s);
-          });
-        }
-
-        // 2. Ulaşım kontrolü
-        let ulasimUygun = true;
-        if (aktifUlasim !== "hepsi") {
-          ulasimUygun = ulasim.includes(aktifUlasim);
-        }
-
-        // 3. Fiyat kontrolü
+        const sehirUygun = seciliSehirler.some(function (s) { return sehir.includes(s); });
+        const ulasimUygun = aktifUlasim === "hepsi" || ulasim.includes(aktifUlasim);
+        const sureUygun = aktifSure === "hepsi" || (aktifSure === "kisa" ? sure <= 3 : sure >= 4);
         const fiyatUygun = fiyat <= maxFiyat;
+        const aramaUygun = !aramaMetni || metin.includes(aramaMetni);
 
-        // 4. Arama metni kontrolü
-        let aramaUygun = true;
-        if (aramaMetni) {
-          aramaUygun = baslik.includes(aramaMetni) || aciklama.includes(aramaMetni) || sehir.includes(aramaMetni);
-        }
-
-        if (sehirUygun && ulasimUygun && fiyatUygun && aramaUygun) {
-          kart.style.display = "";
-          gorunenAdet++;
-        } else {
-          kart.style.display = "none";
-        }
+        const uygun = sehirUygun && ulasimUygun && sureUygun && fiyatUygun && aramaUygun;
+        kart.style.display = uygun ? "" : "none";
+        if (uygun) gorunenAdet++;
       });
 
-      // Sayaç metnini güncelle
-      if (turSayacBilgi) {
-        turSayacBilgi.textContent = "Toplam " + gorunenAdet + " Seçkin Tur & Sefer";
-      }
+      if (turSayacBilgi) turSayacBilgi.textContent = String(gorunenAdet);
+      if (uygulaSayiEl) uygulaSayiEl.textContent = String(gorunenAdet);
+      const cipSayi = cipleriCiz();
+      if (filtreSayiEl) { filtreSayiEl.textContent = String(cipSayi); filtreSayiEl.hidden = cipSayi === 0; }
 
-      // Eğer hiç sonuç yoksa uyarı kutusu göster/gizle
-      let bosMesaj = document.getElementById("turBosMesaj");
-      if (gorunenAdet === 0) {
-        if (!bosMesaj && turIzgara) {
-          bosMesaj = document.createElement("div");
-          bosMesaj.id = "turBosMesaj";
-          bosMesaj.className = "alert alert-warning text-center w-100 py-4";
-          bosMesaj.innerHTML = "<strong>Filtreleme kriterlerinize uygun tur bulunamadı.</strong><br><small class='text-muted'>Lütfen fiyat aralığını genişletin veya şehir seçimlerini kontrol edin.</small><br><button type='button' class='btn btn-sm btn-outline-dark mt-3' id='turBosSifirlaBtn'>Filtreleri Sıfırla</button>";
-          turIzgara.parentNode.insertBefore(bosMesaj, turIzgara.nextSibling);
-
-          const bosSifirlaBtn = document.getElementById("turBosSifirlaBtn");
-          if (bosSifirlaBtn) {
-            bosSifirlaBtn.addEventListener("click", filtreleriSifirla);
-          }
-        } else if (bosMesaj) {
-          bosMesaj.style.display = "block";
+      let bos = document.getElementById("turBosMesaj");
+      if (gorunenAdet === 0 && turIzgara) {
+        if (!bos) {
+          bos = document.createElement("div");
+          bos.id = "turBosMesaj";
+          bos.className = "tur-bos-durum";
+          bos.innerHTML = '<div class="tbd-ikon" aria-hidden="true">' + (typeof window.ftIkon === "function" ? window.ftIkon("pusula", 26) : "") + '</div>' +
+            '<h3>Bu kriterlere uygun tur bulunamadı</h3>' +
+            '<p>Bütçeyi genişletmeyi veya farklı bir şehir seçmeyi deneyin.</p>' +
+            '<button type="button" class="ozel-buton ozel-buton-lacivert" id="turBosSifirlaBtn">Filtreleri Sıfırla</button>';
+          turIzgara.appendChild(bos);
+          bos.querySelector("#turBosSifirlaBtn").addEventListener("click", filtreleriSifirla);
+          if (typeof window.ftDilUygula === "function" && typeof window.ftAktifDil === "function" && window.ftAktifDil() !== "tr") window.ftDilUygula(window.ftAktifDil());
         }
-      } else if (bosMesaj) {
-        bosMesaj.style.display = "none";
+        bos.style.display = "";
+      } else if (bos) {
+        bos.style.display = "none";
       }
+    }
+
+    function hapSec(liste, hedef) {
+      liste.forEach(function (h) {
+        const aktif = h === hedef;
+        h.classList.toggle("aktif", aktif);
+        h.setAttribute("aria-pressed", aktif ? "true" : "false");
+      });
+    }
+
+    function gecisle(fn) {
+      if (typeof document.startViewTransition === "function" && !document.body.classList.contains("ft-sakin-mod")) document.startViewTransition(fn);
+      else fn();
     }
 
     function filtreleriSifirla(e) {
       if (e) e.preventDefault();
       if (turAramaGirdi) turAramaGirdi.value = "";
       if (turFiyatSurgu) {
-        turFiyatSurgu.value = "800";
-        if (turFiyatGosterge) turFiyatGosterge.textContent = "$800";
+        turFiyatSurgu.value = String(BUTCE_MAX);
+        if (turFiyatGosterge) turFiyatGosterge.textContent = "$" + BUTCE_MAX;
       }
       sehirKutulari.forEach(function (chk) { chk.checked = true; });
-      ulasimHaplari.forEach(function (hap) {
-        hap.classList.remove("aktif");
-        if (hap.getAttribute("data-ulasim") === "hepsi") hap.classList.add("aktif");
-      });
       aktifUlasim = "hepsi";
+      aktifSure = "hepsi";
+      ulasimHaplari.forEach(function (h) { if (h.getAttribute("data-ulasim") === "hepsi") hapSec(ulasimHaplari, h); });
+      sureHaplari.forEach(function (h) { if (h.getAttribute("data-sure-filtre") === "hepsi") hapSec(sureHaplari, h); });
       turlariFiltrele();
     }
 
-    if (turAramaGirdi) {
-      turAramaGirdi.addEventListener("input", turlariFiltrele);
-    }
-
+    if (turAramaGirdi) turAramaGirdi.addEventListener("input", turlariFiltrele);
     if (turFiyatSurgu) {
       turFiyatSurgu.addEventListener("input", function () {
         if (turFiyatGosterge) turFiyatGosterge.textContent = "$" + this.value;
         turlariFiltrele();
       });
     }
-
-    sehirKutulari.forEach(function (chk) {
-      chk.addEventListener("change", turlariFiltrele);
-    });
+    sehirKutulari.forEach(function (chk) { chk.addEventListener("change", turlariFiltrele); });
 
     ulasimHaplari.forEach(function (hap) {
+      hap.setAttribute("aria-pressed", hap.classList.contains("aktif") ? "true" : "false");
       hap.addEventListener("click", function () {
-        ulasimHaplari.forEach(function (h) { h.classList.remove("aktif"); });
-        this.classList.add("aktif");
+        hapSec(ulasimHaplari, this);
         aktifUlasim = this.getAttribute("data-ulasim") || "hepsi";
-        if (typeof document.startViewTransition === "function" && !document.body.classList.contains("ft-sakin-mod")) {
-          document.startViewTransition(turlariFiltrele);
-        } else {
-          turlariFiltrele();
-        }
+        gecisle(turlariFiltrele);
+      });
+    });
+    sureHaplari.forEach(function (hap) {
+      hap.setAttribute("aria-pressed", hap.classList.contains("aktif") ? "true" : "false");
+      hap.addEventListener("click", function () {
+        hapSec(sureHaplari, this);
+        aktifSure = this.getAttribute("data-sure-filtre") || "hepsi";
+        gecisle(turlariFiltrele);
       });
     });
 
-    if (turFiltreSifirla) {
-      turFiltreSifirla.addEventListener("click", filtreleriSifirla);
+    // Aktif filtre çipine tıklayınca o filtre kalkar
+    if (cipKap) {
+      cipKap.addEventListener("click", function (e) {
+        const cip = e.target.closest(".tsc-cip");
+        if (!cip) return;
+        const tur = cip.getAttribute("data-cip");
+        if (tur === "ulasim") ulasimHaplari.forEach(function (h) { if (h.getAttribute("data-ulasim") === "hepsi") h.click(); });
+        else if (tur === "sure") sureHaplari.forEach(function (h) { if (h.getAttribute("data-sure-filtre") === "hepsi") h.click(); });
+        else {
+          if (tur === "sehir") sehirKutulari.forEach(function (chk) { chk.checked = true; });
+          if (tur === "butce" && turFiyatSurgu) { turFiyatSurgu.value = String(BUTCE_MAX); if (turFiyatGosterge) turFiyatGosterge.textContent = "$" + BUTCE_MAX; }
+          if (tur === "arama" && turAramaGirdi) turAramaGirdi.value = "";
+          turlariFiltrele();
+        }
+      });
     }
+
+    if (turFiltreSifirla) turFiltreSifirla.addEventListener("click", filtreleriSifirla);
+    const mobilSifirla = document.getElementById("turFiltreMobilSifirla");
+    if (mobilSifirla) mobilSifirla.addEventListener("click", filtreleriSifirla);
+
+    // Mobil alt çekmece (< 992px)
+    const filtreAcBtn = document.getElementById("turFiltreAc");
+    const filtrePanel = document.getElementById("turFiltrePanel");
+    if (filtreAcBtn && filtrePanel) {
+      const cekmeceKapat = function () {
+        if (!document.body.classList.contains("tf-acik")) return;
+        document.body.classList.remove("tf-acik");
+        filtreAcBtn.setAttribute("aria-expanded", "false");
+        filtreAcBtn.focus({ preventScroll: true });
+      };
+      filtreAcBtn.addEventListener("click", function () {
+        document.body.classList.add("tf-acik");
+        filtreAcBtn.setAttribute("aria-expanded", "true");
+        setTimeout(function () { const ilk = filtrePanel.querySelector("input, button"); if (ilk) ilk.focus({ preventScroll: true }); }, 60);
+      });
+      ["turFiltreUygula", "turFiltreKapatUst", "turFiltrePerde"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", cekmeceKapat);
+      });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") cekmeceKapat(); });
+      window.matchMedia("(min-width: 992px)").addEventListener("change", function (m) { if (m.matches) cekmeceKapat(); });
+    }
+
+    window.addEventListener("ft:dilDegisti", function () { cipleriCiz(); });
+    turlariFiltrele();
   }
 
   // 12. Gerçek Çalışan 4 Dilli (TR / EN / AZ / AR + RTL) Seçici & Hafıza
