@@ -4274,6 +4274,14 @@ document.addEventListener("DOMContentLoaded", function () {
     return ((p[0] ? p[0][0] : "F") + (p[p.length - 1] && p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
   }
 
+  // Ferhat Miles seviyeleri: Silver < 10.000 ≤ Gold < 20.000 ≤ Platinum
+  function uyeSeviyesi(mil) {
+    const m = Number(mil) || 0;
+    if (m >= 20000) return { kod: "platinum", ad: "Platinum", yuzde: 100, hedef: 20000, sonraki: "En üst seviye" };
+    if (m >= 10000) return { kod: "gold", ad: "Gold", yuzde: Math.round(((m - 10000) / 10000) * 100), hedef: 20000, sonraki: "Platinum'a " + (20000 - m).toLocaleString("tr-TR") + " mil" };
+    return { kod: "silver", ad: "Silver", yuzde: Math.round((m / 10000) * 100), hedef: 10000, sonraki: "Gold'a " + (10000 - m).toLocaleString("tr-TR") + " mil" };
+  }
+
   function rezervasyonlariGetir() {
     let rez = lsOku("ft_rezervasyonlar", null);
     if (!Array.isArray(rez)) {
@@ -4313,7 +4321,8 @@ document.addEventListener("DOMContentLoaded", function () {
         uyeGuncelle(u);
       }
     },
-    kayitliYolculariGetir: kayitliYolculariGetir
+    kayitliYolculariGetir: kayitliYolculariGetir,
+    uyeSeviyesi: uyeSeviyesi
   };
 
   // 39A. 19 Sayfanın Navbarında Canlı Oturum Durumu (Giriş Yap / Kayıt Ol ↔ Avatar Profilim Menüsü)
@@ -4333,19 +4342,34 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const li = document.createElement("li");
         li.className = "nav-item dropdown nav-acilir-oge nav-uye-dropdown";
+        const milN = Number(uye.mil || 0);
+        const sev = uyeSeviyesi(milN);
+        const ik = function (ad) { return typeof window.ftIkon === "function" ? window.ftIkon(ad, 17) : ""; };
+        const oge = function (href, ikon, metin) {
+          return '<li><a class="dropdown-item nav-acilir-item" href="' + href + '"><span class="nav-acilir-simge">' + ik(ikon) + '</span><span>' + metin + '</span></a></li>';
+        };
         li.innerHTML =
-          '<a class="nav-link dropdown-toggle nav-uye-tetikleyici" href="profil.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">' +
+          '<a class="nav-link dropdown-toggle nav-uye-tetikleyici" href="profil.html" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Hesabım: ' + uye.adSoyad + '">' +
             '<span class="nav-uye-avatar">' + basHarf(uye.adSoyad) + '</span>' +
             '<span>' + kisaAd + '</span>' +
           '</a>' +
           '<ul class="dropdown-menu dropdown-menu-end nav-acilir-menu nav-uye-menu">' +
-            '<li class="nav-uye-ozet"><div class="fw-bold text-white small">' + uye.adSoyad + '</div><div class="text-warning" style="font-size:0.72rem;">' + Number(uye.mil || 0).toLocaleString("tr-TR") + ' Ferhat Miles</div></li>' +
-            '<li><a class="dropdown-item nav-acilir-item py-2" href="profil.html">Profilim &amp; Panel</a></li>' +
-            '<li><a class="dropdown-item nav-acilir-item py-2" href="profil.html#biletler">Biletlerim &amp; PNR</a></li>' +
-            '<li><a class="dropdown-item nav-acilir-item py-2" href="profil.html#favoriler">Favorilerim</a></li>' +
-            '<li><a class="dropdown-item nav-acilir-item py-2" href="profil.html#miller">Ferhat Miles</a></li>' +
-            '<li><hr class="dropdown-divider border-secondary opacity-25 my-1"></li>' +
-            '<li><button type="button" class="dropdown-item nav-acilir-item py-2 text-warning ft-nav-cikis-btn">Çıkış Yap</button></li>' +
+            '<li class="nav-uye-kart">' +
+              '<span class="nav-uye-avatar">' + basHarf(uye.adSoyad) + '</span>' +
+              '<div class="flex-grow-1 min-w-0">' +
+                '<div class="nav-uye-kart-ad">' + uye.adSoyad + '</div>' +
+                '<div class="nav-uye-kart-alt"><span class="nav-uye-seviye">' + sev.ad + '</span><span>' + milN.toLocaleString("tr-TR") + ' Mil</span></div>' +
+                '<div class="nav-uye-ilerleme" title="' + sev.sonraki + '"><span style="width:' + sev.yuzde + '%"></span></div>' +
+              '</div>' +
+            '</li>' +
+            oge("profil.html", "kullanici", "Profilim &amp; Genel Bakış") +
+            oge("profil.html#biletler", "bilet", "Biletlerim &amp; PNR") +
+            oge("profil.html#favoriler", "kalp", "Favorilerim") +
+            oge("profil.html#miller", "tac", "Ferhat Miles") +
+            oge("profil.html#yolcular", "ekip", "Kayıtlı Yolcular") +
+            oge("profil.html#tercihler", "kalem", "Hesap &amp; Tercihler") +
+            '<li class="nav-uye-ayrac" role="separator"></li>' +
+            '<li><button type="button" class="dropdown-item nav-acilir-item ft-nav-cikis-btn"><span class="nav-acilir-simge">' + ik("kilit") + '</span><span>Çıkış Yap</span></button></li>' +
           '</ul>';
         grup.appendChild(li);
 
@@ -4370,6 +4394,22 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
   navbarAuthSenkronize();
+
+  // 39A-2. Mega menülerin altına kısa CTA şeridi (23 sayfada aynı, HTML'e dokunmadan)
+  const MEGA_ALT = {
+    seferlerMenu: { ikon: "telefon", metin: "<strong>7/24 Rezervasyon</strong> +971 4 800 3374", link: "turlar.html", etiket: "Tüm Turları Gör" },
+    kurumsalMenu: { ikon: "sohbet", metin: "<strong>Canlı Destek</strong> · ortalama 2 dk yanıt", link: "iletisim.html", etiket: "İletişime Geç" }
+  };
+  document.querySelectorAll(".site-ustbilgi .nav-mega-menu").forEach(function (menu) {
+    const veri = MEGA_ALT[menu.getAttribute("aria-labelledby")];
+    if (!veri || menu.querySelector(".nav-mega-alt")) return;
+    const alt = document.createElement("div");
+    alt.className = "nav-mega-alt";
+    alt.innerHTML =
+      '<span class="nav-mega-alt-metin">' + (typeof window.ftIkon === "function" ? window.ftIkon(veri.ikon, 18) : "") + '<span>' + veri.metin + '</span></span>' +
+      '<a class="nav-mega-alt-link" href="' + veri.link + '">' + veri.etiket + ' <span aria-hidden="true">→</span></a>';
+    menu.appendChild(alt);
+  });
 
   // 39B. KAYIT.HTML — Gerçek Hesap Oluşturma & Canlı Şifre Gücü
   const kayitForm = document.getElementById("ftKayitForm");
