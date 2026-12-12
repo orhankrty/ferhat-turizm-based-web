@@ -12683,3 +12683,10 @@ a[href^="tel:"].btn {
     margin-inline-start: 36px;
   }
 }
+
+/* 12.12 Kariyer, blog, referans ve SSS filtre hapları mobilde ortalı (eksik satır sola yığılmaz) */
+@media (max-width: 575.98px) {
+  :is(div, ul):has(> .ilan-filtre-btn, > .blog-filtre-hap, > .referans-filtre-btn, > .sss-kategori-hap) {
+    justify-content: center;
+  }
+}
