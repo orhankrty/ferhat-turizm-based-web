@@ -961,7 +961,7 @@ document.addEventListener("DOMContentLoaded", function () {
         durum.aktifYolcu = ilk;
         yolcuCipleriCiz();
         koltukBilgiCiz(null);
-        return { mesaj: koltukluSayi() + " " + t("yolcu için") + " " + eksik + " " + t("koltuk daha seçin."), odak: haritaEl.querySelector('.bd-koltuk[tabindex="0"]') };
+        return { mesaj: koltukluSayi() + " " + t("yolcu için") + " " + eksik + " " + t("koltuk daha seçin."), odak: haritaEl.querySelector('.bd-koltuk:not(.dolu):not(.secili)') };
       }
       const h = aktifHarita();
       const liste = yolcuListesi();
