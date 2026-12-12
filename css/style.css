@@ -11238,3 +11238,69 @@ main:focus {
     grid-template-rows: 200px 110px;
   }
 }
+
+/* 10.8 Şehir Rehberi: Pratik Bilgi Şeridi & Inline Stil Temizliği */
+.sehir-vitrin-gorsel {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.sehir-mini-bayrak {
+  width: 20px;
+  height: 14px;
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+.sehir-pratik-baslik {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-3);
+  margin: var(--bosluk-5) 0 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--vurgu-altin-metin);
+}
+
+.sehir-pratik-baslik::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.5), transparent);
+}
+
+.sehir-bilgi-seridi-pratik {
+  margin-top: var(--bosluk-3);
+}
+
+.sehir-bilgi-seridi-pratik .sehir-bilgi-kutu {
+  background: rgba(212, 175, 55, 0.06);
+  border-color: rgba(212, 175, 55, 0.28);
+}
+
+/* 10.9 Altbilgi Dengesi: Marka Sütunu Güven Rozetleri */
+.altbilgi-guven {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: var(--bosluk-4) 0 var(--bosluk-3);
+  padding: 0;
+  list-style: none;
+}
+
+.altbilgi-guven li {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 999px;
+  color: var(--vurgu-altin-acik);
+  font-size: 0.64rem;
+  white-space: nowrap;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.altbilgi-saat {
+  color: rgba(255, 255, 255, 0.6);
+}

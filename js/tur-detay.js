@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", function () {
       dahil: ["Gidiş-dönüş A320neo uçuşu (30 kg bagaj)", "3 gece 5★ otel, açık büfe kahvaltı", "Havalimanı ↔ otel VIP Sprinter transferi", "Türkçe profesyonel rehberlik", "Programdaki tüm müze ve ören yeri girişleri", "2 akşam yemeği (hoş geldin + gala)"],
       haric: ["Programda belirtilmeyen öğle yemekleri", "Kişisel harcamalar ve bahşişler", "Opsiyonel Gobustan kaya resimleri turu ($45)", "Seyahat sigortası (rezervasyonda eklenebilir)"],
       otel: { ad: "Hazar Panorama Grand Hotel", yildiz: 5, konum: "Bakü Bulvarı · Alev Kuleleri'ne 6 dk", ozellikler: ["Hazar manzaralı odalar", "Spa & kapalı havuz", "Çatı katı restoranı", "Ücretsiz Wi-Fi"] },
-      pratik: { vize: "Vizesiz (90 güne kadar) · en az 6 ay geçerli pasaport", para: "Azerbaycan Manatı (AZN)", saat: "UTC+4 (Türkiye +1 saat)", priz: "Tip C / F · 220V (adaptör gerekmez)", dil: "Azerbaycan Türkçesi", sezon: "Mayıs – Ekim", kiyafet: "Rahat; dini mekânlarda omuz ve dizler kapalı", acil: "112 (genel acil)" },
+      pratik: { vize: "Vizesiz (90 güne kadar) · geçerli pasaport", para: "Azerbaycan Manatı (AZN)", saat: "UTC+4 (Türkiye +1 saat)", priz: "Tip C / F · 220V (adaptör gerekmez)", dil: "Azerbaycan Türkçesi", sezon: "Nisan – Ekim", kiyafet: "Rahat; dini mekânlarda omuz ve dizler kapalı", acil: "112 (genel acil)" },
       yorumlar: [
         { ad: "Ayşe K.", sehir: "Samsun", puan: 5, metin: "Rehberimiz İçerişehir'i öyle güzel anlattı ki saatlerin nasıl geçtiğini anlamadık. Otel konumu mükemmeldi." },
         { ad: "Murat D.", sehir: "Ankara", puan: 5, metin: "Havalimanında VIP karşılama ve CIP salonu bambaşka bir deneyimdi. Tekrar tercih edeceğiz." },
@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", function () {
       dahil: ["Gidiş-dönüş uçuş (30 kg bagaj)", "4 gece 5★ otel, kahvaltı dahil", "Burj Khalifa 124. kat giriş bileti", "4x4 çöl safarisi + barbekü akşam yemeği", "Dhow teknesi yemekli Marina turu", "Tüm transferler VIP araçlarla"],
       haric: ["BAE turizm şehir vergisi (gecelik ~AED 15)", "Öğle yemekleri ve kişisel harcamalar", "Opsiyonel Abu Dabi günübirlik turu ($85)", "Seyahat sigortası (rezervasyonda eklenebilir)"],
       otel: { ad: "Downtown Crescent Residence", yildiz: 5, konum: "Downtown Dubai · Dubai Mall'a 4 dk yürüme", ozellikler: ["Burj Khalifa manzaralı süit seçeneği", "Sonsuzluk havuzu", "Ücretsiz plaj servisi", "7/24 oda servisi"] },
-      pratik: { vize: "Online e-vize · başvuru Ferhat Turizm vize masasından", para: "BAE Dirhemi (AED)", saat: "UTC+4 (Türkiye +1 saat)", priz: "Tip G · 230V (adaptör gerekir)", dil: "Arapça · İngilizce yaygın", sezon: "Kasım – Mart", kiyafet: "Kamusal alanda ölçülü; camilerde örtünme", acil: "999 (polis) · 998 (ambulans)" },
+      pratik: { vize: "48 saatte online e-vize · Ferhat vize masası üzerinden", para: "BAE Dirhemi (AED)", saat: "UTC+4 (Türkiye +1 saat)", priz: "Tip G · 230V (adaptör gerekir)", dil: "Arapça · İngilizce yaygın", sezon: "Kasım – Mart", kiyafet: "Kamusal alanda ölçülü; camilerde örtünme", acil: "999 (polis) · 998 (ambulans)" },
       yorumlar: [
         { ad: "Selin A.", sehir: "İstanbul", puan: 5, metin: "Çöl safarisi ve gün batımı inanılmazdı. Her şey dakikası dakikasına planlanmıştı." },
         { ad: "Kerem Y.", sehir: "İzmir", puan: 5, metin: "Burj Khalifa biletini sıra beklemeden kullandık. Otel tam merkezde." },
@@ -121,7 +121,7 @@ document.addEventListener("DOMContentLoaded", function () {
       dahil: ["Tüm şehir içi ve şehirlerarası 2+1 otobüs transferleri", "2 gece 5★ otel, kahvaltı dahil", "Diriyah ve Ulusal Müze girişleri", "Bujairi Terası öğle yemeği", "Türkçe ve Arapça rehberlik"],
       haric: ["Uçak bileti (bilet sayfasından eklenebilir)", "Kişisel harcamalar", "Opsiyonel AlUla uzatması ($320)", "Seyahat sigortası (rezervasyonda eklenebilir)"],
       otel: { ad: "Olaya Royal Suites", yildiz: 5, konum: "King Fahd Rd. · Kingdom Center'a 3 dk", ozellikler: ["Aile süitleri", "Fitness & spa", "Arap kahvesi lounge", "Ücretsiz Wi-Fi"] },
-      pratik: { vize: "Turistik e-vize (online, genellikle 1 iş günü)", para: "Suudi Riyali (SAR)", saat: "UTC+3 (Türkiye ile aynı)", priz: "Tip G · 220V (adaptör gerekir)", dil: "Arapça", sezon: "Kasım – Şubat", kiyafet: "Ölçülü giyim; omuz ve dizler kapalı", acil: "911 (birleşik acil)" },
+      pratik: { vize: "Anında turistik e-vize (online)", para: "Suudi Riyali (SAR)", saat: "UTC+3 (Türkiye ile aynı)", priz: "Tip G · 220V (adaptör gerekir)", dil: "Arapça", sezon: "Ekim – Mart", kiyafet: "Ölçülü giyim; omuz ve dizler kapalı", acil: "911 (birleşik acil)" },
       yorumlar: [
         { ad: "Hasan T.", sehir: "Konya", puan: 5, metin: "Diriyah'ın restore edilmiş hali büyüleyici. Otobüsler çok konforluydu." },
         { ad: "Nora S.", sehir: "Kahire", puan: 5, metin: "Rehberin tarih bilgisi çok iyiydi, organizasyon kusursuzdu." },
