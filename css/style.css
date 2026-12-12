@@ -1420,111 +1420,6 @@ img {
 /* ==========================================================================
    KOLTUK HARİTASI & BİLET İNCELEME
    ========================================================================== */
-.koltuk-haritasi-kapsayici {
-  background-color: var(--kart-arkaplan);
-  border-radius: var(--kavis-orta);
-  border: 1px solid var(--kenarlik-renk);
-  padding: 2rem;
-  box-shadow: var(--golge-hafif);
-}
-
-.koltuk-kabin {
-  max-width: 480px;
-  margin: 0 auto;
-  background-color: #f1f5f9;
-  border: 2px dashed #cbd5e1;
-  border-radius: 40px 40px 15px 15px;
-  padding: 2.5rem 1.5rem 1.5rem 1.5rem;
-  position: relative;
-}
-
-.koltuk-kokpit-burnu {
-  position: absolute;
-  top: -16px;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: var(--ana-renk);
-  color: #ffffff;
-  font-size: 0.75rem;
-  font-weight: 800;
-  padding: 0.3rem 1.1rem;
-  border-radius: 20px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.koltuk-sirasi {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.koltuk-koridor {
-  width: 28px;
-  text-align: center;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--yazi-soluk);
-}
-
-.koltuk-ogesi {
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  border: 2px solid #94a3b8;
-  background-color: #ffffff;
-  color: var(--ana-renk);
-  font-weight: 800;
-  font-size: 0.85rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all var(--gecis-hizi);
-  user-select: none;
-}
-
-.koltuk-ogesi:hover:not(.dolu) {
-  border-color: var(--ana-renk);
-  background-color: rgba(11, 34, 56, 0.08);
-  transform: scale(1.08);
-}
-
-.koltuk-ogesi.dolu {
-  background-color: #cbd5e1;
-  border-color: #cbd5e1;
-  color: #64748b;
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
-.koltuk-ogesi.secili {
-  background-color: var(--vurgu-renk) !important;
-  border-color: var(--vurgu-renk) !important;
-  color: var(--ana-renk-koyu) !important;
-  font-weight: 900;
-  box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
-  transform: scale(1.08);
-}
-
-.koltuk-lejant {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--kenarlik-renk);
-}
-
-.koltuk-lejant-oge {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
-  font-weight: 700;
-}
 
 .lejant-ornek {
   width: 20px;
@@ -1548,54 +1443,8 @@ img {
 /* ==========================================================================
    BİLET DETAY & YOLCU FORMU
    ========================================================================== */
-.bilet-sefer-karti {
-  background: linear-gradient(135deg, var(--ana-renk), #13395c);
-  color: #ffffff;
-  border-radius: var(--kavis-orta);
-  padding: 1.8rem;
-  margin-bottom: 2rem;
-}
-
-.sefer-rota-cizgisi {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 1.5rem 0;
-  position: relative;
-}
-
-.sefer-noktasi h4 {
-  font-size: 1.45rem;
-  font-weight: 900;
-  margin: 0;
-  color: var(--vurgu-renk);
-}
-
-.sefer-orta-bilgi {
-  text-align: center;
-  position: relative;
-  flex-grow: 1;
-  padding: 0 1.5rem;
-}
-
-.sefer-cizgi {
-  height: 2px;
-  background-color: rgba(255, 255, 255, 0.3);
-  position: relative;
-  margin: 8px 0;
-}
-
-.sefer-cizgi::after {
-  content: "✈";
-  position: absolute;
-  top: -11px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: var(--vurgu-renk);
-}
 
 .bilet-ozet-karti,
-.yolcu-form-karti,
 .sepet-tablosu-karti,
 .profil-icerik-karti,
 .iletisim-form-karti {
@@ -1810,138 +1659,6 @@ img {
 /* ==========================================================================
    BİLET DETAY: TARİFE AİLELERİ & EKSTRA HİZMETLER
    ========================================================================== */
-.tarife-izgara {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: 1.5rem;
-}
-
-@media (max-width: 768px) {
-  .tarife-izgara {
-    grid-template-columns: 1fr;
-  }
-}
-
-.tarife-karti {
-  background: var(--kart-arkaplan);
-  border: 2px solid var(--kenarlik-renk);
-  border-radius: var(--kavis-orta);
-  padding: 1.35rem;
-  cursor: pointer;
-  transition: all var(--gecis-hizi);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
-}
-
-.tarife-karti:hover {
-  border-color: var(--vurgu-renk);
-  transform: translateY(-3px);
-  box-shadow: var(--golge-orta);
-}
-
-.tarife-karti.aktif {
-  border-color: var(--vurgu-renk);
-  background-color: rgba(212, 175, 55, 0.05);
-  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.22);
-}
-
-.tarife-rozet-etiket {
-  position: absolute;
-  top: -11px;
-  right: 14px;
-  background: var(--vurgu-renk);
-  color: var(--ana-renk-koyu);
-  font-size: 0.72rem;
-  font-weight: 800;
-  padding: 2px 10px;
-  border-radius: 12px;
-  letter-spacing: 0.5px;
-}
-
-.tarife-baslik {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--ana-renk);
-  margin-bottom: 0.25rem;
-}
-
-.tarife-fiyat {
-  font-size: 1.5rem;
-  font-weight: 900;
-  color: var(--vurgu-renk-hover);
-  margin-bottom: 0.75rem;
-}
-
-.tarife-liste {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--yazi-soluk);
-}
-
-.tarife-liste li {
-  padding: 4px 0;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.ekstra-izgara {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-bottom: 1.5rem;
-}
-
-@media (max-width: 576px) {
-  .ekstra-izgara {
-    grid-template-columns: 1fr;
-  }
-}
-
-.ekstra-karti {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 1rem 1.15rem;
-  border-radius: var(--kavis-orta);
-  border: 1px solid var(--kenarlik-renk);
-  background: #f8fafc;
-  cursor: pointer;
-  transition: all var(--gecis-hizi);
-}
-
-.ekstra-karti:hover {
-  background: #ffffff;
-  border-color: var(--vurgu-renk);
-  box-shadow: var(--golge-hafif);
-}
-
-.ekstra-karti input[type="checkbox"] {
-  margin-top: 4px;
-  accent-color: var(--vurgu-renk);
-  width: 18px;
-  height: 18px;
-  cursor: pointer;
-}
-
-.ekstra-baslik {
-  font-weight: 800;
-  font-size: 0.95rem;
-  color: var(--ana-renk);
-  margin: 0 0 2px 0;
-}
-
-.ekstra-ucret {
-  color: var(--vurgu-renk-hover);
-  font-weight: 800;
-  font-size: 0.92rem;
-}
 
 /* ==========================================================================
    ŞUBELER & CANLI UÇUŞ SEFER RADARI
@@ -2080,108 +1797,6 @@ img {
 /* ==========================================================================
    BİLET DETAY & REZERVASYON GELİŞMİŞ BİLEŞENLERİ
    ========================================================================== */
-.bilet-arama-kutusu {
-  background: var(--kart-arkaplan);
-  border: 1px solid var(--kenarlik-renk);
-  border-radius: var(--kavis-orta);
-  padding: 1.5rem 1.8rem;
-  box-shadow: var(--golge-orta);
-  margin-bottom: 2rem;
-}
-
-.sefer-tip-sekmeleri {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 1.25rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--kenarlik-renk);
-}
-
-.sefer-tip-sekme {
-  background: #f1f5f9;
-  border: 1px solid #cbd5e1;
-  color: var(--ana-renk);
-  padding: 0.55rem 1.2rem;
-  border-radius: 50px;
-  font-weight: 700;
-  font-size: 0.88rem;
-  cursor: pointer;
-  transition: all var(--gecis-hizi);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.sefer-tip-sekme:hover {
-  background: #e2e8f0;
-  transform: translateY(-2px);
-}
-
-.sefer-tip-sekme.aktif {
-  background: var(--ana-renk);
-  color: #ffffff;
-  border-color: var(--ana-renk);
-  box-shadow: 0 4px 12px rgba(11, 34, 56, 0.22);
-}
-
-.sefer-secenek-izgara {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-bottom: 1.5rem;
-}
-
-@media (max-width: 992px) {
-  .sefer-secenek-izgara {
-    grid-template-columns: 1fr;
-  }
-}
-
-.sefer-secenek-karti {
-  background: var(--kart-arkaplan);
-  border: 2px solid var(--kenarlik-renk);
-  border-radius: var(--kavis-orta);
-  padding: 1.2rem 1.3rem;
-  cursor: pointer;
-  transition: all var(--gecis-hizi);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.sefer-secenek-karti:hover {
-  border-color: var(--vurgu-renk);
-  transform: translateY(-3px);
-  box-shadow: var(--golge-orta);
-}
-
-.sefer-secenek-karti.aktif {
-  border-color: var(--vurgu-renk);
-  background-color: rgba(212, 175, 55, 0.06);
-  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.25);
-}
-
-.sefer-secenek-rozet {
-  position: absolute;
-  top: -10px;
-  right: 12px;
-  font-size: 0.72rem;
-  font-weight: 800;
-  padding: 3px 10px;
-  border-radius: 50px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.kupon-kapsayici {
-  background: #f8fafc;
-  border: 1px dashed #cbd5e1;
-  border-radius: var(--kavis-orta);
-  padding: 1.1rem;
-  margin-bottom: 1.25rem;
-}
 
 .bilet-kural-kutusu .accordion-button:not(.collapsed) {
   background-color: rgba(11, 34, 56, 0.05);
@@ -6322,34 +5937,6 @@ body {
     padding-top: 10px;
   }
 
-  /* Bilet Detay Sefer Sekmeleri & Koltuk Kabini (bilet-detay.html) */
-  .sefer-tip-sekmeler {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .sefer-tip-sekme {
-    width: 100%;
-    justify-content: center;
-    text-align: center;
-  }
-
-  .koltuk-kabin {
-    padding: 2.2rem 0.75rem 1.1rem;
-    border-radius: 28px 28px 14px 14px;
-  }
-
-  .koltuk-sira {
-    gap: 6px;
-  }
-
-  .koltuk-ogesi {
-    min-width: 0;
-    padding: 0.45rem 0.2rem;
-    font-size: 0.78rem;
-  }
-
   /* Şehir Atlama Çubuğu (sehirler.html): Yatay Swipe Şeridi */
   .sehir-atlama-cubugu {
     padding: 0.65rem 0;
@@ -9293,7 +8880,6 @@ p, .giris-metni, .vitrin-altmetin, .sayfa-vitrin-aciklama, .tur-aciklama, .ayric
 .ft-hava-kart,
 .sepet-tablosu-karti,
 .profil-icerik-karti,
-.yolcu-form-karti,
 .bilet-ozet-karti {
   border: 1px solid rgba(11, 34, 56, 0.085) !important;
   box-shadow: 0 8px 26px rgba(11, 34, 56, 0.05) !important;
@@ -9848,108 +9434,10 @@ html[dir="rtl"] .tur-kart-mini-aksiyon {
    FAZ 6: KAPSAMLI BİLET MOTORU (7 GÜNLÜK TAKVİM · YOLCU KIRILIMI · 2+1 OTOBÜS)
    ========================================================================== */
 
-.ft-yolcu-kirilim-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 22px;
-}
-
-.ft-yk-grup {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.ft-takvim-serit {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 8px;
-}
-
-.ft-takvim-gun {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  padding: 9px 6px;
-  border-radius: 12px;
-  border: 1px solid rgba(11, 34, 56, 0.12);
-  background: #f8f7f4;
-  color: #0b2238;
-  cursor: pointer;
-  position: relative;
-  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
-}
-
-.ft-takvim-gun span {
-  font-size: 0.7rem;
-  color: #64748b;
-  font-weight: 600;
-}
-
-.ft-takvim-gun strong {
-  font-size: 0.9rem;
-  font-weight: 800;
-}
-
-.ft-takvim-gun em {
-  font-style: normal;
-  font-size: 0.6rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: rgba(212, 175, 55, 0.22);
-  color: #8f6b0c;
-}
-
-.ft-takvim-gun:hover {
-  border-color: #d4af37;
-  transform: translateY(-2px);
-}
-
-.ft-takvim-gun.aktif {
-  background: linear-gradient(135deg, #0b2238, #143657);
-  border-color: #d4af37;
-  color: #ffffff;
-}
-
-.ft-takvim-gun.aktif span {
-  color: rgba(255, 255, 255, 0.75);
-}
-
-.ft-takvim-gun.aktif strong {
-  color: #fde68a;
-}
-
-/* 2+1 VIP Otobüs Koltuk Haritası Modu (B sütunu gizlenir, tekli sol koltuk vurgulanır) */
-.koltuk-kabin.otobus-2-1 .koltuk-sirasi .koltuk-ogesi:nth-child(2) {
-  display: none;
-}
-
-.koltuk-kabin.otobus-2-1 .koltuk-sirasi .koltuk-ogesi:nth-child(1) {
-  border-color: rgba(212, 175, 55, 0.65);
-  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.28);
-}
-
 .ft-ornek-cip.aktif {
   background: #0b2238;
   border-color: #d4af37;
   color: #fde68a;
-}
-
-@media (max-width: 991.98px) {
-  .ft-takvim-serit {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-@media (max-width: 575.98px) {
-  .ft-takvim-serit {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 /* ==========================================================================
@@ -11534,7 +11022,6 @@ body.ft-sakin-mod .kayip-rota-ucak { animation: none; offset-distance: 100%; }
   }
 }
 
-
 /* 10.14 Yardımcı Sınıflar (eski inline stillerin yerine) */
 .u-cubuk-8 { height: 8px; }
 .u-yuk-195 { height: 195px; }
@@ -12605,41 +12092,6 @@ body.ft-sakin-mod .filo-performans-cubuk i {
   }
 }
 
-/* 12.10 Bilet detay mobil: yolcu sayaçları tek hizada, sefer özeti iki şehir yan yana + bilgi altta,
-   fiyat takviminde tek kalan son gün tam genişlikte (2+2+2+1 yerine simetrik) */
-@media (max-width: 575.98px) {
-  .ft-yolcu-kirilim-bar {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .ft-yk-grup {
-    display: flex;
-    justify-content: space-between;
-  }
-
-  .sefer-rota-cizgisi {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px 12px;
-  }
-
-  .sefer-orta-bilgi {
-    grid-column: 1 / -1;
-    order: 1;
-    padding: 0;
-  }
-
-  .sefer-noktasi h4 {
-    font-size: 1.15rem;
-  }
-
-  .ft-takvim-serit > :last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-}
-
 /* 12.11 Telefon numaraları hiçbir genişlikte ikiye bölünmez; harita paneli ve şube telefon
    listesi mobilde simetrik dizilir */
 a[href^="tel:"].btn {
@@ -12696,7 +12148,6 @@ body.ft-sakin-mod .tanitim-izle-buton,
 body.ft-sakin-mod .canli-destek-durum-nokta {
   animation: none !important;
 }
-
 
 /* =============================================================================
    13. BİLET AL & REZERVASYON SİHİRBAZI (bilet-detay.html · js/bilet-detay.js)
@@ -14143,6 +13594,18 @@ html.js .bd-js-yok { display: none; }
 .bd-kurallar .accordion-item { border: 1px solid var(--kenarlik-renk) !important; border-radius: var(--kavis-orta) !important; overflow: hidden; }
 .bd-kurallar .accordion-button { font-size: 0.9rem; font-weight: 700; color: var(--ana-renk); }
 
+/* RTL: açılır liste oku sola, koltuk haritası fiziksel yerleşimi korur (A her zaman solda) */
+[dir="rtl"] .bd-sihirbaz .form-select {
+  padding-right: 0.75rem;
+  padding-left: 2.25rem;
+  background-position: left 0.75rem center;
+}
+[dir="rtl"] .bd-harita-kaydir { direction: ltr; }
+[dir="rtl"] .bd-govde { direction: rtl; }
+[dir="rtl"] .bd-govde .bd-sira,
+[dir="rtl"] .bd-govde .bd-yan { direction: ltr; }
+[dir="rtl"] .bd-mobil-ileri span[aria-hidden] { display: inline-block; transform: scaleX(-1); }
+
 /* 13.13 Duyarlı düzen */
 @media (max-width: 1199.98px) {
   .bd-koltuk-duzen { grid-template-columns: minmax(0, 1fr) 230px; }
@@ -14269,9 +13732,9 @@ html.js .bd-js-yok { display: none; }
 }
 @media (max-width: 575.98px) {
   .bd-adim-cubugu { padding: 14px 10px 12px; }
-  .bd-adim-cubugu .bd-adim-ray { top: 30px; inset-inline: calc((100% - 20px) / 12 + 10px); }
+  .bd-adim-cubugu .bd-adim-ray { top: 33px; inset-inline: calc((100% - 20px) / 12 + 10px); }
   .bd-adim-ad { display: none; }
-  .bd-adim-no { width: 34px; height: 34px; font-size: 0.85rem; }
+  .bd-adim-no { width: 40px; height: 40px; font-size: 0.9rem; }
   .bd-adim-mobil {
     display: block;
     margin: 10px 0 0;

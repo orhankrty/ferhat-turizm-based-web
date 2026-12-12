@@ -164,6 +164,10 @@ document.addEventListener("DOMContentLoaded", function () {
       cikis: [], besik: [], servis: [], on: "Kaptan · ön kapı", arka: "Bagaj bölümü"
     }
   };
+  function onerilenSlot(mod) {
+    const i = SLOTLAR[mod].findIndex(function (s) { return !!s.rozet; });
+    return i < 0 ? 0 : i;
+  }
   const MOD_ARACLARI = { ucak: ["a320", "b738", "e195"], otobus: ["travego", "sprinter"], kombine: ["a320", "b738", "e195"] };
   const URL_ARAC = { ucak1: "a320", ucak2: "b738", ucak3: "e195" };
 
@@ -1170,9 +1174,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const satirKoltuklari = function (s) { return s.yanlar[0].concat(s.yanlar[1] || []).filter(function (x) { return x.no; }); };
     const mevcut = satirKoltuklari(satirlar[si]);
     const ci = mevcut.indexOf(k);
-    const rtl = document.documentElement.getAttribute("dir") === "rtl";
+    // Harita her dilde fiziksel yerleşimi korur (A solda), bu yüzden yön çevrilmez
     if (yon === "sol" || yon === "sag") {
-      const ad = (yon === "sag") !== rtl ? 1 : -1;
+      const ad = yon === "sag" ? 1 : -1;
       return mevcut[ci + ad] || null;
     }
     const ad = yon === "asagi" ? 1 : -1;
@@ -1222,7 +1226,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const mod = hedef.getAttribute("data-mod");
       if (mod === durum.mod) return;
       durum.mod = mod;
-      durum.slot = 1;
+      durum.slot = onerilenSlot(mod);
       durum.arac = null;
       const dusen = haritayaUygunlastir();
       if (dusen) toast("ℹ️ " + t("Araç değiştiği için koltuk seçimleriniz sıfırlandı."));
@@ -1566,8 +1570,8 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!el.innerHTML.trim()) el.innerHTML = ikon(el.getAttribute("data-ikon"), +(el.getAttribute("data-boyut") || 18));
   });
 
-  // Başlangıç: sefer slotu geçerli değilse önerilene dön
-  if (durum.slot < 0 || durum.slot > 2) durum.slot = 1;
+  // Başlangıç: araç bağlantısı yoksa modun önerilen seferi seçilir
+  if (!durum.arac || durum.slot < 0 || durum.slot > 2) durum.slot = onerilenSlot(durum.mod);
   document.documentElement.classList.add("bd-hazir");
   hepsiniCiz();
 });
