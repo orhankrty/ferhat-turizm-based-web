@@ -11488,3 +11488,25 @@ main:focus {
   .kayip-rota-sapma { animation: none; stroke-dashoffset: 0; }
   .kayip-rota-ucak { animation: none; offset-distance: 100%; }
 }
+
+/* 10.11 İletişim: Şube Açık/Kapalı Rozeti */
+.sube-durum {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--yazi-soluk);
+}
+
+.sube-durum::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sube-durum.acik { color: #1f7a4d; }
+.sube-durum.kapali { color: #a2413a; }

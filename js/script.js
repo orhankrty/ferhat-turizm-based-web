@@ -5206,4 +5206,28 @@ document.addEventListener("DOMContentLoaded", function () {
     rotaBasliginiGuncelle();
     biletGelismisHesapla();
   }
+
+  // 41. Şube "Şu An Açık / Kapalı" Rozeti (yerel saat dilimine göre, dakikada bir güncellenir)
+  const subeDurumlari = document.querySelectorAll("[data-sube-saat]");
+  if (subeDurumlari.length) {
+    const ACILIS = 9, KAPANIS = 19;
+    const subeDurumGuncelle = function () {
+      subeDurumlari.forEach(function (el) {
+        let saat, dakika;
+        try {
+          const parcalar = new Intl.DateTimeFormat("en-GB", { timeZone: el.dataset.subeSaat, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+          saat = +parcalar.find(function (p) { return p.type === "hour"; }).value;
+          dakika = parcalar.find(function (p) { return p.type === "minute"; }).value;
+        } catch (e) { return; }
+        const acik = saat >= ACILIS && saat < KAPANIS;
+        el.classList.toggle("acik", acik);
+        el.classList.toggle("kapali", !acik);
+        el.textContent = (acik ? "Şu an açık" : "Şu an kapalı") + " · yerel " + String(saat).padStart(2, "0") + ":" + dakika +
+          (acik ? "" : " · 09:00'da açılır");
+      });
+    };
+    subeDurumGuncelle();
+    setInterval(subeDurumGuncelle, 60000);
+  }
+
 });
