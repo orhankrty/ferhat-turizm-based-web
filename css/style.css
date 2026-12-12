@@ -12690,3 +12690,9 @@ a[href^="tel:"].btn {
     justify-content: center;
   }
 }
+
+/* 12.13 Sakin Mod: tanıtım butonu nefesi ve canlı destek nabzı da durur (tek kapatma anahtarı her şeyi kapsar) */
+body.ft-sakin-mod .tanitim-izle-buton,
+body.ft-sakin-mod .canli-destek-durum-nokta {
+  animation: none !important;
+}
