@@ -72,7 +72,7 @@ Anasayfa (index)
 - **CSS Motion Path (`offset-path`)**: 404 sayfasında rotadan sapan uçak.
 - **`position: sticky`**: rezervasyon kartı ve şehir hızlı menüsü.
 - **`dir="rtl"`** ve `margin-inline` / `inset-inline` gibi mantıksal özelliklerle Arapçada sağdan sola aynalama.
-- **`prefers-reduced-motion`** ve sitedeki **"Sakin Mod"** anahtarı: sürekli animasyonları durdurur.
+- **Hareket politikası:** site her ortamda canlı çalışır. Hareketi kapatmak isteyen ziyaretçi, sol alttaki Seyahat Kiti'ndeki **"Sakin Mod"** anahtarını kullanır. Tercih tarayıcıda saklanır ve tüm sürekli animasyonları durdurur.
 - **`@media print`**: tur programı, bilet ve sepet özeti temiz çıktı verir; gizli sekmeler kâğıtta alt alta görünür.
 - **`content-visibility`**: uzun sayfalarda ekran dışı bölümler geç çizilir.
 
@@ -83,7 +83,7 @@ Anasayfa (index)
 - Altın renkli `:focus-visible` halkası; klavyeyle tüm menü, sekme, sayaç ve ışık kutusu kullanılabilir (ok tuşları, Home/End, Esc).
 - Dinamik sonuç alanlarında (`aria-live`): fiyat toplamı, kupon, PNR, filtre sayacı, form onayları.
 - SVG favicon, Open Graph etiketleri, sayfaya özel `meta description`, ana sayfada `TravelAgency` JSON-LD yapısal verisi.
-- Açılış animasyonu oturumda yalnızca bir kez oynar; sonraki sayfalarda ziyaretçi bekletilmez.
+- Her sayfa, altın jetli havacılık preloader'ı ile açılır (ana sayfa 2,25 sn, diğer sayfalar 1,8 sn).
 
 ## Klasör Yapısı
 

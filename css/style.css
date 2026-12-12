@@ -4813,14 +4813,14 @@ textarea.form-control {
   transform: translateY(22px);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animasyon-hazir:not(.animasyon-gorunur) {
-    opacity: 1;
-    transform: none;
-  }
-  .animasyon-hazir {
-    transition: none;
-  }
+/* Hareket politikası: site her ortamda canlıdır; kapatma yalnızca "Sakin Mod" ile */
+body.ft-sakin-mod .animasyon-hazir:not(.animasyon-gorunur) {
+  opacity: 1;
+  transform: none;
+}
+
+body.ft-sakin-mod .animasyon-hazir {
+  transition: none;
 }
 
 /* 8. Şifre Göster/Gizle & Dijital QR Biniş Kartı */
@@ -6517,14 +6517,8 @@ body.preloader-aktif {
   transform: translate3d(0, 102%, 0);
 }
 
-.ft-preloader.bitti,
-html.preloader-atla .ft-preloader {
+.ft-preloader.bitti {
   display: none !important;
-}
-
-/* Oturumun ikinci ve sonraki sayfalarında perde hiç görünmez, kaydırma kilitlenmez */
-html.preloader-atla body.preloader-aktif {
-  overflow: auto;
 }
 
 .ft-preloader-merkez {
@@ -7256,7 +7250,7 @@ body.preloader-aktif .ft-imlec-halka {
 }
 
 /* Modern CSS Scroll-Driven Depth (Destekleyen Tarayıcılarda Progresif Zenginleştirme) */
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     @keyframes ftBolumGiris {
       from {
@@ -7268,7 +7262,7 @@ body.preloader-aktif .ft-imlec-halka {
         transform: translate3d(0, 0, 0);
       }
     }
-    .bolum-baslik {
+    body:not(.ft-sakin-mod) .bolum-baslik {
       animation: ftBolumGiris linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 38%;
@@ -11476,8 +11470,8 @@ main:focus {
 
 @media (max-width: 767.98px) {
   .kayip-rota { padding: var(--bosluk-8) 0 var(--bosluk-7); }
-  .kayip-rota-sahne { height: 120px; }
-  .kayip-rota-ucak { display: none; }
+  /* Uçak rotası SVG koordinatlarına bağlı: sahne oranı korunarak küçültülür */
+  .kayip-rota-sahne { width: 640px; zoom: 0.55; }
   .kayip-kisayollar { grid-template-columns: 1fr; }
 }
 
@@ -11485,10 +11479,8 @@ main:focus {
   .kayip-kisayollar { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .kayip-rota-sapma { animation: none; stroke-dashoffset: 0; }
-  .kayip-rota-ucak { animation: none; offset-distance: 100%; }
-}
+body.ft-sakin-mod .kayip-rota-sapma { animation: none; stroke-dashoffset: 0; }
+body.ft-sakin-mod .kayip-rota-ucak { animation: none; offset-distance: 100%; }
 
 /* 10.11 İletişim: Şube Açık/Kapalı Rozeti */
 .sube-durum {
@@ -11660,22 +11652,4 @@ main:focus {
 
   h1, h2, h3 { break-after: avoid; }
   img { max-width: 100% !important; break-inside: avoid; }
-}
-
-/* 10.16 Hareket Azaltma — İşletim sistemi tercihi tüm sürekli animasyonları durdurur */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    animation-delay: 0s !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .vitrin-ucan-ucak,
-  .ft-orb {
-    opacity: 0 !important;
-  }
 }
