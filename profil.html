@@ -200,7 +200,7 @@
 
       <!-- OTURUM KAPALIYSA GÖSTERİLEN GİRİŞ KAPISI -->
       <div id="profilGirisKapisi" class="d-none">
-        <div class="profil-icerik-karti text-center mx-auto py-5 px-4" style="max-width: 560px;">
+        <div class="profil-icerik-karti text-center mx-auto py-5 px-4 u-max-gen-560">
           <span class="ust-baslik mb-3">Ferhat Miles Üyelik Portalı</span>
           <h2 class="h3 fw-bold text-primary mb-2">Hesabınıza Giriş Yapın</h2>
           <p class="small text-muted mb-4">
@@ -295,7 +295,7 @@
                   <strong class="fs-2 fw-bold text-primary" id="profilSagMil">14.500</strong>
                   <span class="small text-muted">Hedef: 20.000 (Platinum)</span>
                 </div>
-                <div class="progress mb-3" style="height: 8px;">
+                <div class="progress mb-3 u-cubuk-8">
                   <div class="progress-bar bg-warning" id="profilMilIlerleme" style="width: 72%;"></div>
                 </div>
                 <p class="small text-muted mb-3">Her yeni biletinizde harcadığınız tutarın 3 katı Ferhat Miles puanı hesabınıza işlenir.</p>
@@ -462,6 +462,8 @@
               <div class="profil-icerik-karti">
                 <h3 class="h6 fw-bold text-primary mb-3">Şifre &amp; Oturum Güvenliği</h3>
                 <form id="profilSifreForm" class="mb-4">
+                  <!-- Parola yöneticileri için gizli hesap alanı (erişilebilirlik önerisi) -->
+                  <input type="text" class="ft-sr" name="username" autocomplete="username" tabindex="-1" aria-hidden="true">
                   <div class="mb-2">
                     <label class="form-label small fw-bold" for="ayarYeniSifre">Yeni Şifre (En az 6 karakter)</label>
                     <input type="password" class="form-control" id="ayarYeniSifre" autocomplete="new-password" minlength="6" placeholder="Yeni şifreniz" required>
@@ -515,7 +517,7 @@
               <div class="mb-1"><strong>Koltuk / Kabin:</strong> 4A · Business Class</div>
               <div><strong>Tarih:</strong> 25 Kasım 2026</div>
             </div>
-            <svg width="86" height="86" viewBox="0 0 84 84" aria-label="Biniş Kartı QR Kodu" style="flex-shrink:0;">
+            <svg class="flex-shrink-0" width="86" height="86" viewBox="0 0 84 84" aria-label="Biniş Kartı QR Kodu">
               <rect width="84" height="84" rx="6" fill="#ffffff"/>
               <rect x="6" y="6" width="22" height="22" fill="#0b1e36"/><rect x="10" y="10" width="14" height="14" fill="#fff"/><rect x="13" y="13" width="8" height="8" fill="#0b1e36"/>
               <rect x="56" y="6" width="22" height="22" fill="#0b1e36"/><rect x="60" y="10" width="14" height="14" fill="#fff"/><rect x="63" y="13" width="8" height="8" fill="#0b1e36"/>

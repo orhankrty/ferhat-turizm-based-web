@@ -11539,3 +11539,39 @@ main:focus {
     pointer-events: auto;
   }
 }
+
+
+/* 10.14 Yardımcı Sınıflar (eski inline stillerin yerine) */
+.u-cubuk-8 { height: 8px; }
+.u-yuk-195 { height: 195px; }
+.u-katman-2 { z-index: 2; }
+.u-logo-52 { height: 52px; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3)); }
+.u-yuk-380 { height: 380px; }
+.u-lacivert-altin-kart { background: linear-gradient(135deg, var(--ana-renk) 0%, var(--ana-renk-orta) 100%); border: 1px solid rgba(212, 175, 55, 0.45); }
+.u-kontrol-38 { width: auto; height: 38px; min-height: 38px; }
+.u-kare-84 { width: 84px; height: 84px; }
+.u-amblem-140 { width: 140px; height: 140px; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.4)); }
+.u-metin-golge { text-shadow: 0 3px 12px rgba(0, 0, 0, 0.65); }
+.u-min-gen-200 { min-width: 200px; }
+.u-gorsel-320 { min-height: 320px; object-fit: cover; }
+.u-min-yuk-250 { min-height: 250px; }
+.u-min-yuk-220 { min-height: 220px; }
+.u-min-yuk-205 { min-height: 205px; }
+.u-max-gen-560 { max-width: 560px; }
+.u-max-gen-540 { max-width: 540px; }
+.u-max-gen-420 { max-width: 420px; }
+.u-gorsel-290 { max-height: 290px; object-fit: cover; }
+.u-satir-18 { line-height: 1.8; }
+.u-harf-1 { letter-spacing: 1px; }
+.u-harf-15 { letter-spacing: 1.5px; }
+.u-logo-26 { height: 26px; width: auto; }
+.u-logo-28 { height: 28px; width: auto; }
+.u-esnek-arama { flex: 1 1 260px; min-width: 0; max-width: 420px; width: 100%; }
+.kart-logo-daire { display: inline-block; width: 20px; height: 20px; border-radius: 50%; }
+.kart-logo-daire-kirmizi { background: #eb001b; }
+.kart-logo-daire-turuncu { background: #f79e1b; margin-left: -8px; opacity: 0.9; }
+.u-oran-169 { aspect-ratio: 16 / 9; object-fit: cover; }
+.u-cam-altin-hafif { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(212, 175, 55, 0.34); }
+.u-cam-altin { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(212, 175, 55, 0.4); }
+.u-lacivert-altin-kenar { background: var(--ana-renk); border: 1px solid rgba(212, 175, 55, 0.45); }
+.u-altin-rozet-zemin { background: rgba(212, 175, 55, 0.12); border: 1px solid rgba(212, 175, 55, 0.35); color: var(--ana-renk); }
