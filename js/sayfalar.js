@@ -19,6 +19,15 @@ document.addEventListener("DOMContentLoaded", function () {
   const EPOSTA_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   window.ftSayfa = { t: t, toast: toast, ik: ik, lsOku: lsOku, lsYaz: lsYaz, kacis: kacis };
 
+  // [data-ft-ikon="ad"] yer tutucularını SVG ikonla doldur (boyut: data-ft-boy)
+  function ikonlariDoldur(kok) {
+    (kok || document).querySelectorAll("[data-ft-ikon]:empty").forEach(function (el) {
+      el.innerHTML = ik(el.getAttribute("data-ft-ikon"), Number(el.getAttribute("data-ft-boy")) || 22);
+    });
+  }
+  ikonlariDoldur();
+  window.ftSayfa.ikonlariDoldur = ikonlariDoldur;
+
   // ---------------------------------------------------------------------------
   // 1. Bülten kaydı (footer + sayfa içi bülten kutuları)
   // ---------------------------------------------------------------------------

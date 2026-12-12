@@ -17162,3 +17162,217 @@ body.ft-sakin-mod .altbilgi-bulten-satir button { transition: none; }
 @media (max-width: 479.98px) {
   .site-altbilgi .altbilgi-sube-kart { min-height: 0; }
 }
+
+/* ==========================================================================
+   22. TASARIM SİSTEMİ v4 — ORTAK SOFT KATMAN (tüm sayfalar)
+   ========================================================================== */
+:root {
+  --ft-r-sm: 12px;
+  --ft-r-md: 18px;
+  --ft-r-lg: 24px;
+  --ft-kenar: rgba(11, 34, 56, 0.08);
+  --ft-golge-soft: 0 1px 2px rgba(11, 34, 56, 0.04), 0 10px 30px -12px rgba(11, 34, 56, 0.14);
+  --ft-golge-hover: 0 2px 4px rgba(11, 34, 56, 0.05), 0 22px 44px -18px rgba(11, 34, 56, 0.26);
+  --ft-altin-zemin: rgba(212, 175, 55, 0.12);
+  --ft-altin-kenar: rgba(212, 175, 55, 0.3);
+}
+
+/* 22.1 Footer rozetleri: taşmadan, eşit aralıklı satır */
+.site-altbilgi .altbilgi-guven {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.site-altbilgi .altbilgi-guven li { white-space: nowrap; }
+
+/* 22.2 Bölüm başlıkları: ortalı, ölçülü genişlik, tutarlı ritim */
+.bolum-baslik {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+.bolum-baslik .giris-metni {
+  margin-top: 0.85rem;
+  margin-bottom: 0;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: #5b6777;
+}
+.bolum-koyu .bolum-baslik .giris-metni { color: rgba(226, 232, 240, 0.78); }
+
+/* 22.3 Bootstrap ile yazılmış bilgi kartları → soft kart */
+main .p-4.border.rounded,
+main .p-3.border.rounded,
+main .border.rounded.bg-light {
+  border-radius: var(--ft-r-md) !important;
+  border-color: var(--ft-kenar) !important;
+  background: #fff !important;
+  box-shadow: var(--ft-golge-soft);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+main .p-4.border.rounded:hover,
+main .border.rounded.bg-light:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ft-golge-hover);
+  border-color: var(--ft-altin-kenar) !important;
+}
+
+/* Emoji ikon yer tutucuları (.display-6 / .fs-1 içindeki SVG) → altın ikon karosu */
+main .display-6:has(> .ft-ikon-sarici),
+main .fs-1:has(> .ft-ikon-sarici) {
+  width: 60px;
+  height: 60px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: var(--ft-altin-zemin);
+  border: 1px solid var(--ft-altin-kenar);
+  color: #9a6e14 !important;
+  font-size: 1rem !important;
+}
+main .text-start .display-6:has(> .ft-ikon-sarici) { margin-left: 0; }
+main .display-6 > .ft-ikon-sarici .ft-svg-ikon,
+main .fs-1 > .ft-ikon-sarici .ft-svg-ikon {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+/* Kart alt bilgi satırı (border-top small) */
+main .border.rounded .border-top.small {
+  border-top-color: var(--ft-kenar) !important;
+  color: #0b2238 !important;
+}
+
+/* 22.4 Zaman çizelgesi (hakkimizda) */
+.ft-zaman-cizelgesi {
+  list-style: none;
+  margin: 0 0 3rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+  position: relative;
+}
+.ft-zaman-cizelgesi::before {
+  content: "";
+  position: absolute;
+  top: 19px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ft-altin-kenar) 8%, var(--ft-altin-kenar) 92%, transparent);
+}
+.ft-zc-adim {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+}
+.ft-zc-yil {
+  position: relative;
+  z-index: 1;
+  min-width: 76px;
+  height: 40px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #0b2238;
+  color: #fde68a;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 0 6px #faf7f0;
+}
+.ft-zc-kart {
+  width: 100%;
+  flex: 1;
+  padding: 22px 20px;
+  border-radius: var(--ft-r-md);
+  background: #fff;
+  border: 1px solid var(--ft-kenar);
+  box-shadow: var(--ft-golge-soft);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.ft-zc-kart:hover { transform: translateY(-4px); box-shadow: var(--ft-golge-hover); }
+.ft-zc-ikon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--ft-altin-zemin);
+  color: #9a6e14;
+}
+.ft-zc-kart h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0b2238;
+  margin-bottom: 6px;
+}
+.ft-zc-kart p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #5b6777;
+}
+
+/* Sertifika şeridi */
+.ft-sertifika-serit {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.ft-sertifika {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--ft-r-md);
+  background: #fff;
+  border: 1px solid var(--ft-kenar);
+  box-shadow: var(--ft-golge-soft);
+}
+.ft-sertifika-ikon {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0b2238;
+  color: #fde68a;
+}
+.ft-sertifika strong { display: block; color: #0b2238; font-size: 0.98rem; }
+.ft-sertifika small { color: #5b6777; font-size: 0.82rem; }
+
+@media (max-width: 1199.98px) {
+  .ft-zaman-cizelgesi { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
+  .ft-zaman-cizelgesi::before { display: none; }
+  .ft-sertifika-serit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767.98px) {
+  .ft-zaman-cizelgesi { grid-template-columns: 1fr; gap: 0; padding-left: 8px; }
+  .ft-zaman-cizelgesi::before { display: block; top: 0; bottom: 0; left: 46px; right: auto; width: 2px; height: auto; background: var(--ft-altin-kenar); }
+  .ft-zc-adim { flex-direction: row; align-items: flex-start; gap: 14px; padding-bottom: 18px; }
+  .ft-zc-yil { flex: 0 0 76px; }
+  .ft-zc-kart { text-align: start; }
+  .ft-zc-ikon { margin: 0 0 10px; }
+  .ft-sertifika-serit { grid-template-columns: 1fr; }
+}
+[dir="rtl"] .ft-zaman-cizelgesi { padding-left: 0; }
+@media (max-width: 767.98px) {
+  [dir="rtl"] .ft-zaman-cizelgesi { padding-right: 8px; }
+  [dir="rtl"] .ft-zaman-cizelgesi::before { left: auto; right: 46px; }
+}
+body.ft-sakin-mod .ft-zc-kart,
+body.ft-sakin-mod main .p-4.border.rounded { transition: none; }
