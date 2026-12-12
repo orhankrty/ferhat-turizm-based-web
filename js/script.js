@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", function () {
         yolcu: (soyad || "DEĞERLİ MİSAFİRİMİZ") + " · VIP YOLCU",
         sefer: "FT-302",
         rota: "Bakü (GYD) → Dubai (DXB)",
-        tarih: "25 Kasım 2026 · 10:30",
+        tarih: ileriTarihMetni(21, "10:30"),
         koltuk: "5A Avantaj Plus",
         kapi: "A04 · VIP Terminal",
         ucak: "Airbus A320neo “Gökbörü”",
@@ -1244,7 +1244,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 sefer: item.seferKod || "FT-VIP",
                 kalkis: (parca[0] || item.baslik).trim(),
                 varis: (parca[1] || item.bolge || "VIP Rota").trim(),
-                tarih: item.sure || "25 Kasım 2026",
+                tarih: ileriTarihMetni(21, "10:30"),
                 arac: item.bolge || "Ferhat Turizm Filosu",
                 koltuk: item.koltuk || "VIP Seçili",
                 yolcu: yolcuAd,
@@ -1262,7 +1262,7 @@ document.addEventListener("DOMContentLoaded", function () {
               sefer: "FT-302",
               kalkis: "Bakü (GYD)",
               varis: "Dubai (DXB)",
-              tarih: "25 Kasım 2026 · 10:30",
+              tarih: ileriTarihMetni(21, "10:30"),
               arac: "Airbus A320neo “Gökbörü”",
               koltuk: "4A Business",
               yolcu: yolcuAd,
@@ -4339,11 +4339,18 @@ document.addEventListener("DOMContentLoaded", function () {
     return { kod: "silver", ad: "Silver", yuzde: Math.round((m / 10000) * 100), hedef: 10000, sonraki: "Gold'a " + (10000 - m).toLocaleString("tr-TR") + " mil" };
   }
 
+  // Demo biletin tarihi her zaman ileride kalsın (bugün + 21 gün, Türkçe biçim)
+  function ileriTarihMetni(gun, saat) {
+    const d = new Date(Date.now() + gun * 864e5);
+    const aylar = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+    return String(d.getDate()).padStart(2, "0") + " " + aylar[d.getMonth()] + " " + d.getFullYear() + (saat ? " · " + saat : "");
+  }
+
   function rezervasyonlariGetir() {
     let rez = lsOku("ft_rezervasyonlar", null);
     if (!Array.isArray(rez)) {
       rez = [
-        { pnr: "FT-89421B", sefer: "FT-302", kalkis: "Bakü (GYD)", varis: "Dubai (DXB)", tarih: "25 Kasım 2026 · 10:30", arac: "Airbus A320neo “Gökbörü”", koltuk: "4A Business", yolcu: "Hüseyin Orhan Kırtay", tutarUsd: 195, durum: "Onaylandı", aktif: true },
+        { pnr: "FT-89421B", sefer: "FT-302", kalkis: "Bakü (GYD)", varis: "Dubai (DXB)", tarih: ileriTarihMetni(21, "10:30"), arac: "Airbus A320neo “Gökbörü”", koltuk: "4A Business", yolcu: "Hüseyin Orhan Kırtay", tutarUsd: 195, durum: "Onaylandı", aktif: true },
         { pnr: "FT-77102C", sefer: "FT-801", kalkis: "Riyad (RUH)", varis: "Dubai (DXB)", tarih: "14 Ekim 2026", arac: "2+1 Mercedes Travego VIP", koltuk: "2A Tekli", yolcu: "Hüseyin Orhan Kırtay", tutarUsd: 140, durum: "Tamamlandı", aktif: false },
         { pnr: "FT-65490A", sefer: "FT-412", kalkis: "Kahire (CAI)", varis: "Bakü (GYD)", tarih: "02 Eylül 2026", arac: "Boeing 737-800 “Nil Şahini”", koltuk: "3C", yolcu: "Hüseyin Orhan Kırtay", tutarUsd: 440, durum: "Tamamlandı", aktif: false }
       ];
@@ -4566,288 +4573,38 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // 39D. PROFIL.HTML — 5 Sekmeli Canlı Üye Portalı Kontrolcüsü
-  const profilAnaPanel = document.getElementById("profilAnaPanel");
-  const profilGirisKapisi = document.getElementById("profilGirisKapisi");
-  if (profilAnaPanel && profilGirisKapisi) {
-    const tabBtnler = document.querySelectorAll(".ft-profil-sekme");
-    const tabPaneller = {
-      biletler: document.getElementById("pTabBiletler"),
-      favoriler: document.getElementById("pTabFavoriler"),
-      miller: document.getElementById("pTabMiller"),
-      yolcular: document.getElementById("pTabYolcular"),
-      ayarlar: document.getElementById("pTabAyarlar")
-    };
-
-    function profilSekmeAc(ad) {
-      tabBtnler.forEach(function (b) {
-        const aktifMi = b.getAttribute("data-profil-tab") === ad;
-        b.classList.toggle("aktif", aktifMi);
-        b.setAttribute("aria-selected", aktifMi ? "true" : "false");
-      });
-      Object.keys(tabPaneller).forEach(function (k) {
-        if (tabPaneller[k]) tabPaneller[k].classList.toggle("d-none", k !== ad);
-      });
-    }
-
-    tabBtnler.forEach(function (b) {
-      b.addEventListener("click", function () { profilSekmeAc(this.getAttribute("data-profil-tab")); });
-    });
-    document.querySelectorAll("[data-profil-tab-git]").forEach(function (b) {
-      b.addEventListener("click", function () { profilSekmeAc(this.getAttribute("data-profil-tab-git")); });
-    });
-
-    const hizliDemoBtn = document.getElementById("profilHizliDemoBtn");
-    if (hizliDemoBtn) {
-      hizliDemoBtn.addEventListener("click", function () {
-        uyeleriGetir();
-        oturumAc(DEMO_UYE.eposta, true);
-        navbarAuthSenkronize();
-        profilCiz();
-        miniToastGoster("Demo üye oturumu açıldı: " + DEMO_UYE.adSoyad);
-      });
-    }
-
-    function profilCiz() {
-      const uye = aktifUyeAl();
-      if (!uye) {
-        profilAnaPanel.classList.add("d-none");
-        profilGirisKapisi.classList.remove("d-none");
-        return;
-      }
-      profilGirisKapisi.classList.add("d-none");
-      profilAnaPanel.classList.remove("d-none");
-
-      const setT = function (id, v) { const e = document.getElementById(id); if (e) e.textContent = v; };
-      const milSayi = Number(uye.mil || 0);
-      const seviye = milSayi >= 20000 ? "Platinum Gezgin" : "Gold Gezgin";
-
-      setT("profilAvatarHarf", basHarf(uye.adSoyad));
-      setT("profilBaslikAd", uye.adSoyad);
-      setT("profilEpostaGoster", uye.eposta);
-      setT("profilTelGoster", uye.telefon);
-      setT("profilUyeNoGoster", uye.uyeNo || "FM-2026-8841");
-      setT("profilSeviyeRozet", seviye);
-      setT("profilMilRozet", milSayi.toLocaleString("tr-TR") + " Ferhat Miles");
-      setT("profilSagMil", milSayi.toLocaleString("tr-TR"));
-      setT("profilMilBuyuk", milSayi.toLocaleString("tr-TR") + " Mil");
-      setT("profilAdGoster", uye.adSoyad);
-      setT("profilPasaportGoster", uye.pasaport || "-");
-      setT("profilKoltukTercihGoster", uye.koltukTercih || "Cam Kenarı");
-      setT("profilYemekTercihGoster", uye.yemekTercih || "Helal Gurme");
-      setT("profilFavSayi", String(favoriler.length));
-
-      const milBar = document.getElementById("profilMilIlerleme");
-      if (milBar) milBar.style.width = Math.min(100, Math.round((milSayi / 20000) * 100)) + "%";
-
-      // Ayar formunu doldur
-      const setV = function (id, v) { const e = document.getElementById(id); if (e) e.value = v || ""; };
-      setV("ayarAdSoyad", uye.adSoyad);
-      setV("ayarTelefon", uye.telefon);
-      setV("ayarPasaport", uye.pasaport);
-      setV("ayarKoltuk", uye.koltukTercih || "Cam Kenarı");
-      setV("ayarYemek", uye.yemekTercih || "Helal Gurme");
-
-      // 1. Biletleri çiz
-      const rezler = rezervasyonlariGetir();
-      const aktifler = rezler.filter(function (r) { return r.aktif; });
-      const gecmisler = rezler.filter(function (r) { return !r.aktif; });
-
-      const aktifKap = document.getElementById("profilAktifBiletListe");
-      if (aktifKap) {
-        if (!aktifler.length) {
-          aktifKap.innerHTML = '<div class="p-4 text-center small text-muted bg-light rounded-3">Aktif rezervasyonunuz bulunmuyor. <a href="bilet-detay.html" class="fw-bold text-primary">Hemen yeni bilet arayın →</a></div>';
-        } else {
-          aktifKap.innerHTML = aktifler.map(function (r, idx) {
-            return '<div class="p-3 bg-light rounded-3 border mb-3">' +
-              '<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">' +
-                '<span class="small text-muted">PNR: <strong class="text-primary fs-6">' + r.pnr + '</strong> · ' + r.sefer + '</span>' +
-                '<span class="badge bg-warning text-dark">' + r.arac + '</span>' +
-              '</div>' +
-              '<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 my-2">' +
-                '<div><strong class="text-primary">' + r.kalkis + '</strong> → <strong class="text-primary">' + r.varis + '</strong><div class="small text-muted">' + r.tarih + ' · Koltuk: <strong>' + r.koltuk + '</strong></div></div>' +
-                '<div class="text-end"><strong class="text-primary fs-5">' + paraBicimle(r.tutarUsd, false) + '</strong><div class="small text-success fw-semibold">' + r.durum + '</div></div>' +
-              '</div>' +
-              '<div class="d-flex flex-wrap gap-2 pt-2 border-top">' +
-                '<button type="button" class="ozel-buton ozel-buton-lacivert btn-sm" data-bs-toggle="modal" data-bs-target="#qrBinisModal">Dijital QR Biniş Kartı</button>' +
-                '<button type="button" class="btn btn-outline-primary btn-sm ft-profil-checkin-btn" data-pnr="' + r.pnr + '">Online Check-In</button>' +
-                '<button type="button" class="btn btn-outline-danger btn-sm ft-profil-iptal-btn" data-idx="' + idx + '">İptal Et</button>' +
-              '</div>' +
-            '</div>';
-          }).join("");
-
-          aktifKap.querySelectorAll(".ft-profil-checkin-btn").forEach(function (b) {
-            b.addEventListener("click", function (ev) {
-              this.textContent = "Check-In Onaylandı";
-              this.disabled = true;
-              altinKivilcimSac(ev.clientX, ev.clientY);
-              miniToastGoster(this.getAttribute("data-pnr") + " için Online Check-In tamamlandı!");
-            });
-          });
-          aktifKap.querySelectorAll(".ft-profil-iptal-btn").forEach(function (b) {
-            b.addEventListener("click", function () {
-              const pnr = aktifler[parseInt(this.getAttribute("data-idx") || "0", 10)].pnr;
-              const tum = rezervasyonlariGetir();
-              const target = tum.find(function (x) { return x.pnr === pnr; });
-              if (target) { target.aktif = false; target.durum = "İptal Edildi"; lsYaz("ft_rezervasyonlar", tum); profilCiz(); miniToastGoster(pnr + " rezervasyonu iptal edildi."); }
-            });
-          });
-        }
-      }
-
-      const gecmisTablo = document.getElementById("profilGecmisBiletTablo");
-      if (gecmisTablo) {
-        gecmisTablo.innerHTML = gecmisler.map(function (r) {
-          return '<tr><td><strong>' + r.pnr + '</strong></td><td>' + r.kalkis + ' → ' + r.varis + '</td><td>' + r.tarih + '</td><td>' + r.arac + '</td><td>' + paraBicimle(r.tutarUsd, false) + '</td><td><span class="badge bg-secondary">' + r.durum + '</span></td></tr>';
-        }).join("");
-      }
-
-      // 2. Favorileri çiz
-      const favKap = document.getElementById("profilFavoriIzgara");
-      if (favKap) {
-        if (!favoriler.length) {
-          favKap.innerHTML = '<div class="col-12 text-center py-4 small text-muted">Henüz favori tur kaydetmediniz.</div>';
-        } else {
-          favKap.innerHTML = favoriler.map(function (f, i) {
-            return '<div class="col-md-4"><div class="border rounded-4 overflow-hidden bg-light h-100 d-flex flex-column">' +
-              '<img src="' + f.img + '" alt="' + f.baslik + '" style="aspect-ratio:16/10;object-fit:cover;width:100%;" decoding="async">' +
-              '<div class="p-3 d-flex flex-column flex-grow-1">' +
-                '<strong class="small text-primary mb-1">' + f.baslik + '</strong>' +
-                '<div class="small text-muted mb-2">' + f.bolge + ' · <strong class="text-primary">' + paraBicimle(f.fiyatUsd, false) + '</strong></div>' +
-                '<div class="d-flex gap-2 mt-auto">' +
-                  '<button type="button" class="ozel-buton ozel-buton-altin btn-sm flex-grow-1 ft-pfav-sepet" data-i="' + i + '">+ Sepet</button>' +
-                  '<button type="button" class="btn btn-sm btn-outline-danger ft-pfav-sil" data-i="' + i + '">&times;</button>' +
-                '</div>' +
-              '</div></div></div>';
-          }).join("");
-          favKap.querySelectorAll(".ft-pfav-sepet").forEach(function (b) {
-            b.addEventListener("click", function () { dinamikSepeteEkle(favoriler[parseInt(this.getAttribute("data-i"), 10)], this); });
-          });
-          favKap.querySelectorAll(".ft-pfav-sil").forEach(function (b) {
-            b.addEventListener("click", function () {
-              favoriler.splice(parseInt(this.getAttribute("data-i"), 10), 1);
-              lsYaz("ft_favori_turlar", favoriler);
-              kartDurumlariniYansit();
-              profilCiz();
-            });
-          });
-        }
-      }
-
-      // 3. Kayıtlı yolcuları çiz
-      const yolcuKap = document.getElementById("profilYolcuListe");
-      if (yolcuKap) {
-        const yListe = kayitliYolculariGetir();
-        yolcuKap.innerHTML = yListe.length ? yListe.map(function (y, idx) {
-          return '<div class="ft-yolcu-satir"><div><strong class="text-primary d-block">' + y.ad + '</strong><small class="text-muted">Pasaport: ' + y.pasaport + ' · Uyruk: ' + (y.uyruk || "TR").toUpperCase() + ' · ' + (y.dogum || "") + '</small></div><button type="button" class="btn btn-sm btn-outline-danger ft-yolcu-sil" data-i="' + idx + '">Kaldır</button></div>';
-        }).join("") : '<div class="small text-muted">Henüz ek yolcu kaydetmediniz.</div>';
-
-        yolcuKap.querySelectorAll(".ft-yolcu-sil").forEach(function (b) {
-          b.addEventListener("click", function () {
-            const arr = kayitliYolculariGetir();
-            arr.splice(parseInt(this.getAttribute("data-i"), 10), 1);
-            lsYaz("ft_kayitli_yolcular", arr);
-            profilCiz();
-          });
-        });
-      }
-    }
-
-    window.ftProfilCiz = profilCiz;
-    window.addEventListener("ft:kurDegisti", profilCiz);
-
-    // Çıkış butonları
-    ["profilCikisBtn", "profilAyarCikisBtn"].forEach(function (id) {
-      const btn = document.getElementById(id);
-      if (btn) btn.addEventListener("click", function () {
-        oturumKapat();
-        navbarAuthSenkronize();
-        profilCiz();
-        miniToastGoster("Güvenli çıkış yapıldı.");
-      });
-    });
-
-    // Mil bozdurma -> MIL25 ($25 kupon)
-    const milBozdurBtn = document.getElementById("profilMilBozdurBtn");
-    if (milBozdurBtn) {
-      milBozdurBtn.addEventListener("click", function (ev) {
-        const uye = aktifUyeAl();
-        const sonucEl = document.getElementById("profilMilKuponSonuc");
-        if (!uye || (Number(uye.mil) || 0) < 2500) {
-          miniToastGoster("En az 2.500 Ferhat Miles puanına ihtiyacınız var.");
-          return;
-        }
-        uye.mil -= 2500;
-        uyeGuncelle(uye);
-        navbarAuthSenkronize();
-        profilCiz();
-        if (sonucEl) {
-          sonucEl.classList.remove("d-none");
-          sonucEl.innerHTML = 'Kuponunuz hazır: <strong>MIL25 (-$25)</strong> · <a href="sepet.html?kupon=MIL25" class="text-white text-decoration-underline">Sepette Hemen Kullan →</a>';
-        }
-        altinKivilcimSac(ev.clientX, ev.clientY);
-        miniToastGoster("2.500 Mil bozduruldu! MIL25 ($25) kuponunuz tanımlandı.");
-      });
-    }
-
-    // Yeni kayıtlı yolcu ekle
-    const yolcuForm = document.getElementById("profilYolcuEkleForm");
-    if (yolcuForm) {
-      yolcuForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        const arr = kayitliYolculariGetir();
-        arr.push({
-          ad: document.getElementById("yeniYolcuAd").value.trim(),
-          pasaport: document.getElementById("yeniYolcuPasaport").value.trim(),
-          uyruk: document.getElementById("yeniYolcuUyruk").value,
-          dogum: document.getElementById("yeniYolcuDogum").value
-        });
-        lsYaz("ft_kayitli_yolcular", arr);
-        this.reset();
-        profilCiz();
-        miniToastGoster("Yeni yolcu profilinize kaydedildi.");
-      });
-    }
-
-    // Profil bilgi/tercih güncelleme
-    const ayarForm = document.getElementById("profilAyarForm");
-    if (ayarForm) {
-      ayarForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        const uye = aktifUyeAl();
-        if (!uye) return;
-        uye.adSoyad = document.getElementById("ayarAdSoyad").value.trim() || uye.adSoyad;
-        uye.telefon = document.getElementById("ayarTelefon").value.trim() || uye.telefon;
-        uye.pasaport = document.getElementById("ayarPasaport").value.trim() || uye.pasaport;
-        uye.koltukTercih = document.getElementById("ayarKoltuk").value;
-        uye.yemekTercih = document.getElementById("ayarYemek").value;
-        uyeGuncelle(uye);
-        navbarAuthSenkronize();
-        profilCiz();
-        miniToastGoster("Profil bilgileriniz ve seyahat tercihleriniz güncellendi.");
-      });
-    }
-
-    // Şifre güncelleme
-    const sifreForm = document.getElementById("profilSifreForm");
-    if (sifreForm) {
-      sifreForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        const uye = aktifUyeAl();
-        const yeni = document.getElementById("ayarYeniSifre").value || "";
-        if (!uye || yeni.length < 6) return;
-        uye.sifre = yeni;
-        uyeGuncelle(uye);
-        this.reset();
-        miniToastGoster("Şifreniz güvenle güncellendi.");
-      });
-    }
-
-    // URL hash'e göre sekme aç (#biletler, #favoriler, #miller, #yolcular, #ayarlar)
-    const hashTab = (window.location.hash || "").replace("#", "");
-    if (tabPaneller[hashTab]) profilSekmeAc(hashTab);
-    profilCiz();
-  }
+  // 39D. PROFIL.HTML — Panel kontrolcüsü js/profil.js dosyasına taşındı.
+  // Profilin ihtiyaç duyduğu ortak yardımcılar burada tek noktadan açılır.
+  Object.assign(window.ftAuth, {
+    oturumAc: oturumAc,
+    oturumKapat: oturumKapat,
+    demoGiris: function () {
+      uyeleriGetir();
+      oturumAc(DEMO_UYE.eposta, true);
+      navbarAuthSenkronize();
+      return DEMO_UYE;
+    },
+    navbarSenkronize: navbarAuthSenkronize,
+    basHarf: basHarf,
+    lsOku: lsOku,
+    lsYaz: lsYaz,
+    favorileriGetir: function () { return favoriler; },
+    favoriSil: function (i) {
+      favoriler.splice(i, 1);
+      lsYaz("ft_favori_turlar", favoriler);
+      kartDurumlariniYansit();
+    },
+    rezervasyonIptal: function (pnr) {
+      const tum = rezervasyonlariGetir();
+      const hedef = tum.find(function (x) { return x.pnr === pnr; });
+      if (!hedef) return false;
+      hedef.aktif = false;
+      hedef.durum = "İptal Edildi";
+      lsYaz("ft_rezervasyonlar", tum);
+      return true;
+    },
+    yolculariKaydet: function (liste) { lsYaz("ft_kayitli_yolcular", liste); }
+  });
 
   // 41. Şube "Şu An Açık / Kapalı" Rozeti (yerel saat dilimine göre, dakikada bir güncellenir)
   const subeDurumlari = document.querySelectorAll("[data-sube-saat]");
