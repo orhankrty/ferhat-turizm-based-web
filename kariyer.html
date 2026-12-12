@@ -419,6 +419,23 @@
         </div>
       </div>
 
+      <!-- BAŞVURU DURUMU SORGULAMA -->
+      <div class="ft-sorgu-kart mt-4" id="basvuruSorgu">
+        <div class="ft-sorgu-sol">
+          <span class="ft-sorgu-ikon" data-ft-ikon="arama"></span>
+          <div>
+            <h3>Başvurumu Sorgula</h3>
+            <p>Başvuru sonrası verilen takip numarasıyla değerlendirme adımınızı anında görün.</p>
+          </div>
+        </div>
+        <form class="ft-sorgu-form" id="basvuruSorguForm" novalidate>
+          <label class="visually-hidden" for="basvuruSorguKod">Takip numarası</label>
+          <input type="text" id="basvuruSorguKod" class="form-control" placeholder="FT-IK-2026-0000" autocomplete="off" spellcheck="false">
+          <button type="submit" class="ozel-buton ozel-buton-lacivert">Sorgula</button>
+        </form>
+        <div class="ft-sorgu-sonuc" id="basvuruSorguSonuc" aria-live="polite" hidden></div>
+      </div>
+
       <!-- İNTERAKTİF İŞ BAŞVURU FORMU -->
       <div class="row justify-content-center mt-5" id="basvuruFormAlani">
         <div class="col-lg-9">

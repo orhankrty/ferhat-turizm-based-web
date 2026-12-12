@@ -56,4 +56,58 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     if (input) input.addEventListener("input", function () { input.classList.remove("is-invalid"); });
   });
+  // ---------------------------------------------------------------------------
+  // 2. Kariyer: başvuruyu kaydet + takip numarasıyla durum sorgulama
+  // ---------------------------------------------------------------------------
+  (function () {
+    const form = document.getElementById("kariyerBasvuruForm");
+    const sorguForm = document.getElementById("basvuruSorguForm");
+    if (!form && !sorguForm) return;
+    const ADIMLAR = ["Başvuru Alındı", "İK Ön Değerlendirme", "Teknik Mülakat", "Sonuç & Teklif"];
+
+    if (form) {
+      // Yakalama aşamasında alanları oku (script.js formu sıfırlamadan önce)
+      form.addEventListener("submit", function () {
+        const poz = document.getElementById("kariyerPozisyonSecim");
+        const pozisyon = poz ? poz.value : "";
+        setTimeout(function () {
+          const kodEl = document.getElementById("kariyerTakipKodu");
+          if (!kodEl) return;
+          const liste = lsOku("ft_basvurular", []);
+          liste.push({ kod: kodEl.textContent.trim(), pozisyon: pozisyon, tarih: Date.now() });
+          lsYaz("ft_basvurular", liste.slice(-20));
+          const kutu = document.getElementById("basvuruSorguKod");
+          if (kutu) kutu.value = kodEl.textContent.trim();
+        }, 0);
+      }, true);
+    }
+
+    if (!sorguForm) return;
+    const girdi = document.getElementById("basvuruSorguKod");
+    const sonuc = document.getElementById("basvuruSorguSonuc");
+    sorguForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const kod = (girdi.value || "").trim().toUpperCase();
+      const kayit = lsOku("ft_basvurular", []).filter(function (b) { return b.kod.toUpperCase() === kod; })[0];
+      sonuc.hidden = false;
+      if (!kayit) {
+        girdi.classList.add("is-invalid");
+        sonuc.className = "ft-sorgu-sonuc hata";
+        sonuc.innerHTML = ik("uyari", 18) + "<span>" + kacis(t("Bu takip numarasıyla bir başvuru bulunamadı. Numarayı kontrol edip tekrar deneyin.")) + "</span>";
+        return;
+      }
+      girdi.classList.remove("is-invalid");
+      const gun = Math.floor((Date.now() - kayit.tarih) / 864e5);
+      const aktif = gun >= 10 ? 3 : gun >= 5 ? 2 : 1;
+      const tarih = new Date(kayit.tarih).toLocaleDateString("tr-TR", { day: "2-digit", month: "long", year: "numeric" });
+      sonuc.className = "ft-sorgu-sonuc";
+      sonuc.innerHTML =
+        '<div class="ft-sorgu-baslik"><strong>' + kacis(kayit.kod) + "</strong><span>" + kacis(t(kayit.pozisyon || "Genel Başvuru")) + " · " + kacis(tarih) + "</span></div>" +
+        '<ol class="ft-sorgu-adimlar">' + ADIMLAR.map(function (a, i) {
+          const durum = i < aktif ? "tamam" : i === aktif ? "aktif" : "";
+          return '<li class="' + durum + '"><span class="ft-sorgu-nokta">' + (i < aktif ? ik("tik", 14) : i + 1) + "</span><small>" + kacis(t(a)) + "</small></li>";
+        }).join("") + "</ol>";
+    });
+    girdi.addEventListener("input", function () { girdi.classList.remove("is-invalid"); });
+  })();
 });

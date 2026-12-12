@@ -17623,3 +17623,83 @@ body.ft-sakin-mod .ft-hizli-gecis a { transition: none; }
   .ft-yorum-izgara { grid-template-columns: 1fr; }
 }
 body.ft-sakin-mod .ft-yorum-kart { transition: none; }
+
+/* 22.11 Marka altını: Bootstrap uyarı butonları site renginde */
+main .btn-warning {
+  background: linear-gradient(135deg, #f4d77a, #d4af37) !important;
+  border-color: #d4af37 !important;
+  color: #0b2238 !important;
+  border-radius: 999px;
+  padding-left: 1.1rem;
+  padding-right: 1.1rem;
+}
+main .btn-warning:hover { filter: brightness(1.04); box-shadow: 0 8px 18px -8px rgba(212, 175, 55, 0.7); }
+
+/* Süreç adım numaraları (rounded-circle rozet) */
+main .badge.rounded-circle {
+  width: 36px;
+  height: 36px;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  background: #0b2238 !important;
+  color: #fde68a !important;
+  box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.16);
+  margin-bottom: 12px !important;
+}
+
+/* CV yükleme alanı: ikon ve metin ortalı */
+.cv-yukleme-alani { text-align: center; border-radius: var(--ft-r-md) !important; }
+.cv-yukleme-alani .fs-3 { margin-left: auto !important; margin-right: auto !important; }
+.cv-yukleme-alani:hover { border-color: var(--ft-altin-kenar) !important; background: #fffbeb !important; }
+
+/* 22.12 Takip numarası sorgulama kartı (kariyer; yeniden kullanılabilir) */
+.ft-sorgu-kart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  gap: 18px 28px;
+  align-items: center;
+  padding: 22px 26px;
+  border-radius: var(--ft-r-lg);
+  background: #fff;
+  border: 1px solid var(--ft-kenar);
+  box-shadow: var(--ft-golge-soft);
+}
+.ft-sorgu-sol { display: flex; align-items: center; gap: 16px; }
+.ft-sorgu-ikon {
+  flex: 0 0 52px; width: 52px; height: 52px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--ft-altin-zemin); border: 1px solid var(--ft-altin-kenar); color: #9a6e14;
+}
+.ft-sorgu-sol h3 { font-size: 1.1rem; font-weight: 800; color: #0b2238; margin: 0 0 4px; }
+.ft-sorgu-sol p { margin: 0; font-size: 0.9rem; color: #5b6777; }
+.ft-sorgu-form { display: flex; gap: 10px; }
+.ft-sorgu-form .form-control { height: 48px; border-radius: 12px; letter-spacing: 0.5px; font-weight: 600; }
+.ft-sorgu-form .ozel-buton { flex: 0 0 auto; height: 48px; border-radius: 12px; }
+.ft-sorgu-sonuc { grid-column: 1 / -1; padding: 16px 18px; border-radius: var(--ft-r-md); background: #f8fafc; border: 1px solid var(--ft-kenar); }
+.ft-sorgu-sonuc.hata { display: flex; align-items: center; gap: 10px; background: #fef2f2; border-color: #fecaca; color: #991b1b; font-weight: 600; font-size: 0.92rem; }
+.ft-sorgu-baslik { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin-bottom: 14px; }
+.ft-sorgu-baslik strong { color: #0b2238; font-size: 1.05rem; letter-spacing: 0.5px; }
+.ft-sorgu-baslik span { color: #5b6777; font-size: 0.88rem; }
+.ft-sorgu-adimlar { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
+.ft-sorgu-adimlar::before { content: ""; position: absolute; top: 15px; left: 12.5%; right: 12.5%; height: 2px; background: #e2e8f0; }
+.ft-sorgu-adimlar li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.ft-sorgu-nokta {
+  position: relative; z-index: 1; width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; border: 2px solid #cbd5e1; color: #64748b; font-weight: 800; font-size: 0.85rem;
+}
+.ft-sorgu-adimlar li.tamam .ft-sorgu-nokta { background: #15803d; border-color: #15803d; color: #fff; }
+.ft-sorgu-adimlar li.aktif .ft-sorgu-nokta { background: #0b2238; border-color: #d4af37; color: #fde68a; box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.2); }
+.ft-sorgu-adimlar small { font-size: 0.82rem; font-weight: 700; color: #475569; }
+.ft-sorgu-adimlar li.aktif small { color: #0b2238; }
+@media (max-width: 991.98px) {
+  .ft-sorgu-kart { grid-template-columns: 1fr; }
+}
+@media (max-width: 575.98px) {
+  .ft-sorgu-kart { padding: 18px; }
+  .ft-sorgu-form { flex-direction: column; }
+  .ft-sorgu-adimlar small { font-size: 0.72rem; }
+}
