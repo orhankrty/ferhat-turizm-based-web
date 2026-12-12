@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 162 44" width="162" height="44" fill="none">
+  <!-- Ferhat Turizm — Açık Zemin (Beyaz Kart) Sürümü -->
+  <defs>
+    <linearGradient id="altinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fce08b" />
+      <stop offset="50%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#9a6e14" />
+    </linearGradient>
+    <linearGradient id="kanatBeyaz" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b4965" />
+      <stop offset="100%" stop-color="#0b2238" />
+    </linearGradient>
+    <filter id="logoGolge" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  <!-- Aerodinamik Turizm & Havacılık Kanat Amblemi -->
+  <g transform="translate(3, 4)" filter="url(#logoGolge)">
+    <!-- Üst Dinamik Uçuş Kanadı (Aviation Sweep) -->
+    <path d="M4 27 C10 16 22 7 36 4.5 C27 10 23 17 21 25 C15 27 9 27.5 4 27 Z" fill="url(#altinGrad)" />
+    <!-- Orta Hız ve Konfor Yayı (Highway & Air Streamline) -->
+    <path d="M8 31 C15 23 23 18 33 16.5 C26 21 23 26 21 32 C16 33 12 33 8 31 Z" fill="url(#kanatBeyaz)" opacity="0.95" />
+    <!-- Alt Rota Entegrasyon Çizgisi (Regional Connection) -->
+    <path d="M14 35 C20 30 26 27 33 26 C28 29.5 26 33.5 25 37 C20 37 17 36 14 35 Z" fill="url(#altinGrad)" opacity="0.8" />
+    <!-- Zirve Pusula Yıldızı (Compass & Destination Star) -->
+    <path d="M36 4.5 L37.5 1 L39 4.5 L42.5 6 L39 7.5 L37.5 11 L36 7.5 L32.5 6 Z" fill="url(#altinGrad)" />
+  </g>
+
+  <!-- Sade, Net ve Kurumsal Tipografi -->
+  <g transform="translate(50, 10)">
+    <text x="0" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="900" fill="#0b2238" letter-spacing="1.5">FERHAT</text>
+    <text x="1" y="27" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="700" fill="#8c6a10" letter-spacing="4.5">TURİZM</text>
+  </g>
+</svg>

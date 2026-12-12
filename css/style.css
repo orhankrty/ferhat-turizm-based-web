@@ -9969,13 +9969,14 @@ html[dir="rtl"] .tur-kart-mini-aksiyon {
   color: var(--ana-renk-koyu) !important;
   font-weight: 800;
   font-size: 0.88rem;
-  box-shadow: var(--golge-derin);
+  box-shadow: none; /* gizliyken gölgesi ekranın tepesine sızmasın */
   transition: transform var(--hareket-orta) var(--hareket-egri);
 }
 
 .icerige-atla:focus,
 .icerige-atla:focus-visible {
   transform: translate(-50%, 0);
+  box-shadow: var(--golge-derin);
   outline: 2px solid #ffffff;
   outline-offset: 2px;
 }
@@ -12527,4 +12528,69 @@ body.ft-sakin-mod .filo-performans-cubuk i {
 
 .filo-izgara .filo-ozellik-liste {
   flex: 1 1 auto;
+}
+
+/* 12.6 Mobil dokunma hedefleri: filtre hapları, sekmeler, ikon butonları ve sayaçlar
+   parmakla rahat basılacak 40-44px'e çıkar (standart 38px buton ölçüsüne dokunulmaz) */
+@media (max-width: 767.98px) {
+  .filtre-hap-buton,
+  .blog-filtre-hap,
+  .sss-kategori-hap,
+  .referans-filtre-btn,
+  .ilan-filtre-btn,
+  .arama-sekme-buton,
+  .td-sekme,
+  .filtre-sifirla-btn {
+    min-height: 44px;
+  }
+
+  .tur-mini-ikon-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .ft-ornek-cip,
+  .kart-cevir-buton {
+    min-height: 40px;
+  }
+
+  .sepet-adet-kontrol button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .anket-yildiz {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .sifre-goster-btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    right: 2px;
+  }
+}
+
+/* 12.7 Giriş: iki satıra kırılan demo giriş butonu sabit 38px yüksekliğe sıkışmaz */
+#ftDemoGirisBtn {
+  height: auto !important;
+  white-space: normal;
+  padding-top: 0.55rem !important;
+  padding-bottom: 0.55rem !important;
+  line-height: 1.35;
+}
+
+/* 12.8 Turlar filtre hapları mobilde 2x2 simetrik ızgarada (tek kalan hap alt satırda yalnız kalmaz) */
+@media (max-width: 575.98px) {
+  .filtre-hap-kapsayici {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filtre-hap-kapsayici .filtre-hap-buton {
+    justify-content: center;
+  }
 }
