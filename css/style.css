@@ -17554,3 +17554,72 @@ body.ft-sakin-mod .ft-hizli-gecis a { transition: none; }
   .nav-pills#kabinSekme { border-radius: 22px; flex-direction: column; width: 100%; }
   .nav-pills#kabinSekme .nav-item, .nav-pills#kabinSekme .ozel-buton { width: 100%; white-space: normal; }
 }
+
+/* 22.9 Referans kartları: logo, rozet ve metin her kartta aynı hizada */
+.referans-logo-kart {
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  border-radius: var(--ft-r-md) !important;
+  border-color: var(--ft-kenar) !important;
+  box-shadow: var(--ft-golge-soft);
+}
+.referans-logo-kart > svg { flex: 0 0 auto; height: 44px; margin-bottom: 4px; }
+.referans-logo-kart .badge { margin-bottom: 8px !important; }
+
+/* 22.10 Puan özeti + yorum kartları (referanslar, index) */
+.ft-puan-blok {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.ft-puan-ozet {
+  padding: 28px;
+  border-radius: var(--ft-r-lg);
+  background: linear-gradient(160deg, #0b2238, #143656);
+  color: #e2e8f0;
+  box-shadow: var(--ft-golge-hover);
+}
+.ft-puan-ozet .ust-baslik { margin-bottom: 12px; }
+.ft-puan-buyuk { display: flex; align-items: baseline; gap: 6px; }
+.ft-puan-buyuk strong { font-size: 3.4rem; line-height: 1; font-weight: 800; color: #fff; }
+.ft-puan-buyuk span { font-size: 1.1rem; color: rgba(226, 232, 240, 0.7); font-weight: 700; }
+.ft-puan-yildiz { color: #f4c542; letter-spacing: 3px; font-size: 1.05rem; }
+.ft-puan-not { margin: 10px 0 18px; font-size: 0.9rem; color: rgba(226, 232, 240, 0.78); }
+.ft-puan-not strong { color: #fff; }
+.ft-puan-dagilim { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ft-puan-dagilim li { display: grid; grid-template-columns: 34px 1fr 38px; align-items: center; gap: 10px; font-size: 0.84rem; }
+.ft-puan-dagilim b { text-align: end; color: #fff; font-weight: 700; }
+.ft-puan-cubuk { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.ft-puan-cubuk i { display: block; height: 100%; width: var(--oran); border-radius: inherit; background: linear-gradient(90deg, #d4af37, #f4d77a); }
+.ft-yorum-izgara { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.ft-yorum-kart {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  border-radius: var(--ft-r-lg);
+  background: #fff;
+  border: 1px solid var(--ft-kenar);
+  box-shadow: var(--ft-golge-soft);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.ft-yorum-kart:hover { transform: translateY(-4px); box-shadow: var(--ft-golge-hover); }
+.ft-yorum-kart blockquote { margin: 0; flex: 1; font-size: 0.95rem; line-height: 1.7; color: #334155; }
+.ft-yorum-kart figcaption { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--ft-kenar); }
+.ft-yorum-kart figcaption strong { display: block; color: #0b2238; font-size: 0.95rem; }
+.ft-yorum-kart figcaption small { display: block; color: #64748b; font-size: 0.8rem; }
+.ft-yorum-avatar {
+  flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #0b2238; color: #fde68a; font-weight: 800; font-size: 0.9rem;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.35);
+}
+@media (max-width: 1199.98px) {
+  .ft-puan-blok { grid-template-columns: 1fr; }
+}
+@media (max-width: 991.98px) {
+  .ft-yorum-izgara { grid-template-columns: 1fr; }
+}
+body.ft-sakin-mod .ft-yorum-kart { transition: none; }
