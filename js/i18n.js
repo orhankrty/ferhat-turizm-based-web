@@ -202,7 +202,16 @@
     "Lisanslı A Grubu acente": { en: "Licensed Group A agency", az: "Lisenziyalı A qrupu agentlik", ar: "وكالة مرخصة فئة أ" },
     "Uluslararası bilet yetkisi": { en: "International ticketing", az: "Beynəlxalq bilet səlahiyyəti", ar: "صلاحية إصدار تذاكر دولية" },
     "İlk 24 saat tam iade": { en: "Full refund in first 24h", az: "İlk 24 saat tam geri qaytarma", ar: "استرداد كامل خلال 24 ساعة" },
-    "4 başkentte yerel ekip": { en: "Local teams in 4 capitals", az: "4 paytaxtda yerli komanda", ar: "فرق محلية في 4 عواصم" }
+    "4 başkentte yerel ekip": { en: "Local teams in 4 capitals", az: "4 paytaxtda yerli komanda", ar: "فرق محلية في 4 عواصم" },
+    "Çok Satan": { en: "Best Seller", az: "Ən çox satılan", ar: "الأكثر مبيعاً" },
+    "Uçak + VIP Tur": { en: "Flight + VIP Tour", az: "Təyyarə + VIP tur", ar: "طيران + جولة VIP" },
+    "Kara Filosu": { en: "Ground Fleet", az: "Quru donanması", ar: "الأسطول البري" },
+    "Tarih & Nil": { en: "History & Nile", az: "Tarix və Nil", ar: "التاريخ والنيل" },
+    "+ Tüm fotoğraflar": { en: "+ All photos", az: "+ Bütün fotolar", ar: "+ كل الصور" },
+    "/ kişi": { en: "/ person", az: "/ nəfər", ar: "/ للشخص" },
+    "Rotadan çıktınız": { en: "You're off route", az: "Marşrutdan çıxdınız", ar: "لقد خرجت عن المسار" },
+    "Anasayfaya Dön": { en: "Back to Home", az: "Ana səhifəyə qayıt", ar: "العودة للرئيسية" },
+    "Seyahat Öncesi Bilmeniz Gerekenler": { en: "Before You Travel", az: "Səyahətdən əvvəl bilməli olduqlarınız", ar: "ما يجب معرفته قبل السفر" }
   };
 
   // Arama/normalizasyon anahtarlı hızlı harita

@@ -1638,6 +1638,7 @@ img {
   margin-bottom: 2rem;
 }
 
+.giris-logo-alani h1,
 .giris-logo-alani h2 {
   font-size: 1.5rem;
   font-weight: 800;
@@ -11659,4 +11660,22 @@ main:focus {
 
   h1, h2, h3 { break-after: avoid; }
   img { max-width: 100% !important; break-inside: avoid; }
+}
+
+/* 10.16 Hareket Azaltma — İşletim sistemi tercihi tüm sürekli animasyonları durdurur */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .vitrin-ucan-ucak,
+  .ft-orb {
+    opacity: 0 !important;
+  }
 }
