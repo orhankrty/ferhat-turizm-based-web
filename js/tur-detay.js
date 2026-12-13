@@ -187,6 +187,18 @@ document.addEventListener("DOMContentLoaded", function () {
   const kok = $("tdVitrin");
   if (!kok) return;
 
+  // Çeviri ve dile göre tarih: kalıp anahtarlar "%s" yer tutucusu taşır
+  const T = function (m) { return typeof window.ftCevir === "function" ? window.ftCevir(m) : m; };
+  const TK = function (kalip, deger) { return T(kalip).replace("%s", deger); };
+  const YEREL = { tr: "tr-TR", en: "en-GB", az: "az-Latn-AZ", ar: "ar-u-nu-latn" };
+  function aktifDil() { return typeof window.ftAktifDil === "function" ? window.ftAktifDil() : "tr"; }
+  function tarihMetni(d) {
+    const dil = aktifDil();
+    if (dil === "tr" || typeof Intl === "undefined") return d.getDate() + " " + AY_ADLARI[d.getMonth()] + " " + d.getFullYear() + ", " + GUN_ADLARI[d.getDay()];
+    try { return new Intl.DateTimeFormat(YEREL[dil] || dil, { day: "numeric", month: "long", year: "numeric", weekday: "long" }).format(d); }
+    catch (e) { return d.toDateString(); }
+  }
+
   function para(usd) {
     return typeof window.ftParaBicimle === "function" ? window.ftParaBicimle(usd, false) : "$" + Math.round(usd);
   }
@@ -227,7 +239,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const cipler = [
     '<img src="' + tur.bayrak + '" alt="" class="bayrak-simge"> ' + kacis(tur.ulke + " · " + tur.sehir),
     kacis(tur.gun + " Gün / " + tur.gece + " Gece"),
-    "★ " + tur.puan.toFixed(1) + " (" + tur.yorumSayisi + " değerlendirme)"
+    "★ " + tur.puan.toFixed(1) + " (" + TK("%s değerlendirme", tur.yorumSayisi) + ")"
   ];
   $("tdVitrinCipler").innerHTML = cipler.map(function (c) { return "<li>" + c + "</li>"; }).join("");
 
@@ -327,7 +339,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return '<div class="td-dagilim-satir"><span>' + y + ' ★</span><span class="td-dagilim-bar"><i style="--oran:' + oran + '%"></i></span><span>%' + oran + "</span></div>";
   }).join("");
   $("tdYorumOzet").innerHTML =
-    '<div class="td-yorum-skor"><strong>' + tur.puan.toFixed(1) + "</strong>" + yildizlar(tur.puan) + "<span>" + tur.yorumSayisi + " doğrulanmış değerlendirme</span></div>" +
+    '<div class="td-yorum-skor"><strong>' + tur.puan.toFixed(1) + "</strong>" + yildizlar(tur.puan) + "<span>" + TK("%s doğrulanmış değerlendirme", tur.yorumSayisi) + "</span></div>" +
     '<div class="td-dagilim">' + dagilim + "</div>";
   $("tdYorumlar").innerHTML = tur.yorumlar.map(function (r) {
     return '<figure class="td-yorum"><blockquote>“' + kacis(r.metin) + '”</blockquote><figcaption>' + yildizlar(r.puan) + "<strong>" + kacis(r.ad) + "</strong><span>" + kacis(r.sehir) + "</span></figcaption></figure>";
@@ -376,17 +388,23 @@ document.addEventListener("DOMContentLoaded", function () {
     const d = new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate() + g);
     if (tur.kalkisGunleri.indexOf(d.getDay()) !== -1) tarihler.push(d);
   }
-  tarihSec.innerHTML = tarihler.map(function (d, i) {
-    const kontenjan = [4, 9, 2, 12, 6, 14, 3, 10][i];
-    const etiket = d.getDate() + " " + AY_ADLARI[d.getMonth()] + " " + d.getFullYear() + ", " + GUN_ADLARI[d.getDay()] + (kontenjan <= 4 ? " · Son " + kontenjan + " yer" : "");
-    return '<option value="' + d.toISOString().slice(0, 10) + '">' + etiket + "</option>";
-  }).join("");
-  odaSec.innerHTML = ODA_TIPLERI.map(function (o) {
-    return '<option value="' + o.id + '">' + o.ad + (o.farkGecelik ? " (+$" + o.farkGecelik + "/gece)" : "") + "</option>";
-  }).join("");
-
+  // Tarih, oda ve puan metinleri dile göre yeniden çizilebilir (seçimler korunur)
+  function secenekleriCiz() {
+    const seciliTarih = tarihSec.value, seciliOda = odaSec.value;
+    tarihSec.innerHTML = tarihler.map(function (d, i) {
+      const kontenjan = [4, 9, 2, 12, 6, 14, 3, 10][i];
+      const etiket = tarihMetni(d) + (kontenjan <= 4 ? " · " + TK("Son %s yer", kontenjan) : "");
+      return '<option value="' + d.toISOString().slice(0, 10) + '">' + kacis(etiket) + "</option>";
+    }).join("");
+    odaSec.innerHTML = ODA_TIPLERI.map(function (o) {
+      return '<option value="' + o.id + '">' + kacis(T(o.ad)) + (o.farkGecelik ? " (+" + para(o.farkGecelik) + T("/gece") + ")" : "") + "</option>";
+    }).join("");
+    if (seciliTarih) tarihSec.value = seciliTarih;
+    if (seciliOda) odaSec.value = seciliOda;
+    $("tdRezPuan").textContent = "★ " + tur.puan.toFixed(1) + " · " + TK("%s değerlendirme", tur.yorumSayisi);
+  }
+  secenekleriCiz();
   $("tdBazFiyat").setAttribute("data-usd", String(tur.fiyat));
-  $("tdRezPuan").innerHTML = "★ " + tur.puan.toFixed(1) + " · " + tur.yorumSayisi + " değerlendirme";
 
   function sinirla(el) {
     const min = parseInt(el.min, 10) || 0;
@@ -411,12 +429,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const toplam = turTutar + odaTutar + sigorta + transfer;
     const onceki = sonHesap ? sonHesap.toplam : toplam;
 
-    const satirlar = [[yetiskin + " yetişkin × " + para(tur.fiyat), tur.fiyat * yetiskin]];
-    if (cocuk) satirlar.push([cocuk + " çocuk (%50 indirimli)", tur.fiyat * COCUK_ORANI * cocuk]);
-    if (odaTutar) satirlar.push([oda.ad + " farkı", odaTutar]);
-    if (sigorta) satirlar.push(["Seyahat sigortası", sigorta]);
-    if (transfer) satirlar.push(["VIP transfer", transfer]);
-    $("tdDokum").innerHTML = satirlar.map(function (s) { return "<dt>" + s[0] + "</dt><dd>" + para(s[1]) + "</dd>"; }).join("");
+    const satirlar = [[TK("%s yetişkin", yetiskin) + " × " + para(tur.fiyat), tur.fiyat * yetiskin]];
+    if (cocuk) satirlar.push([TK("%s çocuk (%50 indirimli)", cocuk), tur.fiyat * COCUK_ORANI * cocuk]);
+    if (odaTutar) satirlar.push([TK("%s farkı", T(oda.ad)), odaTutar]);
+    if (sigorta) satirlar.push([T("Seyahat sigortası"), sigorta]);
+    if (transfer) satirlar.push([T("VIP transfer"), transfer]);
+    $("tdDokum").innerHTML = satirlar.map(function (s) { return "<dt>" + kacis(s[0]) + "</dt><dd>" + para(s[1]) + "</dd>"; }).join("");
 
     toplamiSay(onceki, toplam);
     $("tdBazFiyat").textContent = para(tur.fiyat);
@@ -454,7 +472,8 @@ document.addEventListener("DOMContentLoaded", function () {
     el.addEventListener("change", hesapla);
     el.addEventListener("input", hesapla);
   });
-  window.addEventListener("ft:kurDegisti", hesapla);
+  window.addEventListener("ft:kurDegisti", function () { secenekleriCiz(); hesapla(); });
+  window.addEventListener("ft:dilDegisti", function () { secenekleriCiz(); hesapla(); });
   hesapla();
 
   function sepetUrunu() {
