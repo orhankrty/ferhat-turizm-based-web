@@ -110,4 +110,79 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     girdi.addEventListener("input", function () { girdi.classList.remove("is-invalid"); });
   })();
+
+  // ---------------------------------------------------------------------------
+  // 3. İletişim formu: konu/şube önseçimi (?konu=, ?sube=), doğrulama, talep kartı
+  // ---------------------------------------------------------------------------
+  (function () {
+    const form = document.getElementById("iletisimFormu");
+    if (!form) return;
+    const onay = document.getElementById("iletisimOnayMesaj");
+    const konuNot = document.getElementById("iletisimKonuDonus");
+    const mesaj = document.getElementById("iletisimMesaj");
+    const sayac = document.getElementById("iletisimKarakter");
+    const radyolar = form.querySelectorAll('input[name="konu"]');
+    const secili = function () { return form.querySelector('input[name="konu"]:checked'); };
+    const notGuncelle = function () { const r = secili(); if (r && konuNot) konuNot.textContent = t(r.dataset.donus); };
+    const sayacGuncelle = function () { if (sayac) sayac.textContent = mesaj.value.length + " / " + (mesaj.maxLength > 0 ? mesaj.maxLength : 1000); };
+
+    const q = new URLSearchParams(window.location.search);
+    const konu = q.get("konu");
+    if (konu) {
+      const r = form.querySelector('input[name="konu"][value="' + konu.replace(/[^a-z]/gi, "") + '"]');
+      if (r) r.checked = true;
+    }
+    const sube = q.get("sube");
+    const subeSec = document.getElementById("iletisimSube");
+    if (sube && subeSec && subeSec.querySelector('option[value="' + sube.replace(/[^a-z]/gi, "") + '"]')) subeSec.value = sube;
+    if ((konu || sube) && window.location.hash === "#iletisimFormu") {
+      setTimeout(function () { const ad = document.getElementById("iletisimAd"); if (ad) ad.focus({ preventScroll: true }); }, 400);
+    }
+
+    radyolar.forEach(function (r) { r.addEventListener("change", notGuncelle); });
+    mesaj.addEventListener("input", sayacGuncelle);
+    window.addEventListener("ft:dilDegisti", notGuncelle);
+    notGuncelle();
+    sayacGuncelle();
+
+    form.querySelectorAll("input, textarea, select").forEach(function (el) {
+      el.addEventListener("input", function () { if (el.checkValidity()) el.classList.remove("is-invalid"); });
+      el.addEventListener("change", function () { if (el.checkValidity()) el.classList.remove("is-invalid"); });
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      let ilkHata = null;
+      form.querySelectorAll("input[required], textarea[required]").forEach(function (el) {
+        let gecerli = el.checkValidity();
+        if (el.type === "email") gecerli = gecerli && EPOSTA_RE.test(el.value.trim());
+        if (el.tagName === "TEXTAREA") gecerli = gecerli && el.value.trim().length >= 10;
+        el.classList.toggle("is-invalid", !gecerli);
+        if (!gecerli && !ilkHata) ilkHata = el;
+      });
+      if (ilkHata) { ilkHata.focus(); return; }
+      const no = "FT-DST-" + String(Math.floor(1000 + Math.random() * 9000));
+      const r = secili();
+      document.getElementById("iletisimTalepNo").textContent = no;
+      document.getElementById("iletisimDonus").textContent = t(r ? r.dataset.donus : "2 saat içinde");
+      const talepler = lsOku("ft_destek_talepleri", []);
+      talepler.unshift({ no: no, konu: r ? r.value : "rezervasyon", sube: subeSec ? subeSec.value : "genel", tarih: Date.now() });
+      lsYaz("ft_destek_talepleri", talepler.slice(0, 20));
+      form.hidden = true;
+      onay.hidden = false;
+      onay.scrollIntoView({ block: "center", behavior: "smooth" });
+      toast("Mesajınız iletildi");
+    });
+
+    const yeni = document.getElementById("iletisimYeniMesaj");
+    if (yeni) yeni.addEventListener("click", function () {
+      form.reset();
+      form.querySelectorAll(".is-invalid").forEach(function (el) { el.classList.remove("is-invalid"); });
+      notGuncelle();
+      sayacGuncelle();
+      onay.hidden = true;
+      form.hidden = false;
+      document.getElementById("iletisimAd").focus();
+    });
+  })();
 });
