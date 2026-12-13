@@ -18308,3 +18308,61 @@ body.ft-sakin-mod #sigortaHesaplayici.ft-vurgu { animation: none; }
 @media (max-width: 767.98px) { .ft-anket-adimlar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 #anketSonucEkrani .d-flex > a,
 #anketSonucEkrani .d-flex > button { min-height: 44px; display: inline-flex; align-items: center; padding-inline: 18px; border-radius: 999px; }
+
+/* 22.20 KVKK: içindekiler scroll-spy, okuma çubuğu, bilgi + yazdır */
+.kvkk-icindekiler { top: 110px; border-radius: var(--ft-r-lg) !important; border-color: var(--ft-kenar) !important; box-shadow: var(--ft-golge-soft) !important; }
+.kvkk-ic-baslik {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0b2238;
+}
+.kvkk-ic-baslik [data-ft-ikon] { display: inline-flex; color: #b8861b; }
+.kvkk-okuma { height: 4px; margin-bottom: 12px; border-radius: 999px; background: #eef2f6; overflow: hidden; }
+.kvkk-okuma span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #d4a017, #f3c64d); transition: width 0.15s linear; }
+.kvkk-scroll-margin, .kvkk-bolum-kart[id] { scroll-margin-top: 120px; }
+.kvkk-icindekiler nav a { position: relative; border-left: 3px solid transparent; border-radius: 0 10px 10px 0 !important; }
+.kvkk-icindekiler nav a:hover { padding-left: 0.75rem !important; }
+.kvkk-icindekiler nav a.aktif { background: var(--ft-altin-zemin); border-left-color: #d4a017; color: #0b2238; font-weight: 800; }
+[dir="rtl"] .kvkk-icindekiler nav a { border-left: none; border-right: 3px solid transparent; border-radius: 10px 0 0 10px !important; }
+[dir="rtl"] .kvkk-icindekiler nav a.aktif { border-right-color: #d4a017; }
+.kvkk-ic-bilgi {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ft-kenar);
+  font-size: 0.8rem;
+  color: #5b6777;
+}
+.kvkk-ic-bilgi > span { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.kvkk-ic-bilgi [data-ft-ikon] { display: inline-flex; color: #b8861b; }
+.kvkk-ic-bilgi strong, .kvkk-ic-bilgi a { color: #0b2238; font-weight: 700; }
+.kvkk-yazdir {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ft-kenar);
+  background: #fff;
+  color: #0b2238;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.kvkk-yazdir [data-ft-ikon] { display: inline-flex; color: #b8861b; }
+.kvkk-yazdir:hover { border-color: var(--ft-altin-kenar); background: var(--ft-altin-zemin); }
+@media print {
+  .site-ust-bilgi, .navbar, header, .site-altbilgi, .sayfa-vitrini, .kvkk-icindekiler, .ft-scroll-jet, .sayfa-ilerleme-cubugu, .canli-destek-kapsayici, .basa-don-butonu, .ft-seyahat-kiti, #kvkk-basvuru, #cerezler .btn, .ft-preloader { display: none !important; }
+  .kvkk-bolum-kart { box-shadow: none !important; break-inside: avoid; border: 1px solid #ccc !important; }
+  body { background: #fff !important; }
+  .col-lg-9 { width: 100% !important; flex: 0 0 100% !important; max-width: 100% !important; }
+}
+@media (min-width: 992px) { .col-lg-3:has(> .kvkk-icindekiler) { align-self: stretch; } }

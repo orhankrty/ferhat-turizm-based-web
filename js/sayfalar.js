@@ -424,4 +424,39 @@ document.addEventListener("DOMContentLoaded", function () {
       else bitti();
     });
   })();
+
+  // ---------------------------------------------------------------------------
+  // 8. KVKK: içindekiler scroll-spy, okuma ilerlemesi, yazdır
+  // ---------------------------------------------------------------------------
+  (function () {
+    const linkler = Array.prototype.slice.call(document.querySelectorAll('.kvkk-icindekiler nav a[href^="#"]'));
+    if (!linkler.length) return;
+    const bolumler = linkler.map(function (l) { return document.getElementById(l.getAttribute("href").slice(1)); });
+    const cubuk = document.getElementById("kvkkOkumaCubuk");
+    let kare = 0;
+    const guncelle = function () {
+      kare = 0;
+      const esik = window.innerHeight * 0.35;
+      let aktif = 0;
+      bolumler.forEach(function (b, i) { if (b && b.getBoundingClientRect().top <= esik) aktif = i; });
+      // sayfa sonuna gelindiyse son bölüm
+      const ilk = bolumler[0], son = bolumler[bolumler.length - 1];
+      if (son && son.getBoundingClientRect().bottom <= window.innerHeight) aktif = bolumler.length - 1;
+      linkler.forEach(function (l, i) {
+        l.classList.toggle("aktif", i === aktif);
+        if (i === aktif) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current");
+      });
+      if (cubuk && ilk && son) {
+        const bas = ilk.getBoundingClientRect().top + window.scrollY - esik;
+        const bit = son.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+        const oran = Math.min(1, Math.max(0, (window.scrollY - bas) / Math.max(1, bit - bas)));
+        cubuk.style.width = Math.round(oran * 100) + "%";
+      }
+    };
+    window.addEventListener("scroll", function () { if (!kare) kare = requestAnimationFrame(guncelle); }, { passive: true });
+    window.addEventListener("resize", guncelle);
+    guncelle();
+    const yazdir = document.getElementById("kvkkYazdir");
+    if (yazdir) yazdir.addEventListener("click", function () { window.print(); });
+  })();
 });
