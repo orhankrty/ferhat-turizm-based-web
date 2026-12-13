@@ -18369,7 +18369,8 @@ body.ft-sakin-mod #sigortaHesaplayici.ft-vurgu { animation: none; }
 
 /* 22.21 Yapışkan özet kartları gerçekten yapışsın (align-items-start satırlarda sütunu esnet) */
 @media (min-width: 992px) {
-  [class*="col-lg-"]:has(> .yapiskan-ozet) { align-self: stretch; }
+  [class*="col-lg-"]:has(> .yapiskan-ozet),
+  [class*="col-lg-"]:has(> .bd-ozet) { align-self: stretch; }
   .yapiskan-ozet { top: 110px; }
 }
 /* Sepet kupon çipleri */
