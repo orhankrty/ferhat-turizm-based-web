@@ -18508,3 +18508,8 @@ body.ft-sakin-mod #sigortaHesaplayici.ft-vurgu { animation: none; }
 }
 .ft-mini-istat strong { display: block; color: #0b2238; font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .ft-mini-istat small { color: #5b6777; font-size: 0.76rem; font-weight: 600; }
+
+/* 22.25 Dokunmatik ekranlarda kupon çipleri 44px hedef */
+@media (pointer: coarse), (max-width: 767.98px) {
+  .ft-kupon-cip { min-height: 44px; padding-block: 10px; }
+}
