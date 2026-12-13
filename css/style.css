@@ -18666,3 +18666,9 @@ html[dir="rtl"] .ft-scroll-jet svg { transform: scaleX(-1); }
   /* Çok dar ekranda başlık iki satıra insin; listeler yine aynı hizada başlasın */
   .site-altbilgi .altbilgi-baslik { white-space: normal; min-height: 3.6em; display: flex; align-items: flex-end; }
 }
+
+/* 23.6 Okunurluk: 10px altına düşen etiketler en az 11px */
+.bd-gun em { font-size: 0.7rem; }
+.bd-sefer-hat small { font-size: 0.68rem; }
+.bd-sefer-rozet { font-size: 0.68rem; }
+.sube-bant + * .badge, .sube-vitrin-karti .badge, article[class*="sehir-"] .small > .badge { font-size: 0.7rem; }
