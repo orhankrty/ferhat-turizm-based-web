@@ -185,4 +185,38 @@ document.addEventListener("DOMContentLoaded", function () {
       document.getElementById("iletisimAd").focus();
     });
   })();
+
+  // ---------------------------------------------------------------------------
+  // 4. Seyahat sigortası: paket kartından hesaplayıcıya geçiş + poliçeyi sepete ekleme
+  // ---------------------------------------------------------------------------
+  (function () {
+    const hesap = document.getElementById("sigortaHesaplayici");
+    const paket = document.getElementById("sigortaPaket");
+    if (!hesap || !paket) return;
+    document.querySelectorAll("[data-sigorta-sec]").forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.preventDefault();
+        paket.value = b.getAttribute("data-sigorta-sec");
+        paket.dispatchEvent(new Event("change"));
+        hesap.scrollIntoView({ behavior: "smooth", block: "center" });
+        hesap.classList.remove("ft-vurgu");
+        void hesap.offsetWidth;
+        hesap.classList.add("ft-vurgu");
+        setTimeout(function () { paket.focus({ preventScroll: true }); }, 500);
+      });
+    });
+    const ekle = document.getElementById("sigortaSepeteEkle");
+    if (ekle) ekle.addEventListener("click", function () {
+      if (typeof window.ftSigortaHesapla !== "function" || typeof window.ftDinamikSepeteEkle !== "function") return;
+      const h = window.ftSigortaHesapla();
+      window.ftDinamikSepeteEkle({
+        id: "sigorta-" + h.paketFiyat + "-" + h.y + "-" + h.g,
+        baslik: t("Seyahat Sigortası") + " · " + t(window.ftSigortaAdi(h.paketFiyat)),
+        bolge: h.y + " " + t("Yolcu") + " · " + t("Bakü, Dubai, Riyad, Kahire"),
+        img: "assets/img/ft-vip-sprinter.jpg",
+        fiyatUsd: h.toplam,
+        sure: h.g + " " + t("Gün")
+      }, ekle);
+    });
+  })();
 });

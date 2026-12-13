@@ -1496,20 +1496,31 @@ document.addEventListener("DOMContentLoaded", function () {
   const sigDetay = document.getElementById("sigortaHesapDetay");
 
   if (sigYolcu && sigGun && sigPaket && sigTutar) {
-    function sigortaHesapla() {
-      const y = parseInt(sigYolcu.value, 10) || 1;
-      const g = parseInt(sigGun.value, 10) || 4;
+    const sigCev = function (m) { return typeof window.ftCevir === "function" ? window.ftCevir(m) : m; };
+    const SIG_ADLAR = { "15": "Standart Güvence", "29": "Prestij Plus", "49": "VIP Global Aile" };
+    const sigortaHesapla = function () {
+      const y = Math.min(10, Math.max(1, parseInt(sigYolcu.value, 10) || 1));
+      const g = Math.min(30, Math.max(1, parseInt(sigGun.value, 10) || 1));
       const paketFiyat = parseInt(sigPaket.value, 10) || 29;
       const gunCarpan = g <= 5 ? 1 : (g <= 10 ? 1.35 : 1.75);
-      const toplam = Math.round(y * paketFiyat * gunCarpan);
-      sigTutar.textContent = "$" + toplam;
+      // VIP Global Aile: 4 kişiye kadar tek aile poliçesi → her 4 yolcu için bir poliçe
+      const birim = paketFiyat === 49 ? Math.ceil(y / 4) : y;
+      const toplam = Math.round(birim * paketFiyat * gunCarpan);
+      sigTutar.setAttribute("data-sigorta-usd", String(toplam));
+      sigTutar.textContent = typeof window.ftParaBicimle === "function" ? window.ftParaBicimle(toplam, false) : "$" + toplam;
       if (sigDetay) {
-        sigDetay.textContent = y + " Yolcu · " + g + " Gün · 4 Başkent Tam Kapsam";
+        sigDetay.textContent = y + " " + sigCev("Yolcu") + " · " + g + " " + sigCev("Gün") + " · " +
+          (paketFiyat === 49 ? birim + " " + sigCev("aile poliçesi") : sigCev("4 Başkent Tam Kapsam"));
       }
-    }
+      return { y: y, g: g, paketFiyat: paketFiyat, toplam: toplam };
+    };
+    window.ftSigortaHesapla = sigortaHesapla;
+    window.ftSigortaAdi = function (v) { return SIG_ADLAR[String(v)] || "Prestij Plus"; };
     sigYolcu.addEventListener("input", sigortaHesapla);
     sigGun.addEventListener("input", sigortaHesapla);
     sigPaket.addEventListener("change", sigortaHesapla);
+    window.addEventListener("ft:kurDegisti", sigortaHesapla);
+    window.addEventListener("ft:dilDegisti", sigortaHesapla);
     sigortaHesapla();
   }
 

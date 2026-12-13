@@ -272,7 +272,7 @@
             <div>
               <span class="badge bg-secondary mb-2">Ekonomik Koruma</span>
               <h3 class="h4 fw-bold text-primary">Standart Güvence</h3>
-              <div class="display-6 fw-bold text-dark my-3">$15 <span class="fs-6 text-muted fw-normal">/ Kişi</span></div>
+              <div class="display-6 fw-bold text-dark my-3"><span class="sigorta-fiyat" data-usd="15">$15</span> <span class="fs-6 text-muted fw-normal">/ Kişi</span></div>
               <ul class="list-unstyled small d-flex flex-column gap-2 mb-4">
                 <li>✅ 30.000€ Acil Tıbbi Tedavi &amp; Hastane</li>
                 <li>✅ $400 Bagaj Kayıp &amp; Hasar Teminatı</li>
@@ -281,7 +281,7 @@
                 <li class="text-muted">✕ Sefer İptali &amp; Rötar Otel Tazminatı</li>
               </ul>
             </div>
-            <a href="sepet.html" class="ozel-buton ozel-buton-lacivert w-100">Sepete Ekle &amp; Devam Et</a>
+            <a href="#sigortaHesaplayici" class="ozel-buton ozel-buton-lacivert w-100" data-sigorta-sec="15">Bu Paketi Hesapla &rarr;</a>
           </div>
         </div>
 
@@ -290,7 +290,7 @@
             <div>
               <span class="badge bg-warning text-dark mb-2 fw-bold">⭐ En Çok Tercih Edilen</span>
               <h3 class="h4 fw-bold text-primary">Prestij Plus</h3>
-              <div class="display-6 fw-bold text-dark my-3">$29 <span class="fs-6 text-muted fw-normal">/ Kişi</span></div>
+              <div class="display-6 fw-bold text-dark my-3"><span class="sigorta-fiyat" data-usd="29">$29</span> <span class="fs-6 text-muted fw-normal">/ Kişi</span></div>
               <ul class="list-unstyled small d-flex flex-column gap-2 mb-4">
                 <li>✅ <strong>50.000€</strong> Acil Tıbbi Tedavi &amp; Hava Ambulansı</li>
                 <li>✅ <strong>$1.200</strong> Bagaj Kayıp, Gecikme &amp; Hasar</li>
@@ -299,7 +299,7 @@
                 <li>✅ Kayıp Pasaport &amp; Konsolosluk Desteği</li>
               </ul>
             </div>
-            <a href="sepet.html" class="ozel-buton ozel-buton-altin w-100">Prestij Plus Seç &rarr;</a>
+            <a href="#sigortaHesaplayici" class="ozel-buton ozel-buton-altin w-100" data-sigorta-sec="29">Bu Paketi Hesapla &rarr;</a>
           </div>
         </div>
 
@@ -308,7 +308,7 @@
             <div>
               <span class="badge bg-primary mb-2">4 Kişiye Kadar Aile</span>
               <h3 class="h4 fw-bold text-primary">VIP Global Aile</h3>
-              <div class="display-6 fw-bold text-dark my-3">$49 <span class="fs-6 text-muted fw-normal">/ Aile Paketi</span></div>
+              <div class="display-6 fw-bold text-dark my-3"><span class="sigorta-fiyat" data-usd="49">$49</span> <span class="fs-6 text-muted fw-normal">/ Aile Paketi</span></div>
               <ul class="list-unstyled small d-flex flex-column gap-2 mb-4">
                 <li>✅ <strong>100.000€</strong> Aile Toplam Sağlık Teminatı</li>
                 <li>✅ Çocuk &amp; Bebek Özel Pediatri Kliniği Erişimi</li>
@@ -317,16 +317,16 @@
                 <li>✅ CIP Lounge Rötar Misafirperverliği</li>
               </ul>
             </div>
-            <a href="sepet.html" class="ozel-buton ozel-buton-lacivert w-100">Aile Paketini Seç</a>
+            <a href="#sigortaHesaplayici" class="ozel-buton ozel-buton-lacivert w-100" data-sigorta-sec="49">Bu Paketi Hesapla &rarr;</a>
           </div>
         </div>
       </div>
 
       <!-- CANLI PRİM HESAPLAYICI -->
-      <div class="p-4 p-lg-5 rounded-4 text-white shadow-lg u-lacivert-altin-kart">
+      <div class="p-4 p-lg-5 rounded-4 text-white shadow-lg u-lacivert-altin-kart" id="sigortaHesaplayici">
         <div class="row g-4 align-items-center">
           <div class="col-lg-7">
-            <span class="badge bg-warning text-dark mb-2">🧮 Anlık Hesaplama</span>
+            <span class="badge bg-warning text-dark mb-2">Anlık Hesaplama</span>
             <h3 class="h4 fw-bold text-white mb-3">Seyahat Sigortası Prim Hesaplayıcı</h3>
             <div class="row g-3">
               <div class="col-sm-4">
@@ -340,18 +340,19 @@
               <div class="col-sm-4">
                 <label class="form-label small text-white-50 fw-bold" for="sigortaPaket">Paket Seçimi</label>
                 <select class="form-select" id="sigortaPaket">
-                  <option value="15">Standart ($15)</option>
-                  <option value="29" selected>Prestij Plus ($29)</option>
-                  <option value="49">VIP Aile ($49)</option>
+                  <option value="15">Standart Güvence</option>
+                  <option value="29" selected>Prestij Plus</option>
+                  <option value="49">VIP Global Aile</option>
                 </select>
               </div>
             </div>
+            <p class="ft-sigorta-not"><span>1–5 gün ×1</span><span>6–10 gün ×1,35</span><span>11–30 gün ×1,75</span><span>Aile paketi 4 kişiye kadar tek poliçe</span></p>
           </div>
           <div class="col-lg-5 text-center p-4 rounded-3 u-cam-altin">
             <small class="text-warning text-uppercase fw-bold d-block">Tahmini Toplam Poliçe Primi</small>
             <div class="display-4 fw-bold text-white my-2" id="sigortaHesapTutar">$58</div>
             <div class="small text-white-50 mb-3" id="sigortaHesapDetay">2 Yolcu · 5 Gün · 4 Başkent Tam Kapsam</div>
-            <a href="sepet.html" class="ozel-buton ozel-buton-altin w-100">Bu Poliçe ile Ödemeye Geç &rarr;</a>
+            <button type="button" class="ozel-buton ozel-buton-altin w-100" id="sigortaSepeteEkle">Poliçeyi Sepete Ekle &rarr;</button>
           </div>
         </div>
       </div>
@@ -365,7 +366,7 @@
       <div class="bg-white p-4 rounded-4 border shadow-sm mb-5">
         <h3 class="h5 fw-bold text-primary mb-3">📋 Detaylı Teminat Karşılaştırma Tablosu</h3>
         <div class="table-responsive">
-          <table class="table table-hover align-middle small mb-0">
+          <table class="table table-hover align-middle small mb-0 ft-sigorta-tablo">
             <thead class="table-light">
               <tr><th>Teminat Kalemi</th><th>Standart</th><th class="text-primary">Prestij Plus ⭐</th><th>VIP Global Aile</th></tr>
             </thead>
@@ -383,7 +384,7 @@
       <div class="row g-4">
         <div class="col-md-4"><div class="p-4 bg-white rounded-3 border h-100"><span class="badge bg-primary mb-2">Adım 1</span><h4 class="h6 fw-bold">7/24 Asistans Hattını Arayın</h4><p class="small text-muted m-0">Acil durumda <strong>+971 4 800 3374</strong> veya canlı destekten PNR/poliçe numaranızı paylaşın.</p></div></div>
         <div class="col-md-4"><div class="p-4 bg-white rounded-3 border h-100"><span class="badge bg-primary mb-2">Adım 2</span><h4 class="h6 fw-bold">En Yakın Anlaşmalı Hastane</h4><p class="small text-muted m-0">4 başkentteki anlaşmalı hastanelere ödeme garantisi anında iletilir; cebinizden nakit çıkmaz.</p></div></div>
-        <div class="col-md-4"><div class="p-4 bg-white rounded-3 border h-100"><span class="badge bg-warning text-dark mb-2">Adım 3</span><h4 class="h6 fw-bold">Hızlı Dijital Tazminat</h4><p class="small text-muted m-0">Bagaj veya rötar tutanağınızı online ilettiğinizde tazminatınız 48 saat içinde hesabınıza yatırılır.</p></div></div>
+        <div class="col-md-4"><div class="p-4 bg-white rounded-3 border h-100"><span class="badge bg-primary mb-2">Adım 3</span><h4 class="h6 fw-bold">Hızlı Dijital Tazminat</h4><p class="small text-muted m-0">Bagaj veya rötar tutanağınızı online ilettiğinizde tazminatınız 48 saat içinde hesabınıza yatırılır.</p></div></div>
       </div>
       <!-- ORTAK KAPANIŞ ÇAĞRISI (TÜM İÇERİK SAYFALARINDA AYNI BİLEŞEN) -->
       <div class="ft-kapanis-cta">
