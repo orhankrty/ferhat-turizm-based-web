@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const lsYaz = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const kacis = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   const EPOSTA_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  window.ftSayfa = { t: t, toast: toast, ik: ik, lsOku: lsOku, lsYaz: lsYaz, kacis: kacis };
+  window.ftSayfa = { t: t, toast: toast, ik: ik, lsOku: lsOku, lsYaz: lsYaz, kacis: kacis, EPOSTA_RE: EPOSTA_RE };
 
   // [data-ft-ikon="ad"] yer tutucularını SVG ikonla doldur (boyut: data-ft-boy)
   function ikonlariDoldur(kok) {
@@ -505,5 +505,40 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     uygula.addEventListener("click", function () { setTimeout(isaretle, 0); });
     isaretle();
+  })();
+  // ===========================================================================
+  // SON İNCELENEN TURLAR (turlar & profil) — tur-detay.js kaydeder (ft_son_bakilan)
+  // ===========================================================================
+  (function () {
+    const kaplar = document.querySelectorAll("[data-son-bakilan]");
+    if (!kaplar.length) return;
+    function para(usd) { return typeof window.ftParaBicimle === "function" ? window.ftParaBicimle(usd, false) : "$" + Math.round(usd); }
+    function ciz() {
+      const liste = lsOku("ft_son_bakilan", []);
+      const gecerli = Array.isArray(liste) ? liste.filter(function (x) { return x && x.k && x.ad; }).slice(0, 4) : [];
+      kaplar.forEach(function (kap) {
+        if (!gecerli.length) { kap.hidden = true; kap.innerHTML = ""; return; }
+        kap.hidden = false;
+        kap.innerHTML =
+          '<div class="ft-sb-bas"><h2 class="ft-sb-baslik"><span data-ft-ikon="saat" data-ft-boy="18"></span><span>' + t("Son İncelediğiniz Turlar") + '</span></h2>' +
+          '<button type="button" class="ft-sb-temizle">' + t("Geçmişi temizle") + "</button></div>" +
+          '<div class="ft-sb-izgara">' + gecerli.map(function (x) {
+            return '<a class="ft-sb-kart" href="tur-detay.html?tur=' + encodeURIComponent(x.k) + '">' +
+              '<img src="' + kacis(x.img) + '" alt="" loading="lazy" decoding="async">' +
+              '<span class="ft-sb-govde"><span class="ft-sb-bolge"><img src="' + kacis(x.bayrak) + '" alt="" class="bayrak-simge"> ' + kacis(x.sehir) + "</span>" +
+              "<strong>" + kacis(t(x.ad)) + "</strong>" +
+              '<span class="ft-sb-alt"><span>' + x.gun + " " + t("Gün") + " / " + x.gece + " " + t("Gece") + "</span><b>" + para(x.fiyat) + "</b></span></span></a>";
+          }).join("") + "</div>";
+        ikonlariDoldur(kap);
+        kap.querySelector(".ft-sb-temizle").addEventListener("click", function () {
+          try { localStorage.removeItem("ft_son_bakilan"); } catch (e) {}
+          ciz();
+          toast(t("İnceleme geçmişi temizlendi"));
+        });
+      });
+    }
+    ciz();
+    window.addEventListener("ft:kurDegisti", ciz);
+    window.addEventListener("ft:dilDegisti", ciz);
   })();
 });

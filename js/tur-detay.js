@@ -509,6 +509,97 @@ document.addEventListener("DOMContentLoaded", function () {
     }, { threshold: 0.15 }).observe(rezKart);
   }
 
+  // ---------------------------------------------------------------------------
+  // 9. SON İNCELENEN TURLAR (turlar & profil şeridi okur) — en fazla 4, en yeni başta
+  // ---------------------------------------------------------------------------
+  try {
+    const SB = "ft_son_bakilan";
+    let liste = JSON.parse(localStorage.getItem(SB) || "[]");
+    if (!Array.isArray(liste)) liste = [];
+    liste = liste.filter(function (x) { return x && x.k !== anahtar; });
+    liste.unshift({ k: anahtar, ad: tur.ad, ulke: tur.ulke, sehir: tur.sehir, bayrak: tur.bayrak, img: tur.gorseller[0].src, fiyat: tur.fiyat, gun: tur.gun, gece: tur.gece, t: Date.now() });
+    localStorage.setItem(SB, JSON.stringify(liste.slice(0, 4)));
+  } catch (e) {}
+
+  // ---------------------------------------------------------------------------
+  // 10. FİYAT ALARMI: üye ise profiline, misafirse e-postayla yerel listeye
+  // ---------------------------------------------------------------------------
+  (function () {
+    const btn = $("tdFiyatAlarm");
+    const form = $("tdAlarmForm");
+    if (!btn || !form) return;
+    const t = function (m) { return typeof window.ftCevir === "function" ? window.ftCevir(m) : m; };
+    const bildir = function (m) { if (window.ftSayfa && window.ftSayfa.toast) window.ftSayfa.toast(m); };
+    const uyeAl = function () { try { return window.ftAuth && window.ftAuth.aktifUyeAl ? window.ftAuth.aktifUyeAl() : null; } catch (e) { return null; } };
+    const kayit = { k: anahtar, ad: tur.ad, fiyat: tur.fiyat, t: Date.now() };
+
+    function durumCiz() {
+      const uye = uyeAl();
+      let var_ = false;
+      if (uye) var_ = (uye.fiyatAlarmlari || []).some(function (a) { return a.k === anahtar; });
+      else { try { var_ = JSON.parse(localStorage.getItem("ft_fiyat_alarmlari") || "[]").some(function (a) { return a.k === anahtar; }); } catch (e) {} }
+      btn.classList.toggle("aktif", var_);
+      btn.setAttribute("aria-pressed", var_ ? "true" : "false");
+      btn.querySelector("span:last-child").textContent = t(var_ ? "Alarm Kurulu" : "Fiyat Alarmı");
+    }
+
+    btn.addEventListener("click", function () {
+      const uye = uyeAl();
+      if (uye) {
+        const l = uye.fiyatAlarmlari || [];
+        const i = l.findIndex(function (a) { return a.k === anahtar; });
+        if (i > -1) { l.splice(i, 1); bildir(t("Fiyat alarmı kaldırıldı")); }
+        else { l.push(kayit); uye.bildirim = Object.assign({}, uye.bildirim, { fiyat: true }); bildir(t("Fiyat alarmı kuruldu. Fiyat düşünce profilinize ve e-postanıza bildireceğiz.")); }
+        uye.fiyatAlarmlari = l;
+        window.ftAuth.uyeGuncelle(uye);
+        durumCiz();
+        return;
+      }
+      const ac = form.hidden;
+      form.hidden = !ac;
+      btn.setAttribute("aria-expanded", ac ? "true" : "false");
+      if (ac) $("tdAlarmEposta").focus();
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const inp = $("tdAlarmEposta");
+      const re = (window.ftSayfa && window.ftSayfa.EPOSTA_RE) || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      if (!re.test(inp.value.trim())) { inp.classList.add("is-invalid"); inp.focus(); return; }
+      inp.classList.remove("is-invalid");
+      let l = [];
+      try { l = JSON.parse(localStorage.getItem("ft_fiyat_alarmlari") || "[]"); } catch (er) {}
+      l = l.filter(function (a) { return a.k !== anahtar; });
+      l.push(Object.assign({ e: inp.value.trim() }, kayit));
+      localStorage.setItem("ft_fiyat_alarmlari", JSON.stringify(l));
+      form.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+      bildir(t("Fiyat alarmı kuruldu. Fiyat düşünce e-posta ile haber vereceğiz."));
+      durumCiz();
+    });
+    window.addEventListener("ft:dilDegisti", durumCiz);
+    durumCiz();
+  })();
+
+  // ---------------------------------------------------------------------------
+  // 11. YAPISAL VERİ (JSON-LD): arama motorları için tur ürünü + teklif + puan
+  // ---------------------------------------------------------------------------
+  try {
+    const ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: tur.ad,
+      description: tur.ozet,
+      image: tur.gorseller.map(function (g) { return new URL(g.src, document.baseURI).href; }),
+      brand: { "@type": "Brand", name: "Ferhat Turizm" },
+      aggregateRating: { "@type": "AggregateRating", ratingValue: tur.puan, reviewCount: tur.yorumSayisi },
+      offers: { "@type": "Offer", price: tur.fiyat, priceCurrency: "USD", availability: "https://schema.org/InStock", url: window.location.href }
+    });
+    document.head.appendChild(ld);
+  } catch (e) {}
+
   // Dil seçiliyse dinamik içerikleri de çevir
   if (typeof window.ftDilUygula === "function" && typeof window.ftAktifDil === "function" && window.ftAktifDil() !== "tr") {
     window.ftDilUygula(window.ftAktifDil());

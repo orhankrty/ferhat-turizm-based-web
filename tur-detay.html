@@ -325,15 +325,28 @@
                 <strong id="tdToplam">$0</strong>
               </div>
 
-              <button type="submit" class="ozel-buton ozel-buton-altin w-100" id="tdRezervasyonBtn">Hemen Rezervasyon Yap &rarr;</button>
-              <button type="button" class="ozel-buton ozel-buton-anahat w-100 mt-2" id="tdSepeteEkleBtn">Sepete Ekle</button>
+              <div class="td-rez-butonlar">
+                <button type="submit" class="ozel-buton ozel-buton-altin" id="tdRezervasyonBtn">Hemen Rezervasyon Yap &rarr;</button>
+                <button type="button" class="ozel-buton ozel-buton-anahat" id="tdSepeteEkleBtn">Sepete Ekle</button>
+              </div>
             </form>
             <ul class="td-rez-guvence">
               <li>24 saat içinde ücretsiz iptal</li>
               <li>3D Secure güvenli ödeme</li>
               <li>7/24 Türkçe destek</li>
             </ul>
-            <a class="td-rez-whatsapp" href="https://wa.me/97148003374?text=Merhaba%2C%20tur%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp ile danışın</a>
+            <div class="td-rez-aksiyon">
+              <a class="td-rez-whatsapp" href="https://wa.me/97148003374?text=Merhaba%2C%20tur%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener"><span data-ft-ikon="sohbet" data-ft-boy="16"></span><span>WhatsApp</span></a>
+              <button type="button" class="td-rez-alarm" id="tdFiyatAlarm" aria-expanded="false" aria-controls="tdAlarmForm"><span data-ft-ikon="zil" data-ft-boy="16"></span><span>Fiyat Alarmı</span></button>
+              <a class="td-rez-grup" href="iletisim.html?konu=kurumsal"><span data-ft-ikon="ekip" data-ft-boy="16"></span><span>Grup Teklifi</span></a>
+            </div>
+            <form class="td-alarm-form" id="tdAlarmForm" hidden novalidate>
+              <label for="tdAlarmEposta">Fiyat düşünce e-posta ile haber verelim</label>
+              <div class="td-alarm-satir">
+                <input type="email" class="form-control" id="tdAlarmEposta" placeholder="E-posta adresiniz" autocomplete="email" required>
+                <button type="submit" class="ozel-buton ozel-buton-altin">Kur</button>
+              </div>
+            </form>
           </aside>
         </div>
       </div>
