@@ -19,8 +19,9 @@ export const S4HavaFilosu: React.FC = () => {
       <div style={{ position: "absolute", inset: 0, display: "flex" }}>
         {UCAKLAR.map((u, i) => {
           const orta = i === 1;
-          const g = f - i * 16;
-          const acilma = iz(g, [-26, 44], [100, 0], AKIS);
+          // Perde sağdan açıldığı için paneller sağdan sola, kesimden önce açılır
+          const g = f - (2 - i) * 10;
+          const acilma = iz(g, [-62, -12], [100, 0], AKIS);
           const genislik = orta ? 640 + 1280 * e : 640 * (1 - e);
           return (
             <div
