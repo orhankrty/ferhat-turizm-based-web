@@ -18513,3 +18513,16 @@ body.ft-sakin-mod #sigortaHesaplayici.ft-vurgu { animation: none; }
 @media (pointer: coarse), (max-width: 767.98px) {
   .ft-kupon-cip { min-height: 44px; padding-block: 10px; }
 }
+
+/* ==========================================================================
+   23. SİTE GENELİ v5
+   ========================================================================== */
+/* 23.1 Kaydırma uçağı: çizginin ucunda, dikey olarak tam ortalı
+   (çizgi merkezi 8.5px, uçak gövdesinin dikey merkezi kutu içinde 8px → 0.5px kaydır) */
+.ft-scroll-jet { top: 0.5px; }
+html[dir="rtl"] .sayfa-ilerleme-cubugu {
+  transform-origin: right center;
+  border-radius: 999px 0 0 999px;
+  background: linear-gradient(270deg, rgba(212, 175, 55, 0.15), #d4af37 40%, #fde68a);
+}
+html[dir="rtl"] .ft-scroll-jet svg { transform: scaleX(-1); }

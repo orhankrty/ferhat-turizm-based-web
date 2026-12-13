@@ -1609,9 +1609,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const oran = Math.min(1, Math.max(0, y / cachedMaxScroll));
         sayfaBar.style.transform = "scaleX(" + oran.toFixed(4) + ")";
         if (scrollJet) {
-          // Uçağın burnu (kutunun sağ kenarı) çizginin bittiği noktada durur
+          // Uçak çizginin UCUNDA uçar: kuyruğu çizginin bittiği noktaya değer, gövde
+          // çizginin önünde kalır (svg kutusunun iç boşluğu ~5px). RTL'de sağdan sola.
           const gw = document.documentElement.clientWidth || window.innerWidth;
-          const xPx = Math.max(0, Math.min(gw - 26, oran * gw - 22));
+          const rtl = document.documentElement.dir === "rtl";
+          const ucX = rtl ? gw - oran * gw : oran * gw;
+          const xPx = Math.max(0, Math.min(gw - 26, rtl ? ucX - 22 : ucX - 5));
           scrollJet.style.transform = "translate3d(" + xPx.toFixed(1) + "px, 0, 0)";
           scrollJet.classList.toggle("gorunur", oran > 0.015 && oran < 0.995);
         }
