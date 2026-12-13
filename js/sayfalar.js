@@ -28,6 +28,19 @@ document.addEventListener("DOMContentLoaded", function () {
   ikonlariDoldur();
   window.ftSayfa.ikonlariDoldur = ikonlariDoldur;
 
+  // Tarih alanları: geçmiş tarih seçilemesin, varsayılan bugünden N gün sonrası
+  // (<input type="date" data-ileri-gun="7">)
+  (function () {
+    const yerel = function (d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+    const bugun = yerel(new Date());
+    document.querySelectorAll('input[type="date"][data-ileri-gun]').forEach(function (el) {
+      const d = new Date();
+      d.setDate(d.getDate() + (parseInt(el.getAttribute("data-ileri-gun"), 10) || 0));
+      el.min = bugun;
+      if (!el.value || el.value < bugun) el.value = yerel(d);
+    });
+  })();
+
   // ---------------------------------------------------------------------------
   // 1. Bülten kaydı (footer + sayfa içi bülten kutuları)
   // ---------------------------------------------------------------------------
