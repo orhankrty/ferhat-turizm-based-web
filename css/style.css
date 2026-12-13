@@ -18478,3 +18478,20 @@ body.ft-sakin-mod #sigortaHesaplayici.ft-vurgu { animation: none; }
   .giris-vitrin-ic { position: relative; z-index: 2; }
 }
 @media (min-width: 992px) { .giris-bolunmus { min-height: 100vh; align-content: center; } }
+
+/* 22.23 404: ikonlu kısayol kartları */
+.kayip-kisayollar a { flex-direction: row !important; align-items: center; gap: 16px !important; border-radius: var(--ft-r-md) !important; }
+.kayip-kisayollar .kayip-ikon {
+  flex: 0 0 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ft-altin-zemin);
+  border: 1px solid var(--ft-altin-kenar);
+  color: #b8861b;
+  font-size: inherit;
+}
+.kayip-kisayollar .kayip-metin { display: flex; flex-direction: column; gap: 3px; font-size: inherit; }
+.kayip-kisayollar .kayip-metin > span { font-size: 0.88rem; }
