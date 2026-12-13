@@ -541,4 +541,24 @@ document.addEventListener("DOMContentLoaded", function () {
     window.addEventListener("ft:kurDegisti", ciz);
     window.addEventListener("ft:dilDegisti", ciz);
   })();
+  // ===========================================================================
+  // YAPISAL VERİ: görünen ekmek kırıntısından JSON-LD BreadcrumbList (tüm iç sayfalar)
+  // ===========================================================================
+  window.addEventListener("load", function () {
+    const nav = document.querySelector(".sayfa-ekmek-kirintisi");
+    if (!nav || document.getElementById("ftKirintiLd")) return;
+    const ogeler = [];
+    nav.querySelectorAll("a[href], [aria-current='page']").forEach(function (el) {
+      const ad = el.textContent.replace(/\s+/g, " ").trim();
+      if (!ad) return;
+      const url = el.tagName === "A" ? new URL(el.getAttribute("href"), document.baseURI).href : window.location.href;
+      ogeler.push({ "@type": "ListItem", position: ogeler.length + 1, name: ad, item: url });
+    });
+    if (ogeler.length < 2) return;
+    const ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.id = "ftKirintiLd";
+    ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: ogeler });
+    document.head.appendChild(ld);
+  });
 });
