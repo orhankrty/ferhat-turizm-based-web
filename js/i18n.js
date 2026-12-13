@@ -91,6 +91,8 @@
     "Karşılıklı Sefer Ağımız": { en: "Two-Way Route Network", az: "Qarşılıqlı Səfər Şəbəkəmiz", ar: "شبكة الرحلات المتبادلة" },
     "Öne Çıkan Ortadoğu Turlarımız": { en: "Featured Middle East Tours", az: "Seçilmiş Yaxın Şərq Turlarımız", ar: "أبرز جولات الشرق الأوسط" },
     "Kişi Başı": { en: "Per Person", az: "Nəfər Başı", ar: "للشخص الواحد" },
+    "Aktif kodlar (tıklayın):": { en: "Active codes (tap to apply):", az: "Aktiv kodlar (tətbiq üçün toxunun):", ar: "الرموز الفعالة (اضغط للتطبيق):" },
+    "Profilinizdeki kuponlar:": { en: "Coupons in your profile:", az: "Profilinizdəki kuponlar:", ar: "القسائم في ملفك الشخصي:" },
     "KVKK İçindekiler": { en: "Privacy Contents", az: "Məxfilik mündəricatı", ar: "محتويات الخصوصية" },
     "Son güncelleme:": { en: "Last updated:", az: "Son yenilənmə:", ar: "آخر تحديث:" },
     "01 Aralık 2026": { en: "1 December 2026", az: "01 dekabr 2026", ar: "1 ديسمبر 2026" },

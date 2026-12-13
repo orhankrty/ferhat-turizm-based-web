@@ -18366,3 +18366,34 @@ body.ft-sakin-mod #sigortaHesaplayici.ft-vurgu { animation: none; }
   .col-lg-9 { width: 100% !important; flex: 0 0 100% !important; max-width: 100% !important; }
 }
 @media (min-width: 992px) { .col-lg-3:has(> .kvkk-icindekiler) { align-self: stretch; } }
+
+/* 22.21 Yapışkan özet kartları gerçekten yapışsın (align-items-start satırlarda sütunu esnet) */
+@media (min-width: 992px) {
+  [class*="col-lg-"]:has(> .yapiskan-ozet) { align-self: stretch; }
+  .yapiskan-ozet { top: 110px; }
+}
+/* Sepet kupon çipleri */
+.ft-kupon-satir, .ft-kupon-profil { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ft-kupon-profil { margin-bottom: 10px; }
+.ft-kupon-etiket { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8rem; color: #5b6777; font-weight: 600; }
+.ft-kupon-cip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px dashed var(--ft-altin-kenar);
+  background: var(--ft-altin-zemin);
+  color: #0b2238;
+  font-size: 0.76rem;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.ft-kupon-cip b { letter-spacing: 0.04em; }
+.ft-kupon-cip small { color: #8a6510; font-weight: 700; }
+.ft-kupon-cip:hover { border-style: solid; background: #fff6dc; }
+.ft-kupon-cip.secili { border-style: solid; border-color: #16a34a; background: #ecfdf5; }
+.ft-kupon-cip.secili small { color: #15803d; }
+.ft-kupon-cip.profil { border-color: #0b2238; background: #0b2238; color: #f3c64d; border-style: solid; }
+.ft-kupon-profil { flex: 0 0 100%; margin-bottom: 2px; }
+.ft-kupon-satir { margin-top: 12px; }

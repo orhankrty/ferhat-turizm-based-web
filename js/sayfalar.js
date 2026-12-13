@@ -459,4 +459,38 @@ document.addEventListener("DOMContentLoaded", function () {
     const yazdir = document.getElementById("kvkkYazdir");
     if (yazdir) yazdir.addEventListener("click", function () { window.print(); });
   })();
+
+  // ---------------------------------------------------------------------------
+  // 9. Sepet: tıklanabilir kupon çipleri + üyenin profilindeki geçerli kuponlar
+  // ---------------------------------------------------------------------------
+  (function () {
+    const satir = document.getElementById("sepetKuponCipleri");
+    const girdi = document.getElementById("sepetKuponGirdi");
+    const uygula = document.getElementById("sepetKuponUygula");
+    if (!satir || !girdi || !uygula) return;
+    const GECERLI = ["FERHAT2026", "ORTADOGU15", "PUSULA10", "HOSGELDIN10", "ANKET5", "MIL25"];
+    const A = window.ftAuth;
+    const uye = A && typeof A.aktifUyeAl === "function" ? A.aktifUyeAl() : null;
+    const profilKodlari = uye ? (uye.kuponlar || []).map(function (k) { return String(k.kod || "").toUpperCase(); }).filter(function (k, i, d) { return GECERLI.indexOf(k) > -1 && d.indexOf(k) === i; }) : [];
+    if (profilKodlari.length) {
+      const kutu = document.createElement("div");
+      kutu.className = "ft-kupon-profil";
+      kutu.innerHTML = '<span class="ft-kupon-etiket">' + ik("kullanici", 14) + " " + kacis(t("Profilinizdeki kuponlar:")) + "</span> " +
+        profilKodlari.map(function (k) { return '<button type="button" class="ft-kupon-cip profil" data-kupon="' + kacis(k) + '"><b>' + kacis(k) + "</b></button>"; }).join(" ");
+      satir.insertBefore(kutu, satir.firstChild);
+    }
+    const isaretle = function () {
+      const kod = girdi.value.trim().toUpperCase();
+      document.querySelectorAll(".ft-kupon-cip").forEach(function (c) { c.classList.toggle("secili", c.getAttribute("data-kupon") === kod); });
+    };
+    satir.addEventListener("click", function (e) {
+      const c = e.target.closest(".ft-kupon-cip");
+      if (!c) return;
+      girdi.value = c.getAttribute("data-kupon");
+      uygula.click();
+      isaretle();
+    });
+    uygula.addEventListener("click", function () { setTimeout(isaretle, 0); });
+    isaretle();
+  })();
 });
