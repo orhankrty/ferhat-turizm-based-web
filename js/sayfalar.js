@@ -219,4 +219,37 @@ document.addEventListener("DOMContentLoaded", function () {
       }, ekle);
     });
   })();
+
+  // ---------------------------------------------------------------------------
+  // 5. SSS: kategori sayıları, canlı sonuç sayacı, filtre temizleme
+  //    (filtrelemenin kendisi script.js §25'te; burada yalnız sonuç bilgisi)
+  // ---------------------------------------------------------------------------
+  (function () {
+    const ogeler = document.querySelectorAll("#sssAkordeon .accordion-item");
+    const sayac = document.getElementById("sssSonucSayac");
+    if (!ogeler.length || !sayac) return;
+    const arama = document.getElementById("sssAramaGirdi");
+    const haplar = document.querySelectorAll(".sss-kategori-hap");
+    haplar.forEach(function (h) {
+      const k = h.getAttribute("data-kategori");
+      const b = h.querySelector("b");
+      if (b) b.textContent = k === "hepsi" ? ogeler.length : Array.prototype.filter.call(ogeler, function (o) { return o.getAttribute("data-kategori") === k; }).length;
+    });
+    const guncelle = function () {
+      const gorunen = Array.prototype.filter.call(ogeler, function (o) { return o.style.display !== "none"; }).length;
+      sayac.textContent = gorunen + " " + t("soru");
+      sayac.classList.toggle("sifir", gorunen === 0);
+    };
+    if (arama) arama.addEventListener("input", function () { setTimeout(guncelle, 0); });
+    haplar.forEach(function (h) { h.addEventListener("click", function () { setTimeout(guncelle, 0); }); });
+    window.addEventListener("ft:dilDegisti", guncelle);
+    const temizle = document.getElementById("sssTemizle");
+    if (temizle) temizle.addEventListener("click", function () {
+      if (arama) { arama.value = ""; arama.dispatchEvent(new Event("input")); }
+      const hepsi = document.querySelector('.sss-kategori-hap[data-kategori="hepsi"]');
+      if (hepsi) hepsi.click();
+      if (arama) arama.focus();
+    });
+    guncelle();
+  })();
 });

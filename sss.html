@@ -206,30 +206,27 @@
       </div>
 
       <!-- CANLI ARAMA & KATEGORİ FİLTRELEME ÇUBUĞU -->
-      <div class="p-4 bg-white rounded-4 border shadow-sm mb-4">
-        <div class="row g-3 align-items-center">
-          <div class="col-lg-5">
-            <div class="input-group">
-              <span class="input-group-text bg-light border-end-0">🔍</span>
-              <input type="text" id="sssAramaGirdi" class="form-control border-start-0" placeholder="Sorularda ara (vize, bagaj, 3D Secure, sigorta, KVKK...)" aria-label="Sıkça sorulan sorularda ara">
-            </div>
-          </div>
-          <div class="col-lg-7">
-            <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
-              <button type="button" class="blog-filtre-hap sss-kategori-hap aktif" data-kategori="hepsi">Tümü (10)</button>
-              <button type="button" class="blog-filtre-hap sss-kategori-hap" data-kategori="vize">🛂 Vize &amp; Yolcu</button>
-              <button type="button" class="blog-filtre-hap sss-kategori-hap" data-kategori="bagaj">🧳 Bagaj &amp; Sefer</button>
-              <button type="button" class="blog-filtre-hap sss-kategori-hap" data-kategori="odeme">💳 Ödeme &amp; İptal</button>
-              <button type="button" class="blog-filtre-hap sss-kategori-hap" data-kategori="filo">✈️ Filo &amp; Kabin</button>
-              <button type="button" class="blog-filtre-hap sss-kategori-hap" data-kategori="kvkk">🛡️ Sigorta &amp; KVKK</button>
-            </div>
-          </div>
+      <div class="ft-sss-arac">
+        <div class="ft-sss-arama">
+          <span class="ft-sss-arama-ikon" data-ft-ikon="arama" data-ft-boy="18"></span>
+          <input type="search" id="sssAramaGirdi" class="form-control" placeholder="Soru ara: vize, bagaj, iade…" aria-label="Sıkça sorulan sorularda ara" autocomplete="off">
+          <span class="ft-sss-sayac" id="sssSonucSayac" aria-live="polite">10 soru</span>
+        </div>
+        <div class="ft-sss-kategoriler" role="group" aria-label="Soru kategorileri">
+          <button type="button" class="sss-kategori-hap aktif" data-kategori="hepsi"><span data-ft-ikon="soru" data-ft-boy="16"></span><span>Tümü</span><b>10</b></button>
+          <button type="button" class="sss-kategori-hap" data-kategori="vize"><span data-ft-ikon="vize" data-ft-boy="16"></span><span>Vize &amp; Yolcu</span><b></b></button>
+          <button type="button" class="sss-kategori-hap" data-kategori="bagaj"><span data-ft-ikon="valiz" data-ft-boy="16"></span><span>Bagaj &amp; Sefer</span><b></b></button>
+          <button type="button" class="sss-kategori-hap" data-kategori="odeme"><span data-ft-ikon="kart" data-ft-boy="16"></span><span>Ödeme &amp; İptal</span><b></b></button>
+          <button type="button" class="sss-kategori-hap" data-kategori="filo"><span data-ft-ikon="ucak" data-ft-boy="16"></span><span>Filo &amp; Kabin</span><b></b></button>
+          <button type="button" class="sss-kategori-hap" data-kategori="kvkk"><span data-ft-ikon="kalkan" data-ft-boy="16"></span><span>Sigorta &amp; KVKK</span><b></b></button>
         </div>
       </div>
 
-      <div id="sssBosSonuc" class="alert alert-warning rounded-4 text-center py-4 mb-4" style="display: none;" aria-live="polite">
-        <strong>Aradığınız ifadeyle eşleşen bir soru bulunamadı.</strong><br>
-        <span class="small">Farklı anahtar kelimeler deneyebilir veya sağ alttaki 7/24 Canlı Destek penceresinden anında yanıt alabilirsiniz.</span>
+      <div id="sssBosSonuc" class="ft-sss-bos" style="display: none;" aria-live="polite">
+        <span class="ft-sss-bos-ikon" data-ft-ikon="arama" data-ft-boy="26"></span>
+        <strong>Aradığınız ifadeyle eşleşen bir soru bulunamadı.</strong>
+        <span>Farklı anahtar kelimeler deneyebilir veya sağ alttaki 7/24 Canlı Destek penceresinden anında yanıt alabilirsiniz.</span>
+        <button type="button" class="ft-sss-temizle" id="sssTemizle">Filtreyi temizle</button>
       </div>
 
       <div class="accordion" id="sssAkordeon">
@@ -380,12 +377,15 @@
         </div>
       </div>
 
-      <div class="text-center mt-5 p-4 p-lg-5 bg-white rounded-4 border shadow-sm">
-        <h4 class="h5 fw-bold text-primary mb-2">Başka Bir Sorunuz mu Var?</h4>
-        <p class="small text-muted mb-4">7/24 hizmet veren müşteri destek masamız, şube temsilcilerimiz ve canlı destek ekibimiz size yardımcı olmaktan mutluluk duyar.</p>
-        <div class="d-flex flex-wrap justify-content-center gap-3">
-          <a href="iletisim.html" class="ozel-buton ozel-buton-altin">📞 Bize Ulaşın &rarr;</a>
-          <a href="anket.html" class="ozel-buton ozel-buton-anahat">⭐ Memnuniyet Anketi</a>
+      <div class="ft-sss-destek">
+        <div class="ft-sss-destek-baslik">
+          <h2 class="h4 fw-bold m-0">Başka Bir Sorunuz mu Var?</h2>
+          <p>7/24 hizmet veren müşteri destek masamız, şube temsilcilerimiz ve canlı destek ekibimiz size yardımcı olmaktan mutluluk duyar.</p>
+        </div>
+        <div class="ft-sss-destek-izgara">
+          <a href="tel:+97148003374" class="ft-sss-destek-kart"><span data-ft-ikon="telefon"></span><strong>+971 4 800 3374</strong><small>7/24 Çağrı Merkezi</small></a>
+          <a href="iletisim.html?konu=rezervasyon#iletisimFormu" class="ft-sss-destek-kart"><span data-ft-ikon="eposta"></span><strong>Bize Yazın</strong><small>Ortalama 2 saatte yanıt</small></a>
+          <a href="anket.html" class="ft-sss-destek-kart"><span data-ft-ikon="yildiz"></span><strong>Memnuniyet Anketi</strong><small>Görüşünüzle hizmetimizi geliştirin</small></a>
         </div>
       </div>
     </div>
