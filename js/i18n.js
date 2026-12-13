@@ -91,6 +91,7 @@
     "Karşılıklı Sefer Ağımız": { en: "Two-Way Route Network", az: "Qarşılıqlı Səfər Şəbəkəmiz", ar: "شبكة الرحلات المتبادلة" },
     "Öne Çıkan Ortadoğu Turlarımız": { en: "Featured Middle East Tours", az: "Seçilmiş Yaxın Şərq Turlarımız", ar: "أبرز جولات الشرق الأوسط" },
     "Kişi Başı": { en: "Per Person", az: "Nəfər Başı", ar: "للشخص الواحد" },
+    "Kabin Hizmetleri": { en: "Cabin Services", az: "Kabin xidmətləri", ar: "خدمات المقصورة" },
     "4 Başkent Şehir Tanıtım Rehberi": { en: "4 Capitals City Guide", az: "4 paytaxt şəhər bələdçisi", ar: "دليل مدن العواصم الأربع" },
     "Hızlı Vize Masası": { en: "Fast Visa Desk", az: "Sürətli viza masası", ar: "مكتب التأشيرة السريع" },
     "kapsamında geri bildirimimin hizmet kalitesi iyileştirme amacıyla değerlendirilmesini onaylıyorum.": { en: "— I consent to my feedback being used to improve service quality.", az: "çərçivəsində rəyimin xidmət keyfiyyətinin yaxşılaşdırılması üçün qiymətləndirilməsinə razıyam.", ar: "— أوافق على استخدام ملاحظاتي لتحسين جودة الخدمة." },
