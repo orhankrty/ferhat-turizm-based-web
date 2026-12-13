@@ -449,8 +449,8 @@
             <p class="small text-white-50 m-0">Ayda sadece 2 seçkin bülten gönderiyoruz. İstediğiniz an KVKK haklarınızla tek tıkla ayrılabilirsiniz.</p>
           </div>
           <div class="col-lg-5">
-            <form onsubmit="event.preventDefault(); document.getElementById('bultenOnay').style.display='block'; this.reset();" class="d-flex gap-2">
-              <input type="email" class="form-control" placeholder="E-posta adresiniz..." required>
+            <form class="d-flex gap-2 blog-bulten-form" data-bulten-form novalidate>
+              <input type="email" class="form-control" placeholder="E-posta adresiniz..." aria-label="E-posta adresiniz" autocomplete="email" required>
               <button type="submit" class="ozel-buton ozel-buton-altin px-4 text-nowrap">Abone Ol</button>
             </form>
             <div id="bultenOnay" class="small text-warning mt-2 fw-bold" style="display:none;" aria-live="polite">✓ Bülten aboneliğiniz onaylandı! İlk sayımız yakında gelen kutunuzda.</div>
@@ -476,13 +476,18 @@
         <div class="modal-body p-4">
           <img id="blogModalGorsel" src="assets/img/vitrin-turlar.jpg" alt="Makale Görseli" class="w-100 rounded-3 mb-4 u-gorsel-290" decoding="async" loading="lazy">
           <div id="blogModalIcerik" class="text-dark u-satir-18"></div>
+          <div class="ft-blog-benzer" id="blogModalBenzer" hidden>
+            <h6 class="ft-blog-benzer-baslik">Benzer Yazılar</h6>
+            <div class="ft-blog-benzer-izgara" id="blogModalBenzerListe"></div>
+          </div>
         </div>
         <div class="modal-footer bg-light d-flex flex-wrap justify-content-between align-items-center gap-2">
           <div class="d-flex align-items-center gap-2 small text-muted">
             <span>Paylaş:</span>
-            <a href="https://x.com" target="_blank" rel="noopener" class="btn btn-sm btn-outline-dark">X</a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">LinkedIn</a>
-            <a href="https://wa.me/" target="_blank" rel="noopener" class="btn btn-sm btn-outline-success">WhatsApp</a>
+            <a href="https://x.com/intent/post" target="_blank" rel="noopener" class="ft-paylas-btn" id="blogPaylasX" aria-label="X'te paylaş"><span data-ft-ikon="sohbet" data-ft-boy="16"></span><span>X</span></a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/" target="_blank" rel="noopener" class="ft-paylas-btn" id="blogPaylasLinkedin" aria-label="LinkedIn'de paylaş"><span data-ft-ikon="kurumsal" data-ft-boy="16"></span><span>LinkedIn</span></a>
+            <a href="https://wa.me/" target="_blank" rel="noopener" class="ft-paylas-btn" id="blogPaylasWhatsapp" aria-label="WhatsApp ile paylaş"><span data-ft-ikon="telefon" data-ft-boy="16"></span><span>WhatsApp</span></a>
+            <button type="button" class="ft-paylas-btn" id="blogLinkKopyala"><span data-ft-ikon="kopyala" data-ft-boy="16"></span><span>Bağlantıyı Kopyala</span></button>
           </div>
           <div class="d-flex gap-2">
             <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Kapat</button>

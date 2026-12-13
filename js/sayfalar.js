@@ -252,4 +252,70 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     guncelle();
   })();
+
+  // ---------------------------------------------------------------------------
+  // 6. Blog okuma modalı: gerçek paylaşım bağlantıları, bağlantı kopyalama,
+  //    benzer yazılar (aynı kategori önce) ve ?yazi=N ile doğrudan açma
+  // ---------------------------------------------------------------------------
+  (function () {
+    const modal = document.getElementById("blogOkumaModali");
+    const butonlar = Array.prototype.slice.call(document.querySelectorAll(".blog-oku-btn"));
+    if (!modal || !butonlar.length) return;
+    const el = function (id) { return document.getElementById(id); };
+    let aktifIdx = 0;
+    const adres = function (i) { return window.location.origin + window.location.pathname + "?yazi=" + (i + 1); };
+
+    const doldur = function (i) {
+      const b = butonlar[i];
+      if (!b) return;
+      aktifIdx = i;
+      el("blogModalBaslik").textContent = b.getAttribute("data-baslik") || "";
+      el("blogModalKategori").textContent = b.getAttribute("data-kategori") || "Rehber";
+      el("blogModalMeta").textContent = b.getAttribute("data-meta") || "";
+      el("blogModalGorsel").src = b.getAttribute("data-gorsel") || "assets/img/vitrin-turlar.jpg";
+      el("blogModalIcerik").innerHTML = b.getAttribute("data-icerik") || "";
+      el("blogModalTurLink").href = b.getAttribute("data-tur-link") || "turlar.html";
+      const baslik = b.getAttribute("data-baslik") || "";
+      const url = adres(i);
+      el("blogPaylasX").href = "https://x.com/intent/post?text=" + encodeURIComponent(baslik) + "&url=" + encodeURIComponent(url);
+      el("blogPaylasLinkedin").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(url);
+      el("blogPaylasWhatsapp").href = "https://wa.me/?text=" + encodeURIComponent(baslik + " — " + url);
+      // Benzer yazılar: aynı kategori önce, sonra diğerleri; en fazla 2
+      const kat = b.getAttribute("data-kategori");
+      const digerleri = butonlar.map(function (x, j) { return j; }).filter(function (j) { return j !== i && butonlar[j].getAttribute("data-baslik") !== baslik; });
+      digerleri.sort(function (a, c) { return (butonlar[c].getAttribute("data-kategori") === kat) - (butonlar[a].getAttribute("data-kategori") === kat); });
+      const secilen = digerleri.slice(0, 2);
+      el("blogModalBenzerListe").innerHTML = secilen.map(function (j) {
+        const x = butonlar[j];
+        return '<button type="button" class="ft-blog-benzer-kart" data-benzer="' + j + '">' +
+          '<img src="' + kacis(x.getAttribute("data-gorsel")) + '" alt="" decoding="async">' +
+          '<span><small>' + kacis(t(x.getAttribute("data-kategori") || "")) + '</small><strong>' + kacis(x.getAttribute("data-baslik")) + "</strong></span></button>";
+      }).join("");
+      el("blogModalBenzer").hidden = !secilen.length;
+      const govde = modal.querySelector(".modal-body");
+      if (govde) govde.scrollTop = 0;
+      if (typeof window.ftDilUygula === "function" && typeof window.ftAktifDil === "function" && window.ftAktifDil() !== "tr") {
+        try { window.ftDilUygula(window.ftAktifDil()); } catch (e) {}
+      }
+    };
+
+    butonlar.forEach(function (b, i) { b.addEventListener("click", function () { doldur(i); }); });
+    el("blogModalBenzerListe").addEventListener("click", function (e) {
+      const k = e.target.closest("[data-benzer]");
+      if (k) doldur(Number(k.getAttribute("data-benzer")));
+    });
+    el("blogLinkKopyala").addEventListener("click", function () {
+      const url = adres(aktifIdx);
+      const bitti = function () { toast("Bağlantı kopyalandı"); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(bitti, bitti);
+      else bitti();
+    });
+
+    // ?yazi=N → ilgili yazıyı doğrudan aç
+    const n = parseInt(new URLSearchParams(window.location.search).get("yazi"), 10);
+    if (n >= 1 && n <= butonlar.length && window.bootstrap && window.bootstrap.Modal) {
+      doldur(n - 1);
+      setTimeout(function () { window.bootstrap.Modal.getOrCreateInstance(modal).show(); }, 600);
+    }
+  })();
 });
