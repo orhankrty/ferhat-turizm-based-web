@@ -17773,3 +17773,73 @@ body.ft-sakin-mod .sube-canli-rozet.acik::before { animation: none; }
 .sube-cta:hover { background: var(--sehir-renk) !important; color: #fff !important; }
 .sube-canli-rozet { border-radius: 12px; align-items: flex-start; line-height: 1.4; }
 .sube-canli-rozet::before { flex: 0 0 8px; margin-top: 0.38em; }
+
+/* 22.14 Şube tanıtımı: şehir bandı, numara, canlı saat ve şehir rengi (sehirler deseniyle aynı) */
+.sehir-baku { --sehir-renk: #1f6fae; --sehir-renk-acik: rgba(31, 111, 174, 0.1); }
+.sube-tanitim-bolum[class*="sehir-"] {
+  position: relative;
+  border-top: 4px solid var(--sehir-renk) !important;
+  scroll-margin-top: 120px;
+}
+.sube-bant {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin: -4px 0 22px;
+  padding: 14px 18px;
+  border-radius: var(--ft-r-md);
+  background: var(--sehir-renk-acik);
+  border: 1px solid color-mix(in srgb, var(--sehir-renk) 22%, transparent);
+}
+.sube-bant-no {
+  font-size: 1.9rem;
+  line-height: 1;
+  font-weight: 800;
+  color: var(--sehir-renk);
+  letter-spacing: -0.5px;
+}
+.sube-bant-ad { display: flex; flex-direction: column; margin-right: auto; }
+.sube-bant-ad strong { color: #0b2238; font-size: 1.05rem; }
+.sube-bant-ad small { color: #5b6777; font-size: 0.84rem; }
+[dir="rtl"] .sube-bant-ad { margin-right: 0; margin-left: auto; }
+.sube-bant .sube-canli-rozet { margin: 0; }
+.sube-bant-saat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--ft-kenar);
+  font-size: 0.82rem;
+  color: #5b6777;
+  font-weight: 600;
+}
+.sube-bant-saat [data-ft-ikon] { display: inline-flex; color: var(--sehir-renk); }
+.sube-bant-saat strong { color: #0b2238; font-size: 0.98rem; font-variant-numeric: tabular-nums; }
+.sube-tanitim-bolum[class*="sehir-"] .badge.px-3 {
+  background: var(--sehir-renk) !important;
+  color: #fff !important;
+}
+.sube-tanitim-bolum[class*="sehir-"] h2.text-primary { color: #0b2238 !important; }
+/* Atlama çubuğu: şehir numaralı haplar */
+.sube-atla {
+  min-height: 44px;
+  border-radius: 999px !important;
+  background: #fff !important;
+  border: 1.5px solid var(--ft-kenar) !important;
+  color: #0b2238 !important;
+  font-weight: 700 !important;
+}
+.sube-atla-no {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--sehir-renk);
+}
+.sube-atla:hover { border-color: var(--sehir-renk) !important; background: var(--sehir-renk-acik) !important; }
+@media (max-width: 575.98px) {
+  .sube-bant { padding: 12px 14px; }
+  .sube-bant-no { font-size: 1.5rem; }
+  .sube-bant-saat, .sube-bant .sube-canli-rozet { width: 100%; }
+}

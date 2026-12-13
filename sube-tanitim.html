@@ -197,10 +197,10 @@
   <!-- HIZLI ŞUBE SEÇİCİ ÇUBUK -->
   <div class="sehir-atlama-cubugu">
     <div class="container d-flex flex-wrap justify-content-center gap-2">
-      <a href="#baku" class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-2"><img class="sehir-mini-bayrak" src="assets/img/bayrak-azerbaycan.svg" alt="Bakü" decoding="async"> Bakü Şubesi</a>
-      <a href="#dubai" class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-2"><img class="sehir-mini-bayrak" src="assets/img/bayrak-bae.svg" alt="Dubai" decoding="async"> Dubai Şubesi</a>
-      <a href="#riyad" class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-2"><img class="sehir-mini-bayrak" src="assets/img/bayrak-suudi.svg" alt="Riyad" decoding="async"> Riyad Şubesi</a>
-      <a href="#kahire" class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-2"><img class="sehir-mini-bayrak" src="assets/img/bayrak-misir.svg" alt="Kahire" decoding="async"> Kahire Şubesi</a>
+      <a href="#baku" class="btn btn-sm sube-atla sehir-baku d-inline-flex align-items-center gap-2"><span class="sube-atla-no">01</span><img class="sehir-mini-bayrak" src="assets/img/bayrak-azerbaycan.svg" alt="Bakü" decoding="async"> Bakü Şubesi</a>
+      <a href="#dubai" class="btn btn-sm sube-atla sehir-dubai d-inline-flex align-items-center gap-2"><span class="sube-atla-no">02</span><img class="sehir-mini-bayrak" src="assets/img/bayrak-bae.svg" alt="Dubai" decoding="async"> Dubai Şubesi</a>
+      <a href="#riyad" class="btn btn-sm sube-atla sehir-riyad d-inline-flex align-items-center gap-2"><span class="sube-atla-no">03</span><img class="sehir-mini-bayrak" src="assets/img/bayrak-suudi.svg" alt="Riyad" decoding="async"> Riyad Şubesi</a>
+      <a href="#kahire" class="btn btn-sm sube-atla sehir-kahire d-inline-flex align-items-center gap-2"><span class="sube-atla-no">04</span><img class="sehir-mini-bayrak" src="assets/img/bayrak-misir.svg" alt="Kahire" decoding="async"> Kahire Şubesi</a>
       <a href="subeler-rotalar.html" class="btn btn-sm btn-warning text-dark fw-bold">🛰️ Canlı Filo Radarı &rarr;</a>
     </div>
   </div>
@@ -238,7 +238,12 @@
       </div>
 
       <!-- 1. BAKÜ ŞUBESİ -->
-      <article class="sube-tanitim-bolum" id="baku">
+      <article class="sube-tanitim-bolum sehir-baku" id="baku">
+        <header class="sube-bant">
+          <span class="sube-bant-no">01</span>
+          <div class="sube-bant-ad"><strong>Bakü</strong><small>Azerbaycan · Hazar Kıyısı</small></div>
+          <span class="sube-canli-rozet" data-sube-saat="Asia/Baku" data-sube-acilis="08:30" data-sube-kapanis="20:00"></span>
+        </header>
         <div class="row g-4 align-items-stretch">
           <div class="col-lg-5 d-flex flex-column justify-content-between gap-3">
             <img src="assets/img/ft-baku-ozel.jpg" alt="Ferhat Turizm Bakü Şubesi" class="rounded-3 w-100 shadow-sm sehir-vitrin-gorsel" decoding="async" loading="lazy">
@@ -306,7 +311,12 @@
       </article>
 
       <!-- 2. DUBAİ ŞUBESİ -->
-      <article class="sube-tanitim-bolum" id="dubai">
+      <article class="sube-tanitim-bolum sehir-dubai" id="dubai">
+        <header class="sube-bant">
+          <span class="sube-bant-no">02</span>
+          <div class="sube-bant-ad"><strong>Dubai</strong><small>Birleşik Arap Emirlikleri · Körfez</small></div>
+          <span class="sube-canli-rozet" data-sube-saat="Asia/Dubai" data-sube-acilis="24"></span>
+        </header>
         <div class="row g-4 align-items-stretch">
           <div class="col-lg-5 d-flex flex-column justify-content-between gap-3">
             <img src="assets/img/ft-dubai-ozel.jpg" alt="Ferhat Turizm Dubai Şubesi" class="rounded-3 w-100 shadow-sm sehir-vitrin-gorsel" decoding="async" loading="lazy">
@@ -374,7 +384,12 @@
       </article>
 
       <!-- 3. RİYAD ŞUBESİ -->
-      <article class="sube-tanitim-bolum" id="riyad">
+      <article class="sube-tanitim-bolum sehir-riyad" id="riyad">
+        <header class="sube-bant">
+          <span class="sube-bant-no">03</span>
+          <div class="sube-bant-ad"><strong>Riyad</strong><small>Suudi Arabistan · Necid</small></div>
+          <span class="sube-canli-rozet" data-sube-saat="Asia/Riyadh" data-sube-acilis="08:00" data-sube-kapanis="23:00"></span>
+        </header>
         <div class="row g-4 align-items-stretch">
           <div class="col-lg-5 d-flex flex-column justify-content-between gap-3">
             <img src="assets/img/ft-riyad-ozel.jpg" alt="Ferhat Turizm Riyad Şubesi" class="rounded-3 w-100 shadow-sm sehir-vitrin-gorsel" decoding="async" loading="lazy">
@@ -413,7 +428,7 @@
               </div>
 
               <div class="sube-mudur-kart mb-3">
-                <img src="assets/img/musteri-2.jpg" alt="Faisal Al-Qahtani" class="sube-mudur-foto" decoding="async" loading="lazy">
+                <img src="assets/img/ekip-3.jpg" alt="Faisal Al-Qahtani" class="sube-mudur-foto" decoding="async" loading="lazy">
                 <div class="small">
                   <span class="badge bg-warning text-dark mb-1">Riyad Şube &amp; Filo Müdürü</span>
                   <strong class="d-block text-dark">Faisal Al-Qahtani</strong>
@@ -442,7 +457,12 @@
       </article>
 
       <!-- 4. KAHİRE ŞUBESİ -->
-      <article class="sube-tanitim-bolum mb-0" id="kahire">
+      <article class="sube-tanitim-bolum sehir-kahire mb-0" id="kahire">
+        <header class="sube-bant">
+          <span class="sube-bant-no">04</span>
+          <div class="sube-bant-ad"><strong>Kahire</strong><small>Mısır · Nil Vadisi</small></div>
+          <span class="sube-canli-rozet" data-sube-saat="Africa/Cairo" data-sube-acilis="09:00" data-sube-kapanis="21:00"></span>
+        </header>
         <div class="row g-4 align-items-stretch">
           <div class="col-lg-5 d-flex flex-column justify-content-between gap-3">
             <img src="assets/img/ft-kahire-ozel.jpg" alt="Ferhat Turizm Kahire Şubesi" class="rounded-3 w-100 shadow-sm sehir-vitrin-gorsel" decoding="async" loading="lazy">
@@ -481,7 +501,7 @@
               </div>
 
               <div class="sube-mudur-kart mb-3">
-                <img src="assets/img/ekip-3.jpg" alt="Nadia Hassan" class="sube-mudur-foto" decoding="async" loading="lazy">
+                <img src="assets/img/musteri-2.jpg" alt="Nadia Hassan" class="sube-mudur-foto" decoding="async" loading="lazy">
                 <div class="small">
                   <span class="badge bg-warning text-dark mb-1">Kahire Şube Müdürü</span>
                   <strong class="d-block text-dark">Nadia Hassan</strong>
