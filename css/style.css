@@ -18230,3 +18230,81 @@ body.ft-sakin-mod #sigortaHesaplayici.ft-vurgu { animation: none; }
 .blog-bulten-form.tamam + #bultenOnay { display: block !important; }
 .blog-bulten-form .form-control { min-height: 48px; border-radius: 12px; }
 @media (max-width: 575.98px) { .ft-blog-benzer-izgara { grid-template-columns: 1fr; } }
+
+/* 22.19 Anket: ilerleme göstergesi, eksik puan vurgusu, teşekkür ekranı */
+.ft-anket-ilerleme {
+  margin-bottom: 26px;
+  padding: 18px 20px;
+  border-radius: var(--ft-r-md);
+  background: #f8fafc;
+  border: 1px solid var(--ft-kenar);
+}
+.ft-anket-ilerleme[hidden] { display: none; }
+.ft-anket-ilerleme-ust { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.86rem; color: #0b2238; }
+.ft-anket-ilerleme-ust span { font-weight: 800; color: #8a6510; font-variant-numeric: tabular-nums; }
+.ft-anket-cubuk { height: 8px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+.ft-anket-cubuk span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #d4a017, #f3c64d);
+  transition: width 0.4s ease;
+}
+.ft-anket-adimlar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ft-anket-adimlar li { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ft-anket-adimlar li > span {
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  color: #64748b;
+  font-size: 0.76rem;
+  font-weight: 800;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.ft-anket-adimlar li small { font-size: 0.78rem; font-weight: 600; color: #5b6777; line-height: 1.3; }
+.ft-anket-adimlar li small b { color: #0b2238; font-variant-numeric: tabular-nums; }
+.ft-anket-adimlar li small em { font-style: normal; color: #94a3b8; font-weight: 500; }
+.ft-anket-adimlar li.tamam > span { background: #0b2238; border-color: #0b2238; color: #f3c64d; }
+.ft-anket-adimlar li.tamam small { color: #0b2238; }
+.anket-yildiz-satir { transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease; }
+.anket-yildiz-satir.ft-eksik { border-color: #fca5a5 !important; background: #fff7f7 !important; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12); }
+.ft-anket-tesekkur-ikon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ft-altin-zemin);
+  border: 1px solid var(--ft-altin-kenar);
+  color: #b8861b;
+}
+.ft-anket-profil-not {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: -6px 0 18px;
+  font-size: 0.88rem;
+  color: #166534;
+}
+.ft-anket-profil-not:empty { display: none; }
+.ft-anket-profil-not a { font-weight: 700; color: #0b2238; }
+@media (max-width: 767.98px) { .ft-anket-adimlar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#anketSonucEkrani .d-flex > a,
+#anketSonucEkrani .d-flex > button { min-height: 44px; display: inline-flex; align-items: center; padding-inline: 18px; border-radius: 999px; }

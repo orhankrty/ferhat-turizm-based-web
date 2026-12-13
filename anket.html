@@ -203,14 +203,25 @@
         <div class="col-lg-8">
           <div class="bg-white p-4 p-lg-5 rounded-4 border shadow-sm">
             <div class="mb-4 pb-3 border-bottom">
-              <span class="badge bg-warning text-dark mb-2">🎁 Tamamlayanlara Özel %5 İndirim Kuponu</span>
+              <span class="badge bg-warning text-dark mb-2">Tamamlayanlara Özel %5 İndirim Kuponu</span>
               <h2 class="h4 fw-bold text-primary mb-1">Seyahat Deneyiminizi Değerlendirin</h2>
               <p class="small text-muted m-0">Her geri bildirim doğrudan Kalite Yönetimi ve Kabin Hizmetleri direktörlüğümüz tarafından incelenir.</p>
             </div>
 
+            <div class="ft-anket-ilerleme" id="anketIlerleme" aria-live="polite">
+              <div class="ft-anket-ilerleme-ust"><strong>Anket ilerlemesi</strong><span id="anketIlerlemeYuzde">%0</span></div>
+              <div class="ft-anket-cubuk"><span id="anketIlerlemeCubuk"></span></div>
+              <ol class="ft-anket-adimlar">
+                <li data-anket-adim="puan"><span>1</span><small>Hizmet Puanları <b id="anketPuanSayac">0/6</b></small></li>
+                <li data-anket-adim="nps"><span>2</span><small>Tavsiye Puanı</small></li>
+                <li data-anket-adim="yorum"><span>3</span><small>Görüşünüz <em>(isteğe bağlı)</em></small></li>
+                <li data-anket-adim="onay"><span>4</span><small>KVKK Onayı</small></li>
+              </ol>
+            </div>
+
             <!-- TEŞEKKÜR & ÖDÜL EKRANI -->
             <div id="anketSonucEkrani" class="text-center py-4" style="display:none;" aria-live="polite">
-              <div class="display-4 mb-2">🎉</div>
+              <span class="ft-anket-tesekkur-ikon" data-ft-ikon="hediye" data-ft-boy="30"></span>
               <h3 class="h4 fw-bold text-primary mb-2">Değerli Geri Bildiriminiz İçin Teşekkür Ederiz!</h3>
               <p class="text-muted small mb-4">Görüşleriniz kalite standartlarımızı daha da yukarı taşımamıza yardımcı oldu. Teşekkür hediyeniz aşağıdadır:</p>
               <div class="modal-kampanya-kupon mx-auto mb-4 u-max-gen-420">
@@ -218,13 +229,15 @@
                 <span class="kupon-kodu">ANKET5</span>
                 <p class="small text-muted m-0">Sepet &amp; Ödeme sayfasında kupon alanına yazarak anında kullanabilirsiniz.</p>
               </div>
-              <div class="d-flex justify-content-center gap-2">
-                <a href="sepet.html" class="ozel-buton ozel-buton-altin btn-sm">Sepette Kodu Kullan &rarr;</a>
+              <p class="ft-anket-profil-not" id="anketProfilNot"></p>
+              <div class="d-flex flex-wrap justify-content-center gap-2">
+                <button type="button" class="ft-paylas-btn" id="anketKuponKopyala"><span data-ft-ikon="kopyala" data-ft-boy="16"></span><span>Kodu Kopyala</span></button>
+                <a href="sepet.html?kupon=ANKET5" class="ozel-buton ozel-buton-altin btn-sm">Sepette Kodu Kullan &rarr;</a>
                 <a href="index.html" class="btn btn-outline-primary btn-sm">Anasayfaya Dön</a>
               </div>
             </div>
 
-            <form id="anketForm">
+            <form id="anketForm" novalidate>
               <!-- 1. Seyahat Bilgileri -->
               <div class="row g-3 mb-4">
                 <div class="col-md-4">
@@ -339,11 +352,11 @@
               <!-- 4. YORUM & ÖNERİ -->
               <div class="mb-3">
                 <label class="form-label small fw-bold">Görüş, Teşekkür veya Geliştirme Öneriniz</label>
-                <textarea class="form-control" rows="4" placeholder="Seyahatinizde en çok neyi beğendiniz veya neleri daha iyi yapabiliriz?"></textarea>
+                <textarea class="form-control" id="anketYorum" rows="4" maxlength="800" placeholder="Seyahatinizde en çok neyi beğendiniz veya neleri daha iyi yapabiliriz?"></textarea>
               </div>
 
               <div class="form-check small mb-4">
-                <input class="form-check-input" type="checkbox" id="anketKvkk" checked required>
+                <input class="form-check-input" type="checkbox" id="anketKvkk" required>
                 <label class="form-check-label text-muted" for="anketKvkk">
                   <a href="kvkk.html" class="text-primary fw-bold text-decoration-underline">KVKK Aydınlatma Metni</a> kapsamında geri bildirimimin hizmet kalitesi iyileştirme amacıyla değerlendirilmesini onaylıyorum.
                 </label>

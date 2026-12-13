@@ -318,4 +318,110 @@ document.addEventListener("DOMContentLoaded", function () {
       setTimeout(function () { window.bootstrap.Modal.getOrCreateInstance(modal).show(); }, 600);
     }
   })();
+
+  // ---------------------------------------------------------------------------
+  // 7. Anket: boş başlangıç, canlı ilerleme, eksik puan uyarısı,
+  //    ANKET5 kuponunu giriş yapan üyenin profiline ekleme
+  // ---------------------------------------------------------------------------
+  (function () {
+    const form = document.getElementById("anketForm");
+    const ilerleme = document.getElementById("anketIlerleme");
+    if (!form || !ilerleme) return;
+    const gruplar = form.querySelectorAll(".anket-yildiz-grubu");
+    const npsBtn = form.querySelectorAll(".nps-btn");
+    const npsDurum = document.getElementById("npsDurumEtiket");
+    const kvkk = document.getElementById("anketKvkk");
+    const yorum = document.getElementById("anketYorum");
+
+    // Ön dolu değerleri temizle: kullanıcı kendisi puanlasın
+    gruplar.forEach(function (g) {
+      g.setAttribute("data-puan", "0");
+      g.querySelectorAll(".anket-yildiz").forEach(function (y, i) {
+        y.classList.remove("aktif");
+        y.setAttribute("aria-label", (i + 1) + " / 5");
+      });
+      const et = g.parentElement.querySelector(".anket-puan-etiket");
+      if (et) et.textContent = "– / 5";
+    });
+    npsBtn.forEach(function (b) { b.classList.remove("aktif-dusuk", "aktif-orta", "aktif-yuksek"); });
+    if (npsDurum) npsDurum.textContent = "";
+
+    const npsSecili = function () { return Array.prototype.some.call(npsBtn, function (b) { return /aktif-/.test(b.className); }); };
+    const puanli = function () { return Array.prototype.filter.call(gruplar, function (g) { return Number(g.getAttribute("data-puan")) > 0; }).length; };
+    const adim = function (ad) { return ilerleme.querySelector('[data-anket-adim="' + ad + '"]'); };
+
+    const guncelle = function () {
+      const p = puanli();
+      const durum = { puan: p === gruplar.length, nps: npsSecili(), yorum: !!(yorum && yorum.value.trim()), onay: !!(kvkk && kvkk.checked) };
+      const toplam = gruplar.length + 2;
+      const tamam = p + (durum.nps ? 1 : 0) + (durum.onay ? 1 : 0);
+      const yuzde = Math.round(tamam / toplam * 100);
+      document.getElementById("anketIlerlemeCubuk").style.width = yuzde + "%";
+      document.getElementById("anketIlerlemeYuzde").textContent = "%" + yuzde;
+      document.getElementById("anketPuanSayac").textContent = p + "/" + gruplar.length;
+      Object.keys(durum).forEach(function (k) { const li = adim(k); if (li) li.classList.toggle("tamam", durum[k]); });
+      gruplar.forEach(function (g) { if (Number(g.getAttribute("data-puan")) > 0) (g.closest(".anket-yildiz-satir") || g.parentElement).classList.remove("ft-eksik"); });
+      return durum;
+    };
+
+    form.addEventListener("click", function (e) {
+      if (e.target.closest(".anket-yildiz, .nps-btn")) setTimeout(guncelle, 0);
+    });
+    if (kvkk) kvkk.addEventListener("change", guncelle);
+    if (yorum) yorum.addEventListener("input", guncelle);
+    guncelle();
+
+    // Gönderimden önce (yakalama aşaması) eksikleri denetle
+    document.addEventListener("submit", function (e) {
+      if (e.target !== form) return;
+      const d = guncelle();
+      if (d.puan && d.nps && d.onay) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      let ilk = null;
+      gruplar.forEach(function (g) {
+        if (Number(g.getAttribute("data-puan")) > 0) return;
+        const satir = g.closest(".anket-yildiz-satir") || g.parentElement;
+        satir.classList.add("ft-eksik");
+        if (!ilk) ilk = satir;
+      });
+      if (!ilk && !d.nps) ilk = form.querySelector(".nps-olcek-izgara");
+      if (!ilk && !d.onay) { ilk = kvkk; kvkk.classList.add("is-invalid"); }
+      if (ilk) ilk.scrollIntoView({ behavior: "smooth", block: "center" });
+      toast(!d.puan ? "Lütfen tüm hizmet kategorilerini puanlayın." : !d.nps ? "Lütfen tavsiye puanınızı seçin." : "Devam etmek için onay vermeniz gerekiyor.");
+    }, true);
+    if (kvkk) kvkk.addEventListener("change", function () { kvkk.classList.remove("is-invalid"); });
+
+    // Başarılı gönderim: kaydı sakla, kuponu profile ekle
+    form.addEventListener("submit", function () {
+      const puanlar = Array.prototype.map.call(gruplar, function (g) { return Number(g.getAttribute("data-puan")); });
+      const nps = Array.prototype.filter.call(npsBtn, function (b) { return /aktif-/.test(b.className); }).map(function (b) { return Number(b.getAttribute("data-nps")); })[0];
+      const kayitlar = lsOku("ft_anketler", []);
+      kayitlar.unshift({ puanlar: puanlar, nps: nps, tarih: Date.now() });
+      lsYaz("ft_anketler", kayitlar.slice(0, 10));
+      ilerleme.hidden = true;
+      const not = document.getElementById("anketProfilNot");
+      const A = window.ftAuth;
+      const uye = A && typeof A.aktifUyeAl === "function" ? A.aktifUyeAl() : null;
+      if (uye && typeof A.uyeGuncelle === "function") {
+        uye.kuponlar = uye.kuponlar || [];
+        const varMi = uye.kuponlar.some(function (k) { return k.kod === "ANKET5"; });
+        if (!varMi) {
+          const bugun = new Date().toLocaleDateString("tr-TR", { day: "2-digit", month: "long", year: "numeric" });
+          uye.kuponlar = [{ kod: "ANKET5", ad: "Anket Teşekkür İndirimi (%5)", tarih: bugun }].concat(uye.kuponlar).slice(0, 12);
+          A.uyeGuncelle(uye);
+        }
+        if (not) not.innerHTML = ik("tik", 16) + " <span>" + kacis(t("Kupon profilinizdeki Kuponlarım alanına eklendi.")) + '</span> <a href="profil.html">' + kacis(t("Profile git")) + " &rarr;</a>";
+      } else if (not) {
+        not.innerHTML = ik("kullanici", 16) + " <span>" + kacis(t("Kuponu profilinizde saklamak için")) + '</span> <a href="giris.html">' + kacis(t("giriş yapın")) + "</a>.";
+      }
+    });
+
+    const kopyala = document.getElementById("anketKuponKopyala");
+    if (kopyala) kopyala.addEventListener("click", function () {
+      const bitti = function () { toast("Kupon kodu kopyalandı"); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText("ANKET5").then(bitti, bitti);
+      else bitti();
+    });
+  })();
 });
