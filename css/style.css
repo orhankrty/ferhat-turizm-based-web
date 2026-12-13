@@ -18656,3 +18656,13 @@ html[dir="rtl"] .ft-scroll-jet svg { transform: scaleX(-1); }
     url('../assets/img/vitrin-bilet.jpg');
   background-position: center, center, center 62%;
 }
+
+/* 23.5 Mobil cila: tek satır rezervasyon butonu, hizalı footer sütun başlıkları */
+@media (max-width: 479.98px) {
+  .td-rez-butonlar { grid-template-columns: 1fr; }
+  .site-altbilgi .altbilgi-baslik { font-size: clamp(0.86rem, 3.9vw, 0.98rem); white-space: nowrap; }
+}
+@media (max-width: 359.98px) {
+  /* Çok dar ekranda başlık iki satıra insin; listeler yine aynı hizada başlasın */
+  .site-altbilgi .altbilgi-baslik { white-space: normal; min-height: 3.6em; display: flex; align-items: flex-end; }
+}
