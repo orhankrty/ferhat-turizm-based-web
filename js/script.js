@@ -1877,7 +1877,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // =========================================================================
-  // 29. ANASAYFA RESMİ TANITIM FİLMİ — GPU HIZLANDIRMALI BUTONSUZ SİNEMA (03:00)
+  // 29. ANASAYFA RESMİ TANITIM FİLMİ — GPU HIZLANDIRMALI BUTONSUZ SİNEMA (01:00 · 1080p 90 fps)
   // =========================================================================
   const sinemaModal = document.getElementById("tanitimVideoModal");
   const sinemaVideo = document.getElementById("tanitimVideoEl");
@@ -1916,17 +1916,15 @@ document.addEventListener("DOMContentLoaded", function () {
     const SVG_VOL_MUTE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
 
     const bolumler = [
-      { no: "01", sn: 0, ad: "Premiere & Marka Açılışı" },
-      { no: "02", sn: 15, ad: "4 Başkent Rota Ağı" },
-      { no: "03", sn: 30, ad: "Bakü · Dubai · Riyad · Kahire" },
-      { no: "04", sn: 54, ad: "3 Özel Yolcu Uçağı" },
-      { no: "05", sn: 76, ad: "80 Araçlık Kara Filosu" },
-      { no: "06", sn: 98, ad: "Business Kabin & Gurme" },
-      { no: "07", sn: 116, ad: "4 Başkent Şubeler & CIP" },
-      { no: "08", sn: 132, ad: "Çöl Safari & VIP Charter" },
-      { no: "09", sn: 146, ad: "Havacılık Akademisi & OCC" },
-      { no: "10", sn: 160, ad: "Rakamlar & Sertifikalar" },
-      { no: "11", sn: 171, ad: "Ferhat Turizm Final" }
+      // remotion-tanitim/src/zamanlama.ts ile birebir aynı kesimler (80 BPM ölçü çizgileri)
+      { no: "01", sn: 0, ad: "Açılış" },
+      { no: "02", sn: 6, ad: "Rota Ağı" },
+      { no: "03", sn: 15, ad: "Dört Başkent" },
+      { no: "04", sn: 27, ad: "Hava Filosu" },
+      { no: "05", sn: 36, ad: "Kara Filosu" },
+      { no: "06", sn: 42, ad: "Deneyim" },
+      { no: "07", sn: 48, ad: "Rakamlarla" },
+      { no: "08", sn: 54, ad: "Final" }
     ];
 
     let bildirimTimer = null;
@@ -2016,7 +2014,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function gpuIlerlemeGuncelle() {
-      const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 180;
+      const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 60;
       const guncel = sinemaVideo.currentTime || 0;
       const oran = Math.min(1, Math.max(0, guncel / toplam));
       const scaleStr = "scaleX(" + oran.toFixed(5) + ")";
@@ -2038,7 +2036,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const aktifBolum = bolumBul(guncel);
       if (aktifBolum.sn !== sonBolumSn) {
         sonBolumSn = aktifBolum.sn;
-        if (aktifBolumMetin) aktifBolumMetin.textContent = aktifBolum.no + " · " + aktifBolum.ad;
+        if (aktifBolumMetin) aktifBolumMetin.textContent = aktifBolum.no + " · " + (typeof window.ftCevir === "function" ? window.ftCevir(aktifBolum.ad) : aktifBolum.ad);
         bolumCipler.forEach(function (cip) {
           const cSn = parseInt(cip.getAttribute("data-saniye") || "0", 10);
           cip.classList.toggle("aktif", cSn === aktifBolum.sn);
@@ -2065,7 +2063,7 @@ document.addEventListener("DOMContentLoaded", function () {
       gpuIlerlemeGuncelle();
       if (oynatBtn) oynatBtn.innerHTML = sinemaVideo.paused ? SVG_PLAY : SVG_PAUSE;
 
-      const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 180;
+      const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 60;
       if (sinemaVideo.buffered && sinemaVideo.buffered.length > 0 && tamponBar) {
         const bEnd = sinemaVideo.buffered.end(sinemaVideo.buffered.length - 1);
         tamponBar.style.transform = "scaleX(" + Math.min(1, bEnd / toplam).toFixed(4) + ")";
@@ -2096,7 +2094,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function saniyeAtla(delta) {
-      const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 180;
+      const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 60;
       sinemaVideo.currentTime = Math.min(toplam, Math.max(0, sinemaVideo.currentTime + delta));
       ortaBildirim(delta > 0 ? "+10 sn" : "-10 sn");
       hudGosterVeZamanla();
@@ -2270,7 +2268,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!ilerlemeAlan) return;
       const rect = ilerlemeAlan.getBoundingClientRect();
       const oran = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-      const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 180;
+      const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 60;
       sinemaVideo.currentTime = oran * toplam;
       arayuzGuncelle();
     }
@@ -2295,11 +2293,11 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!hoverIpucu) return;
         const rect = ilerlemeAlan.getBoundingClientRect();
         const oran = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-        const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 180;
+        const toplam = isFinite(sinemaVideo.duration) && sinemaVideo.duration > 0 ? sinemaVideo.duration : 60;
         const hedefSn = oran * toplam;
         const bolum = bolumBul(hedefSn);
         hoverIpucu.style.left = (oran * 100) + "%";
-        hoverIpucu.textContent = sureBicimle(hedefSn) + " · " + bolum.ad;
+        hoverIpucu.textContent = sureBicimle(hedefSn) + " · " + (typeof window.ftCevir === "function" ? window.ftCevir(bolum.ad) : bolum.ad);
       }, { passive: true });
     }
 
