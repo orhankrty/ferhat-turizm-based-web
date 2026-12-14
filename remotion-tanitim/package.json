@@ -1,7 +1,7 @@
 {
   "name": "ferhat-turizm-tanitim",
   "version": "1.0.0",
-  "description": "Ferhat Turizm 60 sn 1080p 90 fps kurumsal tanitim filmi (Remotion) ve ozgun muzik",
+  "description": "Ferhat Turizm 60 sn 1080p 120 fps kurumsal tanitim filmi (Remotion) ve ozgun muzik",
   "repository": {},
   "license": "UNLICENSED",
   "engines": {
@@ -30,7 +30,7 @@
     "muzik": "node scripts/muzik-uret.mjs",
     "dev": "npm run hazirla && remotion studio",
     "render": "npm run hazirla && remotion render FerhatTurizmTanitim ../assets/video/ferhat-turizm-tanitim.mp4 --codec=h264 --crf=16 --x264-preset=slow --pixel-format=yuv420p --color-space=bt709 --audio-codec=aac --audio-bitrate=192k",
-    "poster": "npm run hazirla && remotion still FerhatTurizmTanitim ../assets/img/tanitim-poster.jpg --frame=5130 --image-format=jpeg --jpeg-quality=88",
+    "poster": "npm run hazirla && remotion still FerhatTurizmTanitim ../assets/img/tanitim-poster.jpg --frame=6840 --image-format=jpeg --jpeg-quality=88",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc"

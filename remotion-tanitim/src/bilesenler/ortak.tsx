@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, random, staticFile, useCurrentFrame } from "remotion";
 import { ALTIN_GRADYAN, FONT, RENK } from "../tema";
-import { giris, uzunluk } from "../zamanlama";
+import { giris, tasarim, uzunluk } from "../zamanlama";
 
 // Yumuşak "lüks" hız eğrileri
 export const YUMUSAK = Easing.bezier(0.16, 1, 0.3, 1);
@@ -16,10 +16,11 @@ export const iz = (
   easing: (t: number) => number = YUMUSAK,
 ) => interpolate(f, giris_, cikis_, { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing });
 
-// Sahne saati: f = 0 kesim anı, L = kesimden kesime uzunluk
+// Sahne saati (tasarım karesi, 1/90 sn): f = 0 kesim anı, L = kesimden kesime uzunluk.
+// Gerçek kare hızından bağımsızdır; 120 fps'te her kare daha ince bir adımdır.
 export const useSahne = (i: number) => {
   const kare = useCurrentFrame();
-  return { f: kare - giris(i), L: uzunluk(i) };
+  return { f: tasarim(kare - giris(i)), L: tasarim(uzunluk(i)) };
 };
 
 export const gorsel = (ad: string) => staticFile(`img/${ad}`);
@@ -35,7 +36,8 @@ export const KenBurns: React.FC<{
   konum?: string;
   style?: React.CSSProperties;
 }> = ({ src, f, L, olcek = [1.0, 1.07], x = [0, 0], y = [0, 0], konum = "center", style }) => {
-  const t = iz(f, [-30, L + 30], [0, 1], Easing.linear);
+  // Geçişlerin tamamını kapsayacak kadar geniş aralık: hareket kesim boyunca hiç durmaz
+  const t = iz(f, [-60, L + 60], [0, 1], Easing.linear);
   return (
     <AbsoluteFill style={{ overflow: "hidden", ...style }}>
       <Img

@@ -1,10 +1,10 @@
 import React from "react";
 import { AbsoluteFill, Easing, Img, useCurrentFrame } from "remotion";
 import { linearTiming, TransitionSeries } from "@remotion/transitions";
-import { AltinCizgi, AKIS, Belir, CamKart, gorsel, iz, KenBurns, Kelimeler, UstBaslik, Vinyet } from "../bilesenler/ortak";
-import { kayma, perde } from "../bilesenler/gecisler";
+import { AltinCizgi, Belir, CamKart, gorsel, iz, KenBurns, Kelimeler, UstBaslik, Vinyet } from "../bilesenler/ortak";
+import { perde, suzul } from "../bilesenler/gecisler";
 import { FONT, RENK } from "../tema";
-import { cikis, giris, OLCU } from "../zamanlama";
+import { cikis, FPS, giris, OLCU, tasarim } from "../zamanlama";
 
 // 0:15–0:27 · Dört başkent, her biri tam bir ölçü (3 sn).
 const SEHIRLER = [
@@ -18,7 +18,7 @@ const SEHIRLER = [
     duraklar: ["İçerişehir", "Alev Kuleleri", "Hazar Bulvarı"],
     koord: "40.41° K · 49.87° D",
     sube: "Nizami Küçesi No: 44",
-    kb: { x: [30, -30] as [number, number], olcek: [1.02, 1.08] as [number, number] },
+    kb: { x: [18, -18] as [number, number], olcek: [1.02, 1.08] as [number, number] },
   },
   {
     ad: "Dubai",
@@ -30,7 +30,7 @@ const SEHIRLER = [
     duraklar: ["Burj Khalifa", "Dubai Marina", "Çöl Safarisi"],
     koord: "25.20° K · 55.27° D",
     sube: "Sheikh Zayed Rd. Tower 3",
-    kb: { x: [-30, 30] as [number, number], olcek: [1.08, 1.02] as [number, number] },
+    kb: { x: [-18, 18] as [number, number], olcek: [1.08, 1.02] as [number, number] },
   },
   {
     ad: "Riyad",
@@ -42,7 +42,7 @@ const SEHIRLER = [
     duraklar: ["Diriyah", "Masmak Kalesi", "Kingdom Centre"],
     koord: "24.71° K · 46.68° D",
     sube: "King Fahd Rd. Al Olaya",
-    kb: { x: [30, -20] as [number, number], olcek: [1.02, 1.08] as [number, number] },
+    kb: { x: [18, -14] as [number, number], olcek: [1.02, 1.08] as [number, number] },
   },
   {
     ad: "Kahire",
@@ -54,18 +54,19 @@ const SEHIRLER = [
     duraklar: ["Gize Piramitleri", "Nil", "Han el-Halili"],
     koord: "30.04° K · 31.24° D",
     sube: "Tahrir Meydanı, Nil Kulesi",
-    kb: { x: [-20, 30] as [number, number], olcek: [1.08, 1.02] as [number, number] },
+    kb: { x: [-14, 18] as [number, number], olcek: [1.08, 1.02] as [number, number] },
   },
 ];
 
-const IC_GECIS = 36;
+// İç geçiş 0,6 sn (çift kare sayısı)
+const IC_GECIS = Math.round((0.6 * FPS) / 2) * 2;
 const icGiris = (k: number) => (k === 0 ? giris(2) : IC_GECIS / 2);
 const icCikis = (k: number) => (k === 3 ? cikis(2) : IC_GECIS / 2);
 
 const Sehir: React.FC<{ k: number }> = ({ k }) => {
   const s = SEHIRLER[k];
-  const f = useCurrentFrame() - icGiris(k);
-  const L = OLCU;
+  const f = tasarim(useCurrentFrame() - icGiris(k));
+  const L = tasarim(OLCU);
   return (
     <AbsoluteFill style={{ background: RENK.gece }}>
       <KenBurns src={s.gorsel} f={f} L={L} olcek={s.kb.olcek} x={s.kb.x} />
@@ -164,13 +165,13 @@ const Sehir: React.FC<{ k: number }> = ({ k }) => {
   );
 };
 
-const ZAMANLAMA = linearTiming({ durationInFrames: IC_GECIS, easing: AKIS });
+const ZAMANLAMA = linearTiming({ durationInFrames: IC_GECIS });
 export const S3Baskentler: React.FC = () => (
   <TransitionSeries>
     {SEHIRLER.map((s, k) => (
       <React.Fragment key={s.ad}>
         {k > 0 ? (
-          <TransitionSeries.Transition presentation={k === 2 ? perde("sag") : kayma("sag")} timing={ZAMANLAMA} />
+          <TransitionSeries.Transition presentation={k === 2 ? perde("sag") : suzul("sag")} timing={ZAMANLAMA} />
         ) : null}
         <TransitionSeries.Sequence durationInFrames={OLCU + icGiris(k) + icCikis(k)}>
           <Sehir k={k} />

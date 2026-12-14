@@ -15,10 +15,14 @@ const ARALIK = 70;
 
 export const S6Deneyim: React.FC = () => {
   const { f, L } = useSahne(5);
-  // Şerit her kartın önünde yavaşlayıp ("nefes alıp") aralarda akıcı biçimde hızlanır
+  // Şerit her kartın önünde sakince durur, aralarda yumuşak (smoothstep) bir kaymayla
+  // bir sonrakine geçer; altta çok yavaş sabit bir sürüklenme hiç donmamasını sağlar.
   const t = iz(f, [-22, L + 22], [0, 1], Easing.linear);
-  const yumusakT = t - Math.sin(t * Math.PI * 4) * 0.045;
-  const odakIndeks = -0.12 + 2.24 * yumusakT;
+  const gec = (a: number, b: number) => {
+    const u = Math.min(1, Math.max(0, (t - a) / (b - a)));
+    return u * u * (3 - 2 * u);
+  };
+  const odakIndeks = -0.08 + 0.16 * t + 0.92 * gec(0.2, 0.46) + 0.92 * gec(0.54, 0.8);
   const kayma = 960 - KART_G / 2 - odakIndeks * (KART_G + ARALIK);
   return (
     <AbsoluteFill style={{ background: RENK.gece }}>
@@ -52,8 +56,9 @@ export const S6Deneyim: React.FC = () => {
             key={k.gorsel}
             style={{
               position: "absolute",
-              left: x,
+              left: 0,
               top: 300,
+              translate: `${x}px 0`,
               width: KART_G,
               height: KART_Y,
               borderRadius: 30,
