@@ -28,11 +28,11 @@ document.addEventListener("DOMContentLoaded", function () {
       yorumSayisi: 128,
       kalkisGunleri: [1, 4], // Pazartesi, Perşembe
       gorseller: [
-        { src: "assets/img/ft-baku-ozel.jpg", alt: "Akşam ışıklarında Bakü Bulvarı ve Alev Kuleleri" },
-        { src: "assets/img/ft-ucak-ozel.jpg", alt: "Ferhat Turizm A320neo “Gökbörü” uçağı" },
-        { src: "assets/img/ft-sube-vip-lounge.jpg", alt: "Ferhat Turizm CIP bekleme salonu" },
-        { src: "assets/img/ft-kabin-hava.jpg", alt: "A320neo business kabin" },
-        { src: "assets/img/ft-vip-sprinter.jpg", alt: "VIP Sprinter şehir içi transfer aracı" }
+        { src: "assets/img/ft-baku-ozel.webp", alt: "Akşam ışıklarında Bakü Bulvarı ve Alev Kuleleri" },
+        { src: "assets/img/ft-ucak-ozel.webp", alt: "Ferhat Turizm A320neo “Gökbörü” uçağı" },
+        { src: "assets/img/ft-sube-vip-lounge.webp", alt: "Ferhat Turizm CIP bekleme salonu" },
+        { src: "assets/img/ft-kabin-hava.webp", alt: "A320neo business kabin" },
+        { src: "assets/img/ft-vip-sprinter.webp", alt: "VIP Sprinter şehir içi transfer aracı" }
       ],
       program: [
         { baslik: "Varış & Hazar Akşamı", metin: "Haydar Aliyev Havalimanı'nda VIP karşılama, otele transfer. Akşam Bakü Bulvarı'nda yürüyüş ve Hazar manzaralı hoş geldin yemeği." },
@@ -67,11 +67,11 @@ document.addEventListener("DOMContentLoaded", function () {
       yorumSayisi: 214,
       kalkisGunleri: [3, 6],
       gorseller: [
-        { src: "assets/img/ft-col-safari.jpg", alt: "Ferhat Turizm 4x4 aracıyla çöl safarisi" },
-        { src: "assets/img/ft-dubai-ozel.jpg", alt: "Dubai silüeti önünde çöl kampı akşamı" },
-        { src: "assets/img/ft-sube-vip-lounge.jpg", alt: "Ferhat Turizm Dubai şubesi VIP salonu" },
-        { src: "assets/img/ft-embraer-korfez.jpg", alt: "Embraer E195-E2 “Körfez Yıldızı” uçağı" },
-        { src: "assets/img/ft-kabin-kara.jpg", alt: "2+1 VIP otobüs kabini" }
+        { src: "assets/img/ft-col-safari.webp", alt: "Ferhat Turizm 4x4 aracıyla çöl safarisi" },
+        { src: "assets/img/ft-dubai-ozel.webp", alt: "Dubai silüeti önünde çöl kampı akşamı" },
+        { src: "assets/img/ft-sube-vip-lounge.webp", alt: "Ferhat Turizm Dubai şubesi VIP salonu" },
+        { src: "assets/img/ft-embraer-korfez.webp", alt: "Embraer E195-E2 “Körfez Yıldızı” uçağı" },
+        { src: "assets/img/ft-kabin-kara.webp", alt: "2+1 VIP otobüs kabini" }
       ],
       program: [
         { baslik: "Varış & Marina Akşamı", metin: "DXB'de VIP karşılama, Downtown otele transfer. Akşam Dubai Marina'da dhow teknesiyle yemekli tur." },
@@ -107,11 +107,11 @@ document.addEventListener("DOMContentLoaded", function () {
       yorumSayisi: 96,
       kalkisGunleri: [2, 5],
       gorseller: [
-        { src: "assets/img/ft-riyad-ozel.jpg", alt: "Riyad'da Kingdom Center kulesi" },
-        { src: "assets/img/ft-otobus-ozel.jpg", alt: "Mercedes Travego 2+1 lüks otobüs" },
-        { src: "assets/img/ft-vip-sprinter.jpg", alt: "VIP Sprinter transfer aracı" },
-        { src: "assets/img/ft-kabin-kara.jpg", alt: "2+1 VIP otobüs kabini" },
-        { src: "assets/img/ft-sube-vip-lounge.jpg", alt: "Ferhat Turizm VIP bekleme salonu" }
+        { src: "assets/img/ft-riyad-ozel.webp", alt: "Riyad'da Kingdom Center kulesi" },
+        { src: "assets/img/ft-otobus-ozel.webp", alt: "Mercedes Travego 2+1 lüks otobüs" },
+        { src: "assets/img/ft-vip-sprinter.webp", alt: "VIP Sprinter transfer aracı" },
+        { src: "assets/img/ft-kabin-kara.webp", alt: "2+1 VIP otobüs kabini" },
+        { src: "assets/img/ft-sube-vip-lounge.webp", alt: "Ferhat Turizm VIP bekleme salonu" }
       ],
       program: [
         { baslik: "Varış & Kingdom Center", metin: "Kral Halid Havalimanı'nda karşılama, Olaya'daki otele transfer. Akşam Kingdom Center Sky Bridge'de şehir manzarası." },
@@ -145,11 +145,11 @@ document.addEventListener("DOMContentLoaded", function () {
       yorumSayisi: 171,
       kalkisGunleri: [0, 3],
       gorseller: [
-        { src: "assets/img/ft-kahire-ozel.jpg", alt: "Gize Piramitleri ve Sfenks" },
-        { src: "assets/img/ft-boeing-nil-sahini.jpg", alt: "Boeing 737 “Nil Şahini” uçağı" },
-        { src: "assets/img/ft-kabin-hava.jpg", alt: "Business kabin ikram servisi" },
-        { src: "assets/img/ft-sube-vip-lounge.jpg", alt: "Ferhat Turizm VIP bekleme salonu" },
-        { src: "assets/img/ft-ekip-kabin.jpg", alt: "Ferhat Turizm kabin ekibi" }
+        { src: "assets/img/ft-kahire-ozel.webp", alt: "Gize Piramitleri ve Sfenks" },
+        { src: "assets/img/ft-boeing-nil-sahini.webp", alt: "Boeing 737 “Nil Şahini” uçağı" },
+        { src: "assets/img/ft-kabin-hava.webp", alt: "Business kabin ikram servisi" },
+        { src: "assets/img/ft-sube-vip-lounge.webp", alt: "Ferhat Turizm VIP bekleme salonu" },
+        { src: "assets/img/ft-ekip-kabin.webp", alt: "Ferhat Turizm kabin ekibi" }
       ],
       program: [
         { baslik: "Varış & Nil Akşamı", metin: "Kahire Havalimanı'nda VIP karşılama, Nil kıyısındaki otele transfer. Akşam Nil üzerinde yemekli tekne gezisi." },

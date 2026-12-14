@@ -1332,7 +1332,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (modalBaslik) modalBaslik.textContent = this.getAttribute("data-baslik") || "";
         if (modalKat) modalKat.textContent = this.getAttribute("data-kategori") || "Rehber";
         if (modalMeta) modalMeta.textContent = this.getAttribute("data-meta") || "";
-        if (modalGorsel) modalGorsel.src = this.getAttribute("data-gorsel") || "assets/img/vitrin-turlar.jpg";
+        if (modalGorsel) modalGorsel.src = this.getAttribute("data-gorsel") || "assets/img/vitrin-turlar.webp";
         if (modalIcerik) modalIcerik.innerHTML = this.getAttribute("data-icerik") || "";
         if (modalTurLink) modalTurLink.href = this.getAttribute("data-tur-link") || "turlar.html";
       });
@@ -3372,7 +3372,7 @@ document.addEventListener("DOMContentLoaded", function () {
         id: urun.id,
         baslik: urun.baslik,
         bolge: urun.bolge || "Ferhat Turizm",
-        img: urun.img || "assets/img/ft-dubai-ozel.jpg",
+        img: urun.img || "assets/img/ft-dubai-ozel.webp",
         fiyatUsd: Number(urun.fiyatUsd) || 350,
         sure: urun.sure || "Özel Paket",
         adet: 1
@@ -3465,7 +3465,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const baslik = kart.querySelector(".tur-baslik") ? kart.querySelector(".tur-baslik").textContent.trim() : ("Seçkin Tur #" + (idx + 1));
     const bolge = kart.querySelector(".tur-bolge") ? kart.querySelector(".tur-bolge").textContent.trim().replace(/\s+/g, " ") : "Ortadoğu";
     const imgEl = kart.querySelector(".tur-gorsel");
-    const img = imgEl ? imgEl.getAttribute("src") : "assets/img/ft-dubai-ozel.jpg";
+    const img = imgEl ? imgEl.getAttribute("src") : "assets/img/ft-dubai-ozel.webp";
     const fiyatEl = kart.querySelector(".tur-fiyat-deger");
     const fiyatHam = kart.getAttribute("data-fiyat") || (fiyatEl ? fiyatEl.textContent.replace(/[^\d]/g, "") : "380");
     const ozellikler = Array.from(kart.querySelectorAll(".tur-ozellik-oge")).map(function (o) { return o.textContent.trim(); });
@@ -3864,7 +3864,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const wizGunEl = document.getElementById("ftWizGun");
     let wizKonforCarpan = 1.0;
     let wizKonforAd = "Özel Uçak + 5★ Otel";
-    let wizSonVeri = { id: "wiz-baku-dubai", baslik: "Bakü & Dubai Özel Rotası", bolge: "Çoklu Başkent", img: "assets/img/ft-dubai-ozel.jpg", fiyatUsd: 1540, sure: "4 Gün / 3 Gece" };
+    let wizSonVeri = { id: "wiz-baku-dubai", baslik: "Bakü & Dubai Özel Rotası", bolge: "Çoklu Başkent", img: "assets/img/ft-dubai-ozel.webp", fiyatUsd: 1540, sure: "4 Gün / 3 Gece" };
 
     function wizHesapla() {
       const secili = Array.from(wizSehirBtnler).filter(function (b) { return b.classList.contains("aktif"); });
@@ -3880,7 +3880,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const toplamUsd = kisiBasiUsd * yolcu;
       const adlar = aktifler.map(function (b) { return b.getAttribute("data-ad"); });
       const ilkKod = aktifler[0].getAttribute("data-kod") || "dubai";
-      const ilkImg = aktifler[0].getAttribute("data-img") || "assets/img/ft-dubai-ozel.jpg";
+      const ilkImg = aktifler[0].getAttribute("data-img") || "assets/img/ft-dubai-ozel.webp";
 
       const elYolcuD = document.getElementById("ftWizYolcuDeger");
       const elGunD = document.getElementById("ftWizGunDeger");
@@ -4066,10 +4066,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const pusulaBtn = document.getElementById("ftPusulaCevirBtn");
     const pusulaIgne = document.getElementById("ftPusulaIgne");
     const pusulaVeriler = [
-      { aci: 0, kod: "baku", rozet: "🧭 KUZEY · BAKÜ (GYD)", baslik: "Bakü Ateşgah & Hazar Rüyası", usd: 380, img: "assets/img/ft-baku-ozel.jpg", metin: "1. Gün: İçerişehir & Kız Kalesi VIP rehberlik · 2. Gün: Haydar Aliyev Merkezi & Hazar Bulvarı akşam yemeği · 3. Gün: Ateşgah & Alev Kuleleri panoramik şehir turu." },
-      { aci: 90, kod: "dubai", rozet: "🧭 DOĞU · DUBAİ (DXB)", baslik: "Dubai Lüks Safarisi & Körfez Rüyası", usd: 520, img: "assets/img/ft-dubai-ozel.jpg", metin: "1. Gün: Burj Khalifa & Dubai Marina VIP yat · 2. Gün: 4x4 Altın Çöl Safarisi & yıldız altında gurme akşamı · 3. Gün: Palm Jumeirah & Terminal 3 CIP dönüş." },
-      { aci: 180, kod: "riyad", rozet: "🧭 GÜNEY · RİYAD (RUH)", baslik: "Riyad Diriyah & Krallık Kültür Turu", usd: 310, img: "assets/img/ft-riyad-ozel.jpg", metin: "1. Gün: UNESCO Tarihi Diriyah & Masmak Kalesi · 2. Gün: Kingdom Tower Sky Bridge & Al Olaya VIP gastronomi · 3. Gün: 2+1 Mercedes Travego özel çöl panoraması." },
-      { aci: 270, kod: "kahire", rozet: "🧭 BATI · KAHİRE (CAI)", baslik: "Kahire Piramitler & Nil Medeniyet Turu", usd: 440, img: "assets/img/ft-kahire-ozel.jpg", metin: "1. Gün: Gize Piramitleri & Sfenks arkeolog eşliğinde · 2. Gün: Büyük Mısır Müzesi & gün batımı Nil tekne gezisi · 3. Gün: Han el-Halili & Kahire VIP şube uğurlama." }
+      { aci: 0, kod: "baku", rozet: "🧭 KUZEY · BAKÜ (GYD)", baslik: "Bakü Ateşgah & Hazar Rüyası", usd: 380, img: "assets/img/ft-baku-ozel.webp", metin: "1. Gün: İçerişehir & Kız Kalesi VIP rehberlik · 2. Gün: Haydar Aliyev Merkezi & Hazar Bulvarı akşam yemeği · 3. Gün: Ateşgah & Alev Kuleleri panoramik şehir turu." },
+      { aci: 90, kod: "dubai", rozet: "🧭 DOĞU · DUBAİ (DXB)", baslik: "Dubai Lüks Safarisi & Körfez Rüyası", usd: 520, img: "assets/img/ft-dubai-ozel.webp", metin: "1. Gün: Burj Khalifa & Dubai Marina VIP yat · 2. Gün: 4x4 Altın Çöl Safarisi & yıldız altında gurme akşamı · 3. Gün: Palm Jumeirah & Terminal 3 CIP dönüş." },
+      { aci: 180, kod: "riyad", rozet: "🧭 GÜNEY · RİYAD (RUH)", baslik: "Riyad Diriyah & Krallık Kültür Turu", usd: 310, img: "assets/img/ft-riyad-ozel.webp", metin: "1. Gün: UNESCO Tarihi Diriyah & Masmak Kalesi · 2. Gün: Kingdom Tower Sky Bridge & Al Olaya VIP gastronomi · 3. Gün: 2+1 Mercedes Travego özel çöl panoraması." },
+      { aci: 270, kod: "kahire", rozet: "🧭 BATI · KAHİRE (CAI)", baslik: "Kahire Piramitler & Nil Medeniyet Turu", usd: 440, img: "assets/img/ft-kahire-ozel.webp", metin: "1. Gün: Gize Piramitleri & Sfenks arkeolog eşliğinde · 2. Gün: Büyük Mısır Müzesi & gün batımı Nil tekne gezisi · 3. Gün: Han el-Halili & Kahire VIP şube uğurlama." }
     ];
     let pusulaToplamAci = 90;
     let pusulaSonIdx = 1;

@@ -226,7 +226,7 @@ document.addEventListener("DOMContentLoaded", function () {
         id: "sigorta-" + h.paketFiyat + "-" + h.y + "-" + h.g,
         baslik: t("Seyahat Sigortası") + " · " + t(window.ftSigortaAdi(h.paketFiyat)),
         bolge: h.y + " " + t("Yolcu") + " · " + t("Bakü, Dubai, Riyad, Kahire"),
-        img: "assets/img/ft-vip-sprinter.jpg",
+        img: "assets/img/ft-vip-sprinter.webp",
         fiyatUsd: h.toplam,
         sure: h.g + " " + t("Gün")
       }, ekle);
@@ -285,7 +285,7 @@ document.addEventListener("DOMContentLoaded", function () {
       el("blogModalBaslik").textContent = b.getAttribute("data-baslik") || "";
       el("blogModalKategori").textContent = b.getAttribute("data-kategori") || "Rehber";
       el("blogModalMeta").textContent = b.getAttribute("data-meta") || "";
-      el("blogModalGorsel").src = b.getAttribute("data-gorsel") || "assets/img/vitrin-turlar.jpg";
+      el("blogModalGorsel").src = b.getAttribute("data-gorsel") || "assets/img/vitrin-turlar.webp";
       el("blogModalIcerik").innerHTML = b.getAttribute("data-icerik") || "";
       el("blogModalTurLink").href = b.getAttribute("data-tur-link") || "turlar.html";
       const baslik = b.getAttribute("data-baslik") || "";

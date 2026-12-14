@@ -1539,7 +1539,7 @@ document.addEventListener("DOMContentLoaded", function () {
       id: "bilet-" + s.kod + "-" + durum.gidis + "-" + koltuklar.join("_"),
       baslik: k.ad + " (" + k.iata + ") → " + v.ad + " (" + v.iata + ") · " + s.kod,
       bolge: h.arac.ad + " “" + h.arac.lakap + "” · " + TARIFE[durum.tarife].ad,
-      img: h.arac.tur === "otobus" ? "assets/img/ft-kabin-kara.jpg" : "assets/img/ft-kabin-hava.jpg",
+      img: h.arac.tur === "otobus" ? "assets/img/ft-kabin-kara.webp" : "assets/img/ft-kabin-hava.webp",
       fiyatUsd: f.toplam,
       sure: tarihBicim(durum.gidis, { day: "numeric", month: "long", year: "numeric" }) + " · " + s.saat +
         (durum.gidisDonus ? " · " + t("Gidiş-Dönüş") : "") + " · " + yolcuMetin.join(", ") + " · " + t("Koltuk") + ": " + koltuklar.join(", ")
