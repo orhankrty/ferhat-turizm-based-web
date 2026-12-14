@@ -2,6 +2,9 @@
 // Samsun Üniversitesi İleri CSS Dersi Uygulaması
 
 document.addEventListener("DOMContentLoaded", function () {
+  // Ortak çeviri yardımcısı (i18n.js: Türkçede metni olduğu gibi döndürür)
+  const cev = function (m) { return typeof window.ftCevir === "function" ? window.ftCevir(m) : m; };
+
   // 1. Çok-Modlu Arama Formu Sekme Değişimi, Yön Swap, PNR Check-In & Uçuş Durumu (Anasayfa)
   const sekmeButonlari = document.querySelectorAll(".arama-sekme-buton");
   const seferAramaForm = document.getElementById("ftSeferAramaForm");
@@ -573,7 +576,6 @@ document.addEventListener("DOMContentLoaded", function () {
   if (turKartlari.length && (turAramaGirdi || turFiyatSurgu || sehirKutulari.length || ulasimHaplari.length)) {
     let aktifUlasim = "hepsi";
     let aktifSure = "hepsi";
-    const tCev = function (m) { return typeof window.ftCevir === "function" && typeof window.ftAktifDil === "function" && window.ftAktifDil() !== "tr" ? window.ftCevir(m, window.ftAktifDil()) : m; };
     const cipKap = document.getElementById("turAktifCipler");
     const filtreSayiEl = document.getElementById("turFiltreSayi");
     const uygulaSayiEl = document.getElementById("turFiltreUygulaSayi");
@@ -596,11 +598,11 @@ document.addEventListener("DOMContentLoaded", function () {
         tum.push(ad);
         if (chk.checked) secili.push(ad);
       });
-      if (secili.length !== tum.length) cipler.push({ tur: "sehir", ad: secili.length ? secili.join(", ") : tCev("Şehir seçilmedi") });
+      if (secili.length !== tum.length) cipler.push({ tur: "sehir", ad: secili.length ? secili.join(", ") : cev("Şehir seçilmedi") });
       if (turFiyatSurgu && parseInt(turFiyatSurgu.value, 10) < BUTCE_MAX) cipler.push({ tur: "butce", ad: "≤ $" + turFiyatSurgu.value });
       if (turAramaGirdi && turAramaGirdi.value.trim()) cipler.push({ tur: "arama", ad: "“" + turAramaGirdi.value.trim() + "”" });
       cipKap.innerHTML = cipler.map(function (c) {
-        return '<button type="button" class="tsc-cip" data-cip="' + c.tur + '" aria-label="' + tCev("Filtreyi kaldır") + ': ' + c.ad.replace(/"/g, "&quot;") + '">' + c.ad + ' <span aria-hidden="true">×</span></button>';
+        return '<button type="button" class="tsc-cip" data-cip="' + c.tur + '" aria-label="' + cev("Filtreyi kaldır") + ': ' + c.ad.replace(/"/g, "&quot;") + '">' + c.ad + ' <span aria-hidden="true">×</span></button>';
       }).join("");
       return cipler.length;
     }
@@ -1496,7 +1498,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const sigDetay = document.getElementById("sigortaHesapDetay");
 
   if (sigYolcu && sigGun && sigPaket && sigTutar) {
-    const sigCev = function (m) { return typeof window.ftCevir === "function" ? window.ftCevir(m) : m; };
     const SIG_ADLAR = { "15": "Standart Güvence", "29": "Prestij Plus", "49": "VIP Global Aile" };
     const sigortaHesapla = function () {
       const y = Math.min(10, Math.max(1, parseInt(sigYolcu.value, 10) || 1));
@@ -1509,8 +1510,8 @@ document.addEventListener("DOMContentLoaded", function () {
       sigTutar.setAttribute("data-sigorta-usd", String(toplam));
       sigTutar.textContent = typeof window.ftParaBicimle === "function" ? window.ftParaBicimle(toplam, false) : "$" + toplam;
       if (sigDetay) {
-        sigDetay.textContent = y + " " + sigCev("Yolcu") + " · " + g + " " + sigCev("Gün") + " · " +
-          (paketFiyat === 49 ? birim + " " + sigCev("aile poliçesi") : sigCev("4 Başkent Tam Kapsam"));
+        sigDetay.textContent = y + " " + cev("Yolcu") + " · " + g + " " + cev("Gün") + " · " +
+          (paketFiyat === 49 ? birim + " " + cev("aile poliçesi") : cev("4 Başkent Tam Kapsam"));
       }
       return { y: y, g: g, paketFiyat: paketFiyat, toplam: toplam };
     };
@@ -2035,7 +2036,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const aktifBolum = bolumBul(guncel);
       if (aktifBolum.sn !== sonBolumSn) {
         sonBolumSn = aktifBolum.sn;
-        if (aktifBolumMetin) aktifBolumMetin.textContent = aktifBolum.no + " · " + (typeof window.ftCevir === "function" ? window.ftCevir(aktifBolum.ad) : aktifBolum.ad);
+        if (aktifBolumMetin) aktifBolumMetin.textContent = aktifBolum.no + " · " + cev(aktifBolum.ad);
         bolumCipler.forEach(function (cip) {
           const cSn = parseInt(cip.getAttribute("data-saniye") || "0", 10);
           cip.classList.toggle("aktif", cSn === aktifBolum.sn);
@@ -2296,7 +2297,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const hedefSn = oran * toplam;
         const bolum = bolumBul(hedefSn);
         hoverIpucu.style.left = (oran * 100) + "%";
-        hoverIpucu.textContent = sureBicimle(hedefSn) + " · " + (typeof window.ftCevir === "function" ? window.ftCevir(bolum.ad) : bolum.ad);
+        hoverIpucu.textContent = sureBicimle(hedefSn) + " · " + cev(bolum.ad);
       }, { passive: true });
     }
 
@@ -4673,10 +4674,9 @@ document.addEventListener("DOMContentLoaded", function () {
         const acik = tamGun || (simdiDk >= acilisDk && simdiDk < kapanisDk);
         el.classList.toggle("acik", acik);
         el.classList.toggle("kapali", !acik);
-        const c = function (m) { return typeof window.ftCevir === "function" ? window.ftCevir(m) : m; };
         const acilisMetni = el.dataset.subeAcilis || "09:00";
-        el.textContent = c(acik ? (tamGun ? "7/24 açık" : "Şu an açık") : "Şu an kapalı") + " · " + c("yerel") + " " + String(saat).padStart(2, "0") + ":" + dakika +
-          (acik ? "" : " · " + (acilisMetni === "09:00" ? c("09:00'da açılır") : c("açılış") + " " + acilisMetni));
+        el.textContent = cev(acik ? (tamGun ? "7/24 açık" : "Şu an açık") : "Şu an kapalı") + " · " + cev("yerel") + " " + String(saat).padStart(2, "0") + ":" + dakika +
+          (acik ? "" : " · " + (acilisMetni === "09:00" ? cev("09:00'da açılır") : cev("açılış") + " " + acilisMetni));
       });
     };
     subeDurumGuncelle();
