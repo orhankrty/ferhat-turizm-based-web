@@ -2703,6 +2703,9 @@ document.addEventListener("DOMContentLoaded", function () {
         const el = entry.target;
         sayacGoz.unobserve(el);
         const ham = el.textContent.trim();
+        // Bitişte Türkçe kaynak yazılır; çeviri motoru onu etkin dile çevirir (dil sonradan değişse de geri alınabilir kalır)
+        const tekDugum = el.childNodes.length === 1 && el.firstChild.nodeType === 3 ? el.firstChild : null;
+        const kaynak = tekDugum && tekDugum._ftOrigTr !== undefined ? tekDugum._ftOrigTr : ham;
         const m = ham.match(/^([^\d]*)(\d+(?:[.,]\d+)?)(.*)$/);
         if (!m) return;
         const onek = m[1] || "";
@@ -2720,7 +2723,7 @@ document.addEventListener("DOMContentLoaded", function () {
           if (oran < 1) {
             requestAnimationFrame(sayAdim);
           } else {
-            el.textContent = ham;
+            el.textContent = kaynak;
           }
         }
         requestAnimationFrame(sayAdim);
@@ -3205,18 +3208,22 @@ document.addEventListener("DOMContentLoaded", function () {
     if (kayitliKur && KURLAR[kayitliKur]) aktifKurKod = kayitliKur;
   } catch (e) {}
 
+  // Sayılar seçili dilin yazımıyla biçimlenir (TR/AZ "1.200,50" · EN/AR "1,200.50"); biçimleyiciler önbelleklenir
+  const SAYI_YERELI = { tr: "tr-TR", en: "en-US", az: "az-Latn-AZ", ar: "en-US" };
+  const sayiBicimleyiciler = {};
   function paraBicimle(usdDeger, ondalikli) {
     const kur = KURLAR[aktifKurKod] || KURLAR.USD;
     const tutar = (Number(usdDeger) || 0) * kur.oran;
-    const sayiMetin = ondalikli
-      ? tutar.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-      : Math.round(tutar).toLocaleString("tr-TR");
+    const yerel = SAYI_YERELI[typeof window.ftAktifDil === "function" ? window.ftAktifDil() : "tr"] || "tr-TR";
+    const anahtar = yerel + (ondalikli ? "2" : "0");
+    const bicim = sayiBicimleyiciler[anahtar] || (sayiBicimleyiciler[anahtar] = new Intl.NumberFormat(yerel, { minimumFractionDigits: ondalikli ? 2 : 0, maximumFractionDigits: ondalikli ? 2 : 0 }));
+    const sayiMetin = bicim.format(ondalikli ? tutar : Math.round(tutar));
     return kur.once ? (kur.simge + sayiMetin) : (sayiMetin + " " + kur.simge);
   }
   window.ftParaBicimle = paraBicimle;
   window.ftAktifKurAl = function () { return KURLAR[aktifKurKod] || KURLAR.USD; };
 
-  function tumFiyatlariGuncelle() {
+  function fiyatlariYaz() {
     document.querySelectorAll(".tur-fiyat-deger, .sigorta-fiyat, [data-usd]").forEach(function (el) {
       if (el.children.length > 0) return;
       let baz = el.getAttribute("data-usd");
@@ -3242,9 +3249,14 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll(".nav-kur-secenek").forEach(function (b) {
       b.classList.toggle("aktif", b.getAttribute("data-kur") === aktifKurKod);
     });
+  }
 
+  function tumFiyatlariGuncelle() {
+    fiyatlariYaz();
     window.dispatchEvent(new CustomEvent("ft:kurDegisti", { detail: aktifKurKod }));
   }
+  // Dil değişince sayı yazımı da değişir: tüm fiyatlar ve fiyat çizen bileşenler yeniden yazılır
+  window.addEventListener("ft:dilDegisti", tumFiyatlariGuncelle);
   window.ftTumFiyatlariGuncelle = tumFiyatlariGuncelle;
 
   function miniToastGoster(mesaj) {
@@ -3301,7 +3313,13 @@ document.addEventListener("DOMContentLoaded", function () {
           aktifKurKod = this.getAttribute("data-kur") || "USD";
           try { localStorage.setItem("ft_aktif_kur", aktifKurKod); } catch (err) {}
           tumFiyatlariGuncelle();
-          miniToastGoster("💱 Tüm fiyatlar " + aktifKurKod + " (" + KURLAR[aktifKurKod].simge + ") cinsinden güncellendi");
+          const kurMesaj = {
+            tr: "💱 Tüm fiyatlar {k} ({s}) cinsinden güncellendi",
+            en: "💱 All prices updated to {k} ({s})",
+            az: "💱 Bütün qiymətlər {k} ({s}) ilə yeniləndi",
+            ar: "💱 تم تحديث جميع الأسعار إلى {k} ({s})"
+          }[typeof window.ftAktifDil === "function" ? window.ftAktifDil() : "tr"] || "";
+          miniToastGoster(kurMesaj.replace("{k}", aktifKurKod).replace("{s}", KURLAR[aktifKurKod].simge));
         });
       });
     }

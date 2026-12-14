@@ -12117,6 +12117,8 @@ body.ft-sakin-mod .canli-destek-durum-nokta {
   color: var(--yazi-ana);
 }
 html.js .bd-js-yok { display: none; }
+/* Seçili dilin sözlüğü uygulanana dek Türkçe metnin bir an görünmesini önler (en fazla 1,5 sn) */
+html.ft-dil-bekle body { opacity: 0; }
 /* Bölümlerin content-visibility kırpması sabit alt çubuğu ve özet çekmecesini kesmesin */
 .bolum:has(.bd-sihirbaz) {
   content-visibility: visible;
