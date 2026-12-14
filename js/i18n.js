@@ -99,7 +99,7 @@
     "Rakamlarla": { en: "In Numbers", az: "Rəqəmlərlə", ar: "بالأرقام" },
     "Final": { en: "Finale", az: "Final", ar: "الختام" },
     "01 · Açılış": { en: "01 · Opening", az: "01 · Açılış", ar: "01 · الافتتاح" },
-    "1080p · 90 FPS": { en: "1080p · 90 FPS", az: "1080p · 90 FPS", ar: "1080p · 90 FPS" },
+    "1080p · 120 FPS": { en: "1080p · 120 FPS", az: "1080p · 120 FPS", ar: "1080p · 120 FPS" },
     "00:00 / 01:00": { en: "00:00 / 01:00", az: "00:00 / 01:00", ar: "00:00 / 01:00" },
     "0:06 Rota Ağı": { en: "0:06 Route Network", az: "0:06 Marşrut şəbəkəsi", ar: "0:06 شبكة المسارات" },
     "0:15 Dört Başkent": { en: "0:15 Four Capitals", az: "0:15 Dörd paytaxt", ar: "0:15 العواصم الأربع" },

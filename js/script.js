@@ -1877,7 +1877,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // =========================================================================
-  // 29. ANASAYFA RESMİ TANITIM FİLMİ — GPU HIZLANDIRMALI BUTONSUZ SİNEMA (01:00 · 1080p 90 fps)
+  // 29. ANASAYFA RESMİ TANITIM FİLMİ — GPU HIZLANDIRMALI BUTONSUZ SİNEMA (01:00 · 1080p 120 fps)
   // =========================================================================
   const sinemaModal = document.getElementById("tanitimVideoModal");
   const sinemaVideo = document.getElementById("tanitimVideoEl");
