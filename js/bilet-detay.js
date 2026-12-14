@@ -1401,8 +1401,13 @@ document.addEventListener("DOMContentLoaded", function () {
     if (b) koltukBilgiCiz(b.getAttribute("data-no"));
   });
   // Haritayı kaydırınca etkin kabin sekmesi
+  let haritaKare = 0;
   $("bdHaritaKaydir").addEventListener("scroll", function () {
-    const kap = this;
+    if (!haritaKare) haritaKare = requestAnimationFrame(kabinSekmesiGuncelle);
+  }, { passive: true });
+  function kabinSekmesiGuncelle() {
+    haritaKare = 0;
+    const kap = $("bdHaritaKaydir");
     let etkin = null;
     $$(".bd-kabin-bant", haritaEl).forEach(function (bant) { if (bant.offsetTop - kap.scrollTop <= 40) etkin = bant.getAttribute("data-kabin"); });
     if (!etkin) { const ilk = haritaEl.querySelector(".bd-kabin-bant"); etkin = ilk ? ilk.getAttribute("data-kabin") : null; }
@@ -1411,7 +1416,7 @@ document.addEventListener("DOMContentLoaded", function () {
       s.classList.toggle("aktif", ak);
       s.setAttribute("aria-selected", ak ? "true" : "false");
     });
-  }, { passive: true });
+  }
 
   radyoKlavye($$(".bd-segment-3")[0], ".bd-mod");
   radyoKlavye($$(".bd-segment-2")[0], ".bd-yon");

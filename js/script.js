@@ -1890,7 +1890,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const aktifBolumMetin = document.getElementById("sinemaAktifBolumMetin");
     const kapatBtn = document.getElementById("tanitimKapatBtn");
     const tekrarBtn = document.getElementById("tanitimTekrarIzleBtn");
-    const gizleChk = document.getElementById("tanitimOtomatikGizle");
     const oynatBtn = document.getElementById("sinemaOynatBtn");
     const geriBtn = document.getElementById("sinemaGeriBtn");
     const ileriBtn = document.getElementById("sinemaIleriBtn");
@@ -4786,16 +4785,18 @@ document.addEventListener("DOMContentLoaded", function () {
     el._uzunluk = el._yol.getTotalLength();
   });
 
-  function rotaAyiriciCiz() {
-    const vh = window.innerHeight;
+  // Ölçümler (olcumler) yazmalardan önce toplu alınır; böylece kare başına tek yerleşim hesabı yapılır
+  function rotaAyiriciCiz(olcumler, vh) {
     const sakin = document.body.classList.contains("ft-sakin-mod");
-    rotaAyiricilar.forEach(function (el) {
-      const r = el.getBoundingClientRect();
+    rotaAyiricilar.forEach(function (el, i) {
+      const r = olcumler[i];
       if (r.bottom < -50 || r.top > vh + 50) return;
       // Ayırıcının merkezi ekranın %88'inden %30'una gelene kadar rota tamamlanır
       const merkez = r.top + r.height / 2;
       let p = sakin ? 1 : (vh * 0.88 - merkez) / (vh * 0.58);
       p = Math.max(0, Math.min(1, p));
+      if (el._p === p) return; // ilerleme değişmediyse DOM'a dokunma
+      el._p = p;
       el._yol.style.strokeDashoffset = String(1000 * (1 - p));
       const L = el._uzunluk;
       const n1 = el._yol.getPointAtLength(L * Math.min(p, 0.995));
@@ -4823,10 +4824,15 @@ document.addEventListener("DOMContentLoaded", function () {
   function hareketKatmaniCiz() {
     hareketKare = 0;
     const y = window.scrollY;
-    vitrinler.forEach(function (v) {
-      if (y < v.offsetTop + v.offsetHeight) v.style.setProperty("--vitrin-kaydir", (y - v.offsetTop).toFixed(1));
+    const vh = window.innerHeight;
+    // 1) okuma
+    const vitrinOlcu = vitrinler.map(function (v) { return [v.offsetTop, v.offsetHeight]; });
+    const rotaOlcu = rotaAyiricilar.map(function (el) { return el.getBoundingClientRect(); });
+    // 2) yazma
+    vitrinler.forEach(function (v, i) {
+      if (y < vitrinOlcu[i][0] + vitrinOlcu[i][1]) v.style.setProperty("--vitrin-kaydir", (y - vitrinOlcu[i][0]).toFixed(1));
     });
-    rotaAyiriciCiz();
+    rotaAyiriciCiz(rotaOlcu, vh);
   }
   window.addEventListener("scroll", function () {
     if (!hareketKare) hareketKare = requestAnimationFrame(hareketKatmaniCiz);
