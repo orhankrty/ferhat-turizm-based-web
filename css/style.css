@@ -18611,3 +18611,105 @@ body:not(.preloader-tamam) .vitrin-karuselli .vk-nokta.aktif .vk-nokta-dolgu { a
   align-items: center;
   justify-content: center;
 }
+
+/* ==========================================================================
+   14. FOOTER v5 — KOMPAKT, DENGELİ DÖRT SÜTUN
+   Marka | iki menü yan yana | 2×2 şube | bülten + harita. Sütun yükseklikleri
+   birbirine yakın: altlarında boşluk kalmaz, footer içeriği kadar yer kaplar.
+   ========================================================================== */
+.site-altbilgi { padding-top: 1.6rem !important; padding-bottom: 0.4rem !important; font-size: 0.9rem; }
+.site-altbilgi > .container { padding-left: clamp(20px, 3.2vw, 72px); padding-right: clamp(20px, 3.2vw, 72px); }
+/* Masaüstünde köşedeki yüzen düğmeler (seyahat kiti, başa dön, canlı destek) kenar boşluğuna oturur, içeriği örtmez */
+@media (min-width: 992px) {
+  .site-altbilgi > .container { padding-left: max(88px, 4vw); padding-right: max(88px, 4vw); }
+}
+
+/* Üst şerit: ince, tek satır */
+.site-altbilgi .altbilgi-ust-serit { gap: 10px; margin-bottom: 1.4rem; padding-bottom: 1.4rem; }
+.site-altbilgi .altbilgi-ust-kart { min-height: 58px; padding: 9px 14px; gap: 11px; border-radius: 14px; }
+.site-altbilgi .altbilgi-ust-ikon { width: 36px; height: 36px; flex-basis: 36px; border-radius: 11px; }
+.site-altbilgi .altbilgi-ust-ikon .ft-svg-ikon { width: 17px; height: 17px; }
+.site-altbilgi .altbilgi-ust-metin small { font-size: 0.7rem; }
+.site-altbilgi .altbilgi-ust-metin strong { font-size: 0.88rem; }
+
+/* Izgara */
+.site-altbilgi .altbilgi-izgara.altbilgi-v5 {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 1.05fr);
+  column-gap: clamp(20px, 2.4vw, 44px);
+  row-gap: 1.6rem;
+  align-items: start;
+}
+.site-altbilgi .altbilgi-baslik { font-size: 0.9rem; margin-bottom: 0.8rem; padding-bottom: 0.55rem; }
+.site-altbilgi .altbilgi-baslik::after { width: 24px; height: 2px; }
+
+/* Marka sütunu */
+.site-altbilgi .altbilgi-logo { margin-bottom: 0.6rem; }
+.site-altbilgi .marka-vektor-logo { height: 40px !important; }
+.site-altbilgi .altbilgi-tanitim { font-size: 0.84rem; line-height: 1.6; margin-bottom: 0.8rem; }
+.site-altbilgi .sosyal-medya-bar { grid-template-columns: repeat(6, 34px); gap: 6px; margin: 0; }
+.site-altbilgi .sosyal-medya-btn { max-width: 34px; border-radius: 10px; }
+.site-altbilgi .sosyal-medya-btn svg { width: 15px; height: 15px; }
+.site-altbilgi .altbilgi-marka .altbilgi-guven { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.8rem 0 0; }
+.site-altbilgi .altbilgi-marka .altbilgi-guven li { padding: 0.22rem 0.5rem; font-size: 0.66rem; white-space: nowrap; }
+
+/* İki menü yan yana */
+.site-altbilgi .altbilgi-menuler { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+.site-altbilgi .altbilgi-linkler { margin: 0; padding: 0; }
+.site-altbilgi .altbilgi-linkler li { margin-bottom: 0; }
+.site-altbilgi .altbilgi-linkler a { min-height: 28px; font-size: 0.84rem; gap: 7px; white-space: nowrap; }
+.site-altbilgi .altbilgi-menuler .altbilgi-baslik { white-space: nowrap; }
+.site-altbilgi .altbilgi-linkler a::before { width: 5px; height: 5px; }
+
+/* Şubeler: 2×2 kompakt kart */
+.site-altbilgi .altbilgi-subeler .altbilgi-sube-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.site-altbilgi .altbilgi-sube-kart { min-height: 0 !important; padding: 10px 12px !important; border-radius: 12px !important; gap: 3px; }
+.site-altbilgi .altbilgi-sube-adi { font-size: 0.84rem; gap: 7px; }
+.site-altbilgi .altbilgi-sube-adi .bayrak-simge { width: 20px; height: 14px; }
+.site-altbilgi .altbilgi-sube-adres { font-size: 0.72rem; line-height: 1.4; }
+.site-altbilgi .altbilgi-sube-tel { font-size: 0.78rem; margin-top: auto; }
+
+/* Bülten + harita */
+.site-altbilgi .altbilgi-arac .altbilgi-bulten { margin: 0 0 10px; padding: 0.75rem 0.85rem; border-radius: 14px; }
+.site-altbilgi .altbilgi-bulten-etiket { font-size: 0.86rem; margin-bottom: 0.45rem; }
+.site-altbilgi .altbilgi-bulten-satir input,
+.site-altbilgi .altbilgi-bulten-satir button { height: 38px; border-radius: 10px; font-size: 0.82rem; }
+.site-altbilgi .altbilgi-bulten-satir button { padding: 0 14px; }
+.site-altbilgi .altbilgi-bulten-not { font-size: 0.7rem; margin-top: 0.4rem; }
+.site-altbilgi .altbilgi-bulten-basari { min-height: 38px; font-size: 0.84rem; }
+.site-altbilgi .altbilgi-arac .altbilgi-mini-harita { margin: 0; padding: 0.6rem 0.7rem 0.7rem; border-radius: 14px; }
+.site-altbilgi .altbilgi-harita-baslik-satiri { margin-bottom: 0.5rem; gap: 6px; flex-wrap: wrap; }
+.site-altbilgi .altbilgi-harita-etiket { font-size: 0.78rem; }
+.site-altbilgi .altbilgi-harita-sekme { padding: 0.18rem 0.55rem; font-size: 0.7rem; }
+.site-altbilgi .altbilgi-harita-cerceve,
+.site-altbilgi .altbilgi-harita-iframe { height: 84px !important; min-height: 0 !important; border-radius: 10px; }
+
+/* Alt bant: tek ince satır */
+.site-altbilgi .altbilgi-alt-cizgi { margin-top: 1.4rem !important; padding: 0.85rem 0 !important; font-size: 0.78rem; }
+.site-altbilgi .altbilgi-telif { font-size: 0.78rem; }
+.site-altbilgi .altbilgi-yasal { gap: 4px 16px; }
+.site-altbilgi .altbilgi-yasal a { font-size: 0.78rem; }
+
+/* Kırılımlar: 2×2, sonra tek sütun (menüler ve şubeler ikili kalır) */
+@media (max-width: 1199.98px) {
+  .site-altbilgi .altbilgi-izgara.altbilgi-v5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-altbilgi .altbilgi-izgara.altbilgi-v5 > * { grid-column: auto !important; }
+  .site-altbilgi .altbilgi-ust-serit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-altbilgi .altbilgi-alt-cizgi { justify-content: center !important; text-align: center; }
+  .site-altbilgi .altbilgi-yasal { display: flex; flex-wrap: wrap; justify-content: center; }
+}
+@media (max-width: 767.98px) {
+  .site-altbilgi { padding-bottom: 4.6rem !important; }
+  .site-altbilgi .altbilgi-izgara.altbilgi-v5 { grid-template-columns: 1fr; row-gap: 1.3rem; }
+  .site-altbilgi .altbilgi-ust-serit { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 1.2rem; padding-bottom: 1.2rem; }
+  .site-altbilgi .altbilgi-ust-kart { padding: 8px 10px; gap: 8px; }
+  .site-altbilgi .altbilgi-ust-ikon { width: 30px; height: 30px; flex-basis: 30px; }
+  .site-altbilgi .altbilgi-ust-metin strong { font-size: 0.76rem; }
+  .site-altbilgi .altbilgi-ust-metin small { font-size: 0.64rem; }
+  .site-altbilgi .altbilgi-alt-cizgi { flex-direction: column; align-items: center !important; text-align: center; }
+  .site-altbilgi .altbilgi-yasal { justify-content: center; display: flex; flex-wrap: wrap; }
+}
+@media (max-width: 400px) {
+  .site-altbilgi .altbilgi-ust-ikon { display: none; }
+  .site-altbilgi .altbilgi-ust-kart { min-height: 50px; padding: 8px 10px; }
+}
