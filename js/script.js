@@ -847,13 +847,12 @@ document.addEventListener("DOMContentLoaded", function () {
   } catch (e) {}
 
   // =========================================================================
-  // 12A. AÇIK / KOYU TEMA GEÇİŞİ (tüm sayfalar · seçim hafızada · ilk açılışta sistem tercihi)
+  // 12A. AÇIK / KOYU TEMA GEÇİŞİ (tüm sayfalar · seçim hafızada · varsayılan tema: koyu)
   // İlk tema, sayfa çizilmeden önce <head>'deki satır içi betikle atanır (beyaz parlama olmaz).
   // =========================================================================
   (function () {
     const kok = document.documentElement;
     const ANAHTAR = "ft_tema";
-    const sistemKoyu = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
     const metaRenk = document.querySelector('meta[name="theme-color"]');
     const svg = function (ic) { return '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic + "</svg>"; };
     const GUNES = svg('<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>');
@@ -905,15 +904,6 @@ document.addEventListener("DOMContentLoaded", function () {
       if (d) temaUygula(aktifTema() === "koyu" ? "acik" : "koyu", true);
     });
 
-    // Kullanıcı elle seçmediyse işletim sistemi tercihindeki değişikliği izle
-    if (sistemKoyu) {
-      const dinle = function (e) {
-        let kayitli = null;
-        try { kayitli = localStorage.getItem(ANAHTAR); } catch (x) {}
-        if (!kayitli) temaUygula(e.matches ? "koyu" : "acik", false);
-      };
-      if (sistemKoyu.addEventListener) sistemKoyu.addEventListener("change", dinle); else if (sistemKoyu.addListener) sistemKoyu.addListener(dinle);
-    }
     // Başka sekmede değişirse eşitle
     window.addEventListener("storage", function (e) {
       if (e.key === ANAHTAR && (e.newValue === "koyu" || e.newValue === "acik")) temaUygula(e.newValue, false);
