@@ -1,6 +1,7 @@
 // Ferhat Turizm — Azerbaycan Türkçesi sözlüğü (Türkçe kaynak metin → çeviri). Yalnız bu dil seçildiğinde yüklenir.
 // {0}, {1}… sayı yer tutuculardır: metindeki sayılar sırasıyla yerleştirilir.
 (window.FT_SOZLUK = window.FT_SOZLUK || {}).az = {
+"işletim sisteminizde hareketi azaltma açıksa animasyonlar kendiliğinden durur ve vitrin karuseli yalnız sade bir geçişle ilerler; karusel ve kayan şeritte duraklat düğmesi bulunur.":"əməliyyat sisteminizdə hərəkətin azaldılması açıqdırsa, animasiyalar avtomatik dayanır və vitrin karuseli yalnız sadə keçidlə irəliləyir; karusel və sürüşən zolaqda fasilə düyməsi var.",
 "Hızlı sorular":"Sürətli suallar",
 "Erişilebilirlik Ayarları":"Əlçatanlıq Ayarları",
 "Seçimleriniz bu cihazda saklanır ve tüm sayfalarda uygulanır.":"Seçimləriniz bu cihazda saxlanılır və bütün səhifələrdə tətbiq olunur.",
@@ -62,7 +63,6 @@
 "Ekran okuyucu desteği:":"Ekran oxuyucu dəstəyi:",
 "anlamlı başlık sırası, işaretlenmiş bölgeler, form etiketleri ve anlık duyurular.":"mənalı başlıq ardıcıllığı, işarələnmiş bölgələr, forma etiketləri və canlı elanlar.",
 "Hareket kontrolü:":"Hərəkətə nəzarət:",
-"işletim sisteminizde hareketi azaltma açıksa animasyonlar kendiliğinden durur; karusel ve kayan şeritte duraklat düğmesi bulunur.":"əməliyyat sisteminizdə hərəkətin azaldılması açıqdırsa, animasiyalar avtomatik dayanır; karusel və sürüşən zolaqda fasilə düyməsi var.",
 "Dört dil ve sağdan sola düzen:":"Dörd dil və sağdan sola düzən:",
 "Türkçe, İngilizce, Azerbaycan Türkçesi ve Arapça; sayfa dili ekran okuyucuya bildirilir.":"Türk, ingilis, Azərbaycan və ərəb dilləri; səhifənin dili ekran oxuyucuya bildirilir.",
 "Esnek düzen:":"Çevik düzən:",

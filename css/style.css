@@ -19412,3 +19412,14 @@ html body .badge.bg-warning { color: #061524 !important; }
     linear-gradient(125deg, transparent 38%, rgba(253, 230, 138, 0.07) 50%, transparent 62%);
 }
 .ft-parilti { background: linear-gradient(105deg, transparent 40%, rgba(255, 248, 225, 0.28) 49%, rgba(253, 230, 138, 0.14) 52%, transparent 61%); background-size: 260% 100%; background-position: 130% 0; }
+
+/* 21.3 Karusel saati JavaScript'te: ilerleme çubuğu satır içi transform ile dolar */
+#anaVitrin.vitrin-karuselli { --vk-sure: 4000ms; }
+.vk-nokta .vk-nokta-dolgu,
+.vk-nokta.aktif .vk-nokta-dolgu,
+.vitrin-karuselli.vk-elle .vk-nokta.aktif .vk-nokta-dolgu { animation: none !important; transition: none !important; }
+.vk-nokta.gecti .vk-nokta-dolgu { background: rgba(253, 230, 138, 0.55); }
+.vk-nokta.aktif .vk-nokta-dolgu { background: #d4af37; }
+/* Sakin Mod / hareketi azalt: karusel yine ilerler, yalnız sade ve yumuşak geçişle (yakınlaştırma yok) */
+body.ft-sakin-mod .vitrin-karuselli .vk-kare { transition: opacity 0.8s ease, visibility 0s linear 0.8s !important; }
+body.ft-sakin-mod .vitrin-karuselli .vk-kare.aktif { transition: opacity 0.8s ease, visibility 0s !important; }

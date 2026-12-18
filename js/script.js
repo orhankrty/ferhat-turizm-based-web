@@ -3281,9 +3281,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // =========================================================================
-  // 31A. ANASAYFA KARUSEL VİTRİN (15 kare · otomatik geçiş · ok, klavye, kaydırma)
-  // Süre CSS'teki ilerleme çubuğu animasyonundan gelir: çubuk dolunca sonraki kareye geçilir,
-  // böylece duraklatınca çubuk ve zamanlayıcı birlikte durur.
+  // 31A. ANASAYFA KARUSEL VİTRİN (15 kare · 4 sn'de bir otomatik geçiş · ok, klavye, kaydırma)
+  // Geçişi JavaScript saati yönetir (CSS animasyonuna bağlı değildir, Sakin Mod'da da çalışır).
+  // İlerleme çubuğu aynı saatten dolar; duraklatınca kalan süre korunur, elle geçişte 4 sn baştan sayar.
   // =========================================================================
   (function () {
     const vitrin = document.querySelector("#anaVitrin.vitrin-karuselli");
@@ -3302,14 +3302,12 @@ document.addEventListener("DOMContentLoaded", function () {
       gitMetin: document.getElementById("vkGitMetin"),
       oynat: document.getElementById("vkOynat")
     };
-    const azHareket = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const SURE = 4000;
+    vitrin.style.setProperty("--vk-sure", SURE + "ms");
     const rtl = function () { return document.documentElement.dir === "rtl"; };
     let aktif = 0;
-    const sakinMi = function () { return document.body.classList.contains("ft-sakin-mod") || document.documentElement.classList.contains("ft-sakin-mod"); };
-    let kullaniciDurdurdu = azHareket || sakinMi(); // hareket azaltma / Sakin Mod'da otomatik geçiş kapalı başlar
-    new MutationObserver(function () {
-      if (sakinMi() && !kullaniciDurdurdu) { kullaniciDurdurdu = true; durumuYaz(); }
-    }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    let kullaniciDurdurdu = false; // otomatik akış varsayılan açık; yalnız duraklat düğmesi durdurur
+    let gecen = 0; // etkin karede geçen süre (ms)
     const gecici = new Set(); // üzerine gelme / odak / gizli sekme gibi geçici duraklatma nedenleri
 
     function yukle(i) {
@@ -3359,8 +3357,9 @@ document.addEventListener("DOMContentLoaded", function () {
         d.classList.remove("aktif");
         if (k === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
       });
-      void noktalar[i].offsetWidth; // ilerleme animasyonunu baştan başlat
       noktalar[i].classList.add("aktif");
+      gecen = 0;
+      noktalar.forEach(function (d, k) { d.querySelector(".vk-nokta-dolgu").style.transform = "scaleX(" + (k < i ? 1 : 0) + ")"; });
       const grup = kareler[i].dataset.grup;
       gruplar.forEach(function (g) {
         const secili = g.dataset.grup === grup;
@@ -3370,11 +3369,20 @@ document.addEventListener("DOMContentLoaded", function () {
       bilgiyiYaz(kareler[i]);
     }
 
-    // İlerleme çubuğu dolduğunda sıradaki kare
+    // Saat: duraklatılmadıkça ve açılış perdesi kalktıysa süre işler, 4 sn dolunca sıradaki kare
+    let sonZaman = performance.now();
+    function saat(t) {
+      const dt = Math.min(250, t - sonZaman);
+      sonZaman = t;
+      const durdu = kullaniciDurdurdu || gecici.size > 0 || !document.body.classList.contains("preloader-tamam");
+      if (!durdu) gecen += dt;
+      const dolgu = noktalar[aktif].querySelector(".vk-nokta-dolgu");
+      dolgu.style.transform = "scaleX(" + Math.min(1, gecen / SURE).toFixed(4) + ")";
+      if (gecen >= SURE) goster(aktif + 1);
+      requestAnimationFrame(saat);
+    }
+    requestAnimationFrame(saat);
     noktalar.forEach(function (d) {
-      d.querySelector(".vk-nokta-dolgu").addEventListener("animationend", function () {
-        if (d.classList.contains("aktif") && !kullaniciDurdurdu) goster(aktif + 1);
-      });
       d.addEventListener("click", function () { goster(+d.dataset.index); });
     });
     gruplar.forEach(function (g) {
@@ -3387,8 +3395,9 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("vkSonraki").addEventListener("click", function () { goster(aktif + 1); });
     el.oynat.addEventListener("click", function () {
       kullaniciDurdurdu = !kullaniciDurdurdu;
+      gecici.delete("odak");
+      gecici.delete("fare");
       durumuYaz();
-      if (!kullaniciDurdurdu) goster(aktif + 1);
     });
 
     // Klavye: oklar ve şerit odaktayken sağ/sol (RTL'de yön ters)
@@ -3405,7 +3414,14 @@ document.addEventListener("DOMContentLoaded", function () {
       b.addEventListener("mouseenter", function () { gecici.add("fare"); durumuYaz(); });
       b.addEventListener("mouseleave", function () { gecici.delete("fare"); durumuYaz(); });
     });
-    vitrin.addEventListener("focusin", function (e) { if (e.target.closest(".vk-serit, .vk-ok")) { gecici.add("odak"); durumuYaz(); } });
+    // Duraklat/oynat düğmesinin kendisi odakta olunca akış durmaz (oynat'a basan kullanıcı akışı bekler)
+    vitrin.addEventListener("focusin", function (e) {
+      if (e.target === el.oynat) { gecici.delete("odak"); durumuYaz(); return; }
+      // Yalnız klavyeyle gelinen odak duraklatır; fareyle tıklanan ok/sekme akışı durdurmaz
+      let klavye = true;
+      try { klavye = e.target.matches(":focus-visible"); } catch (x) {}
+      if (klavye && e.target.closest(".vk-serit, .vk-ok")) { gecici.add("odak"); durumuYaz(); }
+    });
     vitrin.addEventListener("focusout", function (e) { if (!vitrin.contains(e.relatedTarget) || !e.relatedTarget.closest(".vk-serit, .vk-ok")) { gecici.delete("odak"); durumuYaz(); } });
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) gecici.add("gizli"); else gecici.delete("gizli");

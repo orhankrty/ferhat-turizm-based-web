@@ -1,6 +1,7 @@
 // Ferhat Turizm — Arapça sözlüğü (Türkçe kaynak metin → çeviri). Yalnız bu dil seçildiğinde yüklenir.
 // {0}, {1}… sayı yer tutuculardır: metindeki sayılar sırasıyla yerleştirilir.
 (window.FT_SOZLUK = window.FT_SOZLUK || {}).ar = {
+"işletim sisteminizde hareketi azaltma açıksa animasyonlar kendiliğinden durur ve vitrin karuseli yalnız sade bir geçişle ilerler; karusel ve kayan şeritte duraklat düğmesi bulunur.":"إذا كان تقليل الحركة مفعّلاً في نظام التشغيل تتوقف الحركات تلقائياً ويتقدّم العرض الدوّار بانتقال بسيط فقط، ويحتوي العرض الدوّار والشريط المتحرك على زر إيقاف مؤقت.",
 "Hızlı sorular":"أسئلة سريعة",
 "Erişilebilirlik Ayarları":"إعدادات إمكانية الوصول",
 "Seçimleriniz bu cihazda saklanır ve tüm sayfalarda uygulanır.":"تُحفظ اختياراتك على هذا الجهاز وتُطبَّق على جميع الصفحات.",
@@ -62,7 +63,6 @@
 "Ekran okuyucu desteği:":"دعم قارئات الشاشة:",
 "anlamlı başlık sırası, işaretlenmiş bölgeler, form etiketleri ve anlık duyurular.":"ترتيب عناوين واضح، مناطق معرّفة، تسميات للنماذج وإعلانات فورية.",
 "Hareket kontrolü:":"التحكم في الحركة:",
-"işletim sisteminizde hareketi azaltma açıksa animasyonlar kendiliğinden durur; karusel ve kayan şeritte duraklat düğmesi bulunur.":"إذا كان تقليل الحركة مفعّلاً في نظام التشغيل تتوقف الحركات تلقائياً، ويحتوي العرض الدوّار والشريط المتحرك على زر إيقاف مؤقت.",
 "Dört dil ve sağdan sola düzen:":"أربع لغات وتخطيط من اليمين إلى اليسار:",
 "Türkçe, İngilizce, Azerbaycan Türkçesi ve Arapça; sayfa dili ekran okuyucuya bildirilir.":"التركية والإنجليزية والأذربيجانية والعربية؛ ويُبلَّغ قارئ الشاشة بلغة الصفحة.",
 "Esnek düzen:":"تخطيط مرن:",

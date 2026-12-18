@@ -1,6 +1,7 @@
 // Ferhat Turizm — İngilizce sözlüğü (Türkçe kaynak metin → çeviri). Yalnız bu dil seçildiğinde yüklenir.
 // {0}, {1}… sayı yer tutuculardır: metindeki sayılar sırasıyla yerleştirilir.
 (window.FT_SOZLUK = window.FT_SOZLUK || {}).en = {
+"işletim sisteminizde hareketi azaltma açıksa animasyonlar kendiliğinden durur ve vitrin karuseli yalnız sade bir geçişle ilerler; karusel ve kayan şeritte duraklat düğmesi bulunur.":"if reduced motion is on in your operating system, animations stop automatically and the showcase carousel advances with a simple fade only; the carousel and the ticker have a pause button.",
 "Hızlı sorular":"Quick questions",
 "Erişilebilirlik Ayarları":"Accessibility Settings",
 "Seçimleriniz bu cihazda saklanır ve tüm sayfalarda uygulanır.":"Your choices are saved on this device and applied on every page.",
@@ -62,7 +63,6 @@
 "Ekran okuyucu desteği:":"Screen reader support:",
 "anlamlı başlık sırası, işaretlenmiş bölgeler, form etiketleri ve anlık duyurular.":"meaningful heading order, marked regions, form labels and live announcements.",
 "Hareket kontrolü:":"Motion control:",
-"işletim sisteminizde hareketi azaltma açıksa animasyonlar kendiliğinden durur; karusel ve kayan şeritte duraklat düğmesi bulunur.":"if reduced motion is on in your operating system, animations stop automatically; the carousel and the ticker have a pause button.",
 "Dört dil ve sağdan sola düzen:":"Four languages and right-to-left layout:",
 "Türkçe, İngilizce, Azerbaycan Türkçesi ve Arapça; sayfa dili ekran okuyucuya bildirilir.":"Turkish, English, Azerbaijani and Arabic; the page language is announced to screen readers.",
 "Esnek düzen:":"Flexible layout:",
