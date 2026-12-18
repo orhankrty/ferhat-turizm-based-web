@@ -4135,7 +4135,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!t) {
       t = document.createElement("div");
       t.id = "ftGlobalToast";
-      t.style.cssText = "position:fixed;top:98px;right:20px;z-index:2120;background:rgba(11,34,56,0.96);color:#fff;border:1px solid rgba(212,175,55,0.55);border-radius:12px;padding:10px 16px;font-size:0.84rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,0.35);transition:opacity 0.25s ease,transform 0.25s ease;opacity:0;transform:translateY(-8px);pointer-events:none;";
+      t.style.cssText = "position:fixed;top:98px;right:20px;z-index:2120;background:rgba(11,34,56,0.96);color:#fff;border:1px solid rgba(212,175,55,0.55);border-radius:12px;padding:10px 16px;font-size:var(--fs-xs);font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,0.35);transition:opacity 0.25s ease,transform 0.25s ease;opacity:0;transform:translateY(-8px);pointer-events:none;";
       document.body.appendChild(t);
     }
     t.textContent = mesaj;
@@ -4524,11 +4524,11 @@ document.addEventListener("DOMContentLoaded", function () {
             '<img src="' + f.img + '" alt="' + f.baslik + '" decoding="async">' +
             '<div class="flex-grow-1 min-w-0">' +
               '<div class="fw-bold small text-white text-truncate">' + f.baslik + '</div>' +
-              '<div class="text-white-50" style="font-size:0.74rem;">' + f.bolge + ' · <strong class="text-warning">' + paraBicimle(f.fiyatUsd, false) + '</strong></div>' +
+              '<div class="text-white-50" style="font-size:var(--fs-2xs);">' + f.bolge + ' · <strong class="text-warning">' + paraBicimle(f.fiyatUsd, false) + '</strong></div>' +
               '<div class="d-flex gap-2 mt-2">' +
-                '<a href="' + f.href + '" class="btn btn-sm btn-warning text-dark fw-bold py-0 px-2" style="font-size:0.72rem;height:26px;">İncele</a>' +
-                '<button type="button" class="btn btn-sm btn-outline-light py-0 px-2 ft-fav-sepet" data-i="' + i + '" style="font-size:0.72rem;height:26px;">+ Sepet</button>' +
-                '<button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 ft-fav-sil" data-i="' + i + '" style="font-size:0.72rem;height:26px;">&times;</button>' +
+                '<a href="' + f.href + '" class="btn btn-sm btn-warning text-dark fw-bold py-0 px-2" style="font-size:var(--fs-2xs);height:26px;">İncele</a>' +
+                '<button type="button" class="btn btn-sm btn-outline-light py-0 px-2 ft-fav-sepet" data-i="' + i + '" style="font-size:var(--fs-2xs);height:26px;">+ Sepet</button>' +
+                '<button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 ft-fav-sil" data-i="' + i + '" style="font-size:var(--fs-2xs);height:26px;">&times;</button>' +
               '</div>' +
             '</div>' +
           '</div>';
