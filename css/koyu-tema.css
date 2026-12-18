@@ -2218,6 +2218,72 @@ html[data-tema="koyu"] .tur-izgara .tur-hizli-sepet-btn {
 html[data-tema="koyu"] .td-benzer-kart {
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.168), 0 10px 28px -14px rgba(0, 0, 0, 0.476)
 }
+html[data-tema="koyu"] .cd-menu {
+    background: #0c151f;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.6)
+}
+html[data-tema="koyu"] .cd-sekmeler {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.096)
+}
+html[data-tema="koyu"] .cd-sekme:hover {
+    background: rgba(255, 255, 255, 0.038)
+}
+html[data-tema="koyu"] #cdPanel-sss, html[data-tema="koyu"] #cdPanel-pnr, html[data-tema="koyu"] #cdPanel-iletisim {
+    background: #0e1925
+}
+html[data-tema="koyu"] .cd-bilgi-serit {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08)
+}
+html[data-tema="koyu"] .cd-eylem {
+    border: 1px solid rgba(255, 255, 255, 0.192);
+    color: var(--k-baslik) !important
+}
+html[data-tema="koyu"] .cd-sistem {
+    background: rgba(255, 255, 255, 0.045)
+}
+html[data-tema="koyu"] .cd-tur-kart {
+    border: 1px solid rgba(255, 255, 255, 0.12)
+}
+html[data-tema="koyu"] .cd-yildiz {
+    color: #ebd8a1
+}
+html[data-tema="koyu"] .cd-alan input, html[data-tema="koyu"] .cd-alan select, html[data-tema="koyu"] .cd-ara input {
+    border: 1px solid rgba(255, 255, 255, 0.168)
+}
+html[data-tema="koyu"] .cd-sss {
+    border: 1px solid rgba(255, 255, 255, 0.096)
+}
+html[data-tema="koyu"] .cd-uyari {
+    color: #ec8282
+}
+html[data-tema="koyu"] .cd-pnr-durum {
+    color: #61e593
+}
+html[data-tema="koyu"] .cd-sube-liste li {
+    border: 1px solid rgba(255, 255, 255, 0.096)
+}
+html[data-tema="koyu"] .cd-sube-durum.acik {
+    color: #61e593
+}
+html[data-tema="koyu"] .cd-sube-durum.kapali {
+    color: #ec8282
+}
+html[data-tema="koyu"] .cd-sube-tel {
+    color: var(--k-baslik)
+}
+html[data-tema="koyu"] .cd-kanal-btn {
+    border: 1px solid rgba(255, 255, 255, 0.168)
+}
+html[data-tema="koyu"] .cd-geri-arama {
+    border: 1px solid rgba(255, 255, 255, 0.096)
+}
+html[data-tema="koyu"] .cd-form-sonuc.tamam {
+    color: #61e593
+}
+html[data-tema="koyu"] .cd-form-sonuc.hata {
+    color: #ec8282
+}
 
 /* ---- Elle istisnalar ---- */
 /* Bootstrap yardımcı sınıfları */
@@ -2270,3 +2336,16 @@ html[data-tema="koyu"] img[src*=".jpg"] { filter: brightness(0.92) saturate(1.02
 /* Sefer Ara paneli: koyu yüzeyde etkin sekme altın tonda seçilsin */
 html[data-tema="koyu"] #aramaBolumu .arama-sekme-buton.aktif { background: rgba(212, 175, 55, 0.16) !important; color: #fde68a !important; box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.35); }
 html[data-tema="koyu"] #ftSeferAramaForm .ft-yon-swap-btn { color: #fde68a; }
+
+/* Canlı destek: koyu yüzeyde etkin sekme ve eylem düğmeleri */
+html[data-tema="koyu"] .cd-sekme.aktif { background: rgba(212, 175, 55, 0.16); color: #fde68a; box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.35); }
+html[data-tema="koyu"] .cd-birincil { background: linear-gradient(135deg, #f4d77a, #d4af37); color: #061524 !important; }
+html[data-tema="koyu"] .cd-menu { background: #15293f; border-color: rgba(255, 255, 255, 0.1); }
+html[data-tema="koyu"] .cd-uyari { color: #fca5a5; }
+html[data-tema="koyu"] .cd-pnr-durum,
+html[data-tema="koyu"] .cd-sube-durum.acik,
+html[data-tema="koyu"] .cd-form-sonuc.tamam { color: #86efac; }
+html[data-tema="koyu"] .cd-sube-durum.kapali,
+html[data-tema="koyu"] .cd-form-sonuc.hata { color: #fca5a5; }
+html[data-tema="koyu"] .cd-eylem-altin { color: #061524 !important; }
+html[data-tema="koyu"] .cd-eylem.eklendi { color: #ffffff !important; }

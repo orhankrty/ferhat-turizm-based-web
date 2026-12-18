@@ -56,6 +56,7 @@ document.addEventListener("DOMContentLoaded", function () {
     FT2026DX: { kod: "FT2026DX", yolcu: "MEHMET YILMAZ", sefer: "FT-204", rota: "Dubai (DXB) → Riyad (RUH)", tarih: ileriTarihMetni(21, "13:15"), koltuk: "2D First Class", kapi: "T3-A08 VIP", ucak: "Embraer E195-E2 “Körfez Yıldızı”", bagaj: "40 kg + CIP Transfer" },
     FT2026RH: { kod: "FT2026RH", yolcu: "ALİHAN RESULZADE", sefer: "FT-308", rota: "Riyad (RUH) → Kahire (CAI)", tarih: ileriTarihMetni(21, "16:50"), koltuk: "6A Cam Kenarı", kapi: "K1 · Kapı 05", ucak: "Boeing 737-800 “Nil Şahini”", bagaj: "30 kg + Gurme Menü" }
   };
+  window.ftPnrVeri = pnrVeri; // canlı destek PNR sekmesi de aynı kayıtları kullanır
 
   document.querySelectorAll(".ft-ornek-cip").forEach(function (cip) {
     cip.addEventListener("click", function () {
@@ -922,14 +923,24 @@ document.addEventListener("DOMContentLoaded", function () {
   })();
 
   // =========================================================================
-  // 13. GLOBAL 7/24 CANLI DESTEK EKRANI (TÜM ANA SAYFALARDA OTOMATİK)
+  // 13. GLOBAL 7/24 CANLI DESTEK v2 (TÜM ANA SAYFALARDA OTOMATİK)
+  // Sekmeler: Sohbet · SSS · PNR · İletişim. Yanıtlar mesajın yazıldığı dilde (TR/EN/AZ/AR) üretilir,
+  // geçmiş tarayıcıda saklanır, temsilci sırası canlandırılır, sohbet puanlanır ve .txt olarak indirilir.
+  // Kullanıcı metni hiçbir zaman HTML olarak yazılmaz (yalnız textContent).
   // =========================================================================
   if (document.querySelector(".site-altbilgi") && !document.getElementById("canliDestekKapsayici")) {
+    const ikon = function (d, boy) { return '<svg viewBox="0 0 24 24" width="' + (boy || 16) + '" height="' + (boy || 16) + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
+    const I = {
+      tel: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+      menu: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+      gonder: '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>',
+      ara: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>'
+    };
     const cdHtml = `
       <div id="canliDestekKapsayici" class="canli-destek-kapsayici">
         <span class="canli-destek-etiket" id="cdEtiket">7/24 Canlı Destek</span>
-        <button type="button" class="canli-destek-fab" id="cdAcButon" aria-label="7/24 Canlı Destek Ekranını Aç">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" class="canli-destek-fab" id="cdAcButon" aria-label="7/24 Canlı Destek Ekranını Aç" aria-expanded="false" aria-controls="cdPencere">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
             <line x1="8" y1="10" x2="16" y2="10"></line>
             <line x1="8" y1="14" x2="13" y2="14"></line>
@@ -938,144 +949,784 @@ document.addEventListener("DOMContentLoaded", function () {
           <span class="canli-destek-rozet" id="cdRozet">1</span>
         </button>
 
-        <div class="canli-destek-pencere" id="cdPencere" role="dialog" aria-label="Ferhat Turizm Canlı Destek">
+        <div class="canli-destek-pencere" id="cdPencere" role="dialog" aria-modal="false" aria-labelledby="cdBaslikAd">
           <div class="canli-destek-baslik">
-            <div class="d-flex align-items-center gap-2">
+            <div class="cd-kimlik">
               <div class="cd-temsilci-avatar">SY</div>
-              <div>
-                <div class="fw-bold small text-white lh-sm">Selin Yılmaz</div>
-                <div style="font-size:0.72rem; color:var(--vurgu-altin-acik);">VIP Seyahat Danışmanı &middot; Çevrimiçi</div>
+              <div class="cd-kimlik-metin">
+                <div class="cd-ad" id="cdBaslikAd">Selin Yılmaz</div>
+                <div class="cd-durum" id="cdDurum">VIP Seyahat Danışmanı · Çevrimiçi</div>
               </div>
             </div>
-            <div class="d-flex align-items-center gap-1">
-              <a href="tel:+97148003374" class="canli-destek-kapat text-decoration-none" title="Hemen Ara">📞</a>
+            <div class="cd-baslik-eylem">
+              <a href="tel:+97148003374" class="canli-destek-kapat" title="Hemen Ara" aria-label="Hemen Ara">${ikon(I.tel, 15)}</a>
+              <button type="button" class="canli-destek-kapat" id="cdMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="cdMenu" title="Sohbet seçenekleri" aria-label="Sohbet seçenekleri">${ikon(I.menu, 16)}</button>
               <button type="button" class="canli-destek-kapat" id="cdKapatButon" aria-label="Kapat">&times;</button>
+              <div class="cd-menu" id="cdMenu" role="menu" hidden>
+                <button type="button" role="menuitem" data-islem="indir">Sohbeti indir (.txt)</button>
+                <button type="button" role="menuitem" data-islem="bitir">Sohbeti bitir ve puanla</button>
+                <button type="button" role="menuitem" data-islem="temizle">Geçmişi temizle</button>
+              </div>
             </div>
           </div>
 
-          <div class="canli-destek-mesajlar" id="cdMesajlar">
-            <div class="cd-mesaj cd-bot">
-              Merhaba! 👋 <strong>Ferhat Turizm 7/24 Canlı Destek</strong> masasına hoş geldiniz. Bakü, Dubai, Riyad ve Kahire seferlerimiz, biletleriniz veya turlarımız hakkında size nasıl yardımcı olabilirim?
-              <span class="cd-mesaj-saat">Şimdi</span>
+          <div class="cd-sekmeler" role="tablist" aria-label="Destek bölümleri">
+            <button type="button" role="tab" class="cd-sekme aktif" id="cdSekme-sohbet" data-sekme="sohbet" aria-controls="cdPanel-sohbet" aria-selected="true">Sohbet</button>
+            <button type="button" role="tab" class="cd-sekme" id="cdSekme-sss" data-sekme="sss" aria-controls="cdPanel-sss" aria-selected="false" tabindex="-1">SSS</button>
+            <button type="button" role="tab" class="cd-sekme" id="cdSekme-pnr" data-sekme="pnr" aria-controls="cdPanel-pnr" aria-selected="false" tabindex="-1">PNR</button>
+            <button type="button" role="tab" class="cd-sekme" id="cdSekme-iletisim" data-sekme="iletisim" aria-controls="cdPanel-iletisim" aria-selected="false" tabindex="-1">İletişim</button>
+          </div>
+
+          <!-- SOHBET -->
+          <div class="cd-panel aktif" id="cdPanel-sohbet" role="tabpanel" aria-labelledby="cdSekme-sohbet">
+            <div class="cd-bilgi-serit"><span class="cd-nabiz" aria-hidden="true"></span><span>Ortalama yanıt süresi: 1 dakikadan kısa</span></div>
+            <div class="canli-destek-mesajlar" id="cdMesajlar" aria-live="polite">
+              <div class="cd-mesaj cd-bot">
+                Merhaba! 👋 <strong>Ferhat Turizm 7/24 Canlı Destek</strong> masasına hoş geldiniz. Bakü, Dubai, Riyad ve Kahire seferlerimiz, biletleriniz veya turlarımız hakkında size nasıl yardımcı olabilirim?
+                <span class="cd-mesaj-saat">Şimdi</span>
+              </div>
             </div>
+            <div class="canli-destek-hizli-cipler">
+              <button type="button" class="cd-cip" data-soru="Bilet fiyatları ve sefer saatleri nedir?">✈️ Bilet & Fiyat</button>
+              <button type="button" class="cd-cip" data-soru="Tur paketlerinizi önerir misiniz?">🌴 Tur Önerisi</button>
+              <button type="button" class="cd-cip" data-soru="Bagaj hakkı ve vize bilgileri nelerdir?">🧳 Bagaj & Vize</button>
+              <button type="button" class="cd-cip" data-soru="Şube adresleriniz nerededir?">📍 Şubeler</button>
+              <button type="button" class="cd-cip" data-soru="Seyahat sigortası neleri kapsar?">🛡️ Sigorta</button>
+              <button type="button" class="cd-cip" data-soru="Aktif kampanya kupon kodu var mı?">🎁 Kupon Kodu</button>
+              <button type="button" class="cd-cip cd-cip-temsilci" data-islem="temsilci">🎧 Temsilciye Bağlan</button>
+            </div>
+            <form class="canli-destek-form" id="cdForm">
+              <label class="visually-hidden" for="cdGirdi">Mesajınız</label>
+              <input type="text" id="cdGirdi" placeholder="Mesajınızı yazın..." autocomplete="off" maxlength="400" required>
+              <button type="submit" class="canli-destek-gonder" aria-label="Gönder">${ikon(I.gonder, 16)}</button>
+            </form>
           </div>
 
-          <div class="canli-destek-hizli-cipler">
-            <button type="button" class="cd-cip" data-soru="Bilet fiyatları ve sefer saatleri nedir?">✈️ Bilet & Fiyat</button>
-            <button type="button" class="cd-cip" data-soru="Bagaj hakkı ve vize bilgileri nelerdir?">🧳 Bagaj & Vize</button>
-            <button type="button" class="cd-cip" data-soru="Şube adresleriniz nerededir?">📍 Şubeler</button>
-            <button type="button" class="cd-cip" data-soru="Seyahat sigortası neleri kapsar?">🛡️ Sigorta</button>
-            <button type="button" class="cd-cip" data-soru="Aktif kampanya kupon kodu var mı?">🎁 Kupon Kodu</button>
+          <!-- SSS -->
+          <div class="cd-panel" id="cdPanel-sss" role="tabpanel" aria-labelledby="cdSekme-sss" hidden>
+            <div class="cd-ara">
+              ${ikon(I.ara, 15)}
+              <input type="search" id="cdSssAra" placeholder="Sorularda ara..." aria-label="Sorularda ara" autocomplete="off">
+            </div>
+            <div class="cd-sss-liste" id="cdSssListe"></div>
+            <p class="cd-bos" id="cdSssBos" hidden>Aradığınız soruyu bulamadık. Sohbet sekmesinden bize yazabilirsiniz.</p>
           </div>
 
-          <form class="canli-destek-form" id="cdForm">
-            <input type="text" id="cdGirdi" placeholder="Mesajınızı yazın..." autocomplete="off" required>
-            <button type="submit" class="canli-destek-gonder" aria-label="Gönder">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-            </button>
-          </form>
+          <!-- PNR -->
+          <div class="cd-panel" id="cdPanel-pnr" role="tabpanel" aria-labelledby="cdSekme-pnr" hidden>
+            <form class="cd-pnr-form" id="cdPnrForm" novalidate>
+              <div class="cd-alan">
+                <label for="cdPnrKod">PNR / Rezervasyon Kodu</label>
+                <input type="text" id="cdPnrKod" maxlength="12" autocomplete="off" placeholder="Örn: FT2026BK" required>
+              </div>
+              <div class="cd-alan">
+                <label for="cdPnrSoyad">Yolcu Soyadı</label>
+                <input type="text" id="cdPnrSoyad" maxlength="40" autocomplete="family-name" placeholder="Örn: KIRTAY" required>
+              </div>
+              <button type="submit" class="cd-birincil">Rezervasyonu Sorgula</button>
+            </form>
+            <div class="cd-ornekler"><span>Hızlı Test PNR:</span>
+              <button type="button" class="cd-mini-cip" data-pnr="FT2026BK" data-soyad="KIRTAY">FT2026BK</button>
+              <button type="button" class="cd-mini-cip" data-pnr="FT2026DX" data-soyad="YILMAZ">FT2026DX</button>
+              <button type="button" class="cd-mini-cip" data-pnr="FT2026RH" data-soyad="RESULZADE">FT2026RH</button>
+            </div>
+            <div class="cd-pnr-sonuc" id="cdPnrSonuc" aria-live="polite"></div>
+          </div>
+
+          <!-- İLETİŞİM -->
+          <div class="cd-panel" id="cdPanel-iletisim" role="tabpanel" aria-labelledby="cdSekme-iletisim" hidden>
+            <ul class="cd-sube-liste" id="cdSubeListe"></ul>
+            <div class="cd-kanal">
+              <a class="cd-kanal-btn" href="https://wa.me/97148003374" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="cd-kanal-btn" href="mailto:info@ferhatturizm.com">E-posta</a>
+              <a class="cd-kanal-btn" href="tel:+97148003374">+971 4 800 3374</a>
+            </div>
+            <form class="cd-geri-arama" id="cdGeriArama" novalidate>
+              <strong class="cd-form-baslik">Sizi arayalım</strong>
+              <div class="cd-alan-satir">
+                <div class="cd-alan">
+                  <label for="cdGaAd">Ad Soyad</label>
+                  <input type="text" id="cdGaAd" maxlength="60" autocomplete="name" required>
+                </div>
+                <div class="cd-alan">
+                  <label for="cdGaTel">Telefon</label>
+                  <input type="tel" id="cdGaTel" maxlength="20" autocomplete="tel" inputmode="tel" required>
+                </div>
+              </div>
+              <div class="cd-alan">
+                <label for="cdGaZaman">Uygun zaman</label>
+                <select id="cdGaZaman">
+                  <option>Hemen</option>
+                  <option>1 saat içinde</option>
+                  <option>Bugün akşam</option>
+                  <option>Yarın sabah</option>
+                </select>
+              </div>
+              <button type="submit" class="cd-birincil">Geri Arama İste</button>
+              <p class="cd-form-sonuc" id="cdGaSonuc" role="status" aria-live="polite"></p>
+            </form>
+          </div>
         </div>
       </div>
     `;
     document.body.insertAdjacentHTML("beforeend", cdHtml);
 
-    const cdAc = document.getElementById("cdAcButon");
-    const cdKapat = document.getElementById("cdKapatButon");
-    const cdPencere = document.getElementById("cdPencere");
-    const cdRozet = document.getElementById("cdRozet");
-    const cdEtiket = document.getElementById("cdEtiket");
-    const cdMesajlar = document.getElementById("cdMesajlar");
-    const cdForm = document.getElementById("cdForm");
-    const cdGirdi = document.getElementById("cdGirdi");
+    const $ = function (id) { return document.getElementById(id); };
+    const kap = $("canliDestekKapsayici");
+    const cdAc = $("cdAcButon");
+    const cdPencere = $("cdPencere");
+    const cdRozet = $("cdRozet");
+    const cdEtiket = $("cdEtiket");
+    const cdMesajlar = $("cdMesajlar");
+    const cdForm = $("cdForm");
+    const cdGirdi = $("cdGirdi");
+    const cdMenu = $("cdMenu");
+    const cdMenuBtn = $("cdMenuBtn");
+    const cdDurum = $("cdDurum");
+    const LS = { gecmis: "ft_cd_gecmis", okundu: "ft_cd_okundu", puan: "ft_cd_puan" };
 
     function saatStr() {
       const d = new Date();
       return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
     }
+    function siteDili() { const l = (document.documentElement.lang || "tr").slice(0, 2); return /^(tr|en|az|ar)$/.test(l) ? l : "tr"; }
+    function lsAl(k, v) { try { const x = JSON.parse(localStorage.getItem(k)); return x === null ? v : x; } catch (e) { return v; } }
+    function lsKoy(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
-    function cdYanitUret(metin) {
-      const m = metin.toLowerCase();
-      if (m.includes("kupon") || m.includes("indirim") || m.includes("kampanya")) {
-        return '🎁 Online bilet ve tur ödemelerinde <strong>FERHAT2026</strong> (%15 indirim) veya <strong>ORTADOGU15</strong> ($15 indirim) kodlarını <a href="sepet.html">Sepet & Ödeme</a> sayfamızda hemen kullanabilirsiniz!';
-      }
-      if (m.includes("sigorta") || m.includes("teminat") || m.includes("sağlık")) {
-        return '🛡️ 50.000€ teminatlı sağlık, bagaj ve iptal güvencemiz kişi başı $15\'ten başlar. Detaylar ve prim hesaplayıcı için <a href="seyahat-sigortasi.html">Seyahat Sigortası</a> sayfamızı inceleyebilirsiniz.';
-      }
-      if (m.includes("şube") || m.includes("sube") || m.includes("adres") || m.includes("bakü") || m.includes("baku") || m.includes("dubai") || m.includes("riyad") || m.includes("kahire")) {
-        return '📍 Bakü (Nizami), Dubai (Sheikh Zayed), Riyad (Al Olaya) ve Kahire (Tahrir) merkez ofislerimiz haftanın 7 günü hizmetinizdedir. Tüm detaylar ve canlı haritalar: <a href="sube-tanitim.html">Şube Tanıtım Sayfası</a>.';
-      }
-      if (m.includes("bagaj") || m.includes("vize") || m.includes("iptal")) {
-        return '🧳 Uçak seferlerimizde 30 kg + 8 kg kabin bagajı, 2+1 otobüslerimizde 2 parça valiz ücretsizdir. Vize danışmanlığı şubelerimizce sağlanır. Detaylı kurallar: <a href="sss.html">Sıkça Sorulan Sorular</a>.';
-      }
-      if (m.includes("bilet") || m.includes("fiyat") || m.includes("sefer") || m.includes("uçuş") || m.includes("otobüs")) {
-        return '✈️ 3 özel uçağımız ($210\'dan başlayan) ve 80 araçlık 2+1 VIP kara filomuzla ($140\'dan başlayan) her gün karşılıklı seferler düzenliyoruz. Hemen koltuk seçmek için <a href="bilet-detay.html">Bilet Al</a> sayfamıza geçebilirsiniz.';
-      }
-      if (m.includes("kvkk") || m.includes("gizlilik") || m.includes("çerez")) {
-        return '📜 6698 sayılı KVKK süreçleri, çerez tercihleri ve veri sahibi başvuru formu için <a href="kvkk.html">KVKK & Gizlilik Portalı</a> sayfamızı ziyaret edebilirsiniz.';
-      }
-      if (m.includes("kariyer") || m.includes("iş") || m.includes("basvuru") || m.includes("başvuru")) {
-        return '💼 Pilot, kabin memuru, VIP kaptan ve şube pozisyonlarımız için <a href="kariyer.html">Kariyer & İş Başvurusu</a> sayfamızdan CV gönderebilirsiniz.';
-      }
-      return 'Teşekkürler! Talebinizi aldık. Daha hızlı işlem için <strong>+971 4 800 3374</strong> numaralı 7/24 hattımızdan veya <a href="iletisim.html">İletişim Sayfamızdan</a> doğrudan uzman temsilcimize bağlanabilirsiniz.';
+    // ---- Dil algılama: Arap harfi, ə harfi veya sık kullanılan sözcüklerle ----
+    function dilAlgila(m) {
+      if (/[\u0600-\u06FF]/.test(m)) return "ar";
+      const k = m.toLowerCase();
+      if (/[əƏ]/.test(m) || /\b(salam|necə|qiymət|təşəkkür|filial|nümayəndə|səfər|bilet almaq|viza)\b/.test(k)) return "az";
+      if (/\b(hello|hi|hey|price|prices|ticket|tickets|flight|flights|baggage|luggage|visa|cancel|refund|branch|branches|insurance|discount|coupon|tour|tours|thanks|thank|agent|human|booking|please|what|how|where|when)\b/.test(k)) return "en";
+      if (/[çğıöşü]/.test(k) || /\b(merhaba|selam|bilet|fiyat|şube|sube|vize|bagaj|teşekkür|tesekkur|tur|indirim|nasıl|nerede)\b/.test(k)) return "tr";
+      return null;
     }
 
+    // ---- Niyet sözlüğü (4 dil) ----
+    const NIYETLER = [
+      ["temsilci", /temsilci|operat[oö]r|insanla|canlı kişi|yetkili|agent|human|representative|real person|nümayəndə|operator|موظف|ممثل|شخص حقيقي/],
+      ["pnr", /\bpnr\b|rezervasyon|check-?in|booking|reservation|bron|حجز|تسجيل الوصول/],
+      ["kupon", /kupon|indirim|kampanya|coupon|discount|promo|endirim|خصم|كوبون|عرض/],
+      ["sigorta", /sigorta|teminat|insurance|sığorta|تأمين/],
+      ["sube", /şube|sube|adres|ofis|branch|office|address|filial|ünvan|فرع|عنوان|مكتب/],
+      ["bagaj", /bagaj|valiz|baggage|luggage|baqaj|أمتعة|حقيبة/],
+      ["vize", /vize|visa|viza|تأشيرة/],
+      ["iptal", /iptal|iade|refund|cancel|ləğv|qaytar|إلغاء|استرداد/],
+      ["tur", /\btur\b|turlar|paket|tatil|tour|package|holiday|turlar|جولة|باقة/],
+      ["bilet", /bilet|fiyat|sefer|uçuş|ucus|otobüs|otobus|ticket|price|flight|bus|qiymət|uçuş|reys|تذكرة|سعر|رحلة|طيران/],
+      ["tesekkur", /teşekkür|tesekkur|sağ ?ol|thanks|thank you|təşəkkür|sağ ol|شكرا|شكراً/],
+      ["selam", /^(merhaba|selam|iyi günler|hello|hi|hey|good (morning|evening)|salam|مرحبا|السلام)/]
+    ];
+    function niyetBul(m) {
+      const k = m.toLowerCase();
+      for (let i = 0; i < NIYETLER.length; i++) if (NIYETLER[i][1].test(k)) return NIYETLER[i][0];
+      return "varsayilan";
+    }
+
+    // ---- Yanıtlar: metin + eylem bağlantıları (her dil ayrı) ----
+    const Y = {
+      tr: {
+        kupon: ["Online ödemelerde FERHAT2026 (%15) veya ORTADOGU15 ($15) kodlarını Sepet sayfasında kullanabilirsiniz.", [["Sepete Git", "sepet.html"], ["Kampanyalar", "index.html#anaVitrin"]]],
+        sigorta: ["50.000€ teminatlı sağlık, bagaj ve iptal güvencesi kişi başı $15'ten başlar; primi sayfada anında hesaplayabilirsiniz.", [["Prim Hesapla", "seyahat-sigortasi.html"]]],
+        sube: ["Bakü, Dubai, Riyad ve Kahire ofislerimiz her gün açık; Dubai masası 7/24 hizmet verir. Canlı açık/kapalı durumunu İletişim sekmesinde görebilirsiniz.", [["Şube Tanıtımı", "sube-tanitim.html"], ["İletişim sekmesi", "#sekme:iletisim"]]],
+        bagaj: ["Uçak seferlerinde 30 kg kayıtlı + 8 kg kabin bagajı, 2+1 otobüslerde 2 parça valiz ücretsizdir.", [["Bagaj Kuralları", "sss.html"]]],
+        vize: ["Vize danışmanlığını şubelerimiz verir; dört başkentin güncel e-vize koşulları rehberde.", [["Vize Rehberi", "sss.html"], ["Şehir Rehberi", "sehirler.html"]]],
+        iptal: ["Kalkıştan 24 saat öncesine kadar ücretsiz iptal ve tam iade yapılır; sonrasında tarife kuralları geçerlidir.", [["İptal & İade", "sss.html"]]],
+        bilet: ["Uçak seferleri $210'dan, 2+1 VIP otobüs seferleri $140'dan başlar; dört başkent arasında her gün karşılıklı sefer var.", [["Bilet Al", "bilet-detay.html"], ["Tüm Turlar", "turlar.html"]]],
+        tur: ["Dört başkentin öne çıkan paketleri aşağıda; tek dokunuşla sepete ekleyebilirsiniz.", [["Tüm Turlar", "turlar.html"]]],
+        pnr: ["Rezervasyonunuzu PNR sekmesinden kod ve soyadınızla hemen sorgulayabilirsiniz.", [["PNR sekmesini aç", "#sekme:pnr"]]],
+        selam: ["Merhaba! Bilet, tur, vize veya şubelerimiz hakkında sorunuzu yazabilirsiniz.", []],
+        tesekkur: ["Rica ederiz! Görüşmeyi değerlendirmek isterseniz aşağıdan puan verebilirsiniz.", [["Sohbeti puanla", "#islem:bitir"]]],
+        varsayilan: ["Mesajınızı aldım. Daha hızlı yardım için bir temsilciye bağlanabilir ya da 7/24 hattımızı arayabilirsiniz.", [["Temsilciye Bağlan", "#islem:temsilci"], ["+971 4 800 3374", "tel:+97148003374"]]],
+        sira: "Temsilciye bağlanıyorsunuz · Sıradaki yeriniz: {n}",
+        katildi: "Selin Yılmaz sohbete katıldı.",
+        temsilciSelam: "Merhaba, ben Selin. Talebinizle şahsen ilgileniyorum; size nasıl yardımcı olabilirim?",
+        gorusmede: "VIP Seyahat Danışmanı · Görüşmede",
+        dilTeklif: "Siteyi Türkçe görüntüle",
+        puanSor: "Görüşmemizi nasıl değerlendirirsiniz?",
+        puanTesekkur: "Değerlendirmeniz için teşekkürler ({n}/5). İyi yolculuklar!",
+        sepetEkle: "Sepete Ekle",
+        incele: "İncele",
+        kisiBasi: "kişi başı",
+        siz: "Siz"
+      },
+      en: {
+        kupon: ["Use FERHAT2026 (15% off) or ORTADOGU15 ($15 off) on the Cart page for online payments.", [["Go to Cart", "sepet.html"], ["Offers", "index.html#anaVitrin"]]],
+        sigorta: ["Health, baggage and cancellation cover up to €50,000 starts at $15 per person; calculate your premium instantly.", [["Calculate Premium", "seyahat-sigortasi.html"]]],
+        sube: ["Our Baku, Dubai, Riyadh and Cairo offices open every day; the Dubai desk is 24/7. See live open/closed status in the Contact tab.", [["Branches", "sube-tanitim.html"], ["Contact tab", "#sekme:iletisim"]]],
+        bagaj: ["Flights include 30 kg checked + 8 kg cabin baggage; 2+1 coaches include two suitcases free of charge.", [["Baggage Rules", "sss.html"]]],
+        vize: ["Our branches provide visa guidance; current e-visa rules for all four capitals are in the guide.", [["Visa Guide", "sss.html"], ["City Guide", "sehirler.html"]]],
+        iptal: ["Free cancellation with a full refund up to 24 hours before departure; fare rules apply after that.", [["Cancellation & Refund", "sss.html"]]],
+        bilet: ["Flights start from $210 and 2+1 VIP coaches from $140, with daily services between all four capitals.", [["Buy Tickets", "bilet-detay.html"], ["All Tours", "turlar.html"]]],
+        tur: ["Here are the featured packages for the four capitals; add one to your cart with a single tap.", [["All Tours", "turlar.html"]]],
+        pnr: ["You can check your booking right away in the PNR tab with your code and surname.", [["Open PNR tab", "#sekme:pnr"]]],
+        selam: ["Hello! Ask me about tickets, tours, visas or our branches.", []],
+        tesekkur: ["You're welcome! If you'd like, you can rate this conversation below.", [["Rate the chat", "#islem:bitir"]]],
+        varsayilan: ["I've received your message. For faster help, connect to an agent or call our 24/7 line.", [["Talk to an agent", "#islem:temsilci"], ["+971 4 800 3374", "tel:+97148003374"]]],
+        sira: "Connecting you to an agent · Your place in the queue: {n}",
+        katildi: "Selin Yılmaz joined the chat.",
+        temsilciSelam: "Hello, I'm Selin. I'm personally taking care of your request; how can I help?",
+        gorusmede: "VIP Travel Advisor · In conversation",
+        dilTeklif: "View the site in English",
+        puanSor: "How would you rate our conversation?",
+        puanTesekkur: "Thank you for your rating ({n}/5). Have a great trip!",
+        sepetEkle: "Add to Cart",
+        incele: "View",
+        kisiBasi: "per person",
+        siz: "You"
+      },
+      az: {
+        kupon: ["Onlayn ödənişlərdə Səbət səhifəsində FERHAT2026 (15%) və ya ORTADOGU15 ($15) kodlarından istifadə edə bilərsiniz.", [["Səbətə keç", "sepet.html"], ["Kampaniyalar", "index.html#anaVitrin"]]],
+        sigorta: ["50.000€ təminatlı sağlamlıq, baqaj və ləğv sığortası nəfər başına $15-dan başlayır; haqqı dərhal hesablaya bilərsiniz.", [["Haqqı hesabla", "seyahat-sigortasi.html"]]],
+        sube: ["Bakı, Dubay, Ər-Riyad və Qahirə ofislərimiz hər gün açıqdır; Dubay masası 7/24 işləyir. Canlı açıq/bağlı vəziyyəti Əlaqə bölməsində görə bilərsiniz.", [["Filiallar", "sube-tanitim.html"], ["Əlaqə bölməsi", "#sekme:iletisim"]]],
+        bagaj: ["Uçuşlarda 30 kq qeydiyyatlı + 8 kq kabin baqajı, 2+1 avtobuslarda 2 çamadan pulsuzdur.", [["Baqaj qaydaları", "sss.html"]]],
+        vize: ["Viza məsləhətini filiallarımız verir; dörd paytaxtın güncəl e-viza şərtləri bələdçidədir.", [["Viza bələdçisi", "sss.html"], ["Şəhər bələdçisi", "sehirler.html"]]],
+        iptal: ["Uçuşdan 24 saat əvvələdək pulsuz ləğv və tam geri qaytarma edilir; sonra tarif qaydaları tətbiq olunur.", [["Ləğv və qaytarma", "sss.html"]]],
+        bilet: ["Uçuşlar $210-dan, 2+1 VIP avtobus reysləri $140-dan başlayır; dörd paytaxt arasında hər gün qarşılıqlı reys var.", [["Bilet al", "bilet-detay.html"], ["Bütün turlar", "turlar.html"]]],
+        tur: ["Dörd paytaxtın seçilmiş paketləri aşağıdadır; bir toxunuşla səbətə əlavə edə bilərsiniz.", [["Bütün turlar", "turlar.html"]]],
+        pnr: ["Bronunuzu PNR bölməsində kod və soyadınızla dərhal yoxlaya bilərsiniz.", [["PNR bölməsini aç", "#sekme:pnr"]]],
+        selam: ["Salam! Bilet, tur, viza və ya filiallarımız barədə sualınızı yaza bilərsiniz.", []],
+        tesekkur: ["Dəyməz! İstəsəniz, söhbəti aşağıda qiymətləndirə bilərsiniz.", [["Söhbəti qiymətləndir", "#islem:bitir"]]],
+        varsayilan: ["Mesajınızı aldım. Daha sürətli kömək üçün nümayəndəyə qoşula və ya 7/24 xəttimizə zəng edə bilərsiniz.", [["Nümayəndəyə qoşul", "#islem:temsilci"], ["+971 4 800 3374", "tel:+97148003374"]]],
+        sira: "Nümayəndəyə qoşulursunuz · Növbədəki yeriniz: {n}",
+        katildi: "Selin Yılmaz söhbətə qoşuldu.",
+        temsilciSelam: "Salam, mən Selinəm. Sorğunuzla şəxsən maraqlanıram; sizə necə kömək edə bilərəm?",
+        gorusmede: "VIP Səyahət Məsləhətçisi · Söhbətdə",
+        dilTeklif: "Saytı Azərbaycan dilində göstər",
+        puanSor: "Söhbətimizi necə qiymətləndirirsiniz?",
+        puanTesekkur: "Qiymətləndirməniz üçün təşəkkürlər ({n}/5). Xoş səfərlər!",
+        sepetEkle: "Səbətə əlavə et",
+        incele: "Bax",
+        kisiBasi: "nəfər başına",
+        siz: "Siz"
+      },
+      ar: {
+        kupon: ["استخدم الرمز FERHAT2026 (خصم 15%) أو ORTADOGU15 (خصم 15$) في صفحة السلة عند الدفع الإلكتروني.", [["الانتقال إلى السلة", "sepet.html"], ["العروض", "index.html#anaVitrin"]]],
+        sigorta: ["تبدأ تغطية الصحة والأمتعة والإلغاء حتى 50,000 يورو من 15$ للشخص؛ احسب القسط فوراً.", [["احسب القسط", "seyahat-sigortasi.html"]]],
+        sube: ["مكاتبنا في باكو ودبي والرياض والقاهرة مفتوحة يومياً، ومكتب دبي يعمل على مدار الساعة. اطّلع على حالة الفتح المباشرة في تبويب التواصل.", [["الفروع", "sube-tanitim.html"], ["تبويب التواصل", "#sekme:iletisim"]]],
+        bagaj: ["تشمل الرحلات الجوية 30 كغ أمتعة مسجلة + 8 كغ في المقصورة، وتشمل حافلات 2+1 حقيبتين مجاناً.", [["قواعد الأمتعة", "sss.html"]]],
+        vize: ["تقدّم فروعنا الاستشارات الخاصة بالتأشيرات، وتجد شروط التأشيرة الإلكترونية للعواصم الأربع في الدليل.", [["دليل التأشيرات", "sss.html"], ["دليل المدن", "sehirler.html"]]],
+        iptal: ["إلغاء مجاني مع استرداد كامل حتى 24 ساعة قبل الإقلاع، وبعدها تطبق قواعد التعرفة.", [["الإلغاء والاسترداد", "sss.html"]]],
+        bilet: ["تبدأ الرحلات الجوية من 210$ وحافلات VIP بنظام 2+1 من 140$، مع رحلات يومية بين العواصم الأربع.", [["شراء تذكرة", "bilet-detay.html"], ["كل الجولات", "turlar.html"]]],
+        tur: ["إليك الباقات المميزة للعواصم الأربع؛ أضف ما يناسبك إلى السلة بلمسة واحدة.", [["كل الجولات", "turlar.html"]]],
+        pnr: ["يمكنك الاستعلام عن حجزك فوراً من تبويب PNR باستخدام الرمز واسم العائلة.", [["فتح تبويب PNR", "#sekme:pnr"]]],
+        selam: ["مرحباً! اسألنا عن التذاكر أو الجولات أو التأشيرات أو فروعنا.", []],
+        tesekkur: ["على الرحب والسعة! يمكنك تقييم المحادثة أدناه إن رغبت.", [["قيّم المحادثة", "#islem:bitir"]]],
+        varsayilan: ["وصلتنا رسالتك. للحصول على مساعدة أسرع، تواصل مع موظف أو اتصل بخطنا المتاح على مدار الساعة.", [["التحدث إلى موظف", "#islem:temsilci"], ["+971 4 800 3374", "tel:+97148003374"]]],
+        sira: "جارٍ توصيلك بموظف · ترتيبك في الانتظار: {n}",
+        katildi: "انضمت سيلين يلماز إلى المحادثة.",
+        temsilciSelam: "مرحباً، أنا سيلين. أتابع طلبك بنفسي؛ كيف يمكنني مساعدتك؟",
+        gorusmede: "مستشارة سفر VIP · في محادثة",
+        dilTeklif: "عرض الموقع بالعربية",
+        puanSor: "كيف تقيّم محادثتنا؟",
+        puanTesekkur: "شكراً لتقييمك ({n}/5). رحلة سعيدة!",
+        sepetEkle: "أضف إلى السلة",
+        incele: "عرض",
+        kisiBasi: "للشخص",
+        siz: "أنت"
+      }
+    };
+
+    // Tur önerileri (anasayfa kartlarıyla aynı kimlik: sepette aynı satırda toplanır)
+    const TURLAR = [
+      { k: "baku", baslik: "Bakü Ateşgah & Hazar Rüyası", bolge: "Azerbaycan · Bakü", img: "assets/img/ft-baku-ozel.webp", fiyatUsd: 380, sure: "4 Gün / 3 Gece" },
+      { k: "dubai", baslik: "Dubai Lüks Safarisi & Metropol Turu", bolge: "BAE · Dubai", img: "assets/img/ft-dubai-ozel.webp", fiyatUsd: 520, sure: "5 Gün / 4 Gece" },
+      { k: "riyad", baslik: "Riyad Diriyah & Krallık Kültür Turu", bolge: "Suudi Arabistan · Riyad", img: "assets/img/ft-riyad-ozel.webp", fiyatUsd: 310, sure: "3 Gün / 2 Gece" },
+      { k: "kahire", baslik: "Kahire Piramitler & Nil Seyahati", bolge: "Mısır · Kahire", img: "assets/img/ft-kahire-ozel.webp", fiyatUsd: 440, sure: "4 Gün / 3 Gece" }
+    ];
+    TURLAR.forEach(function (t) { t.id = "tur-" + t.baslik.toLowerCase().replace(/[^a-z0-9ğüşıöç]+/gi, "-").slice(0, 32); });
+
+    // ---- Mesaj öğeleri (yalnız DOM API; kullanıcı metni textContent) ----
+    let gecmis = lsAl(LS.gecmis, []);
+    if (!Array.isArray(gecmis)) gecmis = [];
+    function gecmisKaydet(kayit) {
+      gecmis.push(kayit);
+      if (gecmis.length > 40) gecmis = gecmis.slice(-40);
+      lsKoy(LS.gecmis, gecmis);
+    }
+    function asagiKaydir() { cdMesajlar.scrollTop = cdMesajlar.scrollHeight; }
+    function saatEkle(el, s) {
+      const sp = document.createElement("span");
+      sp.className = "cd-mesaj-saat";
+      sp.textContent = s;
+      el.appendChild(sp);
+    }
+
+    function kullaniciMesaji(metin, s) {
+      const d = document.createElement("div");
+      d.className = "cd-mesaj cd-kullanici";
+      d.textContent = metin;
+      saatEkle(d, s);
+      cdMesajlar.appendChild(d);
+    }
+
+    function eylemCubugu(eylemler) {
+      const c = document.createElement("div");
+      c.className = "cd-eylemler";
+      eylemler.forEach(function (e) {
+        const etiket = e[0], hedef = e[1];
+        let el;
+        if (hedef.indexOf("#sekme:") === 0 || hedef.indexOf("#islem:") === 0) {
+          el = document.createElement("button");
+          el.type = "button";
+          el.dataset.hedef = hedef;
+        } else {
+          el = document.createElement("a");
+          el.href = hedef;
+        }
+        el.className = "cd-eylem";
+        el.textContent = etiket;
+        c.appendChild(el);
+      });
+      return c;
+    }
+
+    function turKartlari(dil) {
+      const t = Y[dil];
+      const sar = document.createElement("div");
+      sar.className = "cd-tur-kartlar";
+      TURLAR.forEach(function (tur) {
+        const k = document.createElement("div");
+        k.className = "cd-tur-kart";
+        const img = document.createElement("img");
+        img.src = tur.img; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+        const g = document.createElement("div");
+        g.className = "cd-tur-govde";
+        const b = document.createElement("strong"); b.textContent = cev(tur.baslik);
+        const a = document.createElement("span"); a.className = "cd-tur-alt"; a.textContent = cev(tur.sure) + " · $" + tur.fiyatUsd + " " + t.kisiBasi;
+        const e = document.createElement("div"); e.className = "cd-tur-eylem";
+        const inc = document.createElement("a"); inc.href = "tur-detay.html?tur=" + tur.k; inc.className = "cd-eylem"; inc.textContent = t.incele;
+        const sep = document.createElement("button"); sep.type = "button"; sep.className = "cd-eylem cd-eylem-altin"; sep.textContent = t.sepetEkle;
+        sep.addEventListener("click", function () {
+          if (typeof window.ftDinamikSepeteEkle === "function") window.ftDinamikSepeteEkle({ id: tur.id, baslik: tur.baslik, bolge: tur.bolge, img: tur.img, fiyatUsd: tur.fiyatUsd, sure: tur.sure }, sep);
+          sep.classList.add("eklendi"); sep.textContent = "✓";
+          setTimeout(function () { sep.classList.remove("eklendi"); sep.textContent = t.sepetEkle; }, 1600);
+        });
+        e.appendChild(inc); e.appendChild(sep);
+        g.appendChild(b); g.appendChild(a); g.appendChild(e);
+        k.appendChild(img); k.appendChild(g);
+        sar.appendChild(k);
+      });
+      return sar;
+    }
+
+    function botMesaji(kayit) {
+      const dil = Y[kayit.dil] ? kayit.dil : "tr";
+      const t = Y[dil];
+      const d = document.createElement("div");
+      d.className = "cd-mesaj cd-bot";
+      d.setAttribute("data-ozel", "1");
+      d.setAttribute("dir", dil === "ar" ? "rtl" : "ltr");
+      d.setAttribute("lang", dil);
+      if (kayit.tur === "niyet") {
+        const y = t[kayit.niyet] || t.varsayilan;
+        const p = document.createElement("p"); p.textContent = y[0]; d.appendChild(p);
+        if (kayit.niyet === "tur") d.appendChild(turKartlari(dil));
+        if (y[1] && y[1].length) d.appendChild(eylemCubugu(y[1]));
+      } else if (kayit.tur === "temsilciSelam") {
+        const p = document.createElement("p"); p.textContent = t.temsilciSelam; d.appendChild(p);
+      } else if (kayit.tur === "dilTeklif") {
+        const p = document.createElement("p"); p.textContent = "🌐"; d.appendChild(p);
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.className = "cd-eylem cd-eylem-altin"; btn.dataset.dil = dil; btn.textContent = t.dilTeklif;
+        const c = document.createElement("div"); c.className = "cd-eylemler"; c.appendChild(btn); d.appendChild(c);
+      } else if (kayit.tur === "puan") {
+        const p = document.createElement("p"); p.textContent = kayit.n ? t.puanTesekkur.replace("{n}", kayit.n) : t.puanSor; d.appendChild(p);
+        if (!kayit.n) {
+          const yildizlar = document.createElement("div");
+          yildizlar.className = "cd-yildizlar"; yildizlar.setAttribute("role", "group"); yildizlar.setAttribute("aria-label", t.puanSor);
+          for (let i = 1; i <= 5; i++) {
+            const y = document.createElement("button");
+            y.type = "button"; y.className = "cd-yildiz"; y.dataset.puan = String(i); y.setAttribute("aria-label", i + " / 5"); y.textContent = "★";
+            yildizlar.appendChild(y);
+          }
+          d.appendChild(yildizlar);
+        }
+      }
+      saatEkle(d, kayit.s);
+      cdMesajlar.appendChild(d);
+      return d;
+    }
+
+    function sistemMesaji(metin) {
+      const d = document.createElement("div");
+      d.className = "cd-sistem";
+      d.textContent = metin;
+      cdMesajlar.appendChild(d);
+      asagiKaydir();
+      return d;
+    }
+
+    // ---- Okunmamış sayacı ----
+    let okunmamis = lsAl(LS.okundu, false) ? 0 : 1;
+    function rozetYaz() {
+      if (!cdRozet) return;
+      cdRozet.textContent = String(okunmamis);
+      cdRozet.style.display = okunmamis > 0 ? "" : "none";
+    }
+    function acikMi() { return cdPencere.classList.contains("acik"); }
+    function botGeldi() { if (!acikMi()) { okunmamis++; rozetYaz(); } }
+
+    // ---- Yazıyor göstergesi + bot yanıtı ----
+    function yaziyorGoster(ms, sonra) {
+      const y = document.createElement("div");
+      y.className = "cd-yaziyor";
+      y.setAttribute("aria-hidden", "true");
+      y.innerHTML = "<span></span><span></span><span></span>";
+      cdMesajlar.appendChild(y);
+      asagiKaydir();
+      setTimeout(function () { y.remove(); sonra(); asagiKaydir(); }, ms);
+    }
+
+    const teklifEdildi = {};
     function cdMesajGonder(metin) {
-      const temiz = metin.trim();
+      const temiz = String(metin || "").trim().slice(0, 400);
       if (!temiz) return;
+      const s = saatStr();
+      kullaniciMesaji(temiz, s);
+      gecmisKaydet({ k: "u", t: temiz, s: s });
+      asagiKaydir();
 
-      const userDiv = document.createElement("div");
-      userDiv.className = "cd-mesaj cd-kullanici";
-      userDiv.textContent = temiz;
-      const uSaat = document.createElement("span");
-      uSaat.className = "cd-mesaj-saat";
-      uSaat.textContent = saatStr();
-      userDiv.appendChild(uSaat);
-      cdMesajlar.appendChild(userDiv);
-      cdMesajlar.scrollTop = cdMesajlar.scrollHeight;
-
-      const yaziyorDiv = document.createElement("div");
-      yaziyorDiv.className = "cd-yaziyor";
-      yaziyorDiv.innerHTML = "<span></span><span></span><span></span>";
-      cdMesajlar.appendChild(yaziyorDiv);
-      cdMesajlar.scrollTop = cdMesajlar.scrollHeight;
-
-      setTimeout(function () {
-        yaziyorDiv.remove();
-        const botDiv = document.createElement("div");
-        botDiv.className = "cd-mesaj cd-bot";
-        botDiv.innerHTML = cdYanitUret(temiz) + '<span class="cd-mesaj-saat">' + saatStr() + '</span>';
-        cdMesajlar.appendChild(botDiv);
-        cdMesajlar.scrollTop = cdMesajlar.scrollHeight;
-      }, 650);
+      const algilanan = dilAlgila(temiz);
+      const dil = algilanan || siteDili();
+      const niyet = niyetBul(temiz);
+      if (niyet === "temsilci") { temsilciyeBaglan(dil); return; }
+      yaziyorGoster(700, function () {
+        const kayit = { k: "b", tur: "niyet", niyet: niyet, dil: dil, s: saatStr() };
+        botMesaji(kayit); gecmisKaydet(kayit); botGeldi();
+        if (niyet === "pnr") sekmeSec("pnr", false);
+        // Mesaj başka dilde yazıldıysa siteyi o dilde açmayı öner (bir kez)
+        if (algilanan && algilanan !== siteDili() && !teklifEdildi[algilanan] && document.querySelector('.nav-dil-secenek[data-dil="' + algilanan + '"]')) {
+          teklifEdildi[algilanan] = true;
+          const tk = { k: "b", tur: "dilTeklif", dil: algilanan, s: saatStr() };
+          botMesaji(tk);
+        }
+      });
     }
 
+    // ---- Temsilci sırası canlandırması ----
+    let siraAktif = false;
+    function temsilciyeBaglan(dil) {
+      if (siraAktif) return;
+      siraAktif = true;
+      const t = Y[dil] || Y.tr;
+      let n = 3;
+      const satir = sistemMesaji(t.sira.replace("{n}", n));
+      satir.classList.add("cd-sira");
+      const zamanlayici = setInterval(function () {
+        n--;
+        if (n > 0) { satir.textContent = t.sira.replace("{n}", n); return; }
+        clearInterval(zamanlayici);
+        satir.textContent = t.katildi;
+        satir.classList.remove("cd-sira");
+        cdDurum.textContent = t.gorusmede;
+        yaziyorGoster(900, function () {
+          const kayit = { k: "b", tur: "temsilciSelam", dil: dil, s: saatStr() };
+          botMesaji(kayit); gecmisKaydet(kayit); botGeldi();
+          siraAktif = false;
+        });
+      }, 1300);
+    }
+
+    // ---- Puanlama ----
+    function puanSor() {
+      const kayit = { k: "b", tur: "puan", dil: siteDili(), s: saatStr() };
+      botMesaji(kayit);
+      asagiKaydir();
+      sekmeSec("sohbet", false);
+    }
+    cdMesajlar.addEventListener("click", function (e) {
+      const yildiz = e.target.closest(".cd-yildiz");
+      if (yildiz) {
+        const n = +yildiz.dataset.puan;
+        const mesaj = yildiz.closest(".cd-mesaj");
+        const dil = mesaj.getAttribute("lang") || "tr";
+        lsKoy(LS.puan, { puan: n, tarih: new Date().toISOString() });
+        mesaj.remove();
+        const kayit = { k: "b", tur: "puan", n: n, dil: dil, s: saatStr() };
+        botMesaji(kayit); gecmisKaydet(kayit); asagiKaydir();
+        return;
+      }
+      const eylem = e.target.closest("button.cd-eylem[data-hedef]");
+      if (eylem) {
+        const h = eylem.dataset.hedef;
+        if (h.indexOf("#sekme:") === 0) sekmeSec(h.slice(7), true);
+        else if (h === "#islem:temsilci") temsilciyeBaglan(eylem.closest(".cd-mesaj").getAttribute("lang") || siteDili());
+        else if (h === "#islem:bitir") puanSor();
+        return;
+      }
+      const dilBtn = e.target.closest("button[data-dil]");
+      if (dilBtn) {
+        const secenek = document.querySelector('.nav-dil-secenek[data-dil="' + dilBtn.dataset.dil + '"]');
+        if (secenek) secenek.click();
+      }
+    });
+
+    // ---- Geçmişi geri yükle ----
+    gecmis.forEach(function (k) {
+      if (k.k === "u") kullaniciMesaji(k.t, k.s);
+      else if (k.k === "b") botMesaji(k);
+    });
+
+    // ---- Aç / kapat, odak döngüsü, Esc ----
+    function odaklanabilirler() {
+      return Array.from(cdPencere.querySelectorAll("a[href], button:not([disabled]), input, select, textarea, [tabindex='0']")).filter(function (el) {
+        return el.offsetParent !== null && !el.closest("[hidden]");
+      });
+    }
     function cdAcKapat(zorlaKapat) {
-      const acik = cdPencere.classList.contains("acik");
-      if (zorlaKapat || acik) {
+      if (zorlaKapat || acikMi()) {
         cdPencere.classList.remove("acik");
-        if (cdEtiket) cdEtiket.style.opacity = "1";
+        cdAc.setAttribute("aria-expanded", "false");
+        menuKapat();
+        if (cdEtiket) cdEtiket.style.opacity = "";
+        if (cdPencere.contains(document.activeElement)) cdAc.focus();
       } else {
         cdPencere.classList.add("acik");
-        if (cdRozet) cdRozet.style.display = "none";
+        cdAc.setAttribute("aria-expanded", "true");
+        okunmamis = 0; rozetYaz(); lsKoy(LS.okundu, true);
         if (cdEtiket) cdEtiket.style.opacity = "0";
-        setTimeout(function () { if (cdGirdi) cdGirdi.focus(); }, 250);
+        setTimeout(function () { asagiKaydir(); if (cdGirdi && !cdPencere.querySelector(".cd-panel.aktif[hidden]")) cdGirdi.focus(); }, 250);
       }
     }
-
     cdAc.addEventListener("click", function () { cdAcKapat(false); });
-    cdKapat.addEventListener("click", function () { cdAcKapat(true); });
+    $("cdKapatButon").addEventListener("click", function () { cdAcKapat(true); });
+    cdPencere.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (!cdMenu.hidden) { menuKapat(); cdMenuBtn.focus(); } else cdAcKapat(true);
+        e.preventDefault();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const f = odaklanabilirler();
+      if (!f.length) return;
+      const ilk = f[0], son = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === ilk) { son.focus(); e.preventDefault(); }
+      else if (!e.shiftKey && document.activeElement === son) { ilk.focus(); e.preventDefault(); }
+    });
 
     cdForm.addEventListener("submit", function (e) {
       e.preventDefault();
       cdMesajGonder(cdGirdi.value);
       cdGirdi.value = "";
     });
-
-    document.querySelectorAll(".cd-cip").forEach(function (cip) {
+    kap.querySelectorAll(".cd-cip").forEach(function (cip) {
       cip.addEventListener("click", function () {
-        cdMesajGonder(this.getAttribute("data-soru") || this.textContent);
+        if (this.dataset.islem === "temsilci") { temsilciyeBaglan(siteDili()); return; }
+        cdMesajGonder(cev(this.getAttribute("data-soru")) || this.textContent);
       });
     });
+
+    // ---- Menü: indir, bitir, temizle ----
+    function menuKapat() { cdMenu.hidden = true; cdMenuBtn.setAttribute("aria-expanded", "false"); }
+    cdMenuBtn.addEventListener("click", function () {
+      const ac = cdMenu.hidden;
+      cdMenu.hidden = !ac;
+      cdMenuBtn.setAttribute("aria-expanded", ac ? "true" : "false");
+      if (ac) cdMenu.querySelector("button").focus();
+    });
+    cdMenu.addEventListener("keydown", function (e) {
+      const ogeler = Array.from(cdMenu.querySelectorAll("button"));
+      const i = ogeler.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") { ogeler[(i + 1) % ogeler.length].focus(); e.preventDefault(); }
+      if (e.key === "ArrowUp") { ogeler[(i - 1 + ogeler.length) % ogeler.length].focus(); e.preventDefault(); }
+    });
+    document.addEventListener("click", function (e) { if (!cdMenu.hidden && !e.target.closest("#cdMenu, #cdMenuBtn")) menuKapat(); });
+    cdMenu.addEventListener("click", function (e) {
+      const b = e.target.closest("button[data-islem]");
+      if (!b) return;
+      menuKapat();
+      const islem = b.dataset.islem;
+      if (islem === "indir") sohbetiIndir();
+      else if (islem === "bitir") puanSor();
+      else if (islem === "temizle") {
+        gecmis = []; lsKoy(LS.gecmis, gecmis);
+        Array.from(cdMesajlar.children).slice(1).forEach(function (el) { el.remove(); });
+        cdDurum.textContent = cev("VIP Seyahat Danışmanı · Çevrimiçi");
+      }
+    });
+    function sohbetiIndir() {
+      const t = Y[siteDili()];
+      const satirlar = ["Ferhat Turizm · 7/24 " + cev("Canlı Destek"), new Date().toLocaleString(document.documentElement.lang || "tr"), ""];
+      cdMesajlar.querySelectorAll(".cd-mesaj, .cd-sistem").forEach(function (m) {
+        const saatEl = m.querySelector(".cd-mesaj-saat");
+        const saat = saatEl ? saatEl.textContent : "";
+        const kopya = m.cloneNode(true);
+        kopya.querySelectorAll(".cd-mesaj-saat, .cd-yildizlar, .cd-eylemler, .cd-tur-kartlar, button").forEach(function (x) { x.remove(); });
+        const metin = kopya.textContent.replace(/\s+/g, " ").trim();
+        if (!metin) return;
+        const kim = m.classList.contains("cd-kullanici") ? t.siz : (m.classList.contains("cd-sistem") ? "—" : "Ferhat Turizm");
+        satirlar.push((saat ? "[" + saat + "] " : "") + kim + ": " + metin);
+        // Önerilen turlar ayrı satırlarda
+        m.querySelectorAll(".cd-tur-kart").forEach(function (k) {
+          satirlar.push("    • " + k.querySelector("strong").textContent + " — " + k.querySelector(".cd-tur-alt").textContent);
+        });
+      });
+      const blob = new Blob([satirlar.join("\r\n")], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ferhat-turizm-sohbet-" + new Date().toISOString().slice(0, 10) + ".txt";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    }
+
+    // ---- Sekmeler (ok tuşlarıyla gezinme) ----
+    const sekmeler = Array.from(kap.querySelectorAll(".cd-sekme"));
+    function sekmeSec(ad, odakla) {
+      sekmeler.forEach(function (s) {
+        const secili = s.dataset.sekme === ad;
+        s.classList.toggle("aktif", secili);
+        s.setAttribute("aria-selected", secili ? "true" : "false");
+        s.tabIndex = secili ? 0 : -1;
+        const panel = $("cdPanel-" + s.dataset.sekme);
+        panel.hidden = !secili;
+        panel.classList.toggle("aktif", secili);
+        if (secili && odakla) s.focus();
+      });
+      if (ad === "iletisim") subeleriCiz();
+      if (ad === "sohbet") asagiKaydir();
+    }
+    sekmeler.forEach(function (s, i) {
+      s.addEventListener("click", function () { sekmeSec(s.dataset.sekme, false); });
+      s.addEventListener("keydown", function (e) {
+        let j = null;
+        const ileri = document.documentElement.dir === "rtl" ? "ArrowLeft" : "ArrowRight";
+        const geri = document.documentElement.dir === "rtl" ? "ArrowRight" : "ArrowLeft";
+        if (e.key === ileri) j = (i + 1) % sekmeler.length;
+        if (e.key === geri) j = (i - 1 + sekmeler.length) % sekmeler.length;
+        if (e.key === "Home") j = 0;
+        if (e.key === "End") j = sekmeler.length - 1;
+        if (j !== null) { sekmeSec(sekmeler[j].dataset.sekme, true); e.preventDefault(); }
+      });
+    });
+
+    // ---- SSS (aranabilir) ----
+    const SSS = [
+      ["Biletimi nasıl iptal ederim?", "Kalkıştan 24 saat öncesine kadar Profilim › Biletlerim bölümünden ücretsiz iptal edebilirsiniz; iade aynı karta yapılır."],
+      ["Bagaj hakkım ne kadar?", "Uçak seferlerinde 30 kg kayıtlı ve 8 kg kabin bagajı, 2+1 otobüslerde 2 parça valiz ücretsizdir."],
+      ["Vize için şubeniz yardımcı oluyor mu?", "Evet. Dört başkentteki şubelerimiz e-vize başvurusu ve belge kontrolünde ücretsiz danışmanlık verir."],
+      ["Online check-in ne zaman açılır?", "Kalkıştan 48 saat önce açılır; PNR sekmesinden kodunuz ve soyadınızla giriş yapabilirsiniz."],
+      ["Çocuk ve bebek indirimi var mı?", "2–11 yaş çocuklara %25, 0–2 yaş bebeklere %90 indirim uygulanır."],
+      ["Hangi ödeme yöntemlerini kabul ediyorsunuz?", "Kredi/banka kartı (3D Secure), havale/EFT, Ferhat Miles ve kurumsal cari hesap."],
+      ["Fiyatlar hangi para biriminde?", "Fiyatları menüden altı para biriminden biriyle görüntüleyebilirsiniz; ödeme seçtiğiniz birimde alınır."],
+      ["Havalimanı transferi dahil mi?", "VIP paketlerde dahildir; diğer paketlere Sepet sayfasında VIP Sprinter transferi eklenebilir."]
+    ];
+    const sssListe = $("cdSssListe");
+    SSS.forEach(function (q, i) {
+      const det = document.createElement("details");
+      det.className = "cd-sss";
+      const sum = document.createElement("summary");
+      sum.textContent = q[0];
+      const p = document.createElement("p");
+      p.textContent = q[1];
+      det.appendChild(sum); det.appendChild(p);
+      sssListe.appendChild(det);
+    });
+    const sssNormal = function (s) { return s.toLocaleLowerCase(document.documentElement.lang || "tr").normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
+    $("cdSssAra").addEventListener("input", function () {
+      const q = sssNormal(this.value.trim());
+      let gorunen = 0;
+      sssListe.querySelectorAll(".cd-sss").forEach(function (d) {
+        const uygun = !q || sssNormal(d.textContent).indexOf(q) > -1;
+        d.hidden = !uygun;
+        if (uygun) gorunen++;
+        if (q && uygun) d.open = true;
+      });
+      $("cdSssBos").hidden = gorunen > 0;
+    });
+
+    // ---- PNR sorgulama ----
+    const pnrForm = $("cdPnrForm");
+    const pnrSonucEl = $("cdPnrSonuc");
+    function pnrSorgula() {
+      const kod = $("cdPnrKod").value.trim().toUpperCase();
+      const soyad = $("cdPnrSoyad").value.trim().toLocaleUpperCase("tr");
+      pnrSonucEl.textContent = "";
+      const veri = window.ftPnrVeri || {};
+      const k = veri[kod];
+      const kart = document.createElement("div");
+      if (!kod || !soyad) {
+        kart.className = "cd-uyari"; kart.textContent = cev("PNR kodu ve soyadı girin.");
+      } else if (!k || k.yolcu.split(" ").pop() !== soyad) {
+        kart.className = "cd-uyari"; kart.textContent = cev("Bu kod ve soyadla eşleşen rezervasyon bulunamadı.");
+      } else {
+        kart.className = "cd-pnr-kart";
+        const ust = document.createElement("div"); ust.className = "cd-pnr-ust";
+        const kd = document.createElement("strong"); kd.textContent = k.kod;
+        const dr = document.createElement("span"); dr.className = "cd-pnr-durum"; dr.textContent = cev("Onaylandı");
+        ust.appendChild(kd); ust.appendChild(dr);
+        const rota = document.createElement("div"); rota.className = "cd-pnr-rota"; rota.textContent = k.rota;
+        const dl = document.createElement("dl");
+        [["Yolcu", k.yolcu], ["Sefer", k.sefer], ["Tarih", k.tarih], ["Koltuk", k.koltuk], ["Kapı", k.kapi], ["Uçak", k.ucak], ["Bagaj", k.bagaj]].forEach(function (s) {
+          const dt = document.createElement("dt"); dt.textContent = cev(s[0]);
+          const dd = document.createElement("dd"); dd.textContent = s[1];
+          dl.appendChild(dt); dl.appendChild(dd);
+        });
+        const git = document.createElement("a"); git.className = "cd-birincil"; git.href = "index.html#aramaBolumu"; git.textContent = cev("Online Check-In'e Git");
+        kart.appendChild(ust); kart.appendChild(rota); kart.appendChild(dl); kart.appendChild(git);
+      }
+      pnrSonucEl.appendChild(kart);
+    }
+    pnrForm.addEventListener("submit", function (e) { e.preventDefault(); pnrSorgula(); });
+    kap.querySelectorAll(".cd-mini-cip[data-pnr]").forEach(function (b) {
+      b.addEventListener("click", function () { $("cdPnrKod").value = b.dataset.pnr; $("cdPnrSoyad").value = b.dataset.soyad; pnrSorgula(); });
+    });
+
+    // ---- İletişim: şubelerin canlı yerel saati ve açık/kapalı durumu ----
+    const SUBELER = [
+      { ad: "Bakü Şubesi", bayrak: "assets/img/bayrak-azerbaycan.svg", tz: "Asia/Baku", ac: "08:30", kapa: "20:00", tel: "+994 12 490 8820" },
+      { ad: "Dubai Şubesi", bayrak: "assets/img/bayrak-bae.svg", tz: "Asia/Dubai", ac: "24", tel: "+971 4 330 9940" },
+      { ad: "Riyad Şubesi", bayrak: "assets/img/bayrak-suudi.svg", tz: "Asia/Riyadh", ac: "08:00", kapa: "23:00", tel: "+966 11 280 5510" },
+      { ad: "Kahire Şubesi", bayrak: "assets/img/bayrak-misir.svg", tz: "Africa/Cairo", ac: "09:00", kapa: "21:00", tel: "+20 2 2578 4400" }
+    ];
+    const subeListe = $("cdSubeListe");
+    const dk = function (m) { const p = String(m).split(":"); return (+p[0]) * 60 + (+(p[1] || 0)); };
+    function subeleriCiz() {
+      subeListe.textContent = "";
+      SUBELER.forEach(function (s) {
+        let yerel = "--:--", simdi = 0;
+        try {
+          const parca = new Intl.DateTimeFormat("en-GB", { timeZone: s.tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+          const sa = parca.find(function (p) { return p.type === "hour"; }).value, da = parca.find(function (p) { return p.type === "minute"; }).value;
+          yerel = sa + ":" + da; simdi = (+sa) * 60 + (+da);
+        } catch (e) {}
+        const tamGun = s.ac === "24";
+        const acik = tamGun || (simdi >= dk(s.ac) && simdi < dk(s.kapa));
+        const li = document.createElement("li");
+        const img = document.createElement("img"); img.src = s.bayrak; img.alt = ""; img.className = "bayrak-simge";
+        const ad = document.createElement("div"); ad.className = "cd-sube-ad";
+        const b = document.createElement("strong"); b.textContent = cev(s.ad);
+        const sm = document.createElement("small"); sm.textContent = cev("yerel") + " " + yerel + " · " + (tamGun ? "7/24" : s.ac + "–" + s.kapa);
+        ad.appendChild(b); ad.appendChild(sm);
+        const dur = document.createElement("span"); dur.className = "cd-sube-durum " + (acik ? "acik" : "kapali"); dur.textContent = cev(acik ? (tamGun ? "7/24 açık" : "Şu an açık") : "Şu an kapalı");
+        const tel = document.createElement("a"); tel.href = "tel:" + s.tel.replace(/\s/g, ""); tel.className = "cd-sube-tel"; tel.textContent = s.tel; tel.setAttribute("dir", "ltr");
+        li.appendChild(img); li.appendChild(ad); li.appendChild(dur); li.appendChild(tel);
+        subeListe.appendChild(li);
+      });
+    }
+    setInterval(function () { if (acikMi() && !$("cdPanel-iletisim").hidden) subeleriCiz(); }, 30000);
+
+    // ---- Geri arama formu ----
+    $("cdGeriArama").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const ad = $("cdGaAd"), tel = $("cdGaTel"), sonuc = $("cdGaSonuc");
+      const telTemiz = tel.value.replace(/[^\d+]/g, "");
+      ad.classList.toggle("hatali", ad.value.trim().length < 3);
+      tel.classList.toggle("hatali", telTemiz.replace(/\D/g, "").length < 7);
+      if (ad.classList.contains("hatali") || tel.classList.contains("hatali")) {
+        sonuc.className = "cd-form-sonuc hata";
+        sonuc.textContent = cev("Lütfen adınızı ve geçerli bir telefon numarası girin.");
+        return;
+      }
+      const ref = "GA-" + String(Date.now()).slice(-5);
+      sonuc.className = "cd-form-sonuc tamam";
+      sonuc.textContent = cev("Talebiniz alındı. Referans") + ": " + ref + " · " + cev($("cdGaZaman").value);
+      this.reset();
+    });
+
+    window.addEventListener("ft:dilDegisti", function () { if (!$("cdPanel-iletisim").hidden) subeleriCiz(); });
+    rozetYaz();
   }
 
   // =========================================================================

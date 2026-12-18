@@ -100,3 +100,16 @@ html[data-tema="koyu"] img[src*=".jpg"] { filter: brightness(0.92) saturate(1.02
 /* Sefer Ara paneli: koyu yüzeyde etkin sekme altın tonda seçilsin */
 html[data-tema="koyu"] #aramaBolumu .arama-sekme-buton.aktif { background: rgba(212, 175, 55, 0.16) !important; color: #fde68a !important; box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.35); }
 html[data-tema="koyu"] #ftSeferAramaForm .ft-yon-swap-btn { color: #fde68a; }
+
+/* Canlı destek: koyu yüzeyde etkin sekme ve eylem düğmeleri */
+html[data-tema="koyu"] .cd-sekme.aktif { background: rgba(212, 175, 55, 0.16); color: #fde68a; box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.35); }
+html[data-tema="koyu"] .cd-birincil { background: linear-gradient(135deg, #f4d77a, #d4af37); color: #061524 !important; }
+html[data-tema="koyu"] .cd-menu { background: #15293f; border-color: rgba(255, 255, 255, 0.1); }
+html[data-tema="koyu"] .cd-uyari { color: #fca5a5; }
+html[data-tema="koyu"] .cd-pnr-durum,
+html[data-tema="koyu"] .cd-sube-durum.acik,
+html[data-tema="koyu"] .cd-form-sonuc.tamam { color: #86efac; }
+html[data-tema="koyu"] .cd-sube-durum.kapali,
+html[data-tema="koyu"] .cd-form-sonuc.hata { color: #fca5a5; }
+html[data-tema="koyu"] .cd-eylem-altin { color: #061524 !important; }
+html[data-tema="koyu"] .cd-eylem.eklendi { color: #ffffff !important; }
