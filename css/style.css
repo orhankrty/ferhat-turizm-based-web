@@ -19404,3 +19404,11 @@ html body .badge.bg-warning { color: #061524 !important; }
 .site-altbilgi { content-visibility: visible; contain-intrinsic-size: none; overflow: visible; }
 .ft-altbilgi-jet { top: -11px; line-height: 0; }
 .ft-altbilgi-jet svg { display: block; overflow: visible; }
+
+/* 21.2 Kart üzerine gelince parıltı: açık temada yumuşatıldı (koyu karşılığı koyu-tema-el.css'te) */
+.ft-tilt-kart::after {
+  background:
+    radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 175, 55, 0.12) 0%, rgba(253, 230, 138, 0.05) 38%, transparent 70%),
+    linear-gradient(125deg, transparent 38%, rgba(253, 230, 138, 0.07) 50%, transparent 62%);
+}
+.ft-parilti { background: linear-gradient(105deg, transparent 40%, rgba(255, 248, 225, 0.28) 49%, rgba(253, 230, 138, 0.14) 52%, transparent 61%); background-size: 260% 100%; background-position: 130% 0; }

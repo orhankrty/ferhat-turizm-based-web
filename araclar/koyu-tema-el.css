@@ -160,3 +160,14 @@ html[data-tema="koyu"] .text-secondary { color: var(--yazi-soluk) !important; }
 html[data-tema="koyu"] .td-rez-whatsapp { color: #6ee7a8 !important; }
 html[data-tema="koyu"] .ft-ulke-kod-rozet { color: #fde68a; }
 html[data-tema="koyu"] .ft-nasil-no { -webkit-text-stroke-color: rgba(253, 230, 138, 0.7); }
+
+/* Kart parıltısı (koyu): sarı yıkama yerine çok hafif soğuk ışık + ince altın kenar */
+html[data-tema="koyu"] .ft-tilt-kart::after {
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 40%, transparent 68%);
+  box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.28);
+}
+html[data-tema="koyu"] .ft-parilti {
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.05) 50%, transparent 58%);
+  background-size: 260% 100%;
+  background-position: 130% 0;
+}

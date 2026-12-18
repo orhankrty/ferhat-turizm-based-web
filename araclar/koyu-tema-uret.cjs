@@ -115,6 +115,14 @@ function perdeMi(deger) {
   });
 }
 
+// Saydam uçlu, açık ve yarı saydam orta duraklı gradyan bir ışık/parıltı katmanıdır (yüzey değil)
+function isikMi(deger) {
+  if (!/transparent|rgba\([^)]*,\s*0\)/.test(deger)) return false;
+  const renkler = (deger.match(RENK_RE) || []).map(ayristir).filter(Boolean);
+  const acikYari = renkler.filter((c) => hsl(c)[2] > 0.75 && c[3] < 0.75);
+  return acikYari.length > 0 && renkler.every((c) => c[3] < 0.75);
+}
+
 /* ---------- özellik sınıfları ---------- */
 const ZEMIN_OZ = /^(background|background-color|background-image)$/;
 const YAZI_OZ = /^(color|-webkit-text-fill-color|caret-color|text-decoration-color)$/;
@@ -198,6 +206,7 @@ kok.walkRules((kural) => {
     if (ZEMIN_OZ.test(oz)) {
       if (/url\(/.test(d.value)) return; // fotoğraf üstü perde: koyu temada da aynı kalır
       if (/gradient/.test(d.value) && perdeMi(d.value)) return; // <img> üstü koyu perde: aynı kalır
+      if (/gradient/.test(d.value) && isikMi(d.value)) return; // saydam uçlu ışık/parıltı süpürmesi: koyuda da ışık kalır
       v = renkleriDegistir(d.value, zemin);
     }
     else if (YAZI_OZ.test(oz)) {
