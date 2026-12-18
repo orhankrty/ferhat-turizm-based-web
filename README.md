@@ -36,9 +36,10 @@ python -m http.server 8000
 | 8 | **Uçağa/otobüse koltuk seçimi** ve 3D dönen kredi kartlı ödeme akışı | `bilet-detay.html` → `sepet.html` |
 | 9 | **Şube açık/kapalı rozeti**: her şubenin kendi saat dilimine göre canlı hesaplanır | `iletisim.html` |
 | 10 | **"Rotadan çıktınız" 404 sayfası**: rotadan sapan uçak animasyonu ve hızlı kısayollar | `404.html` |
-| 11 | **Açık / koyu tema**: 23 sayfada; ilk açılışta sistem tercihi, sonra seçim hatırlanır; sayfa açılırken beyaz parlama olmaz | Üst menü, güneş/ay düğmesi |
+| 11 | **Açık / koyu tema**: 24 sayfada; site koyu temada açılır, seçim hatırlanır; sayfa açılırken beyaz parlama olmaz | Üst menü, güneş/ay düğmesi |
 | 12 | **Karusel vitrin**: 15 kare (şehirler → şubeler → hava filosu → kara filosu → deneyim), grup sekmeleri, ilerleme çubukları, klavye ve kaydırma | Ana sayfa |
 | 13 | **Canlı destek**: Sohbet · SSS · PNR · İletişim sekmeleri, 4 dilde yanıt, tur önerisi ve sepete ekleme, temsilci sırası, puanlama, sohbeti .txt indirme | Sağ alttaki destek düğmesi |
+| 14 | **Erişilebilirlik paneli**: yazı boyutu, satır/harf aralığı, yüksek kontrast, hareketi azalt, okunaklı yazı tipi, bağlantı vurgusu, büyük imleç, okuma kılavuzu; `Alt + Shift + A` | Sol alttaki erişilebilirlik düğmesi, `erisilebilirlik.html` |
 
 ---
 
@@ -87,6 +88,13 @@ Anasayfa (index)
   ```
 
 ## Erişilebilirlik ve SEO
+
+Hedef **WCAG 2.2 AA** (EN 301 549, WAI-ARIA 1.2). 24 sayfa açık ve koyu temada **axe-core** ile denetlenir; ayrıntılar ve klavye kısayolları `erisilebilirlik.html` beyan sayfasındadır.
+
+- **Erişilebilirlik paneli** (`js/erisilebilirlik.js`): ayarlar `localStorage`'da saklanır ve `<head>`'deki satır içi betikle sayfa çizilmeden uygulanır (yazı boyutu sıçramaz). Panel kendisi de erişilebilir: atlama bağlantısı ve `Alt + Shift + A` ile açılır, odak içeride kalır, Esc kapatır, durumlar `aria-pressed` ile bildirilir.
+- **Hareket**: işletim sisteminde "hareketi azalt" açıksa Sakin Mod kendiliğinden açılır; açılış perdesi atlanır, karusel durur, tüm animasyon ve geçişler kapanır.
+- **Tipografi**: tek ölçek (`--fs-2xs` … `--fs-5xl`, 12–48 px); en küçük metin 12 px.
+- Başlık sırası (`aria-level` ile, görünüm korunarak), etiket–alan bağları, iframe başlıkları, `forced-colors` desteği, ≥ 24 px dokunma hedefleri, sabit menünün altında kalmayan odak (`scroll-padding-top`).
 
 - Her sayfada "İçeriğe atla" bağlantısı, tek `<main>` ve tek `<h1>`.
 - Breadcrumb'lar `<nav aria-label>` + `aria-current="page"`; aktif menü bağlantıları `aria-current` ile işaretli.

@@ -17,7 +17,7 @@
   <meta property="og:description" content="Ferhat Turizm ile iletişime geçin. Bakü, Dubai, Riyad ve Kahire şube iletişim bilgileri, çağrı merkezi ve 7/24 müşteri destek hattı.">
   <meta property="og:image" content="assets/img/vitrin-anasayfa.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <script>(function(e){var t;try{t=localStorage.getItem("ft_tema")}catch(x){}if(t!="koyu"&&t!="acik")t="koyu";e.setAttribute("data-tema",t);if(t=="koyu"){e.setAttribute("data-bs-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#061524"}})(document.documentElement)</script>
+  <script>(function(e){var t,a;try{t=localStorage.getItem("ft_tema");a=JSON.parse(localStorage.getItem("ft_erisim")||"{}")||{}}catch(x){a={}}var o=[100,112.5,125,150][a.yazi|0];if(o&&o!=100)e.style.fontSize=o+"%";["satir","aralik","kontrast","okunakli","baglanti","imlec","kilavuz"].forEach(function(k){if(a[k])e.classList.add("ft-er-"+k)});if(t!="koyu"&&t!="acik")t="koyu";e.setAttribute("data-tema",t);if(t=="koyu"){e.setAttribute("data-bs-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#061524"}})(document.documentElement)</script>
   <script>(function(e){e.classList.add("js");var k="tr";try{k=localStorage.getItem("ferhat_turizm_secili_dil")||k;if(k.trim()[0]=="{")k=JSON.parse(k).kod||"tr";k=String(k).toLowerCase()}catch(x){}if(/^(en|az|ar)$/.test(k)){e.lang=k;e.dir=k=="ar"?"rtl":"ltr";e.classList.add("ft-dil-bekle");var s=document.createElement("script");s.src="js/dil/"+k+".js";s.async=false;document.head.appendChild(s);setTimeout(function(){e.classList.remove("ft-dil-bekle")},1500)}})(document.documentElement)</script>
   <link rel="stylesheet" href="css/bootstrap-5.3.8-dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
@@ -203,7 +203,7 @@
         <!-- SOL PANEL: İLETİŞİM FORMU -->
         <div class="col-lg-7">
           <div class="iletisim-form-karti">
-            <h3 class="h5 fw-bold text-primary mb-2">Bize Mesaj Gönderin</h3>
+            <h3 class="h5 fw-bold text-primary mb-2" aria-level="2">Bize Mesaj Gönderin</h3>
             <p class="small text-muted mb-4">Sorularınız, kurumsal tur teklifleri veya rezervasyon talepleriniz için aşağıdaki formu doldurabilirsiniz.</p>
 
             <div id="iletisimOnayMesaj" class="ft-talep-onay" hidden aria-live="polite">
@@ -296,7 +296,7 @@
         <!-- SAĞ PANEL: HIZLI ŞUBE İRTİBATLARI & SOSYAL MEDYA -->
         <div class="col-lg-5">
           <div class="p-4 bg-primary text-white rounded-3 shadow-sm mb-4">
-            <h4 class="h5 fw-bold text-warning mb-2">7/24 Kesintisiz Çağrı Merkezi</h4>
+            <h4 class="h5 fw-bold text-warning mb-2" aria-level="3">7/24 Kesintisiz Çağrı Merkezi</h4>
             <p class="small text-white-50 mb-3">Sefer öncesi ve sonrasında tüm sorularınız için uzman ekibimiz hatta.</p>
             <div class="d-flex align-items-center gap-3">
               <span class="display-6">📞</span>
@@ -413,12 +413,12 @@
         </div>
 
         <div class="google-harita-cerceve-kutusu">
-          <iframe class="google-harita-iframe" src="https://maps.google.com/maps?q=Nizami+Street+Baku+Azerbaijan&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" loading="lazy" allowfullscreen></iframe>
+          <iframe class="google-harita-iframe" title="Şube konumu haritası" src="https://maps.google.com/maps?q=Nizami+Street+Baku+Azerbaijan&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" loading="lazy" allowfullscreen></iframe>
         </div>
 
         <div class="google-harita-bilgi-paneli">
           <div>
-            <h4 class="h6 fw-bold text-dark mb-1 harita-sube-baslik">🇦🇿 Bakü Başkent Şubesi &amp; Haydar Aliyev (GYD) Masası</h4>
+            <h4 class="h6 fw-bold text-dark mb-1 harita-sube-baslik" aria-level="3">🇦🇿 Bakü Başkent Şubesi &amp; Haydar Aliyev (GYD) Masası</h4>
             <p class="small text-muted mb-0 harita-sube-adres">📍 Nizami Küçesi No: 44, Bakü / Azerbaycan — Çalışma Saatleri: 08:30 - 20:00 (Hergün)</p>
           </div>
           <div class="d-flex gap-2">
@@ -483,7 +483,7 @@
         <!-- İki menü yan yana -->
         <nav class="altbilgi-menuler" aria-label="Alt bilgi menüsü">
           <div>
-            <h4 class="altbilgi-baslik">Keşfet &amp; Seferler</h4>
+            <h4 class="altbilgi-baslik" aria-level="2">Keşfet &amp; Seferler</h4>
             <ul class="altbilgi-linkler">
               <li><a href="index.html">Anasayfa</a></li>
               <li><a href="turlar.html">Tüm Turlar</a></li>
@@ -496,7 +496,7 @@
             </ul>
           </div>
           <div>
-            <h4 class="altbilgi-baslik">Kurumsal &amp; Destek</h4>
+            <h4 class="altbilgi-baslik" aria-level="2">Kurumsal &amp; Destek</h4>
             <ul class="altbilgi-linkler">
               <li><a href="hakkimizda.html">Hakkımızda</a></li>
               <li><a href="ekibimiz-kabin.html">Personel &amp; Kabin</a></li>
@@ -512,7 +512,7 @@
 
         <!-- Başkent şubeleri -->
         <div class="altbilgi-subeler">
-          <h4 class="altbilgi-baslik">Temsilciliklerimiz &amp; Şubeler</h4>
+          <h4 class="altbilgi-baslik" aria-level="2">Temsilciliklerimiz &amp; Şubeler</h4>
           <div class="altbilgi-sube-izgara">
             <a href="sube-tanitim.html#baku" class="altbilgi-sube-kart text-decoration-none">
               <div class="altbilgi-sube-adi"><img src="assets/img/bayrak-azerbaycan.svg" alt="Bakü" class="bayrak-simge" decoding="async"><span>Bakü Şubesi</span></div>
@@ -571,6 +571,7 @@
         </p>
         <div class="altbilgi-yasal">
           <a href="kvkk.html">KVKK &amp; Gizlilik</a>
+          <a href="erisilebilirlik.html">Erişilebilirlik</a>
           <a href="kvkk.html#cerezler">Çerez Politikası</a>
           <a href="seyahat-sigortasi.html">Seyahat Sigortası</a>
           <a href="anket.html">Memnuniyet Anketi</a>
@@ -589,6 +590,7 @@
   <script src="js/icons.js" defer></script>
   <script src="js/i18n.js" defer></script>
   <script src="js/script.js" defer></script>
+  <script src="js/erisilebilirlik.js" defer></script>
   <script src="js/sayfalar.js" defer></script>
 </body>
 </html>

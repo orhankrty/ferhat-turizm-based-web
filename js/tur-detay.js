@@ -257,7 +257,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const galeri = $("tdGaleri");
   galeri.innerHTML = tur.gorseller.map(function (g, i) {
-    return '<button type="button" class="td-galeri-oge' + (i === 0 ? " td-galeri-ana" : "") + '" data-idx="' + i + '" aria-label="Fotoğrafı büyüt: ' + kacis(g.alt) + '">' +
+    const son = i === tur.gorseller.length - 1;
+    return '<button type="button" class="td-galeri-oge' + (i === 0 ? " td-galeri-ana" : "") + '" data-idx="' + i + '" aria-label="' + (son ? "+ Tüm fotoğraflar · " : "") + "Fotoğrafı büyüt: " + kacis(g.alt) + '">' +
       '<img src="' + g.src + '" alt="' + kacis(g.alt) + '" loading="' + (i === 0 ? "eager" : "lazy") + '" decoding="async">' +
       (i === tur.gorseller.length - 1 ? '<span class="td-galeri-tumu">+ Tüm fotoğraflar</span>' : "") +
       "</button>";

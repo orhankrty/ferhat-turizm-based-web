@@ -17,7 +17,7 @@
   <meta property="og:description" content="Ferhat Turizm açık iş pozisyonları: Kaptan Pilot, Kabin Memuru, VIP Otobüs Kaptanı ve Şube Uzmanlığı online iş başvurusu.">
   <meta property="og:image" content="assets/img/vitrin-anasayfa.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <script>(function(e){var t;try{t=localStorage.getItem("ft_tema")}catch(x){}if(t!="koyu"&&t!="acik")t="koyu";e.setAttribute("data-tema",t);if(t=="koyu"){e.setAttribute("data-bs-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#061524"}})(document.documentElement)</script>
+  <script>(function(e){var t,a;try{t=localStorage.getItem("ft_tema");a=JSON.parse(localStorage.getItem("ft_erisim")||"{}")||{}}catch(x){a={}}var o=[100,112.5,125,150][a.yazi|0];if(o&&o!=100)e.style.fontSize=o+"%";["satir","aralik","kontrast","okunakli","baglanti","imlec","kilavuz"].forEach(function(k){if(a[k])e.classList.add("ft-er-"+k)});if(t!="koyu"&&t!="acik")t="koyu";e.setAttribute("data-tema",t);if(t=="koyu"){e.setAttribute("data-bs-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#061524"}})(document.documentElement)</script>
   <script>(function(e){e.classList.add("js");var k="tr";try{k=localStorage.getItem("ferhat_turizm_secili_dil")||k;if(k.trim()[0]=="{")k=JSON.parse(k).kod||"tr";k=String(k).toLowerCase()}catch(x){}if(/^(en|az|ar)$/.test(k)){e.lang=k;e.dir=k=="ar"?"rtl":"ltr";e.classList.add("ft-dil-bekle");var s=document.createElement("script");s.src="js/dil/"+k+".js";s.async=false;document.head.appendChild(s);setTimeout(function(){e.classList.remove("ft-dil-bekle")},1500)}})(document.documentElement)</script>
   <link rel="stylesheet" href="css/bootstrap-5.3.8-dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
@@ -449,7 +449,7 @@
             </div>
 
             <div id="kariyerBasvuruOnay" class="alert alert-success p-4 rounded-3 mb-4" style="display:none;" aria-live="polite">
-              <h4 class="h5 fw-bold text-success mb-2">✅ Başvurunuz Başarıyla Alındı!</h4>
+              <h4 class="h5 fw-bold text-success mb-2" aria-level="3">✅ Başvurunuz Başarıyla Alındı!</h4>
               <p class="small mb-2">İnsan Kaynakları ekibimiz özgeçmişinizi inceleyerek 5 iş günü içinde size dönüş yapacaktır.</p>
               <div class="small">Başvuru Takip Numaranız: <strong class="badge bg-success fs-6" id="kariyerTakipKodu">FT-IK-2026-0000</strong></div>
             </div>
@@ -457,22 +457,22 @@
             <form id="kariyerBasvuruForm">
               <div class="row g-3 mb-3">
                 <div class="col-md-6">
-                  <label class="form-label small fw-bold">Adınız ve Soyadınız</label>
-                  <input type="text" class="form-control" placeholder="Örn: Ahmet Yılmaz" required>
+                  <label class="form-label small fw-bold" for="alan-adiniz-ve-soyadiniz">Adınız ve Soyadınız</label>
+                  <input id="alan-adiniz-ve-soyadiniz" type="text" class="form-control" placeholder="Örn: Ahmet Yılmaz" required>
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label small fw-bold">E-Posta Adresiniz</label>
-                  <input type="email" class="form-control" placeholder="ahmet@mail.com" required>
+                  <label class="form-label small fw-bold" for="alan-e-posta-adresiniz">E-Posta Adresiniz</label>
+                  <input id="alan-e-posta-adresiniz" type="email" class="form-control" placeholder="ahmet@mail.com" required>
                 </div>
               </div>
 
               <div class="row g-3 mb-3">
                 <div class="col-md-4">
-                  <label class="form-label small fw-bold">Telefon Numaranız</label>
-                  <input type="tel" class="form-control" placeholder="+90 555 000 0000" required>
+                  <label class="form-label small fw-bold" for="alan-telefon-numaraniz">Telefon Numaranız</label>
+                  <input id="alan-telefon-numaraniz" type="tel" class="form-control" placeholder="+90 555 000 0000" required>
                 </div>
                 <div class="col-md-4">
-                  <label class="form-label small fw-bold">Başvurulan Pozisyon</label>
+                  <label class="form-label small fw-bold" for="kariyerPozisyonSecim">Başvurulan Pozisyon</label>
                   <select class="form-select" id="kariyerPozisyonSecim" required>
                     <option value="Airbus A320neo Kaptan Pilot">Airbus A320neo Kaptan Pilot</option>
                     <option value="Çok Dilli Kabin Memuru">Çok Dilli Kabin Memuru</option>
@@ -484,8 +484,8 @@
                   </select>
                 </div>
                 <div class="col-md-4">
-                  <label class="form-label small fw-bold">Tercih Edilen Şube</label>
-                  <select class="form-select">
+                  <label class="form-label small fw-bold" for="alan-tercih-edilen-sube">Tercih Edilen Şube</label>
+                  <select id="alan-tercih-edilen-sube" class="form-select">
                     <option>Bakü Şubesi (Azerbaycan)</option>
                     <option>Dubai Şubesi (BAE)</option>
                     <option>Riyad Şubesi (Suudi Arabistan)</option>
@@ -496,7 +496,7 @@
               </div>
 
               <div class="mb-3">
-                <label class="form-label small fw-bold d-block">Bildiğiniz Yabancı Diller</label>
+                <label class="form-label small fw-bold d-block" for="alan-bildiginiz-yabanci-diller-tu">Bildiğiniz Yabancı Diller</label>
                 <div class="d-flex flex-wrap gap-3 small">
                   <label class="d-inline-flex align-items-center gap-1"><input type="checkbox" checked> Türkçe</label>
                   <label class="d-inline-flex align-items-center gap-1"><input type="checkbox" checked> İngilizce</label>
@@ -517,7 +517,7 @@
 
               <div class="mb-3">
                 <label class="form-label small fw-bold">Ön Yazı &amp; Deneyim Özeti</label>
-                <textarea class="form-control" rows="4" placeholder="Sektörel deneyiminiz, sertifikalarınız ve motivasyonunuzdan kısaca bahsedin..." required></textarea>
+                <textarea id="alan-bildiginiz-yabanci-diller-tu" class="form-control" rows="4" placeholder="Sektörel deneyiminiz, sertifikalarınız ve motivasyonunuzdan kısaca bahsedin..." required></textarea>
               </div>
 
               <div class="form-check small mb-4">
@@ -588,7 +588,7 @@
         <!-- İki menü yan yana -->
         <nav class="altbilgi-menuler" aria-label="Alt bilgi menüsü">
           <div>
-            <h4 class="altbilgi-baslik">Keşfet &amp; Seferler</h4>
+            <h4 class="altbilgi-baslik" aria-level="2">Keşfet &amp; Seferler</h4>
             <ul class="altbilgi-linkler">
               <li><a href="index.html">Anasayfa</a></li>
               <li><a href="turlar.html">Tüm Turlar</a></li>
@@ -601,7 +601,7 @@
             </ul>
           </div>
           <div>
-            <h4 class="altbilgi-baslik">Kurumsal &amp; Destek</h4>
+            <h4 class="altbilgi-baslik" aria-level="2">Kurumsal &amp; Destek</h4>
             <ul class="altbilgi-linkler">
               <li><a href="hakkimizda.html">Hakkımızda</a></li>
               <li><a href="ekibimiz-kabin.html">Personel &amp; Kabin</a></li>
@@ -617,7 +617,7 @@
 
         <!-- Başkent şubeleri -->
         <div class="altbilgi-subeler">
-          <h4 class="altbilgi-baslik">Temsilciliklerimiz &amp; Şubeler</h4>
+          <h4 class="altbilgi-baslik" aria-level="2">Temsilciliklerimiz &amp; Şubeler</h4>
           <div class="altbilgi-sube-izgara">
             <a href="sube-tanitim.html#baku" class="altbilgi-sube-kart text-decoration-none">
               <div class="altbilgi-sube-adi"><img src="assets/img/bayrak-azerbaycan.svg" alt="Bakü" class="bayrak-simge" decoding="async"><span>Bakü Şubesi</span></div>
@@ -676,6 +676,7 @@
         </p>
         <div class="altbilgi-yasal">
           <a href="kvkk.html">KVKK &amp; Gizlilik</a>
+          <a href="erisilebilirlik.html">Erişilebilirlik</a>
           <a href="kvkk.html#cerezler">Çerez Politikası</a>
           <a href="seyahat-sigortasi.html">Seyahat Sigortası</a>
           <a href="anket.html">Memnuniyet Anketi</a>
@@ -693,6 +694,7 @@
   <script src="js/icons.js" defer></script>
   <script src="js/i18n.js" defer></script>
   <script src="js/script.js" defer></script>
+  <script src="js/erisilebilirlik.js" defer></script>
   <script src="js/sayfalar.js" defer></script>
 </body>
 </html>

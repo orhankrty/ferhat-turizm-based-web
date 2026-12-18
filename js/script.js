@@ -328,6 +328,7 @@ document.addEventListener("DOMContentLoaded", function () {
     { kat: "Sayfalar & Kurumsal", baslik: "Kurumsal Referanslar & Yetki Belgeleri", alt: "TÜRSAB A-14820, IATA, ICAO, ISO 9001 & iş ortakları", url: "referanslar.html", etiket: "Referans", ikon: "odul", anahtarlar: "referans ortak tursab iata iso odul kurumsal" },
     { kat: "Sayfalar & Kurumsal", baslik: "Kariyer & Online İş Başvurusu", alt: "Pilot, kabin memuru, şoför ve operasyon ilanları", url: "kariyer.html", etiket: "Kariyer", ikon: "kariyer", anahtarlar: "kariyer is basvuru ilan cv insan kaynaklari" },
     { kat: "Sayfalar & Kurumsal", baslik: "İletişim & 7/24 Çağrı Merkezi", alt: "+971 4 800 3374 · info@ferhatturizm.com", url: "iletisim.html", etiket: "İletişim", ikon: "telefon", anahtarlar: "iletisim telefon eposta adres cagri merkezi whatsapp" },
+    { kat: "Sayfalar & Kurumsal", baslik: "Erişilebilirlik Beyanı & Ayarları", alt: "WCAG 2.2 AA, klavye kısayolları ve erişilebilirlik paneli", url: "erisilebilirlik.html", etiket: "Erişim", ikon: "goz", anahtarlar: "erisilebilirlik engelli ekran okuyucu klavye kontrast yazi boyutu wcag accessibility" },
     { kat: "Sayfalar & Kurumsal", baslik: "KVKK, Gizlilik & Çerez Tercih Portalı", alt: "6698 sayılı kanun aydınlatma ve canlı çerez yönetimi", url: "kvkk.html", etiket: "Yasal", ikon: "belge", anahtarlar: "kvkk gizlilik cerez cookie veri guvenlik yasal" }
   ];
 
@@ -927,7 +928,7 @@ document.addEventListener("DOMContentLoaded", function () {
       ara: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>'
     };
     const cdHtml = `
-      <div id="canliDestekKapsayici" class="canli-destek-kapsayici">
+      <aside id="canliDestekKapsayici" class="canli-destek-kapsayici" aria-label="Canlı destek">
         <span class="canli-destek-etiket" id="cdEtiket">7/24 Canlı Destek</span>
         <button type="button" class="canli-destek-fab" id="cdAcButon" aria-label="7/24 Canlı Destek Ekranını Aç" aria-expanded="false" aria-controls="cdPencere">
           <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -976,7 +977,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <span class="cd-mesaj-saat">Şimdi</span>
               </div>
             </div>
-            <div class="canli-destek-hizli-cipler">
+            <div class="canli-destek-hizli-cipler" role="group" aria-label="Hızlı sorular" tabindex="0">
               <button type="button" class="cd-cip" data-soru="Bilet fiyatları ve sefer saatleri nedir?">✈️ Bilet & Fiyat</button>
               <button type="button" class="cd-cip" data-soru="Tur paketlerinizi önerir misiniz?">🌴 Tur Önerisi</button>
               <button type="button" class="cd-cip" data-soru="Bagaj hakkı ve vize bilgileri nelerdir?">🧳 Bagaj & Vize</button>
@@ -1057,7 +1058,7 @@ document.addEventListener("DOMContentLoaded", function () {
             </form>
           </div>
         </div>
-      </div>
+      </aside>
     `;
     document.body.insertAdjacentHTML("beforeend", cdHtml);
 
@@ -3086,7 +3087,16 @@ document.addEventListener("DOMContentLoaded", function () {
       }, 760);
     }
 
+    // Hareketi azalt / Sakin Mod: açılış perdesi beklenmeden hemen kalkar
+    let sakinAcilis = false;
+    try {
+      const k = localStorage.getItem("ft_sakin_mod");
+      sakinAcilis = k === "1" || (k === null && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    } catch (e) {}
+    if (sakinAcilis) { preloaderKapat(); ftPreloader.classList.add("bitti"); }
+
     function preloaderAdim(simdi) {
+      if (kapandi) return;
       const ham = Math.min(1, (simdi - basla) / sureMs);
       // Soft S-eğrisi (cubic easeInOut)
       const p = ham < 0.5 ? 4 * ham * ham * ham : 1 - Math.pow(-2 * ham + 2, 3) / 2;
@@ -3119,7 +3129,9 @@ document.addEventListener("DOMContentLoaded", function () {
   // =========================================================================
   const azaltilmisHareket = false;
   try {
-    if (localStorage.getItem("ft_sakin_mod") === "1") {
+    // Sakin Mod: kullanıcının açık seçimi önce gelir; seçim yoksa işletim sistemindeki "hareketi azalt" tercihi uygulanır
+    const sakinKayit = localStorage.getItem("ft_sakin_mod");
+    if (sakinKayit === "1" || (sakinKayit === null && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
       document.body.classList.add("ft-sakin-mod");
     }
   } catch (e) {}
@@ -3293,7 +3305,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const azHareket = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const rtl = function () { return document.documentElement.dir === "rtl"; };
     let aktif = 0;
-    let kullaniciDurdurdu = azHareket; // hareket azaltma tercihinde otomatik geçiş kapalı başlar
+    const sakinMi = function () { return document.body.classList.contains("ft-sakin-mod") || document.documentElement.classList.contains("ft-sakin-mod"); };
+    let kullaniciDurdurdu = azHareket || sakinMi(); // hareket azaltma / Sakin Mod'da otomatik geçiş kapalı başlar
+    new MutationObserver(function () {
+      if (sakinMi() && !kullaniciDurdurdu) { kullaniciDurdurdu = true; durumuYaz(); }
+    }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     const gecici = new Set(); // üzerine gelme / odak / gizli sekme gibi geçici duraklatma nedenleri
 
     function yukle(i) {
@@ -4140,6 +4156,9 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!t) {
       t = document.createElement("div");
       t.id = "ftGlobalToast";
+      t.setAttribute("role", "status");
+      t.setAttribute("aria-live", "polite");
+      t.setAttribute("aria-atomic", "true");
       t.style.cssText = "position:fixed;top:98px;right:20px;z-index:2120;background:rgba(11,34,56,0.96);color:#fff;border:1px solid rgba(212,175,55,0.55);border-radius:12px;padding:10px 16px;font-size:var(--fs-xs);font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,0.35);transition:opacity 0.25s ease,transform 0.25s ease;opacity:0;transform:translateY(-8px);pointer-events:none;";
       document.body.appendChild(t);
     }
@@ -4479,6 +4498,7 @@ document.addEventListener("DOMContentLoaded", function () {
     kit.className = "ft-seyahat-kiti";
     kit.id = "ftSeyahatKiti";
     kit.setAttribute("aria-label", "Hızlı Seyahat Araçları");
+    kit.setAttribute("role", "region");
     const sakinBaslangic = document.body.classList.contains("ft-sakin-mod");
     kit.innerHTML =
       '<button type="button" class="ft-kit-tetik" id="ftKitTetikBtn" title="Hızlı Seyahat Araçları" aria-label="Hızlı Seyahat Araçlarını Aç/Kapat">' +

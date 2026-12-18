@@ -140,3 +140,23 @@ html[data-tema="koyu"] input:-webkit-autofill:focus {
 html[data-tema="koyu"] input::placeholder,
 html[data-tema="koyu"] textarea::placeholder { color: #8193a8; opacity: 1; }
 html[data-tema="koyu"] hr { border-color: rgba(255, 255, 255, 0.12); opacity: 1; }
+
+/* Erişilebilir kontrast (WCAG 1.4.3): koyu zeminde şehir aksanları ve Bootstrap durum renkleri açılır */
+html[data-tema="koyu"] .sehir-baku { --sehir-renk: #7cb9ec; }
+html[data-tema="koyu"] .sehir-dubai { --sehir-renk: #e6c766; }
+html[data-tema="koyu"] .sehir-riyad { --sehir-renk: #6fd3a0; }
+html[data-tema="koyu"] .sehir-kahire { --sehir-renk: #f29a73; }
+html[data-tema="koyu"] .text-success { color: #6ee7a8 !important; }
+html[data-tema="koyu"] .text-danger { color: #fca5a5 !important; }
+html[data-tema="koyu"] .text-info { color: #7dd3fc !important; }
+html[data-tema="koyu"] .btn-outline-success { --bs-btn-color: #6ee7a8; --bs-btn-border-color: rgba(110, 231, 168, 0.55); --bs-btn-hover-bg: #6ee7a8; --bs-btn-hover-color: #061524; color: #6ee7a8; border-color: rgba(110, 231, 168, 0.55); }
+html[data-tema="koyu"] .btn-outline-danger { --bs-btn-color: #fca5a5; --bs-btn-border-color: rgba(252, 165, 165, 0.55); color: #fca5a5; border-color: rgba(252, 165, 165, 0.55); }
+html[data-tema="koyu"] .tf-panel .filtre-secenek small { color: var(--yazi-soluk) !important; }
+/* Şube rozetleri (açık şehir aksanı üzerinde koyu yazı) ve uyarı kutuları */
+html[data-tema="koyu"] .sube-tanitim-bolum[class*="sehir-"] .badge.px-3 { background: var(--sehir-renk) !important; color: #061524 !important; }
+html[data-tema="koyu"] .alert-warning { --bs-alert-color: #f3d98a; --bs-alert-bg: rgba(212, 175, 55, 0.12); --bs-alert-border-color: rgba(212, 175, 55, 0.35); color: #f3d98a; }
+html[data-tema="koyu"] .ust-baslik { color: #fde68a; }
+html[data-tema="koyu"] .text-secondary { color: var(--yazi-soluk) !important; }
+html[data-tema="koyu"] .td-rez-whatsapp { color: #6ee7a8 !important; }
+html[data-tema="koyu"] .ft-ulke-kod-rozet { color: #fde68a; }
+html[data-tema="koyu"] .ft-nasil-no { -webkit-text-stroke-color: rgba(253, 230, 138, 0.7); }

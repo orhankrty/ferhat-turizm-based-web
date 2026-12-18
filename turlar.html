@@ -17,7 +17,7 @@
   <meta property="og:description" content="Bakü, Dubai, Riyad ve Kahire arasında uçak ve lüks karayolu filomuzla düzenlenen karşılıklı tur seferlerini inceleyin ve filtreleyin.">
   <meta property="og:image" content="assets/img/vitrin-anasayfa.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <script>(function(e){var t;try{t=localStorage.getItem("ft_tema")}catch(x){}if(t!="koyu"&&t!="acik")t="koyu";e.setAttribute("data-tema",t);if(t=="koyu"){e.setAttribute("data-bs-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#061524"}})(document.documentElement)</script>
+  <script>(function(e){var t,a;try{t=localStorage.getItem("ft_tema");a=JSON.parse(localStorage.getItem("ft_erisim")||"{}")||{}}catch(x){a={}}var o=[100,112.5,125,150][a.yazi|0];if(o&&o!=100)e.style.fontSize=o+"%";["satir","aralik","kontrast","okunakli","baglanti","imlec","kilavuz"].forEach(function(k){if(a[k])e.classList.add("ft-er-"+k)});if(t!="koyu"&&t!="acik")t="koyu";e.setAttribute("data-tema",t);if(t=="koyu"){e.setAttribute("data-bs-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#061524"}})(document.documentElement)</script>
   <script>(function(e){e.classList.add("js");var k="tr";try{k=localStorage.getItem("ferhat_turizm_secili_dil")||k;if(k.trim()[0]=="{")k=JSON.parse(k).kod||"tr";k=String(k).toLowerCase()}catch(x){}if(/^(en|az|ar)$/.test(k)){e.lang=k;e.dir=k=="ar"?"rtl":"ltr";e.classList.add("ft-dil-bekle");var s=document.createElement("script");s.src="js/dil/"+k+".js";s.async=false;document.head.appendChild(s);setTimeout(function(){e.classList.remove("ft-dil-bekle")},1500)}})(document.documentElement)</script>
   <link rel="stylesheet" href="css/bootstrap-5.3.8-dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
@@ -204,7 +204,7 @@
         <div class="col-lg-3 tf-kolon">
           <aside class="filtre-paneli tf-panel" id="turFiltrePanel" aria-label="Tur filtreleri">
             <div class="filtre-panel-baslik">
-              <h3><span class="tf-baslik-ikon" aria-hidden="true">⚡</span> Filtreler</h3>
+              <h3 aria-level="2"><span class="tf-baslik-ikon" aria-hidden="true">⚡</span> Filtreler</h3>
               <button type="button" class="filtre-sifirla-btn" id="turFiltreSifirla" title="Filtreleri Temizle"><span>Sıfırla</span> <span aria-hidden="true">↺</span></button>
               <button type="button" class="tf-kapat-ust" id="turFiltreKapatUst" aria-label="Filtreleri kapat">&times;</button>
             </div>
@@ -217,7 +217,7 @@
 
             <!-- Ulaşım Türü -->
             <div class="tf-bolum">
-              <h4 class="filtre-kategori-baslik">Ulaşım Türü</h4>
+              <h4 class="filtre-kategori-baslik" aria-level="3">Ulaşım Türü</h4>
               <div class="filtre-hap-kapsayici">
                 <button type="button" class="filtre-hap-buton aktif" data-ulasim="hepsi">Tümü</button>
                 <button type="button" class="filtre-hap-buton" data-ulasim="ucak">✈️ Uçak</button>
@@ -552,7 +552,7 @@
         <!-- İki menü yan yana -->
         <nav class="altbilgi-menuler" aria-label="Alt bilgi menüsü">
           <div>
-            <h4 class="altbilgi-baslik">Keşfet &amp; Seferler</h4>
+            <h4 class="altbilgi-baslik" aria-level="2">Keşfet &amp; Seferler</h4>
             <ul class="altbilgi-linkler">
               <li><a href="index.html">Anasayfa</a></li>
               <li><a href="turlar.html">Tüm Turlar</a></li>
@@ -565,7 +565,7 @@
             </ul>
           </div>
           <div>
-            <h4 class="altbilgi-baslik">Kurumsal &amp; Destek</h4>
+            <h4 class="altbilgi-baslik" aria-level="2">Kurumsal &amp; Destek</h4>
             <ul class="altbilgi-linkler">
               <li><a href="hakkimizda.html">Hakkımızda</a></li>
               <li><a href="ekibimiz-kabin.html">Personel &amp; Kabin</a></li>
@@ -581,7 +581,7 @@
 
         <!-- Başkent şubeleri -->
         <div class="altbilgi-subeler">
-          <h4 class="altbilgi-baslik">Temsilciliklerimiz &amp; Şubeler</h4>
+          <h4 class="altbilgi-baslik" aria-level="2">Temsilciliklerimiz &amp; Şubeler</h4>
           <div class="altbilgi-sube-izgara">
             <a href="sube-tanitim.html#baku" class="altbilgi-sube-kart text-decoration-none">
               <div class="altbilgi-sube-adi"><img src="assets/img/bayrak-azerbaycan.svg" alt="Bakü" class="bayrak-simge" decoding="async"><span>Bakü Şubesi</span></div>
@@ -640,6 +640,7 @@
         </p>
         <div class="altbilgi-yasal">
           <a href="kvkk.html">KVKK &amp; Gizlilik</a>
+          <a href="erisilebilirlik.html">Erişilebilirlik</a>
           <a href="kvkk.html#cerezler">Çerez Politikası</a>
           <a href="seyahat-sigortasi.html">Seyahat Sigortası</a>
           <a href="anket.html">Memnuniyet Anketi</a>
@@ -658,6 +659,7 @@
   <script src="js/icons.js" defer></script>
   <script src="js/i18n.js" defer></script>
   <script src="js/script.js" defer></script>
+  <script src="js/erisilebilirlik.js" defer></script>
   <script src="js/sayfalar.js" defer></script>
 </body>
 </html>

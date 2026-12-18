@@ -18,7 +18,7 @@
   <meta property="og:description" content="Ferhat Turizm; Bakü, Dubai, Riyad ve Kahire şubeleriyle 3 uçaklık hava filosu ve 80 araçlık lüks kara filosu ile seçkin karşılıklı tur ve seyahat hizmeti sunar.">
   <meta property="og:image" content="assets/img/vitrin-anasayfa.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <script>(function(e){var t;try{t=localStorage.getItem("ft_tema")}catch(x){}if(t!="koyu"&&t!="acik")t="koyu";e.setAttribute("data-tema",t);if(t=="koyu"){e.setAttribute("data-bs-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#061524"}})(document.documentElement)</script>
+  <script>(function(e){var t,a;try{t=localStorage.getItem("ft_tema");a=JSON.parse(localStorage.getItem("ft_erisim")||"{}")||{}}catch(x){a={}}var o=[100,112.5,125,150][a.yazi|0];if(o&&o!=100)e.style.fontSize=o+"%";["satir","aralik","kontrast","okunakli","baglanti","imlec","kilavuz"].forEach(function(k){if(a[k])e.classList.add("ft-er-"+k)});if(t!="koyu"&&t!="acik")t="koyu";e.setAttribute("data-tema",t);if(t=="koyu"){e.setAttribute("data-bs-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#061524"}})(document.documentElement)</script>
   <script>(function(e){e.classList.add("js");var k="tr";try{k=localStorage.getItem("ferhat_turizm_secili_dil")||k;if(k.trim()[0]=="{")k=JSON.parse(k).kod||"tr";k=String(k).toLowerCase()}catch(x){}if(/^(en|az|ar)$/.test(k)){e.lang=k;e.dir=k=="ar"?"rtl":"ltr";e.classList.add("ft-dil-bekle");var s=document.createElement("script");s.src="js/dil/"+k+".js";s.async=false;document.head.appendChild(s);setTimeout(function(){e.classList.remove("ft-dil-bekle")},1500)}})(document.documentElement)</script>
   <link rel="stylesheet" href="css/bootstrap-5.3.8-dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
@@ -785,7 +785,7 @@
             </div>
 
             <div class="ft-gok-svg-kapsayici">
-              <svg class="ft-gok-svg" viewBox="0 0 760 430" role="img" aria-label="Bakü, Dubai, Riyad ve Kahire arası canlı uçuş koridorları">
+              <svg class="ft-gok-svg" viewBox="0 0 760 430" role="group" aria-label="Bakü, Dubai, Riyad ve Kahire arası canlı uçuş koridorları">
                 <defs>
                   <linearGradient id="ftKoridorAltin" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stop-color="#d4af37"/>
@@ -834,7 +834,7 @@
                 </g>
 
                 <!-- 4 Tıklanabilir / Hover Etkileşimli Başkent Noktası -->
-                <g class="ft-sehir-dugum aktif" data-sehir="baku" tabindex="0" role="button" aria-label="Bakü merkezini seç">
+                <g class="ft-sehir-dugum aktif" data-sehir="baku" tabindex="0" role="button" aria-label="Bakü GYD Azerbaycan merkezini seç">
                   <circle class="ft-dugum-halka" cx="455" cy="86" r="22"/>
                   <circle class="ft-dugum-cekirdek" cx="455" cy="86" r="8"/>
                   <rect x="476" y="64" width="118" height="44" rx="12" class="ft-dugum-etiket-kutu"/>
@@ -843,7 +843,7 @@
                   <text x="490" y="100" class="ft-dugum-ulke">Azerbaycan</text>
                 </g>
 
-                <g class="ft-sehir-dugum" data-sehir="dubai" tabindex="0" role="button" aria-label="Dubai merkezini seç">
+                <g class="ft-sehir-dugum" data-sehir="dubai" tabindex="0" role="button" aria-label="Dubai DXB B.A.E · Körfez merkezini seç">
                   <circle class="ft-dugum-halka" cx="635" cy="242" r="22"/>
                   <circle class="ft-dugum-cekirdek" cx="635" cy="242" r="8"/>
                   <rect x="556" y="264" width="124" height="44" rx="12" class="ft-dugum-etiket-kutu"/>
@@ -852,7 +852,7 @@
                   <text x="570" y="300" class="ft-dugum-ulke">B.A.E · Körfez</text>
                 </g>
 
-                <g class="ft-sehir-dugum" data-sehir="riyad" tabindex="0" role="button" aria-label="Riyad merkezini seç">
+                <g class="ft-sehir-dugum" data-sehir="riyad" tabindex="0" role="button" aria-label="Riyad RUH Suudi Arabistan merkezini seç">
                   <circle class="ft-dugum-halka" cx="405" cy="330" r="22"/>
                   <circle class="ft-dugum-cekirdek" cx="405" cy="330" r="8"/>
                   <rect x="336" y="352" width="138" height="44" rx="12" class="ft-dugum-etiket-kutu"/>
@@ -861,7 +861,7 @@
                   <text x="350" y="388" class="ft-dugum-ulke">Suudi Arabistan</text>
                 </g>
 
-                <g class="ft-sehir-dugum" data-sehir="kahire" tabindex="0" role="button" aria-label="Kahire merkezini seç">
+                <g class="ft-sehir-dugum" data-sehir="kahire" tabindex="0" role="button" aria-label="Kahire CAI Mısır · Nil merkezini seç">
                   <circle class="ft-dugum-halka" cx="122" cy="238" r="22"/>
                   <circle class="ft-dugum-cekirdek" cx="122" cy="238" r="8"/>
                   <rect x="46" y="260" width="132" height="44" rx="12" class="ft-dugum-etiket-kutu"/>
@@ -878,21 +878,21 @@
         <div class="col-lg-5">
           <div class="ft-telemetri-kart h-100" id="rotaTelemetriKart">
             <!-- 4 Başkent Hızlı Seçim Hapları -->
-            <div class="ft-telemetri-sekmeler" role="tablist" aria-label="Başkent Seçimi">
+            <div class="ft-telemetri-sekmeler" role="group" aria-label="Başkent Seçimi">
               <button type="button" class="ft-rota-sekme aktif" data-sehir="baku">
-                <img src="assets/img/bayrak-azerbaycan.svg" alt="Bakü" class="bayrak-simge" decoding="async">
+                <img src="assets/img/bayrak-azerbaycan.svg" alt="" class="bayrak-simge" decoding="async">
                 <span>Bakü</span>
               </button>
               <button type="button" class="ft-rota-sekme" data-sehir="dubai">
-                <img src="assets/img/bayrak-bae.svg" alt="Dubai" class="bayrak-simge" decoding="async">
+                <img src="assets/img/bayrak-bae.svg" alt="" class="bayrak-simge" decoding="async">
                 <span>Dubai</span>
               </button>
               <button type="button" class="ft-rota-sekme" data-sehir="riyad">
-                <img src="assets/img/bayrak-suudi.svg" alt="Riyad" class="bayrak-simge" decoding="async">
+                <img src="assets/img/bayrak-suudi.svg" alt="" class="bayrak-simge" decoding="async">
                 <span>Riyad</span>
               </button>
               <button type="button" class="ft-rota-sekme" data-sehir="kahire">
-                <img src="assets/img/bayrak-misir.svg" alt="Kahire" class="bayrak-simge" decoding="async">
+                <img src="assets/img/bayrak-misir.svg" alt="" class="bayrak-simge" decoding="async">
                 <span>Kahire</span>
               </button>
             </div>
@@ -949,7 +949,7 @@
             </span>
             <h3 class="h5 text-white fw-bold m-0">Anlık Kalkış &amp; Karşılıklı Sefer Ekranı</h3>
           </div>
-          <div class="ft-splitflap-filtreler" role="tablist" aria-label="Pano Sefer Filtresi">
+          <div class="ft-splitflap-filtreler" role="group" aria-label="Pano Sefer Filtresi">
             <button type="button" class="ft-sf-btn aktif" data-sf-filtre="hepsi">Tümü (6)</button>
             <button type="button" class="ft-sf-btn" data-sf-filtre="hava">✈️ Hava Yolu</button>
             <button type="button" class="ft-sf-btn" data-sf-filtre="kara">🚌 2+1 Karayolu</button>
@@ -1424,7 +1424,7 @@
       <div class="sayac-izgara">
         <div class="sayac-karti">
           <div class="sayac-sayi">3</div>
-          <h4 class="sayac-baslik">Yolcu Uçağı</h4>
+          <h4 class="sayac-baslik" aria-level="3">Yolcu Uçağı</h4>
           <p class="sayac-aciklama">Bölge metropolleri arası özel karşılıklı uçuş filomuz</p>
         </div>
 
@@ -1698,7 +1698,7 @@
           <div class="yorum-kisi">
             <img src="assets/img/musteri-1.webp" alt="Alihan Resulzade" class="yorum-foto" decoding="async" loading="lazy">
             <div class="yorum-kisi-bilgi">
-              <h5>Alihan Resulzade</h5>
+              <h5 aria-level="3">Alihan Resulzade</h5>
               <span>Bakü Şubesi Yolcusu</span>
             </div>
           </div>
@@ -1712,7 +1712,7 @@
           <div class="yorum-kisi">
             <img src="assets/img/musteri-3.webp" alt="Mansour Al-Harbi" class="yorum-foto" decoding="async" loading="lazy">
             <div class="yorum-kisi-bilgi">
-              <h5>Mansour Al-Harbi</h5>
+              <h5 aria-level="4">Mansour Al-Harbi</h5>
               <span>Riyad Şubesi Yolcusu</span>
             </div>
           </div>
@@ -1822,7 +1822,7 @@
         <!-- İki menü yan yana -->
         <nav class="altbilgi-menuler" aria-label="Alt bilgi menüsü">
           <div>
-            <h4 class="altbilgi-baslik">Keşfet &amp; Seferler</h4>
+            <h4 class="altbilgi-baslik" aria-level="2">Keşfet &amp; Seferler</h4>
             <ul class="altbilgi-linkler">
               <li><a href="index.html">Anasayfa</a></li>
               <li><a href="turlar.html">Tüm Turlar</a></li>
@@ -1835,7 +1835,7 @@
             </ul>
           </div>
           <div>
-            <h4 class="altbilgi-baslik">Kurumsal &amp; Destek</h4>
+            <h4 class="altbilgi-baslik" aria-level="2">Kurumsal &amp; Destek</h4>
             <ul class="altbilgi-linkler">
               <li><a href="hakkimizda.html">Hakkımızda</a></li>
               <li><a href="ekibimiz-kabin.html">Personel &amp; Kabin</a></li>
@@ -1851,7 +1851,7 @@
 
         <!-- Başkent şubeleri -->
         <div class="altbilgi-subeler">
-          <h4 class="altbilgi-baslik">Temsilciliklerimiz &amp; Şubeler</h4>
+          <h4 class="altbilgi-baslik" aria-level="2">Temsilciliklerimiz &amp; Şubeler</h4>
           <div class="altbilgi-sube-izgara">
             <a href="sube-tanitim.html#baku" class="altbilgi-sube-kart text-decoration-none">
               <div class="altbilgi-sube-adi"><img src="assets/img/bayrak-azerbaycan.svg" alt="Bakü" class="bayrak-simge" decoding="async"><span>Bakü Şubesi</span></div>
@@ -1910,6 +1910,7 @@
         </p>
         <div class="altbilgi-yasal">
           <a href="kvkk.html">KVKK &amp; Gizlilik</a>
+          <a href="erisilebilirlik.html">Erişilebilirlik</a>
           <a href="kvkk.html#cerezler">Çerez Politikası</a>
           <a href="seyahat-sigortasi.html">Seyahat Sigortası</a>
           <a href="anket.html">Memnuniyet Anketi</a>
@@ -2051,7 +2052,7 @@
 
           <div class="kampanya-hero-alt">
             <div>
-              <h5 class="h3 fw-bold text-white mb-1 u-metin-golge" id="kampanyaModaliBaslik">
+              <h5 class="h3 fw-bold text-white mb-1 u-metin-golge" id="kampanyaModaliBaslik" aria-level="3">
                 4 Başkentte %25'e Varan Erken Rezervasyon
               </h5>
               <p class="small text-white-50 m-0">
@@ -2078,7 +2079,7 @@
                   <span class="kampanya-avantaj-ikon">✈️</span>
                   <span class="kampanya-indirim-hap">-%25 Avantaj</span>
                 </div>
-                <h6 class="fw-bold text-primary mb-1">Bakü &harr; Dubai Hava Hattı</h6>
+                <h6 class="fw-bold text-primary mb-1" aria-level="4">Bakü &harr; Dubai Hava Hattı</h6>
                 <p class="small text-muted mb-0">30 kg ücretsiz bagaj, DXB &amp; GYD VIP CIP Lounge girişi ve sıcak gurme kabin ikramı dahil.</p>
               </div>
             </div>
@@ -2089,7 +2090,7 @@
                   <span class="kampanya-avantaj-ikon">🚌</span>
                   <span class="kampanya-indirim-hap">VIP Hediye</span>
                 </div>
-                <h6 class="fw-bold text-primary mb-1">Riyad &harr; Dubai 2+1 Filosu</h6>
+                <h6 class="fw-bold text-primary mb-1" aria-level="5">Riyad &harr; Dubai 2+1 Filosu</h6>
                 <p class="small text-muted mb-0">80 araçlık Mercedes Travego konvoyunda tekli VIP deri koltuk seçimi ve 4.5G uydu Wi-Fi hediye.</p>
               </div>
             </div>
@@ -2148,6 +2149,7 @@
   <script src="js/icons.js" defer></script>
   <script src="js/i18n.js" defer></script>
   <script src="js/script.js" defer></script>
+  <script src="js/erisilebilirlik.js" defer></script>
   <script src="js/sayfalar.js" defer></script>
 </body>
 </html>
