@@ -2191,17 +2191,6 @@ html[data-tema="koyu"] #aramaBolumu .arama-sekmeleri {
 html[data-tema="koyu"] #aramaBolumu .arama-sekme-buton:not(.aktif):hover {
     background: rgba(255, 255, 255, 0.045)
 }
-@media (min-width: 1200px) {
-    html[data-tema="koyu"] #ftSeferAramaForm .arama-izgara-swapli {
-        border: 1px solid rgba(255, 255, 255, 0.144)
-    }
-    html[data-tema="koyu"] #ftSeferAramaForm .arama-alani {
-        border-inline-end: 1px solid rgba(255, 255, 255, 0.108)
-    }
-    html[data-tema="koyu"] #ftSeferAramaForm .ft-yon-swap-btn {
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.344)
-    }
-}
 html[data-tema="koyu"] .tur-izgara .tur-karti {
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.168), 0 10px 28px -14px rgba(0, 0, 0, 0.476) !important
 }
@@ -2283,6 +2272,15 @@ html[data-tema="koyu"] .cd-form-sonuc.tamam {
 }
 html[data-tema="koyu"] .cd-form-sonuc.hata {
     color: #ec8282
+}
+html[data-tema="koyu"] #aramaBolumu .arama-sekme-buton {
+    border: 1px solid rgba(255, 255, 255, 0.12) !important
+}
+html[data-tema="koyu"] #ftSeferAramaForm .ft-yon-swap-btn {
+    box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.6)
+}
+html[data-tema="koyu"] #aramaBolumu form .arama-alani:not(:has(> .arama-gonder-buton)) {
+    border: 1px solid rgba(255, 255, 255, 0.144)
 }
 
 /* ---- Elle istisnalar ---- */
