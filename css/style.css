@@ -19150,3 +19150,54 @@ small small, .small small, small .small { font-size: inherit; }
   #aramaBolumu .ft-pnr-izgara { grid-template-columns: 1fr; }
 }
 [dir="rtl"] .arama-gonder-buton > span:last-child { display: inline-block; transform: scaleX(-1); }
+
+/* ==========================================================================
+   19. YUMUŞAK FİYAT DİLİ — "$380 / kişi başı" (tüm fiyatlı kartlar)
+   Büyük harfli üst etiket yerine: orta ağırlıkta fiyat + yanında küçük soluk birim.
+   ========================================================================== */
+.tur-izgara .tur-fiyat-kutusu {
+  flex-direction: column-reverse !important;
+  align-items: flex-start;
+  gap: 0 !important;
+  line-height: 1.15;
+}
+.tur-izgara .tur-fiyat-deger {
+  font-size: var(--fs-xl) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  color: var(--yazi-ana) !important;
+  font-variant-numeric: tabular-nums;
+}
+.tur-izgara .tur-fiyat-etiket {
+  font-size: var(--fs-2xs) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: lowercase !important;
+  color: var(--yazi-soluk) !important;
+}
+
+/* Dar kartta çipler: iki eşit hücre, gerekirse iki satır; her kartta aynı yükseklik */
+@container (max-width: 330px) {
+  .tur-izgara .tur-ozellikler { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .tur-ozellikler .tur-ozellik-oge:not(:nth-child(3)) { min-height: 36px; padding: 2px 8px; border-radius: 10px; justify-content: center; text-align: center; }
+  .tur-ozellikler .tur-ozellik-oge:not(:nth-child(3)) .ft-ikon-sarici { display: none; }
+  .tur-ozellikler .tur-ozellik-oge:not(:nth-child(3)) .tur-oz-metin { white-space: normal; line-height: 1.2; overflow: visible; }
+}
+
+/* Benzer turlar (tur detay) */
+.td-benzer-alt b { font-size: var(--fs-lg) !important; font-weight: 700 !important; color: var(--yazi-ana) !important; }
+
+/* Sigorta paketleri */
+.sigorta-paket-kart .display-6 {
+  font-size: var(--fs-3xl) !important;
+  font-weight: 700 !important;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--yazi-ana) !important;
+}
+.sigorta-paket-kart .display-6 .fs-6 { font-size: var(--fs-sm) !important; }
+
+/* Sohbet tur önerisi ve sepet kalemleri aynı ton */
+.cd-tur-alt { font-variant-numeric: tabular-nums; }
+.sepet-dinamik-kalem .fw-bold, .sepet-dinamik-kalem strong { font-weight: 700; }
