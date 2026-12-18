@@ -19396,3 +19396,11 @@ html body .badge.bg-warning { color: #061524 !important; }
 .ft-ulke-kod-rozet { color: #6e4f0c; }
 .google-harita-sekme.aktif .ft-ulke-kod-rozet { color: #fde68a; }
 .alert-warning { --bs-alert-color: #5c430a; --bs-alert-bg: #fff6dc; --bs-alert-border-color: rgba(212, 175, 55, 0.45); color: #5c430a; }
+
+/* ==========================================================================
+   21. FOOTER UÇAĞI · KART PARILTISI · KARUSEL ZAMANLAYICISI (ince ayarlar)
+   ========================================================================== */
+/* 21.1 Footer üst çizgisindeki uçak kırpılmasın: content-visibility kutuyu kendi sınırında kırpıyordu */
+.site-altbilgi { content-visibility: visible; contain-intrinsic-size: none; overflow: visible; }
+.ft-altbilgi-jet { top: -11px; line-height: 0; }
+.ft-altbilgi-jet svg { display: block; overflow: visible; }
