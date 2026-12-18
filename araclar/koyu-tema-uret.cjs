@@ -207,8 +207,10 @@ kok.walkRules((kural) => {
     } else if (KENAR_OZ.test(oz)) v = renkleriDegistir(d.value, kenar);
     else if (GOLGE_OZ.test(oz)) v = renkleriDegistir(d.value, golge);
     else if (SVG_OZ.test(oz)) {
-      if (kuralKoyuZeminli(kural) || kural.selectors.every(koyuZeminli)) return;
-      v = renkleriDegistir(d.value, (c) => (hsl(c)[2] > 0.8 ? zemin(c) : yazi(c)));
+      // SVG'ler çoğu zaman zaten koyu sahnelerin içindedir: opak renkler korunur.
+      // Yalnız tema değişkenli lacivert dolgu (ikon/metin) açık tona, düşük opaklıklı koyu çizgi beyaz tüle döner.
+      if (LACIVERT_DEG.test(d.value)) v = d.value.replace(LACIVERT_DEG, "var(--k-ikon)");
+      else v = renkleriDegistir(d.value, (c) => (c[3] < 0.45 && hsl(c)[2] < 0.3 ? yaz([255, 255, 255], Math.min(0.3, c[3] * 1.4)) : null));
     }
     if (v) yeniBildirimler.push(postcss.decl({ prop: d.prop, value: v, important: d.important }));
   });

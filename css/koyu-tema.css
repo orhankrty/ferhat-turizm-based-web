@@ -14,6 +14,7 @@ html[data-tema="koyu"] {
   --yazi-ana: #e3e9f0;
   --yazi-soluk: #a3b3c5;
   --k-baslik: #eef3f8;
+  --k-ikon: #dbe6f2;
   --vurgu-altin-metin: #e6c766;
   --kenarlik-renk: rgba(255, 255, 255, 0.1);
   --golge-hafif: 0 2px 10px rgba(0, 0, 0, 0.3);
@@ -531,21 +532,6 @@ html[data-tema="koyu"] .tanitim-sinema-pencere {
 html[data-tema="koyu"] .ft-gok-kart, html[data-tema="koyu"] .ft-telemetri-kart {
     box-shadow: 0 22px 54px rgba(0, 0, 0, 0.6)
 }
-html[data-tema="koyu"] .ft-dugum-cekirdek {
-    stroke: #dce2e7
-}
-html[data-tema="koyu"] .ft-dugum-etiket-kutu {
-    fill: rgba(222, 227, 232, 0.88)
-}
-html[data-tema="koyu"] .ft-sehir-dugum.aktif .ft-dugum-etiket-kutu, html[data-tema="koyu"] .ft-sehir-dugum:hover .ft-dugum-etiket-kutu {
-    fill: rgba(212, 219, 225, 0.96)
-}
-html[data-tema="koyu"] .ft-dugum-sehir {
-    fill: #0c151f
-}
-html[data-tema="koyu"] .ft-dugum-ulke {
-    fill: rgba(12, 21, 31, 0.62)
-}
 html[data-tema="koyu"] .ft-ucan-sepet-kure {
     box-shadow: 0 0 22px rgba(253, 230, 138, 0.9), 0 8px 18px rgba(0, 0, 0, 0.6)
 }
@@ -869,7 +855,16 @@ html[data-tema="koyu"] .u-altin-rozet-zemin {
     }
 }
 html[data-tema="koyu"] .ftr-iz {
-    stroke: rgba(212, 219, 225, 0.16)
+    stroke: rgba(255, 255, 255, 0.224)
+}
+html[data-tema="koyu"] .ftr-kod {
+    fill: var(--k-ikon)
+}
+html[data-tema="koyu"] .ftr-ucak {
+    fill: var(--k-ikon)
+}
+html[data-tema="koyu"] .bolum-koyu .ftr-nokta {
+    fill: var(--k-ikon)
 }
 html[data-tema="koyu"] .ft-parilti {
     background: linear-gradient(105deg, transparent 38%, rgba(48, 41, 18, 0.38) 48%, rgba(253, 230, 138, 0.22) 52%, transparent 62%)
@@ -2347,3 +2342,29 @@ html[data-tema="koyu"] .cd-sube-durum.kapali,
 html[data-tema="koyu"] .cd-form-sonuc.hata { color: #fca5a5; }
 html[data-tema="koyu"] .cd-eylem-altin { color: #061524 !important; }
 html[data-tema="koyu"] .cd-eylem.eklendi { color: #ffffff !important; }
+
+/* Rota ayırıcı: kayan uçak ve kod koyu zeminde altın ve açık tonla seçilir */
+html[data-tema="koyu"] .ftr-ucak { fill: #fde68a; filter: drop-shadow(0 0 8px rgba(253, 230, 138, 0.55)); }
+html[data-tema="koyu"] .ftr-kod { fill: #e8eef5; }
+html[data-tema="koyu"] .ftr-nokta { fill: var(--acik-arkaplan); }
+/* Referans logoları ve sepet sertifika ikonu (satır içi lacivert SVG) */
+html[data-tema="koyu"] .referans-logo-kart svg [fill="#0b2238"] { fill: #dbe6f2; }
+html[data-tema="koyu"] .referans-logo-kart svg [stroke="#0b2238"] { stroke: #dbe6f2; }
+html[data-tema="koyu"] .sertifika-rozet-kart svg[stroke="#0b2238"] { stroke: #dbe6f2; }
+
+/* Harita çerçeveleri koyu temada koyu tonda (ters çevir + renk döndür) */
+html[data-tema="koyu"] iframe[src*="maps.google"],
+html[data-tema="koyu"] iframe[src*="google.com/maps"] { filter: invert(0.9) hue-rotate(180deg) brightness(0.95) contrast(0.9); }
+/* Kaydırma çubuğu, seçim ve otomatik doldurma */
+html[data-tema="koyu"] { scrollbar-color: rgba(212, 175, 55, 0.55) #0a1521; }
+html[data-tema="koyu"] ::selection { background: rgba(212, 175, 55, 0.4); color: #ffffff; }
+html[data-tema="koyu"] input:-webkit-autofill,
+html[data-tema="koyu"] input:-webkit-autofill:hover,
+html[data-tema="koyu"] input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #e3e9f0;
+  -webkit-box-shadow: 0 0 0 40px #0e1d2e inset;
+  caret-color: #e3e9f0;
+}
+html[data-tema="koyu"] input::placeholder,
+html[data-tema="koyu"] textarea::placeholder { color: #8193a8; opacity: 1; }
+html[data-tema="koyu"] hr { border-color: rgba(255, 255, 255, 0.12); opacity: 1; }
