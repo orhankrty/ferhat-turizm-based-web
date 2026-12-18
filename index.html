@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ferhat Turizm — Ortadoğu Seçkin Seyahat ve Karşılıklı Tur Ağı</title>
   <meta name="description" content="Ferhat Turizm; Bakü, Dubai, Riyad ve Kahire şubeleriyle 3 uçaklık hava filosu ve 80 araçlık lüks kara filosu ile seçkin karşılıklı tur ve seyahat hizmeti sunar.">
-  <link rel="preload" as="image" href="assets/img/vitrin-anasayfa.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/ft-baku-ozel.webp" fetchpriority="high">
   <!-- FT-ORTAK-HEAD -->
   <meta name="theme-color" content="#0b2238">
   <meta name="color-scheme" content="light dark">
@@ -261,13 +261,65 @@
   <main id="icerik" tabindex="-1">
 
   <!-- VİTRİN ALANI (HERO · ETKİLEŞİMLİ ALTIN YILDIZ TOZU & UFUKTA UÇAN JET) -->
-  <section class="vitrin" id="anaVitrin">
+  <section class="vitrin vitrin-karuselli" id="anaVitrin" aria-roledescription="karusel" aria-label="Ferhat Turizm vitrin: şehirler, şubeler ve filo">
+    <!-- KARUSEL KATMANI: önce şehirler, sonra şubeler, hava filosu, kara filosu ve deneyim -->
+    <div class="vk-sahne" id="vkSahne" aria-live="off">
+      <div class="vk-kare aktif" role="group" aria-roledescription="slayt" aria-label="1 / 15" data-grup="sehir" data-baslik="Bakü" data-alt="Alev Kuleleri ve Hazar kıyısında akşam" data-url="sehirler.html#baku" data-dugme="Bakü Rehberi">
+        <img src="assets/img/ft-baku-ozel.webp" alt="" class="vk-gorsel" fetchpriority="high" decoding="async">
+      </div>
+      <div class="vk-kare" role="group" aria-roledescription="slayt" aria-label="2 / 15" data-grup="sehir" data-baslik="Dubai" data-alt="Burj Khalifa silüeti ve çöl kampı" data-url="sehirler.html#dubai" data-dugme="Dubai Rehberi" aria-hidden="true">
+        <img data-src="assets/img/ft-dubai-ozel.webp" alt="" class="vk-gorsel" decoding="async">
+      </div>
+      <div class="vk-kare" role="group" aria-roledescription="slayt" aria-label="3 / 15" data-grup="sehir" data-baslik="Riyad" data-alt="Kingdom Centre ışıkları ve tarihi Diriyah" data-url="sehirler.html#riyad" data-dugme="Riyad Rehberi" aria-hidden="true">
+        <img data-src="assets/img/ft-riyad-ozel.webp" alt="" class="vk-gorsel" decoding="async">
+      </div>
+      <div class="vk-kare" role="group" aria-roledescription="slayt" aria-label="4 / 15" data-grup="sehir" data-baslik="Kahire" data-alt="Gize Piramitleri ve Nil üzerinde gün batımı" data-url="sehirler.html#kahire" data-dugme="Kahire Rehberi" aria-hidden="true">
+        <img data-src="assets/img/ft-kahire-ozel.webp" alt="" class="vk-gorsel" decoding="async">
+      </div>
+      <div class="vk-kare" role="group" aria-roledescription="slayt" aria-label="5 / 15" data-grup="sube" data-baslik="7/24 Operasyon Merkezi" data-alt="Uçuş ve konvoy trafiği tek ekrandan izlenir" data-url="hakkimizda.html" data-dugme="Kurumsal" aria-hidden="true">
+        <img data-src="assets/img/ft-kurumsal-merkez.webp" alt="" class="vk-gorsel" decoding="async">
+      </div>
+      <div class="vk-kare" role="group" aria-roledescription="slayt" aria-label="6 / 15" data-grup="sube" data-baslik="Şube &amp; VIP Lounge" data-alt="Dört başkentte vize masası ve CIP bekleme salonu" data-url="sube-tanitim.html" data-dugme="Şubeleri Gör" aria-hidden="true">
+        <img data-src="assets/img/ft-sube-vip-lounge.webp" alt="" class="vk-gorsel" decoding="async">
+      </div>
+      <div class="vk-kare" role="group" aria-roledescription="slayt" aria-label="7 / 15" data-grup="hava" data-baslik="Airbus A320neo “Gökbörü”" data-alt="Bakü ↔ Dubai hattının amiral uçağı" data-url="filomuz.html#havaFilosu" data-dugme="Hava Filosu" aria-hidden="true">
+        <img data-src="assets/img/ft-ucak-ozel.webp" alt="" class="vk-gorsel" decoding="async">
+      </div>
+      <div class="vk-kare" role="group" aria-roledescription="slayt" aria-label="8 / 15" data-grup="hava" data-baslik="Embraer E195-E2 “Körfez Yıldızı”" data-alt="Körfez seferleri ve kurumsal charter" data-url="filomuz.html#havaFilosu" data-dugme="Hava Filosu" aria-hidden="true">
+        <img data-src="assets/img/ft-embraer-korfez.webp" alt="" class="vk-gorsel" decoding="async">
+      </div>
+      <div class="vk-kare" role="group" aria-roledescription="slayt" aria-label="9 / 15" data-grup="hava" data-baslik="Boeing 737-800 “Nil Şahini”" data-alt="Riyad ↔ Kahire hattında Nil üzerinden" data-url="filomuz.html#havaFilosu" data-dugme="Hava Filosu" aria-hidden="true">
+        <img data-src="assets/img/ft-boeing-nil-sahini.webp" alt="" class="vk-gorsel" decoding="async">
+      </div>
+      <div class="vk-kare" role="group" aria-roledescription="slayt" aria-label="10 / 15" data-grup="hava" data-baslik="Business Kabin" data-alt="34 inç koltuk aralığı ve gurme ikram" data-url="filomuz.html#kabinKiyas" data-dugme="Kabin Kıyasla" aria-hidden="true">
+        <img data-src="assets/img/ft-kabin-hava.webp" alt="" class="vk-gorsel" decoding="async">
+      </div>
+      <div class="vk-kare" role="group" aria-roledescription="slayt" aria-label="11 / 15" data-grup="kara" data-baslik="Mercedes Travego 2+1" data-alt="80 araçlık kara filosunun uzun yol otobüsü" data-url="filomuz.html#karaFilosu" data-dugme="Kara Filosu" aria-hidden="true">
+        <img data-src="assets/img/ft-otobus-ozel.webp" alt="" class="vk-gorsel" decoding="async">
+      </div>
+      <div class="vk-kare" role="group" aria-roledescription="slayt" aria-label="12 / 15" data-grup="kara" data-baslik="VIP Sprinter Transfer" data-alt="Havalimanında karşılama ve kapıdan kapıya" data-url="filomuz.html#karaFilosu" data-dugme="Kara Filosu" aria-hidden="true">
+        <img data-src="assets/img/ft-vip-sprinter.webp" alt="" class="vk-gorsel" decoding="async">
+      </div>
+      <div class="vk-kare" role="group" aria-roledescription="slayt" aria-label="13 / 15" data-grup="kara" data-baslik="2+1 VIP Kabin" data-alt="Deri koltuk, 4K ekran ve uydu Wi-Fi" data-url="filomuz.html#kabinKiyas" data-dugme="Kabin Kıyasla" aria-hidden="true">
+        <img data-src="assets/img/ft-kabin-kara.webp" alt="" class="vk-gorsel" decoding="async">
+      </div>
+      <div class="vk-kare" role="group" aria-roledescription="slayt" aria-label="14 / 15" data-grup="deneyim" data-baslik="Çöl Safarisi" data-alt="Dubai kumullarında 4x4 gün batımı turu" data-url="tur-detay.html?tur=dubai" data-dugme="Turu İncele" aria-hidden="true">
+        <img data-src="assets/img/ft-col-safari.webp" alt="" class="vk-gorsel" decoding="async">
+      </div>
+      <div class="vk-kare" role="group" aria-roledescription="slayt" aria-label="15 / 15" data-grup="deneyim" data-baslik="Kabin Ekibimiz" data-alt="Dört dil konuşan kaptan ve kabin ekibi" data-url="ekibimiz-kabin.html" data-dugme="Ekibi Tanı" aria-hidden="true">
+        <img data-src="assets/img/ft-ekip-kabin.webp" alt="" class="vk-gorsel" decoding="async">
+      </div>
+      <div class="vk-perde" aria-hidden="true"></div>
+    </div>
     <canvas class="vitrin-yildiz-tuval" id="ftHeroCanvas" aria-hidden="true"></canvas>
     <div class="vitrin-ucan-ucak" aria-hidden="true">
       <span class="vitrin-ucak-iz"></span>
       <svg viewBox="0 0 24 24" width="22" height="22" fill="#fde68a"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)"/></svg>
     </div>
-    <div class="container position-relative u-katman-2">
+    <button type="button" class="vk-ok vk-ok-onceki" id="vkOnceki" aria-label="Önceki slayt"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button type="button" class="vk-ok vk-ok-sonraki" id="vkSonraki" aria-label="Sonraki slayt"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+
+    <div class="container position-relative u-katman-2 vk-icerik-kapsayici">
       <div class="vitrin-icerik">
         <div class="vitrin-etiket">
           <span>✨</span>
@@ -312,6 +364,46 @@
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             <span>Tanıtım Filmini İzle (01:00)</span>
           </button>
+        </div>
+      </div>
+
+      <!-- Karusel bilgi şeridi: kare başlığı, grup sekmeleri, ilerleme -->
+      <div class="vk-serit" id="vkSerit">
+        <div class="vk-bilgi" aria-live="polite" id="vkBilgi">
+          <span class="vk-sayac"><strong id="vkSira">01</strong><span>/</span><span id="vkToplam">15</span></span>
+          <span class="vk-ayrac" aria-hidden="true"></span>
+          <span class="vk-metin"><strong id="vkBaslik">Bakü</strong><span id="vkAlt">Alev Kuleleri ve Hazar kıyısında akşam</span></span>
+          <a class="vk-git" id="vkGit" href="sehirler.html#baku"><span id="vkGitMetin">Bakü Rehberi</span><span aria-hidden="true">→</span></a>
+        </div>
+        <div class="vk-alt-satir">
+          <button type="button" class="vk-oynat" id="vkOynat" aria-label="Otomatik geçişi duraklat" aria-pressed="false">
+            <svg class="vk-ikon-dur" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="vk-ikon-oyna" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>
+          </button>
+          <div class="vk-gruplar" role="group" aria-label="Vitrin bölümleri">
+          <button type="button" class="vk-grup aktif" data-grup="sehir" aria-pressed="true">Şehirler</button>
+          <button type="button" class="vk-grup" data-grup="sube" aria-pressed="false">Şubeler</button>
+          <button type="button" class="vk-grup" data-grup="hava" aria-pressed="false">Hava Filosu</button>
+          <button type="button" class="vk-grup" data-grup="kara" aria-pressed="false">Kara Filosu</button>
+          <button type="button" class="vk-grup" data-grup="deneyim" aria-pressed="false">Deneyim</button>
+          </div>
+        </div>
+        <div class="vk-ilerleme" role="group" aria-label="Slayt seçimi">
+          <button type="button" class="vk-nokta aktif" data-index="0" aria-label="Slayt 1" aria-current="true"><span class="vk-nokta-dolgu"></span></button>
+          <button type="button" class="vk-nokta" data-index="1" aria-label="Slayt 2"><span class="vk-nokta-dolgu"></span></button>
+          <button type="button" class="vk-nokta" data-index="2" aria-label="Slayt 3"><span class="vk-nokta-dolgu"></span></button>
+          <button type="button" class="vk-nokta" data-index="3" aria-label="Slayt 4"><span class="vk-nokta-dolgu"></span></button>
+          <button type="button" class="vk-nokta" data-index="4" aria-label="Slayt 5"><span class="vk-nokta-dolgu"></span></button>
+          <button type="button" class="vk-nokta" data-index="5" aria-label="Slayt 6"><span class="vk-nokta-dolgu"></span></button>
+          <button type="button" class="vk-nokta" data-index="6" aria-label="Slayt 7"><span class="vk-nokta-dolgu"></span></button>
+          <button type="button" class="vk-nokta" data-index="7" aria-label="Slayt 8"><span class="vk-nokta-dolgu"></span></button>
+          <button type="button" class="vk-nokta" data-index="8" aria-label="Slayt 9"><span class="vk-nokta-dolgu"></span></button>
+          <button type="button" class="vk-nokta" data-index="9" aria-label="Slayt 10"><span class="vk-nokta-dolgu"></span></button>
+          <button type="button" class="vk-nokta" data-index="10" aria-label="Slayt 11"><span class="vk-nokta-dolgu"></span></button>
+          <button type="button" class="vk-nokta" data-index="11" aria-label="Slayt 12"><span class="vk-nokta-dolgu"></span></button>
+          <button type="button" class="vk-nokta" data-index="12" aria-label="Slayt 13"><span class="vk-nokta-dolgu"></span></button>
+          <button type="button" class="vk-nokta" data-index="13" aria-label="Slayt 14"><span class="vk-nokta-dolgu"></span></button>
+          <button type="button" class="vk-nokta" data-index="14" aria-label="Slayt 15"><span class="vk-nokta-dolgu"></span></button>
         </div>
       </div>
     </div>

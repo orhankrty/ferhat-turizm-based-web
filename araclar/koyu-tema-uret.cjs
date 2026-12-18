@@ -107,6 +107,14 @@ function golge(c) {
   return null;
 }
 
+// Koyu ve yarı opak bir durağı olan gradyan, görsel üstü perdedir (içindeki ince lacivert tüller de perdeye aittir)
+function perdeMi(deger) {
+  return (deger.match(RENK_RE) || []).some((m) => {
+    const c = ayristir(m);
+    return c && c[3] >= 0.4 && hsl(c)[2] < 0.3;
+  });
+}
+
 /* ---------- özellik sınıfları ---------- */
 const ZEMIN_OZ = /^(background|background-color|background-image)$/;
 const YAZI_OZ = /^(color|-webkit-text-fill-color|caret-color|text-decoration-color)$/;
@@ -189,6 +197,7 @@ kok.walkRules((kural) => {
     let v = null;
     if (ZEMIN_OZ.test(oz)) {
       if (/url\(/.test(d.value)) return; // fotoğraf üstü perde: koyu temada da aynı kalır
+      if (/gradient/.test(d.value) && perdeMi(d.value)) return; // <img> üstü koyu perde: aynı kalır
       v = renkleriDegistir(d.value, zemin);
     }
     else if (YAZI_OZ.test(oz)) {

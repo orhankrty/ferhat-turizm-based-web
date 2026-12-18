@@ -2628,6 +2628,160 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // =========================================================================
+  // 31A. ANASAYFA KARUSEL VİTRİN (15 kare · otomatik geçiş · ok, klavye, kaydırma)
+  // Süre CSS'teki ilerleme çubuğu animasyonundan gelir: çubuk dolunca sonraki kareye geçilir,
+  // böylece duraklatınca çubuk ve zamanlayıcı birlikte durur.
+  // =========================================================================
+  (function () {
+    const vitrin = document.querySelector("#anaVitrin.vitrin-karuselli");
+    if (!vitrin) return;
+    const kareler = Array.from(vitrin.querySelectorAll(".vk-kare"));
+    const noktalar = Array.from(vitrin.querySelectorAll(".vk-nokta"));
+    const gruplar = Array.from(vitrin.querySelectorAll(".vk-grup"));
+    const bilgi = document.getElementById("vkBilgi");
+    const metinKutu = vitrin.querySelector(".vk-metin");
+    const el = {
+      sira: document.getElementById("vkSira"),
+      baslik: document.getElementById("vkBaslik"),
+      alt: document.getElementById("vkAlt"),
+      git: document.getElementById("vkGit"),
+      gitMetin: document.getElementById("vkGitMetin"),
+      oynat: document.getElementById("vkOynat")
+    };
+    const azHareket = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const rtl = function () { return document.documentElement.dir === "rtl"; };
+    let aktif = 0;
+    let kullaniciDurdurdu = azHareket; // hareket azaltma tercihinde otomatik geçiş kapalı başlar
+    const gecici = new Set(); // üzerine gelme / odak / gizli sekme gibi geçici duraklatma nedenleri
+
+    function yukle(i) {
+      const img = kareler[i] && kareler[i].querySelector("img[data-src]");
+      if (img) { img.src = img.getAttribute("data-src"); img.removeAttribute("data-src"); }
+    }
+
+    function durumuYaz() {
+      const durdu = kullaniciDurdurdu || gecici.size > 0;
+      vitrin.classList.toggle("vk-durdu", durdu);
+      vitrin.classList.toggle("vk-elle", kullaniciDurdurdu);
+      el.oynat.setAttribute("aria-pressed", kullaniciDurdurdu ? "true" : "false");
+      el.oynat.setAttribute("aria-label", cev(kullaniciDurdurdu ? "Otomatik geçişi başlat" : "Otomatik geçişi duraklat"));
+      // Otomatik akarken ekran okuyucuyu her karede konuşturma
+      bilgi.setAttribute("aria-live", durdu ? "polite" : "off");
+    }
+
+    function bilgiyiYaz(kare) {
+      el.sira.textContent = String(aktif + 1).padStart(2, "0");
+      el.baslik.textContent = cev(kare.dataset.baslik);
+      el.alt.textContent = cev(kare.dataset.alt);
+      el.gitMetin.textContent = cev(kare.dataset.dugme);
+      el.git.setAttribute("href", kare.dataset.url);
+      el.git.setAttribute("aria-label", cev(kare.dataset.dugme) + " · " + cev(kare.dataset.baslik));
+      metinKutu.classList.remove("degisiyor");
+      void metinKutu.offsetWidth;
+      metinKutu.classList.add("degisiyor");
+    }
+
+    function goster(i) {
+      const n = kareler.length;
+      i = ((i % n) + n) % n;
+      if (i === aktif && kareler[i].classList.contains("aktif")) return;
+      kareler[aktif].classList.remove("aktif");
+      kareler[aktif].setAttribute("aria-hidden", "true");
+      aktif = i;
+      yukle(i);
+      yukle((i + 1) % n); // sıradaki kare önceden hazır olsun
+      kareler[i].classList.add("aktif");
+      kareler[i].removeAttribute("aria-hidden");
+      noktalar.forEach(function (d, k) {
+        d.classList.toggle("gecti", k < i);
+        d.classList.remove("aktif");
+        if (k === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
+      });
+      void noktalar[i].offsetWidth; // ilerleme animasyonunu baştan başlat
+      noktalar[i].classList.add("aktif");
+      const grup = kareler[i].dataset.grup;
+      gruplar.forEach(function (g) {
+        const secili = g.dataset.grup === grup;
+        g.classList.toggle("aktif", secili);
+        g.setAttribute("aria-pressed", secili ? "true" : "false");
+      });
+      bilgiyiYaz(kareler[i]);
+    }
+
+    // İlerleme çubuğu dolduğunda sıradaki kare
+    noktalar.forEach(function (d) {
+      d.querySelector(".vk-nokta-dolgu").addEventListener("animationend", function () {
+        if (d.classList.contains("aktif") && !kullaniciDurdurdu) goster(aktif + 1);
+      });
+      d.addEventListener("click", function () { goster(+d.dataset.index); });
+    });
+    gruplar.forEach(function (g) {
+      g.addEventListener("click", function () {
+        const ilk = kareler.findIndex(function (k) { return k.dataset.grup === g.dataset.grup; });
+        if (ilk > -1) goster(ilk);
+      });
+    });
+    document.getElementById("vkOnceki").addEventListener("click", function () { goster(aktif - 1); });
+    document.getElementById("vkSonraki").addEventListener("click", function () { goster(aktif + 1); });
+    el.oynat.addEventListener("click", function () {
+      kullaniciDurdurdu = !kullaniciDurdurdu;
+      durumuYaz();
+      if (!kullaniciDurdurdu) goster(aktif + 1);
+    });
+
+    // Klavye: oklar ve şerit odaktayken sağ/sol (RTL'de yön ters)
+    vitrin.addEventListener("keydown", function (e) {
+      if (!e.target.closest(".vk-serit, .vk-ok")) return;
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const ileri = (e.key === "ArrowRight") !== rtl();
+      goster(aktif + (ileri ? 1 : -1));
+      e.preventDefault();
+    });
+
+    // Şerit ve okların üzerindeyken / odaktayken geçici duraklat
+    vitrin.querySelectorAll(".vk-serit, .vk-ok").forEach(function (b) {
+      b.addEventListener("mouseenter", function () { gecici.add("fare"); durumuYaz(); });
+      b.addEventListener("mouseleave", function () { gecici.delete("fare"); durumuYaz(); });
+    });
+    vitrin.addEventListener("focusin", function (e) { if (e.target.closest(".vk-serit, .vk-ok")) { gecici.add("odak"); durumuYaz(); } });
+    vitrin.addEventListener("focusout", function (e) { if (!vitrin.contains(e.relatedTarget) || !e.relatedTarget.closest(".vk-serit, .vk-ok")) { gecici.delete("odak"); durumuYaz(); } });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) gecici.add("gizli"); else gecici.delete("gizli");
+      durumuYaz();
+    });
+    // Vitrin ekrandan çıkınca dur (boşuna kare çevirmesin)
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (g) {
+        if (g[0].isIntersecting) gecici.delete("ekran-disi"); else gecici.add("ekran-disi");
+        durumuYaz();
+      }, { threshold: 0.15 }).observe(vitrin);
+    }
+
+    // Dokunmatik / fare ile yatay kaydırma
+    let basX = null, basY = 0;
+    vitrin.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (e.target.closest("a, button, input, select, textarea, label")) return;
+      basX = e.clientX; basY = e.clientY;
+    });
+    vitrin.addEventListener("pointerup", function (e) {
+      if (basX === null) return;
+      const dx = e.clientX - basX, dy = e.clientY - basY;
+      basX = null;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+      const ileri = (dx < 0) !== rtl();
+      goster(aktif + (ileri ? 1 : -1));
+    });
+    vitrin.addEventListener("pointercancel", function () { basX = null; });
+
+    window.addEventListener("ft:dilDegisti", function () { bilgiyiYaz(kareler[aktif]); durumuYaz(); });
+
+    yukle(1);
+    durumuYaz();
+    bilgiyiYaz(kareler[0]);
+  })();
+
+  // =========================================================================
   // 32. İNTERAKTİF CANLI 4 BAŞKENT GÖK & ROTA SAHNESİ (CANLI YEREL SAAT)
   // =========================================================================
   const rotaSahnesi = document.getElementById("canliRotaSahnesi");

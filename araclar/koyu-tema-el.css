@@ -96,3 +96,7 @@ html[data-tema="koyu"] img[src$="logo-ft-acik-zemin.svg"] { content: url("../ass
 /* Fotoğraflar koyu zeminde biraz yumuşasın (logo, bayrak ve ikonlar hariç) */
 html[data-tema="koyu"] img[src*=".webp"],
 html[data-tema="koyu"] img[src*=".jpg"] { filter: brightness(0.92) saturate(1.02); }
+
+/* Sefer Ara paneli: koyu yüzeyde etkin sekme altın tonda seçilsin */
+html[data-tema="koyu"] #aramaBolumu .arama-sekme-buton.aktif { background: rgba(212, 175, 55, 0.16) !important; color: #fde68a !important; box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.35); }
+html[data-tema="koyu"] #ftSeferAramaForm .ft-yon-swap-btn { color: #fde68a; }

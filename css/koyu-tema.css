@@ -2113,11 +2113,6 @@ html[data-tema="koyu"] .ft-kupon-cip.secili {
 html[data-tema="koyu"] .ft-kupon-cip.secili small {
     color: #61e593
 }
-@media (min-width: 992px) {
-    html[data-tema="koyu"] .giris-vitrin::before {
-        background: linear-gradient(170deg, rgba(255, 255, 255, 0.15) 0%, rgba(11, 34, 56, 0.72) 45%, rgba(11, 34, 56, 0.96) 78%)
-    }
-}
 html[data-tema="koyu"] .kayip-kisayollar .kayip-ikon {
     color: #ecca80
 }
@@ -2185,6 +2180,28 @@ html[data-tema="koyu"] .ft-sb-alt {
 html[data-tema="koyu"] .ft-sb-alt b {
     color: #d4dbe1
 }
+html[data-tema="koyu"] #aramaBolumu .arama-kutusu {
+    border: 1px solid rgba(255, 255, 255, 0.096) !important;
+    box-shadow: 0 28px 60px -26px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.19) !important
+}
+html[data-tema="koyu"] #aramaBolumu .arama-sekmeleri {
+    border: 1px solid rgba(255, 255, 255, 0.084) !important;
+    background: rgba(255, 255, 255, 0.03)
+}
+html[data-tema="koyu"] #aramaBolumu .arama-sekme-buton:not(.aktif):hover {
+    background: rgba(255, 255, 255, 0.045)
+}
+@media (min-width: 1200px) {
+    html[data-tema="koyu"] #ftSeferAramaForm .arama-izgara-swapli {
+        border: 1px solid rgba(255, 255, 255, 0.144)
+    }
+    html[data-tema="koyu"] #ftSeferAramaForm .arama-alani {
+        border-inline-end: 1px solid rgba(255, 255, 255, 0.108)
+    }
+    html[data-tema="koyu"] #ftSeferAramaForm .ft-yon-swap-btn {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.344)
+    }
+}
 
 /* ---- Elle istisnalar ---- */
 /* Bootstrap yardımcı sınıfları */
@@ -2233,3 +2250,7 @@ html[data-tema="koyu"] img[src$="logo-ft-acik-zemin.svg"] { content: url("../ass
 /* Fotoğraflar koyu zeminde biraz yumuşasın (logo, bayrak ve ikonlar hariç) */
 html[data-tema="koyu"] img[src*=".webp"],
 html[data-tema="koyu"] img[src*=".jpg"] { filter: brightness(0.92) saturate(1.02); }
+
+/* Sefer Ara paneli: koyu yüzeyde etkin sekme altın tonda seçilsin */
+html[data-tema="koyu"] #aramaBolumu .arama-sekme-buton.aktif { background: rgba(212, 175, 55, 0.16) !important; color: #fde68a !important; box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.35); }
+html[data-tema="koyu"] #ftSeferAramaForm .ft-yon-swap-btn { color: #fde68a; }
