@@ -3737,6 +3737,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.querySelectorAll(".tur-karti").forEach(function (kart, idx) {
     const veri = turKartVeriCikar(kart, idx);
+    // Özellik çiplerinde metni ayrı öğeye al: dar kartta tek satırda "…" ile kısalabilsin
+    kart.querySelectorAll(".tur-ozellik-oge").forEach(function (oz) {
+      if (oz.querySelector(".tur-oz-metin")) return;
+      const metin = Array.from(oz.childNodes).filter(function (n) { return n.nodeType === 3 && n.textContent.trim(); });
+      if (!metin.length) return;
+      const sar = document.createElement("span");
+      sar.className = "tur-oz-metin";
+      metin.forEach(function (n) { sar.appendChild(n); });
+      oz.appendChild(sar);
+      oz.title = sar.textContent.trim();
+    });
     const gorselKap = kart.querySelector(".tur-gorsel-kapsayici");
     if (gorselKap && !gorselKap.querySelector(".tur-kart-mini-aksiyon")) {
       const bar = document.createElement("div");
@@ -3795,9 +3806,16 @@ document.addEventListener("DOMContentLoaded", function () {
       sepetBtn.className = "tur-hizli-sepet-btn";
       sepetBtn.title = "Hızlı Sepete Ekle";
       sepetBtn.setAttribute("aria-label", veri.baslik + " sepete ekle");
-      sepetBtn.textContent = "+🛒";
+      // Sepet + artı simgesi; eklenince 1.6 sn onay işaretine döner
+      const SEPET_SVG = '<svg class="tur-sepet-ikon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1.6 1.6 0 0 0 1.6 1.3h7.7a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/><path d="M13 9.2v4M11 11.2h4"/></svg>' +
+        '<svg class="tur-sepet-tik" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>';
+      sepetBtn.innerHTML = SEPET_SVG;
       sepetBtn.addEventListener("click", function () {
-        dinamikSepeteEkle(veri, this);
+        const btn = this;
+        dinamikSepeteEkle(veri, btn);
+        btn.classList.add("eklendi");
+        clearTimeout(btn._tikZaman);
+        btn._tikZaman = setTimeout(function () { btn.classList.remove("eklendi"); }, 1600);
       });
       altSatir.replaceChild(grup, anaLink);
       grup.appendChild(sepetBtn);
