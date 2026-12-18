@@ -10,3 +10,6 @@ ferhat-turizm/assets/video/
 
 # Playwright inceleme ciktilari
 .playwright-mcp/
+
+# Koyu tema uretici bagimliligi (npm i --no-save postcss@8)
+/node_modules/

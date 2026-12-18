@@ -36,6 +36,9 @@ python -m http.server 8000
 | 8 | **Uçağa/otobüse koltuk seçimi** ve 3D dönen kredi kartlı ödeme akışı | `bilet-detay.html` → `sepet.html` |
 | 9 | **Şube açık/kapalı rozeti**: her şubenin kendi saat dilimine göre canlı hesaplanır | `iletisim.html` |
 | 10 | **"Rotadan çıktınız" 404 sayfası**: rotadan sapan uçak animasyonu ve hızlı kısayollar | `404.html` |
+| 11 | **Açık / koyu tema**: 23 sayfada; ilk açılışta sistem tercihi, sonra seçim hatırlanır; sayfa açılırken beyaz parlama olmaz | Üst menü, güneş/ay düğmesi |
+| 12 | **Karusel vitrin**: 15 kare (şehirler → şubeler → hava filosu → kara filosu → deneyim), grup sekmeleri, ilerleme çubukları, klavye ve kaydırma | Ana sayfa |
+| 13 | **Canlı destek**: Sohbet · SSS · PNR · İletişim sekmeleri, 4 dilde yanıt, tur önerisi ve sepete ekleme, temsilci sırası, puanlama, sohbeti .txt indirme | Sağ alttaki destek düğmesi |
 
 ---
 
@@ -75,6 +78,13 @@ Anasayfa (index)
 - **Hareket politikası:** site her ortamda canlı çalışır. Hareketi kapatmak isteyen ziyaretçi, sol alttaki Seyahat Kiti'ndeki **"Sakin Mod"** anahtarını kullanır. Tercih tarayıcıda saklanır ve tüm sürekli animasyonları durdurur.
 - **`@media print`**: tur programı, bilet ve sepet özeti temiz çıktı verir; gizli sekmeler kâğıtta alt alta görünür.
 - **`content-visibility`**: uzun sayfalarda ekran dışı bölümler geç çizilir.
+- **Container queries (`@container`)**: tur kartında puan rozeti görsel yüksekliğine göre konumlanır; dar kartta özellik ikonları çekilir.
+- **Koyu tema**: `css/koyu-tema.css`, `style.css`'teki açık zemin, koyu yazı, açık kenarlık ve gölge bildirimlerinden `html[data-tema="koyu"]` önekli karşılıklar olarak **üretilir**. Elle yazılan token'lar ve istisnalar `araclar/koyu-tema-el.css`'tedir. `style.css` değişince yeniden üretmek için:
+
+  ```bash
+  npm i --no-save postcss@8
+  node araclar/koyu-tema-uret.cjs
+  ```
 
 ## Erişilebilirlik ve SEO
 
@@ -88,7 +98,9 @@ Anasayfa (index)
 ## Klasör Yapısı
 
 ```
-css/style.css          Tek tasarım sistemi (10 bölüm, içindekiler başta)
+css/style.css          Tek tasarım sistemi (içindekiler başta)
+css/koyu-tema.css      Koyu tema karşılıkları (üretilir, elle düzenlenmez)
+araclar/               Koyu tema üreticisi ve elle istisnalar
 css/bootstrap-5.3.8-dist/
 js/script.js           Ortak davranışlar (menü, sepet, kur, arama, animasyonlar …)
 js/tur-detay.js        Tur detay sayfası veri ve etkileşimleri
