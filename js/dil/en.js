@@ -1,6 +1,8 @@
 // Ferhat Turizm — İngilizce sözlüğü (Türkçe kaynak metin → çeviri). Yalnız bu dil seçildiğinde yüklenir.
 // {0}, {1}… sayı yer tutuculardır: metindeki sayılar sırasıyla yerleştirilir.
 (window.FT_SOZLUK = window.FT_SOZLUK || {}).en = {
+"Koyu temaya geç":"Switch to dark theme",
+"Açık temaya geç":"Switch to light theme",
 "Anasayfa":"Home",
 "Seferler & Keşif":"Flights & Explore",
 "Kurumsal & Destek":"Corporate & Support",

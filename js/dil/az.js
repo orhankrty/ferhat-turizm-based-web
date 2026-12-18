@@ -1,6 +1,8 @@
 // Ferhat Turizm — Azerbaycan Türkçesi sözlüğü (Türkçe kaynak metin → çeviri). Yalnız bu dil seçildiğinde yüklenir.
 // {0}, {1}… sayı yer tutuculardır: metindeki sayılar sırasıyla yerleştirilir.
 (window.FT_SOZLUK = window.FT_SOZLUK || {}).az = {
+"Koyu temaya geç":"Tünd temaya keç",
+"Açık temaya geç":"Açıq temaya keç",
 "Anasayfa":"Ana Səhifə",
 "Seferler & Keşif":"Səfərlər və Kəşf",
 "Kurumsal & Destek":"Korporativ və Dəstək",

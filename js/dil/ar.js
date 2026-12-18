@@ -1,6 +1,8 @@
 // Ferhat Turizm — Arapça sözlüğü (Türkçe kaynak metin → çeviri). Yalnız bu dil seçildiğinde yüklenir.
 // {0}, {1}… sayı yer tutuculardır: metindeki sayılar sırasıyla yerleştirilir.
 (window.FT_SOZLUK = window.FT_SOZLUK || {}).ar = {
+"Koyu temaya geç":"التبديل إلى الوضع الداكن",
+"Açık temaya geç":"التبديل إلى الوضع الفاتح",
 "Anasayfa":"الرئيسية",
 "Seferler & Keşif":"الرحلات والاستكشاف",
 "Kurumsal & Destek":"الشركة والدعم",

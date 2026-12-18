@@ -7,7 +7,7 @@
   <meta name="description" content="Ferhat Turizm seyahat deneyiminizi puanlayın, hizmet kalitemizi geliştirmemize yardımcı olun ve anında %5 teşekkür indirimi (ANKET5) kazanın.">
   <!-- FT-ORTAK-HEAD -->
   <meta name="theme-color" content="#0b2238">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="apple-touch-icon" href="assets/img/favicon.svg">
   <meta property="og:type" content="website">
@@ -17,9 +17,11 @@
   <meta property="og:description" content="Ferhat Turizm seyahat deneyiminizi puanlayın, hizmet kalitemizi geliştirmemize yardımcı olun ve anında %5 teşekkür indirimi (ANKET5) kazanın.">
   <meta property="og:image" content="assets/img/vitrin-anasayfa.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <script>(function(e){var t;try{t=localStorage.getItem("ft_tema")}catch(x){}if(t!="koyu"&&t!="acik")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"koyu":"acik";e.setAttribute("data-tema",t);if(t=="koyu"){e.setAttribute("data-bs-theme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#061524"}})(document.documentElement)</script>
   <script>(function(e){e.classList.add("js");var k="tr";try{k=localStorage.getItem("ferhat_turizm_secili_dil")||k;if(k.trim()[0]=="{")k=JSON.parse(k).kod||"tr";k=String(k).toLowerCase()}catch(x){}if(/^(en|az|ar)$/.test(k)){e.lang=k;e.dir=k=="ar"?"rtl":"ltr";e.classList.add("ft-dil-bekle");var s=document.createElement("script");s.src="js/dil/"+k+".js";s.async=false;document.head.appendChild(s);setTimeout(function(){e.classList.remove("ft-dil-bekle")},1500)}})(document.documentElement)</script>
   <link rel="stylesheet" href="css/bootstrap-5.3.8-dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/koyu-tema.css">
 </head>
 <body class="preloader-aktif">
   <a class="icerige-atla" href="#icerik">İçeriğe atla</a>

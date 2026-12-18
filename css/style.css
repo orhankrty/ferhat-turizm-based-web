@@ -18022,3 +18022,45 @@ html[dir="rtl"] .ft-scroll-jet svg { transform: scaleX(-1); }
 .bd-sefer-hat small { font-size: 0.68rem; }
 .bd-sefer-rozet { font-size: 0.68rem; }
 .sube-bant + * .badge, .sube-vitrin-karti .badge, article[class*="sehir-"] .small > .badge { font-size: 0.7rem; }
+
+/* ==========================================================================
+   11. AÇIK / KOYU TEMA DÜĞMESİ (renk karşılıkları css/koyu-tema.css'te)
+   ========================================================================== */
+.nav-tema-oge { display: flex; align-items: center; }
+.tema-dugme {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fde68a;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color var(--gecis-hizi), border-color var(--gecis-hizi), transform var(--gecis-hizi);
+}
+.tema-dugme:hover { background: rgba(212, 175, 55, 0.16); border-color: var(--vurgu-renk); transform: translateY(-1px); }
+.tema-dugme:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+.tema-ikon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 0.5s var(--hareket-egri), opacity 0.3s ease;
+}
+/* Açık temada ay görünür (koyuya geç), koyu temada güneş görünür (açığa geç) */
+.tema-ikon-gunes { transform: translateY(120%) rotate(90deg); opacity: 0; }
+.tema-ikon-ay { transform: none; opacity: 1; }
+html[data-tema="koyu"] .tema-ikon-gunes { transform: none; opacity: 1; }
+html[data-tema="koyu"] .tema-ikon-ay { transform: translateY(-120%) rotate(-90deg); opacity: 0; }
+.tema-yuzen { position: fixed; top: 16px; inset-inline-end: 16px; z-index: var(--katman-yuzen); }
+.tema-yuzen .tema-dugme { background: var(--ana-renk); box-shadow: var(--golge-orta); }
+@media (max-width: 991.98px) {
+  .nav-tema-oge { padding: 0.35rem 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tema-ikon { transition: none; }
+}

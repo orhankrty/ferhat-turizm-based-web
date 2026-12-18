@@ -846,6 +846,82 @@ document.addEventListener("DOMContentLoaded", function () {
   } catch (e) {}
 
   // =========================================================================
+  // 12A. AÇIK / KOYU TEMA GEÇİŞİ (tüm sayfalar · seçim hafızada · ilk açılışta sistem tercihi)
+  // İlk tema, sayfa çizilmeden önce <head>'deki satır içi betikle atanır (beyaz parlama olmaz).
+  // =========================================================================
+  (function () {
+    const kok = document.documentElement;
+    const ANAHTAR = "ft_tema";
+    const sistemKoyu = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+    const metaRenk = document.querySelector('meta[name="theme-color"]');
+    const svg = function (ic) { return '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic + "</svg>"; };
+    const GUNES = svg('<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>');
+    const AY = svg('<path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/>');
+
+    function aktifTema() { return kok.getAttribute("data-tema") === "koyu" ? "koyu" : "acik"; }
+
+    function dugmeleriGuncelle() {
+      const koyu = aktifTema() === "koyu";
+      document.querySelectorAll(".tema-dugme").forEach(function (d) {
+        d.setAttribute("aria-pressed", koyu ? "true" : "false");
+        const etiket = cev(koyu ? "Açık temaya geç" : "Koyu temaya geç");
+        d.setAttribute("aria-label", etiket);
+        d.setAttribute("title", etiket);
+      });
+    }
+
+    function temaUygula(tema, kaydet) {
+      if (tema === aktifTema() && !kaydet) return;
+      const yumusak = !window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (yumusak) kok.classList.add("tema-gecis");
+      kok.setAttribute("data-tema", tema);
+      if (tema === "koyu") kok.setAttribute("data-bs-theme", "dark"); else kok.removeAttribute("data-bs-theme");
+      if (metaRenk) metaRenk.setAttribute("content", tema === "koyu" ? "#061524" : "#0b2238");
+      if (kaydet) { try { localStorage.setItem(ANAHTAR, tema); } catch (e) {} }
+      dugmeleriGuncelle();
+      window.dispatchEvent(new CustomEvent("ft:temaDegisti", { detail: { tema: tema } }));
+      if (yumusak) setTimeout(function () { kok.classList.remove("tema-gecis"); }, 420);
+    }
+
+    const dugmeHtml = '<button type="button" class="tema-dugme" aria-pressed="false"><span class="tema-ikon tema-ikon-gunes">' + GUNES + '</span><span class="tema-ikon tema-ikon-ay">' + AY + "</span></button>";
+    const sagGrup = document.querySelector(".navigasyon-sag-grup");
+    if (sagGrup) {
+      const li = document.createElement("li");
+      li.className = "nav-item nav-tema-oge";
+      li.innerHTML = dugmeHtml;
+      const dilOge = sagGrup.querySelector(".nav-dil-oge-kapsayici");
+      sagGrup.insertBefore(li, dilOge || sagGrup.firstChild);
+    } else {
+      // Navigasyonsuz sayfalar (giriş / kayıt): köşede yüzen tek düğme
+      const kap = document.createElement("div");
+      kap.className = "tema-yuzen";
+      kap.innerHTML = dugmeHtml;
+      document.body.appendChild(kap);
+    }
+
+    document.addEventListener("click", function (e) {
+      const d = e.target.closest(".tema-dugme");
+      if (d) temaUygula(aktifTema() === "koyu" ? "acik" : "koyu", true);
+    });
+
+    // Kullanıcı elle seçmediyse işletim sistemi tercihindeki değişikliği izle
+    if (sistemKoyu) {
+      const dinle = function (e) {
+        let kayitli = null;
+        try { kayitli = localStorage.getItem(ANAHTAR); } catch (x) {}
+        if (!kayitli) temaUygula(e.matches ? "koyu" : "acik", false);
+      };
+      if (sistemKoyu.addEventListener) sistemKoyu.addEventListener("change", dinle); else if (sistemKoyu.addListener) sistemKoyu.addListener(dinle);
+    }
+    // Başka sekmede değişirse eşitle
+    window.addEventListener("storage", function (e) {
+      if (e.key === ANAHTAR && (e.newValue === "koyu" || e.newValue === "acik")) temaUygula(e.newValue, false);
+    });
+    window.addEventListener("ft:dilDegisti", dugmeleriGuncelle);
+    dugmeleriGuncelle();
+  })();
+
+  // =========================================================================
   // 13. GLOBAL 7/24 CANLI DESTEK EKRANI (TÜM ANA SAYFALARDA OTOMATİK)
   // =========================================================================
   if (document.querySelector(".site-altbilgi") && !document.getElementById("canliDestekKapsayici")) {
