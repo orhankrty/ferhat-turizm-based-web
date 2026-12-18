@@ -3276,6 +3276,7 @@ document.addEventListener("DOMContentLoaded", function () {
   (function () {
     const vitrin = document.querySelector("#anaVitrin.vitrin-karuselli");
     if (!vitrin) return;
+    const sahne = vitrin.querySelector(".vk-sahne");
     const kareler = Array.from(vitrin.querySelectorAll(".vk-kare"));
     const noktalar = Array.from(vitrin.querySelectorAll(".vk-nokta"));
     const gruplar = Array.from(vitrin.querySelectorAll(".vk-grup"));
@@ -3328,6 +3329,10 @@ document.addEventListener("DOMContentLoaded", function () {
       if (i === aktif && kareler[i].classList.contains("aktif")) return;
       kareler[aktif].classList.remove("aktif");
       kareler[aktif].setAttribute("aria-hidden", "true");
+      // Geçişte kısa, yumuşak bir gölge perdesi
+      sahne.classList.remove("vk-gecis");
+      void sahne.offsetWidth;
+      sahne.classList.add("vk-gecis");
       aktif = i;
       yukle(i);
       yukle((i + 1) % n); // sıradaki kare önceden hazır olsun

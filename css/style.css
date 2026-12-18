@@ -18962,3 +18962,86 @@ body { line-height: var(--lh-govde); }
 .badge { font-size: max(var(--fs-2xs), 0.75em); }
 .invalid-feedback, .valid-feedback, .form-text { font-size: var(--fs-xs); }
 small small, .small small, small .small { font-size: inherit; }
+
+/* ==========================================================================
+   17. VİTRİN v2 — YUMUŞAK GÖLGELİ GEÇİŞ VE TEK PALET
+   ========================================================================== */
+/* Kare geçişi: giden kare kararır, gelen kare hafif bulanıktan netleşir */
+.vk-kare { transition: opacity 1.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 1.6s; }
+.vk-kare.aktif { transition: opacity 1.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s; }
+.vk-kare.aktif .vk-gorsel { animation: vkKenBurns calc(var(--vk-sure) + 2s) linear both, vkNetles 1.6s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.vk-kare:nth-child(even).aktif .vk-gorsel { animation: vkKenBurnsTers calc(var(--vk-sure) + 2s) linear both, vkNetles 1.6s cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes vkNetles { from { filter: blur(6px) brightness(0.7) saturate(0.9); } to { filter: blur(0) brightness(1) saturate(1); } }
+.vk-sahne::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, rgba(6, 21, 36, 0.25), rgba(6, 21, 36, 0.7));
+  opacity: 0;
+}
+.vk-sahne.vk-gecis::after { animation: vkGolge 1.6s cubic-bezier(0.4, 0, 0.2, 1); }
+@keyframes vkGolge { 0% { opacity: 0; } 40% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Tek palet: birincil altın, diğerleri cam; eşit yükseklik ve köşe */
+#anaVitrin.vitrin-karuselli .vitrin-etiket {
+  background: rgba(6, 21, 36, 0.45);
+  border: 1px solid rgba(253, 230, 138, 0.35);
+  color: #fde68a;
+  box-shadow: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.14em;
+}
+#anaVitrin.vitrin-karuselli .vitrin-sube-link {
+  min-height: 38px;
+  padding: 0 0.9rem 0 0.7rem;
+  border-radius: 12px;
+  background: rgba(6, 21, 36, 0.42) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: none !important;
+}
+#anaVitrin.vitrin-karuselli .vitrin-sube-link:hover { border-color: rgba(253, 230, 138, 0.55) !important; background: rgba(6, 21, 36, 0.6) !important; }
+#anaVitrin.vitrin-karuselli .vitrin-sube-link .sube-ok { color: #fde68a; }
+#anaVitrin.vitrin-karuselli .vitrin-aksiyon-grubu > .ozel-buton {
+  min-block-size: 46px;
+  padding: 0 1.25rem;
+  border-radius: 14px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  gap: 8px;
+  box-shadow: none;
+  text-shadow: none;
+}
+#anaVitrin.vitrin-karuselli .vitrin-aksiyon-grubu > .ozel-buton:not(.ozel-buton-altin) {
+  background: rgba(6, 21, 36, 0.42) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+#anaVitrin.vitrin-karuselli .vitrin-aksiyon-grubu > .ozel-buton:not(.ozel-buton-altin):hover {
+  background: rgba(6, 21, 36, 0.62) !important;
+  border-color: rgba(253, 230, 138, 0.6) !important;
+}
+#anaVitrin.vitrin-karuselli .vitrin-aksiyon-grubu > .ozel-buton:not(.ozel-buton-altin) .ft-svg-ikon,
+#anaVitrin.vitrin-karuselli .vitrin-aksiyon-grubu > .ozel-buton:not(.ozel-buton-altin) svg { color: #fde68a; }
+#anaVitrin.vitrin-karuselli .vitrin-aksiyon-grubu > .ozel-buton-altin {
+  background: linear-gradient(135deg, #f6dd8f, #d9b44a) !important;
+  border: 1px solid rgba(253, 230, 138, 0.8) !important;
+  color: #061524 !important;
+}
+#anaVitrin.vitrin-karuselli .vitrin-baslik { letter-spacing: -0.01em; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45); }
+#anaVitrin.vitrin-karuselli .vitrin-altmetin { color: rgba(255, 255, 255, 0.9) !important; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5); }
+.vk-serit { background: rgba(6, 21, 36, 0.5); border-color: rgba(255, 255, 255, 0.14); }
+@media (prefers-reduced-motion: reduce) {
+  .vk-kare.aktif .vk-gorsel { animation: none; filter: none; }
+  .vk-sahne.vk-gecis::after { animation: none; }
+}
